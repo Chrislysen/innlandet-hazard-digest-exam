@@ -62,10 +62,22 @@ source facts and detecting incomplete warning data?
 
 ## Phone and map view: status (28 Oct 2026)
 - Built: `app/` (`python -m hazard app run|export|serve`), 8 scenarios incl. Storm Hans (real), Gran level change (real),
-  injection and broken feed. Tests: `tests/test_app.py`.
-- Mjøsa gauge shows the daily mean on the warning's own days (HydAPI, real scenarios), the 2023 peak and the latest value.
-- Still to do: Christian/Sindre approve the scenario runs; try it on a real phone (`--lan`).
-- Fresh clone checked 2026-10-28 (commit f0abea8): 80 tests pass and the development evaluation gives identical results.
+  injection and broken feed. Desktop briefing layout (list, map, details) and phone layout; scenario titles in NO and
+  EN. Tests: `tests/test_app.py`.
+- Mjøsa gauge shows the daily mean on the selected day (HydAPI, real scenarios), the highest daily mean in the window
+  and the latest saved value.
+- Still to do: Christian/Sindre approve the scenario runs; try it on a real phone (`--lan`); 200 % text zoom; widths
+  below 500 px; performance.
+- Fresh clone checked 2026-10-28 (commit e94f607): 132 tests pass (1 skipped) and the template development evaluation
+  matches the committed one; the only differences are the six sentences added for F22.
+
+## Evaluation status (28 Oct 2026)
+- Template, development set: `eval/results/20261028_210433_template_dev`.
+- First complete AI run (Haiku, 38 development cases, $0.51): `eval/results/20261028_211729_claude_dev`; outcome as
+  expected 38/38, wrong facts shown 0/2023, agent draft used 17/29. Found F22 (checker too strict); repaired.
+- Re-run after the F22 repair: in progress. Then: blind AI-vs-template rating sheet (`scripts/make_comparison_sheet.py`),
+  rated by Christian and Sindre.
+- Held-out set: not run. Run once, at the end.
 
 ## Open questions
 1. ~~Height datum~~ resolved: NN1954 + 0.21 m.

@@ -1,0 +1,1076 @@
+[
+ {
+  "id": "3430-flood",
+  "municipality_id": "3430",
+  "municipality_name": "Os",
+  "hazard": "flood",
+  "max_level": 3,
+  "days": [
+   {
+    "date": "2020-06-01",
+    "level": 2
+   },
+   {
+    "date": "2020-06-02",
+    "level": 2
+   },
+   {
+    "date": "2020-06-03",
+    "level": 3
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Trøndelag, Nord-Norge og nord i Østerdalen",
+   "Kraftig snøsmelting fører allerede til høy vannføring i elvene. Vannføringen forventes å være høy videre denne uka (uke 23). Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+   "Kraftig snøsmelting gir allerede høy vannføring i elvene. Fra lørdag er flere elver på gult nivå. Vannføringen forventes å forbli høy videre ut over denne uka (uke 23). Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Varsel om flomfare, oransje nivå for indre Trøndelag og øvre deler av Østerdalen",
+   "Det er allerede høy vannføring og flere steder flom i elvene. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi ytterligere økende vannføring, særlig der bygene treffer. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Trøndelag, Nord-Norge og nord i Østerdalen",
+    "warning": "Kraftig snøsmelting fører allerede til høy vannføring i elvene. Vannføringen forventes å være høy videre denne uka (uke 23). Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag. Lokale oversvømmelser der elve-/bekkeløp er fylt opp med is.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-06-01T07:00:00",
+    "valid_to": "2020-06-02T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-01"
+    ]
+   },
+   {
+    "main": "Varsel om flomfare, gult nivå for Trøndelag, Nord-Norge og nord i Østerdalen",
+    "warning": "Kraftig snøsmelting gir allerede høy vannføring i elvene. Fra lørdag er flere elver på gult nivå. Vannføringen forventes å forbli høy videre ut over denne uka (uke 23). Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag. Lokale oversvømmelser der elve-/bekkeløp er fylt opp med is.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-06-02T07:00:00",
+    "valid_to": "2020-06-03T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-02"
+    ]
+   },
+   {
+    "main": "Varsel om flomfare, oransje nivå for indre Trøndelag og øvre deler av Østerdalen",
+    "warning": "Det er allerede høy vannføring og flere steder flom i elvene. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi ytterligere økende vannføring, særlig der bygene treffer. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.",
+    "consequence": "Omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder.",
+    "level_meaning": "Omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Gjentaksintervallet er mer enn 5 år. Alvorlig situasjon som forekommer sjelden, krever beredskapsmessige forberedelser og kan medføre alvorlige skader.",
+    "level": 3,
+    "valid_from": "2020-06-03T07:00:00",
+    "valid_to": "2020-06-04T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-03"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3428-flood",
+  "municipality_id": "3428",
+  "municipality_name": "Alvdal",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-03",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Trøndelag og øvre deler av Østerdalen",
+   "Det er allerede høy vannføring. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Trøndelag og øvre deler av Østerdalen",
+    "warning": "Det er allerede høy vannføring. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag. Lokale oversvømmelser der elve-/bekkeløp er fylt opp med is.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-06-03T07:00:00",
+    "valid_to": "2020-06-04T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-03"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3428-landslide",
+  "municipality_id": "3428",
+  "municipality_name": "Alvdal",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-01",
+    "level": 2
+   },
+   {
+    "date": "2020-06-02",
+    "level": 2
+   },
+   {
+    "date": "2020-06-03",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+   "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+   "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+    "warning": "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+    "advice": "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring. Sørpeskred: En strøm av vannmettet snø. Denne skredtypen utløses i slakt terreng og følger deretter bekkeløp og bratte skråninger.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-06-01T07:00:00",
+    "valid_to": "2020-06-02T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-01",
+     "2020-06-02",
+     "2020-06-03"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3431-landslide",
+  "municipality_id": "3431",
+  "municipality_name": "Dovre",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-01",
+    "level": 2
+   },
+   {
+    "date": "2020-06-02",
+    "level": 2
+   },
+   {
+    "date": "2020-06-03",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+   "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+   "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+    "warning": "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+    "advice": "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring. Sørpeskred: En strøm av vannmettet snø. Denne skredtypen utløses i slakt terreng og følger deretter bekkeløp og bratte skråninger.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-06-01T07:00:00",
+    "valid_to": "2020-06-02T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-01",
+     "2020-06-02",
+     "2020-06-03"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3425-flood",
+  "municipality_id": "3425",
+  "municipality_name": "Engerdal",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-03",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Trøndelag og øvre deler av Østerdalen",
+   "Det er allerede høy vannføring. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Trøndelag og øvre deler av Østerdalen",
+    "warning": "Det er allerede høy vannføring. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag. Lokale oversvømmelser der elve-/bekkeløp er fylt opp med is.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-06-03T07:00:00",
+    "valid_to": "2020-06-04T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-03"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3429-flood",
+  "municipality_id": "3429",
+  "municipality_name": "Folldal",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-03",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Trøndelag og øvre deler av Østerdalen",
+   "Det er allerede høy vannføring. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Trøndelag og øvre deler av Østerdalen",
+    "warning": "Det er allerede høy vannføring. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag. Lokale oversvømmelser der elve-/bekkeløp er fylt opp med is.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-06-03T07:00:00",
+    "valid_to": "2020-06-04T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-03"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3429-landslide",
+  "municipality_id": "3429",
+  "municipality_name": "Folldal",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-01",
+    "level": 2
+   },
+   {
+    "date": "2020-06-02",
+    "level": 2
+   },
+   {
+    "date": "2020-06-03",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+   "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+   "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+    "warning": "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+    "advice": "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring. Sørpeskred: En strøm av vannmettet snø. Denne skredtypen utløses i slakt terreng og følger deretter bekkeløp og bratte skråninger.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-06-01T07:00:00",
+    "valid_to": "2020-06-02T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-01",
+     "2020-06-02",
+     "2020-06-03"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3441-landslide",
+  "municipality_id": "3441",
+  "municipality_name": "Gausdal",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-01",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+   "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+   "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+    "warning": "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+    "advice": "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring. Sørpeskred: En strøm av vannmettet snø. Denne skredtypen utløses i slakt terreng og følger deretter bekkeløp og bratte skråninger.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-06-01T07:00:00",
+    "valid_to": "2020-06-02T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-01"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3432-landslide",
+  "municipality_id": "3432",
+  "municipality_name": "Lesja",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-01",
+    "level": 2
+   },
+   {
+    "date": "2020-06-02",
+    "level": 2
+   },
+   {
+    "date": "2020-06-03",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+   "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+   "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+    "warning": "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+    "advice": "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring. Sørpeskred: En strøm av vannmettet snø. Denne skredtypen utløses i slakt terreng og følger deretter bekkeløp og bratte skråninger.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-06-01T07:00:00",
+    "valid_to": "2020-06-02T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-01",
+     "2020-06-02",
+     "2020-06-03"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3434-landslide",
+  "municipality_id": "3434",
+  "municipality_name": "Lom",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-01",
+    "level": 2
+   },
+   {
+    "date": "2020-06-02",
+    "level": 2
+   },
+   {
+    "date": "2020-06-03",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+   "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+   "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+    "warning": "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+    "advice": "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring. Sørpeskred: En strøm av vannmettet snø. Denne skredtypen utløses i slakt terreng og følger deretter bekkeløp og bratte skråninger.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-06-01T07:00:00",
+    "valid_to": "2020-06-02T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-01",
+     "2020-06-02",
+     "2020-06-03"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3451-landslide",
+  "municipality_id": "3451",
+  "municipality_name": "Nord-Aurdal",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-01",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+   "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+   "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+    "warning": "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+    "advice": "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring. Sørpeskred: En strøm av vannmettet snø. Denne skredtypen utløses i slakt terreng og følger deretter bekkeløp og bratte skråninger.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-06-01T07:00:00",
+    "valid_to": "2020-06-02T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-01"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3436-landslide",
+  "municipality_id": "3436",
+  "municipality_name": "Nord-Fron",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-01",
+    "level": 2
+   },
+   {
+    "date": "2020-06-02",
+    "level": 2
+   },
+   {
+    "date": "2020-06-03",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+   "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+   "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+    "warning": "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+    "advice": "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring. Sørpeskred: En strøm av vannmettet snø. Denne skredtypen utløses i slakt terreng og følger deretter bekkeløp og bratte skråninger.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-06-01T07:00:00",
+    "valid_to": "2020-06-02T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-01",
+     "2020-06-02",
+     "2020-06-03"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3430-landslide",
+  "municipality_id": "3430",
+  "municipality_name": "Os",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-01",
+    "level": 2
+   },
+   {
+    "date": "2020-06-02",
+    "level": 2
+   },
+   {
+    "date": "2020-06-03",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+   "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+   "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+    "warning": "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+    "advice": "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring. Sørpeskred: En strøm av vannmettet snø. Denne skredtypen utløses i slakt terreng og følger deretter bekkeløp og bratte skråninger.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-06-01T07:00:00",
+    "valid_to": "2020-06-02T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-01",
+     "2020-06-02",
+     "2020-06-03"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3424-flood",
+  "municipality_id": "3424",
+  "municipality_name": "Rendalen",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-03",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Trøndelag og øvre deler av Østerdalen",
+   "Det er allerede høy vannføring. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Trøndelag og øvre deler av Østerdalen",
+    "warning": "Det er allerede høy vannføring. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag. Lokale oversvømmelser der elve-/bekkeløp er fylt opp med is.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-06-03T07:00:00",
+    "valid_to": "2020-06-04T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-03"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3439-landslide",
+  "municipality_id": "3439",
+  "municipality_name": "Ringebu",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-01",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+   "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+   "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+    "warning": "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+    "advice": "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring. Sørpeskred: En strøm av vannmettet snø. Denne skredtypen utløses i slakt terreng og følger deretter bekkeløp og bratte skråninger.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-06-01T07:00:00",
+    "valid_to": "2020-06-02T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-01"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3437-landslide",
+  "municipality_id": "3437",
+  "municipality_name": "Sel",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-01",
+    "level": 2
+   },
+   {
+    "date": "2020-06-02",
+    "level": 2
+   },
+   {
+    "date": "2020-06-03",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+   "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+   "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+    "warning": "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+    "advice": "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring. Sørpeskred: En strøm av vannmettet snø. Denne skredtypen utløses i slakt terreng og følger deretter bekkeløp og bratte skråninger.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-06-01T07:00:00",
+    "valid_to": "2020-06-02T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-01",
+     "2020-06-02",
+     "2020-06-03"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3433-landslide",
+  "municipality_id": "3433",
+  "municipality_name": "Skjåk",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-01",
+    "level": 2
+   },
+   {
+    "date": "2020-06-02",
+    "level": 2
+   },
+   {
+    "date": "2020-06-03",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+   "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+   "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+    "warning": "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+    "advice": "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring. Sørpeskred: En strøm av vannmettet snø. Denne skredtypen utløses i slakt terreng og følger deretter bekkeløp og bratte skråninger.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-06-01T07:00:00",
+    "valid_to": "2020-06-02T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-01",
+     "2020-06-02",
+     "2020-06-03"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3438-landslide",
+  "municipality_id": "3438",
+  "municipality_name": "Sør-Fron",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-01",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+   "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+   "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+    "warning": "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+    "advice": "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring. Sørpeskred: En strøm av vannmettet snø. Denne skredtypen utløses i slakt terreng og følger deretter bekkeløp og bratte skråninger.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-06-01T07:00:00",
+    "valid_to": "2020-06-02T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-01"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3426-flood",
+  "municipality_id": "3426",
+  "municipality_name": "Tolga",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-03",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Trøndelag og øvre deler av Østerdalen",
+   "Det er allerede høy vannføring. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Trøndelag og øvre deler av Østerdalen",
+    "warning": "Det er allerede høy vannføring. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag. Lokale oversvømmelser der elve-/bekkeløp er fylt opp med is.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-06-03T07:00:00",
+    "valid_to": "2020-06-04T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-03"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3426-landslide",
+  "municipality_id": "3426",
+  "municipality_name": "Tolga",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-01",
+    "level": 2
+   },
+   {
+    "date": "2020-06-02",
+    "level": 2
+   },
+   {
+    "date": "2020-06-03",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+   "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+   "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+    "warning": "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+    "advice": "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring. Sørpeskred: En strøm av vannmettet snø. Denne skredtypen utløses i slakt terreng og følger deretter bekkeløp og bratte skråninger.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-06-01T07:00:00",
+    "valid_to": "2020-06-02T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-01",
+     "2020-06-02",
+     "2020-06-03"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3427-flood",
+  "municipality_id": "3427",
+  "municipality_name": "Tynset",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-03",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Trøndelag og øvre deler av Østerdalen",
+   "Det er allerede høy vannføring. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Trøndelag og øvre deler av Østerdalen",
+    "warning": "Det er allerede høy vannføring. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag. Lokale oversvømmelser der elve-/bekkeløp er fylt opp med is.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-06-03T07:00:00",
+    "valid_to": "2020-06-04T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-03"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3427-landslide",
+  "municipality_id": "3427",
+  "municipality_name": "Tynset",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-01",
+    "level": 2
+   },
+   {
+    "date": "2020-06-02",
+    "level": 2
+   },
+   {
+    "date": "2020-06-03",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+   "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+   "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+    "warning": "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+    "advice": "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring. Sørpeskred: En strøm av vannmettet snø. Denne skredtypen utløses i slakt terreng og følger deretter bekkeløp og bratte skråninger.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-06-01T07:00:00",
+    "valid_to": "2020-06-02T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-01",
+     "2020-06-02",
+     "2020-06-03"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3454-landslide",
+  "municipality_id": "3454",
+  "municipality_name": "Vang",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-01",
+    "level": 2
+   },
+   {
+    "date": "2020-06-02",
+    "level": 2
+   },
+   {
+    "date": "2020-06-03",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+   "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+   "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+    "warning": "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+    "advice": "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring. Sørpeskred: En strøm av vannmettet snø. Denne skredtypen utløses i slakt terreng og følger deretter bekkeløp og bratte skråninger.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-06-01T07:00:00",
+    "valid_to": "2020-06-02T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-01",
+     "2020-06-02",
+     "2020-06-03"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3452-landslide",
+  "municipality_id": "3452",
+  "municipality_name": "Vestre Slidre",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-01",
+    "level": 2
+   },
+   {
+    "date": "2020-06-02",
+    "level": 2
+   },
+   {
+    "date": "2020-06-03",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+   "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+   "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+    "warning": "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+    "advice": "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring. Sørpeskred: En strøm av vannmettet snø. Denne skredtypen utløses i slakt terreng og følger deretter bekkeløp og bratte skråninger.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-06-01T07:00:00",
+    "valid_to": "2020-06-02T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-01",
+     "2020-06-02",
+     "2020-06-03"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3435-landslide",
+  "municipality_id": "3435",
+  "municipality_name": "Vågå",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-01",
+    "level": 2
+   },
+   {
+    "date": "2020-06-02",
+    "level": 2
+   },
+   {
+    "date": "2020-06-03",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+   "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+   "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+    "warning": "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+    "advice": "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring. Sørpeskred: En strøm av vannmettet snø. Denne skredtypen utløses i slakt terreng og følger deretter bekkeløp og bratte skråninger.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-06-01T07:00:00",
+    "valid_to": "2020-06-02T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-01",
+     "2020-06-02",
+     "2020-06-03"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3453-landslide",
+  "municipality_id": "3453",
+  "municipality_name": "Øystre Slidre",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-01",
+    "level": 2
+   },
+   {
+    "date": "2020-06-02",
+    "level": 2
+   },
+   {
+    "date": "2020-06-03",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+   "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+   "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+    "warning": "Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.",
+    "advice": "Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring. Sørpeskred: En strøm av vannmettet snø. Denne skredtypen utløses i slakt terreng og følger deretter bekkeløp og bratte skråninger.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-06-01T07:00:00",
+    "valid_to": "2020-06-02T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-01",
+     "2020-06-02",
+     "2020-06-03"
+    ]
+   }
+  ]
+ }
+]

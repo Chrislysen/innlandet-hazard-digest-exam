@@ -1,0 +1,2503 @@
+[
+ {
+  "id": "3428-flood",
+  "municipality_id": "3428",
+  "municipality_name": "Alvdal",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3431-flood",
+  "municipality_id": "3431",
+  "municipality_name": "Dovre",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3416-flood",
+  "municipality_id": "3416",
+  "municipality_name": "Eidskog",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3420-flood",
+  "municipality_id": "3420",
+  "municipality_name": "Elverum",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3425-flood",
+  "municipality_id": "3425",
+  "municipality_name": "Engerdal",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3450-flood",
+  "municipality_id": "3450",
+  "municipality_name": "Etnedal",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3450-landslide",
+  "municipality_id": "3450",
+  "municipality_name": "Etnedal",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3429-flood",
+  "municipality_id": "3429",
+  "municipality_name": "Folldal",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3441-flood",
+  "municipality_id": "3441",
+  "municipality_name": "Gausdal",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3441-landslide",
+  "municipality_id": "3441",
+  "municipality_name": "Gausdal",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3407-flood",
+  "municipality_id": "3407",
+  "municipality_name": "Gjøvik",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3407-landslide",
+  "municipality_id": "3407",
+  "municipality_name": "Gjøvik",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3446-flood",
+  "municipality_id": "3446",
+  "municipality_name": "Gran",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3446-landslide",
+  "municipality_id": "3446",
+  "municipality_name": "Gran",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3417-flood",
+  "municipality_id": "3417",
+  "municipality_name": "Grue",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3403-flood",
+  "municipality_id": "3403",
+  "municipality_name": "Hamar",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3403-landslide",
+  "municipality_id": "3403",
+  "municipality_name": "Hamar",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3401-flood",
+  "municipality_id": "3401",
+  "municipality_name": "Kongsvinger",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3432-flood",
+  "municipality_id": "3432",
+  "municipality_name": "Lesja",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3405-flood",
+  "municipality_id": "3405",
+  "municipality_name": "Lillehammer",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3405-landslide",
+  "municipality_id": "3405",
+  "municipality_name": "Lillehammer",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3434-flood",
+  "municipality_id": "3434",
+  "municipality_name": "Lom",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3434-landslide",
+  "municipality_id": "3434",
+  "municipality_name": "Lom",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3412-flood",
+  "municipality_id": "3412",
+  "municipality_name": "Løten",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3412-landslide",
+  "municipality_id": "3412",
+  "municipality_name": "Løten",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3451-flood",
+  "municipality_id": "3451",
+  "municipality_name": "Nord-Aurdal",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3451-landslide",
+  "municipality_id": "3451",
+  "municipality_name": "Nord-Aurdal",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3436-flood",
+  "municipality_id": "3436",
+  "municipality_name": "Nord-Fron",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3436-landslide",
+  "municipality_id": "3436",
+  "municipality_name": "Nord-Fron",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3414-flood",
+  "municipality_id": "3414",
+  "municipality_name": "Nord-Odal",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3448-flood",
+  "municipality_id": "3448",
+  "municipality_name": "Nordre Land",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3448-landslide",
+  "municipality_id": "3448",
+  "municipality_name": "Nordre Land",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3430-flood",
+  "municipality_id": "3430",
+  "municipality_name": "Os",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3424-flood",
+  "municipality_id": "3424",
+  "municipality_name": "Rendalen",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3439-flood",
+  "municipality_id": "3439",
+  "municipality_name": "Ringebu",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3439-landslide",
+  "municipality_id": "3439",
+  "municipality_name": "Ringebu",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3411-flood",
+  "municipality_id": "3411",
+  "municipality_name": "Ringsaker",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3411-landslide",
+  "municipality_id": "3411",
+  "municipality_name": "Ringsaker",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3437-flood",
+  "municipality_id": "3437",
+  "municipality_name": "Sel",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3437-landslide",
+  "municipality_id": "3437",
+  "municipality_name": "Sel",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3433-flood",
+  "municipality_id": "3433",
+  "municipality_name": "Skjåk",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3413-flood",
+  "municipality_id": "3413",
+  "municipality_name": "Stange",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3413-landslide",
+  "municipality_id": "3413",
+  "municipality_name": "Stange",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3423-flood",
+  "municipality_id": "3423",
+  "municipality_name": "Stor-Elvdal",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3423-landslide",
+  "municipality_id": "3423",
+  "municipality_name": "Stor-Elvdal",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3447-flood",
+  "municipality_id": "3447",
+  "municipality_name": "Søndre Land",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3447-landslide",
+  "municipality_id": "3447",
+  "municipality_name": "Søndre Land",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3449-flood",
+  "municipality_id": "3449",
+  "municipality_name": "Sør-Aurdal",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   },
+   {
+    "date": "2020-10-05",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+   "Vannføringen har kulminert i mindre elver i området, men øker i de nedre delene av de store vassdragene, og ventes å fortsette å øke der utover dagen."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   },
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Vannføringen har kulminert i mindre elver i området, men øker i de nedre delene av de store vassdragene, og ventes å fortsette å øke der utover dagen.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-05T07:00:00",
+    "valid_to": "2020-10-06T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-05"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3449-landslide",
+  "municipality_id": "3449",
+  "municipality_name": "Sør-Aurdal",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3438-flood",
+  "municipality_id": "3438",
+  "municipality_name": "Sør-Fron",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3438-landslide",
+  "municipality_id": "3438",
+  "municipality_name": "Sør-Fron",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3415-flood",
+  "municipality_id": "3415",
+  "municipality_name": "Sør-Odal",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3426-flood",
+  "municipality_id": "3426",
+  "municipality_name": "Tolga",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3421-flood",
+  "municipality_id": "3421",
+  "municipality_name": "Trysil",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3427-flood",
+  "municipality_id": "3427",
+  "municipality_name": "Tynset",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3454-flood",
+  "municipality_id": "3454",
+  "municipality_name": "Vang",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3454-landslide",
+  "municipality_id": "3454",
+  "municipality_name": "Vang",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3452-flood",
+  "municipality_id": "3452",
+  "municipality_name": "Vestre Slidre",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3452-landslide",
+  "municipality_id": "3452",
+  "municipality_name": "Vestre Slidre",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3443-flood",
+  "municipality_id": "3443",
+  "municipality_name": "Vestre Toten",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3443-landslide",
+  "municipality_id": "3443",
+  "municipality_name": "Vestre Toten",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3435-flood",
+  "municipality_id": "3435",
+  "municipality_name": "Vågå",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3435-landslide",
+  "municipality_id": "3435",
+  "municipality_name": "Vågå",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3419-flood",
+  "municipality_id": "3419",
+  "municipality_name": "Våler",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3422-flood",
+  "municipality_id": "3422",
+  "municipality_name": "Åmot",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3422-landslide",
+  "municipality_id": "3422",
+  "municipality_name": "Åmot",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3418-flood",
+  "municipality_id": "3418",
+  "municipality_name": "Åsnes",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3442-flood",
+  "municipality_id": "3442",
+  "municipality_name": "Østre Toten",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3442-landslide",
+  "municipality_id": "3442",
+  "municipality_name": "Østre Toten",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3440-flood",
+  "municipality_id": "3440",
+  "municipality_name": "Øyer",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3440-landslide",
+  "municipality_id": "3440",
+  "municipality_name": "Øyer",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3453-flood",
+  "municipality_id": "3453",
+  "municipality_name": "Øystre Slidre",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+   "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3453-landslide",
+  "municipality_id": "3453",
+  "municipality_name": "Øystre Slidre",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-10-04",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+   "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2020-10-04T07:00:00",
+    "valid_to": "2020-10-05T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-10-04"
+    ]
+   }
+  ]
+ }
+]

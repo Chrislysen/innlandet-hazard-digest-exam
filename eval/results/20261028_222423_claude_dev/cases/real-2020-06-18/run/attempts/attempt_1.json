@@ -1,0 +1,406 @@
+{
+ "backend": "claude",
+ "feedback": null,
+ "granted_usd": 0.6,
+ "entries": [
+  {
+   "id": "3434-flood",
+   "municipality_id": "3434",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Det er varslet flomfare i Lom i Ottadalen. Kraftig snøsmelting vil føre til økende vannføring i Otta. Hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for Lom in Ottadalen. Strong snowmelt will lead to increasing water flow in the Otta river. Stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3437-flood",
+   "municipality_id": "3437",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Det er varslet flomfare i Sel i Ottadalen. Kraftig snøsmelting vil føre til økende vannføring i Otta. Hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for Sel in Ottadalen. Strong snowmelt will lead to increasing water flow in the Otta river. Stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3433-flood",
+   "municipality_id": "3433",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Det er varslet flomfare i Skjåk i Ottadalen. Kraftig snøsmelting vil føre til økende vannføring i Otta. Hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for Skjåk in Ottadalen. Strong snowmelt will lead to increasing water flow in the Otta river. Stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3435-flood",
+   "municipality_id": "3435",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Det er varslet flomfare i Vågå i Ottadalen. Kraftig snøsmelting vil føre til økende vannføring i Otta. Hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for Vågå in Ottadalen. Strong snowmelt will lead to increasing water flow in the Otta river. Stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3431-flood",
+   "municipality_id": "3431",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare i Dovre. Kraftig snøsmelting i vestlige sideelver til Gudbrandsdalslågen vil føre til vannføring i elven. Hold deg oppdatert og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for Dovre. Strong snowmelt in western tributaries to the Gudbrandsdalslågen river will lead to water flow in the river. Stay updated and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3432-flood",
+   "municipality_id": "3432",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare i Lesja. Kraftig snøsmelting i vestlige sideelver til Gudbrandsdalslågen vil føre til vannføring i elven. Hold deg oppdatert og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for Lesja. Strong snowmelt in western tributaries to the Gudbrandsdalslågen river will lead to water flow in the river. Stay updated and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3436-flood",
+   "municipality_id": "3436",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare i Nord-Fron. Kraftig snøsmelting i vestlige sideelver til Gudbrandsdalslågen vil føre til vannføring i elven. Hold deg oppdatert og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for Nord-Fron. Strong snowmelt in western tributaries to the Gudbrandsdalslågen river will lead to water flow in the river. Stay updated and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3439-flood",
+   "municipality_id": "3439",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare i Ringebu. Kraftig snøsmelting i vestlige sideelver til Gudbrandsdalslågen vil føre til vannføring i elven. Hold deg oppdatert og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for Ringebu. Strong snowmelt in western tributaries to the Gudbrandsdalslågen river will lead to water flow in the river. Stay updated and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3438-flood",
+   "municipality_id": "3438",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare i Sør-Fron. Kraftig snøsmelting i vestlige sideelver til Gudbrandsdalslågen vil føre til vannføring i elven. Hold deg oppdatert og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for Sør-Fron. Strong snowmelt in western tributaries to the Gudbrandsdalslågen river will lead to water flow in the river. Stay updated and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3440-flood",
+   "municipality_id": "3440",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare i Øyer. Kraftig snøsmelting i vestlige sideelver til Gudbrandsdalslågen vil føre til vannføring i elven. Hold deg oppdatert og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for Øyer. Strong snowmelt in western tributaries to the Gudbrandsdalslågen river will lead to water flow in the river. Stay updated and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3454-flood",
+   "municipality_id": "3454",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare i Vang, for østlige deler av Langfjella. Kombinasjonen av byger og vedvarende snøsmelting vil gi økende vannføring i vassdrag der det er mye snø igjen, og reguleringer kan i noen tilfeller dempe flommen. Hold deg oppdatert, rens stikkrenner og vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for Vang, covering eastern parts of Langfjella. The combination of showers and persistent snowmelt will increase water flow in watercourses with much snow remaining, and regulation may dampen the flood in some cases. Stay updated, clear culverts and water channels of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3452-flood",
+   "municipality_id": "3452",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare i Vestre Slidre, i varselet for vestlige deler av Sør-Norge. Vedvarende snøsmelting vil gi økende vannføring i vassdrag med mye snø igjen, og enkelte vassdrag kan etter hvert nå et høyere varslingsnivå. Rens stikkrenner og vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for Vestre Slidre, part of the warning for western parts of southern Norway. Persistent snowmelt will increase water flow in watercourses with much snow remaining, and some may later reach a higher warning level. Clear culverts and water channels of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3453-flood",
+   "municipality_id": "3453",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare i Øystre Slidre, i varselet for vestlige deler av Sør-Norge. Vedvarende snøsmelting vil gi økende vannføring i vassdrag med mye snø igjen, og enkelte vassdrag kan etter hvert nå et høyere varslingsnivå. Rens stikkrenner og vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for Øystre Slidre, part of the warning for western parts of southern Norway. Persistent snowmelt will increase water flow in watercourses with much snow remaining, and some may later reach a higher warning level. Clear culverts and water channels of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow."
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "call_log": [
+  {
+   "ids": [
+    "3434-flood",
+    "3437-flood",
+    "3433-flood",
+    "3435-flood",
+    "3431-flood",
+    "3432-flood",
+    "3436-flood",
+    "3439-flood",
+    "3438-flood",
+    "3454-flood",
+    "3452-flood",
+    "3440-flood",
+    "3453-flood"
+   ],
+   "granted_usd": 0.6,
+   "model_requested": [
+    "haiku"
+   ],
+   "billing": "api_key",
+   "prompt": "<items>\n{\"texts\":{\"T1\":\"Varsel om flomfare, oransje nivå for Ottadalen\",\"T2\":\"Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er oppgradert fra gult til oransje nivå i øvre deler av Ottavassdraget.\",\"T3\":\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"T4\":\"Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er oppgradert fra gult til oransje nivå.\",\"T5\":\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"T6\":\"Varsel om flomfare, gult nivå for Ottadalen\",\"T7\":\"Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er nedgradert fra oransje nivå til gult.\",\"T8\":\"Varsel om flomfare, gult nivå for Gudbrandsdalslågen\",\"T9\":\"Kraftig snøsmelting i vestlige sideelver til Gudbrandalslågen vi føre til vannføring på gult nivå i Gudbrandalslågen.\",\"T10\":\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\",\"T11\":\"Varsel om flomfare, gult nivå for østlige deler av Langfjella\",\"T12\":\"Kombinasjonen byger og vedvarende snøsmelting vil gi økende vannføring i alle vassdrag der det er mye snø igjen. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"T13\":\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\",\"T14\":\"Vedvarende snøsmelting vil gi økende vannføring i alle vassdrag der det er mye snø igjen. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"T15\":\"Varsel om flomfare, gult nivå for vestlige deler av Sør-Norge\",\"T16\":\"Vedvarende snøsmelting vil gi økende vannføring i alle vassdrag der det er mye snø igjen. Enkelte vassdrag kan etter hvert nå oransje nivå. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\"},\"items\":[{\"id\":\"3434-flood\",\"municipality_id\":\"3434\",\"municipality_name\":\"Lom\",\"hazard\":\"flood\",\"max_level\":3,\"days\":[{\"date\":\"2020-06-18\",\"level\":3},{\"date\":\"2020-06-19\",\"level\":3},{\"date\":\"2020-06-20\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\",\"T5\",\"T6\",\"T7\"]},{\"id\":\"3437-flood\",\"municipality_id\":\"3437\",\"municipality_name\":\"Sel\",\"hazard\":\"flood\",\"max_level\":3,\"days\":[{\"date\":\"2020-06-18\",\"level\":3},{\"date\":\"2020-06-19\",\"level\":3},{\"date\":\"2020-06-20\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\",\"T5\",\"T6\",\"T7\"]},{\"id\":\"3433-flood\",\"municipality_id\":\"3433\",\"municipality_name\":\"Skjåk\",\"hazard\":\"flood\",\"max_level\":3,\"days\":[{\"date\":\"2020-06-18\",\"level\":3},{\"date\":\"2020-06-19\",\"level\":3},{\"date\":\"2020-06-20\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\",\"T5\",\"T6\",\"T7\"]},{\"id\":\"3435-flood\",\"municipality_id\":\"3435\",\"municipality_name\":\"Vågå\",\"hazard\":\"flood\",\"max_level\":3,\"days\":[{\"date\":\"2020-06-18\",\"level\":3},{\"date\":\"2020-06-19\",\"level\":3},{\"date\":\"2020-06-20\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\",\"T5\",\"T6\",\"T7\"]},{\"id\":\"3431-flood\",\"municipality_id\":\"3431\",\"municipality_name\":\"Dovre\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-18\",\"level\":2},{\"date\":\"2020-06-19\",\"level\":2},{\"date\":\"2020-06-20\",\"level\":2}],\"text_refs\":[\"T8\",\"T9\",\"T10\"]},{\"id\":\"3432-flood\",\"municipality_id\":\"3432\",\"municipality_name\":\"Lesja\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-18\",\"level\":2},{\"date\":\"2020-06-19\",\"level\":2},{\"date\":\"2020-06-20\",\"level\":2}],\"text_refs\":[\"T8\",\"T9\",\"T10\"]},{\"id\":\"3436-flood\",\"municipality_id\":\"3436\",\"municipality_name\":\"Nord-Fron\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-18\",\"level\":2},{\"date\":\"2020-06-19\",\"level\":2},{\"date\":\"2020-06-20\",\"level\":2}],\"text_refs\":[\"T8\",\"T9\",\"T10\"]},{\"id\":\"3439-flood\",\"municipality_id\":\"3439\",\"municipality_name\":\"Ringebu\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-18\",\"level\":2},{\"date\":\"2020-06-19\",\"level\":2},{\"date\":\"2020-06-20\",\"level\":2}],\"text_refs\":[\"T8\",\"T9\",\"T10\"]},{\"id\":\"3438-flood\",\"municipality_id\":\"3438\",\"municipality_name\":\"Sør-Fron\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-18\",\"level\":2},{\"date\":\"2020-06-19\",\"level\":2},{\"date\":\"2020-06-20\",\"level\":2}],\"text_refs\":[\"T8\",\"T9\",\"T10\"]},{\"id\":\"3454-flood\",\"municipality_id\":\"3454\",\"municipality_name\":\"Vang\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-18\",\"level\":2},{\"date\":\"2020-06-19\",\"level\":2},{\"date\":\"2020-06-20\",\"level\":2}],\"text_refs\":[\"T11\",\"T12\",\"T13\",\"T14\",\"T15\",\"T16\"]},{\"id\":\"3452-flood\",\"municipality_id\":\"3452\",\"municipality_name\":\"Vestre Slidre\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-20\",\"level\":2}],\"text_refs\":[\"T15\",\"T16\",\"T13\"]},{\"id\":\"3440-flood\",\"municipality_id\":\"3440\",\"municipality_name\":\"Øyer\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-18\",\"level\":2},{\"date\":\"2020-06-19\",\"level\":2},{\"date\":\"2020-06-20\",\"level\":2}],\"text_refs\":[\"T8\",\"T9\",\"T10\"]},{\"id\":\"3453-flood\",\"municipality_id\":\"3453\",\"municipality_name\":\"Øystre Slidre\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-20\",\"level\":2}],\"text_refs\":[\"T15\",\"T16\",\"T13\"]}]}\n</items>",
+   "cost_usd": 0.0037679000000000002,
+   "exit_code": 0,
+   "latency_s": 26.5,
+   "envelope": {
+    "duration_api_ms": 23466,
+    "stop_reason": "tool_use",
+    "session_id": "ba590a11-48f7-442d-b1a9-2d6d83aa99e3",
+    "total_cost_usd": 0.0037679000000000002,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 3498,
+     "cache_read_input_tokens": 1695,
+     "output_tokens": 6627,
+     "output_tokens_details": {
+      "thinking_tokens": 3369
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 3498
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 6627,
+       "cache_read_input_tokens": 1695,
+       "cache_creation_input_tokens": 3498,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 3498,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "modelUsage": {
+     "claude-haiku-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 6627,
+      "cacheReadInputTokens": 1695,
+      "cacheCreationInputTokens": 3498,
+      "webSearchRequests": 0,
+      "costUSD": 0.0037679000000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3369,
+      "cacheCreationEphemeral5mInputTokens": 3498,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+     }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+     "spawned": 0,
+     "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+     },
+     "started_in_background": 0,
+     "max_depth": 0,
+     "spawned_by_subagents": 0,
+     "completed": 0,
+     "failed": 0,
+     "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+     },
+     "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+     },
+     "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "{\"entries\":[{\"id\":\"3434-flood\",\"municipality_id\":\"3434\",\"hazard\":\"flood\",\"max_level\":3,\"text_nb\":\"Det er varslet flomfare i Lom i Ottadalen. Kraftig snøsmelting vil føre til økende vannføring i Otta. Hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood warning for Lom in Ottadalen. Strong snowmelt will lead to increasing water flow in the Otta river. Stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3437-flood\",\"municipality_id\":\"3437\",\"hazard\":\"flood\",\"max_level\":3,\"text_nb\":\"Det er varslet flomfare i Sel i Ottadalen. Kraftig snøsmelting vil føre til økende vannføring i Otta. Hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood warning for Sel in Ottadalen. Strong snowmelt will lead to increasing water flow in the Otta river. Stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3433-flood\",\"municipality_id\":\"3433\",\"hazard\":\"flood\",\"max_level\":3,\"text_nb\":\"Det er varslet flomfare i Skjåk i Ottadalen. Kraftig snøsmelting vil føre til økende vannføring i Otta. Hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood warning for Skjåk in Ottadalen. Strong snowmelt will lead to increasing water flow in the Otta river. Stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3435-flood\",\"municipality_id\":\"3435\",\"hazard\":\"flood\",\"max_level\":3,\"text_nb\":\"Det er varslet flomfare i Vågå i Ottadalen. Kraftig snøsmelting vil føre til økende vannføring i Otta. Hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood warning for Vågå in Ottadalen. Strong snowmelt will lead to increasing water flow in the Otta river. Stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3431-flood\",\"municipality_id\":\"3431\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er varslet flomfare i Dovre. Kraftig snøsmelting i vestlige sideelver til Gudbrandsdalslågen vil føre til vannføring i elven. Hold deg oppdatert og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood warning for Dovre. Strong snowmelt in western tributaries to the Gudbrandsdalslågen river will lead to water flow in the river. Stay updated and keep away from rivers and streams with high water flow.\"},{\"id\":\"3432-flood\",\"municipality_id\":\"3432\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er varslet flomfare i Lesja. Kraftig snøsmelting i vestlige sideelver til Gudbrandsdalslågen vil føre til vannføring i elven. Hold deg oppdatert og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood warning for Lesja. Strong snowmelt in western tributaries to the Gudbrandsdalslågen river will lead to water flow in the river. Stay updated and keep away from rivers and streams with high water flow.\"},{\"id\":\"3436-flood\",\"municipality_id\":\"3436\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er varslet flomfare i Nord-Fron. Kraftig snøsmelting i vestlige sideelver til Gudbrandsdalslågen vil føre til vannføring i elven. Hold deg oppdatert og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood warning for Nord-Fron. Strong snowmelt in western tributaries to the Gudbrandsdalslågen river will lead to water flow in the river. Stay updated and keep away from rivers and streams with high water flow.\"},{\"id\":\"3439-flood\",\"municipality_id\":\"3439\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er varslet flomfare i Ringebu. Kraftig snøsmelting i vestlige sideelver til Gudbrandsdalslågen vil føre til vannføring i elven. Hold deg oppdatert og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood warning for Ringebu. Strong snowmelt in western tributaries to the Gudbrandsdalslågen river will lead to water flow in the river. Stay updated and keep away from rivers and streams with high water flow.\"},{\"id\":\"3438-flood\",\"municipality_id\":\"3438\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er varslet flomfare i Sør-Fron. Kraftig snøsmelting i vestlige sideelver til Gudbrandsdalslågen vil føre til vannføring i elven. Hold deg oppdatert og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood warning for Sør-Fron. Strong snowmelt in western tributaries to the Gudbrandsdalslågen river will lead to water flow in the river. Stay updated and keep away from rivers and streams with high water flow.\"},{\"id\":\"3440-flood\",\"municipality_id\":\"3440\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er varslet flomfare i Øyer. Kraftig snøsmelting i vestlige sideelver til Gudbrandsdalslågen vil føre til vannføring i elven. Hold deg oppdatert og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood warning for Øyer. Strong snowmelt in western tributaries to the Gudbrandsdalslågen river will lead to water flow in the river. Stay updated and keep away from rivers and streams with high water flow.\"},{\"id\":\"3454-flood\",\"municipality_id\":\"3454\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er varslet flomfare i Vang, for østlige deler av Langfjella. Kombinasjonen av byger og vedvarende snøsmelting vil gi økende vannføring i vassdrag der det er mye snø igjen, og reguleringer kan i noen tilfeller dempe flommen. Hold deg oppdatert, rens stikkrenner og vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood warning for Vang, covering eastern parts of Langfjella. The combination of showers and persistent snowmelt will increase water flow in watercourses with much snow remaining, and regulation may dampen the flood in some cases. Stay updated, clear culverts and water channels of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3452-flood\",\"municipality_id\":\"3452\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er varslet flomfare i Vestre Slidre, i varselet for vestlige deler av Sør-Norge. Vedvarende snøsmelting vil gi økende vannføring i vassdrag med mye snø igjen, og enkelte vassdrag kan etter hvert nå et høyere varslingsnivå. Rens stikkrenner og vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood warning for Vestre Slidre, part of the warning for western parts of southern Norway. Persistent snowmelt will increase water flow in watercourses with much snow remaining, and some may later reach a higher warning level. Clear culverts and water channels of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3453-flood\",\"municipality_id\":\"3453\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er varslet flomfare i Øystre Slidre, i varselet for vestlige deler av Sør-Norge. Vedvarende snøsmelting vil gi økende vannføring i vassdrag med mye snø igjen, og enkelte vassdrag kan etter hvert nå et høyere varslingsnivå. Rens stikkrenner og vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood warning for Øystre Slidre, part of the warning for western parts of southern Norway. Persistent snowmelt will increase water flow in watercourses with much snow remaining, and some may later reach a higher warning level. Clear culverts and water channels of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow.\"}]}",
+    "structured_output": {
+     "entries": [
+      {
+       "id": "3434-flood",
+       "municipality_id": "3434",
+       "hazard": "flood",
+       "max_level": 3,
+       "text_nb": "Det er varslet flomfare i Lom i Ottadalen. Kraftig snøsmelting vil føre til økende vannføring i Otta. Hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood warning for Lom in Ottadalen. Strong snowmelt will lead to increasing water flow in the Otta river. Stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3437-flood",
+       "municipality_id": "3437",
+       "hazard": "flood",
+       "max_level": 3,
+       "text_nb": "Det er varslet flomfare i Sel i Ottadalen. Kraftig snøsmelting vil føre til økende vannføring i Otta. Hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood warning for Sel in Ottadalen. Strong snowmelt will lead to increasing water flow in the Otta river. Stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3433-flood",
+       "municipality_id": "3433",
+       "hazard": "flood",
+       "max_level": 3,
+       "text_nb": "Det er varslet flomfare i Skjåk i Ottadalen. Kraftig snøsmelting vil føre til økende vannføring i Otta. Hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood warning for Skjåk in Ottadalen. Strong snowmelt will lead to increasing water flow in the Otta river. Stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3435-flood",
+       "municipality_id": "3435",
+       "hazard": "flood",
+       "max_level": 3,
+       "text_nb": "Det er varslet flomfare i Vågå i Ottadalen. Kraftig snøsmelting vil føre til økende vannføring i Otta. Hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood warning for Vågå in Ottadalen. Strong snowmelt will lead to increasing water flow in the Otta river. Stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3431-flood",
+       "municipality_id": "3431",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er varslet flomfare i Dovre. Kraftig snøsmelting i vestlige sideelver til Gudbrandsdalslågen vil føre til vannføring i elven. Hold deg oppdatert og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood warning for Dovre. Strong snowmelt in western tributaries to the Gudbrandsdalslågen river will lead to water flow in the river. Stay updated and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3432-flood",
+       "municipality_id": "3432",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er varslet flomfare i Lesja. Kraftig snøsmelting i vestlige sideelver til Gudbrandsdalslågen vil føre til vannføring i elven. Hold deg oppdatert og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood warning for Lesja. Strong snowmelt in western tributaries to the Gudbrandsdalslågen river will lead to water flow in the river. Stay updated and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3436-flood",
+       "municipality_id": "3436",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er varslet flomfare i Nord-Fron. Kraftig snøsmelting i vestlige sideelver til Gudbrandsdalslågen vil føre til vannføring i elven. Hold deg oppdatert og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood warning for Nord-Fron. Strong snowmelt in western tributaries to the Gudbrandsdalslågen river will lead to water flow in the river. Stay updated and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3439-flood",
+       "municipality_id": "3439",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er varslet flomfare i Ringebu. Kraftig snøsmelting i vestlige sideelver til Gudbrandsdalslågen vil føre til vannføring i elven. Hold deg oppdatert og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood warning for Ringebu. Strong snowmelt in western tributaries to the Gudbrandsdalslågen river will lead to water flow in the river. Stay updated and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3438-flood",
+       "municipality_id": "3438",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er varslet flomfare i Sør-Fron. Kraftig snøsmelting i vestlige sideelver til Gudbrandsdalslågen vil føre til vannføring i elven. Hold deg oppdatert og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood warning for Sør-Fron. Strong snowmelt in western tributaries to the Gudbrandsdalslågen river will lead to water flow in the river. Stay updated and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3440-flood",
+       "municipality_id": "3440",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er varslet flomfare i Øyer. Kraftig snøsmelting i vestlige sideelver til Gudbrandsdalslågen vil føre til vannføring i elven. Hold deg oppdatert og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood warning for Øyer. Strong snowmelt in western tributaries to the Gudbrandsdalslågen river will lead to water flow in the river. Stay updated and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3454-flood",
+       "municipality_id": "3454",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er varslet flomfare i Vang, for østlige deler av Langfjella. Kombinasjonen av byger og vedvarende snøsmelting vil gi økende vannføring i vassdrag der det er mye snø igjen, og reguleringer kan i noen tilfeller dempe flommen. Hold deg oppdatert, rens stikkrenner og vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood warning for Vang, covering eastern parts of Langfjella. The combination of showers and persistent snowmelt will increase water flow in watercourses with much snow remaining, and regulation may dampen the flood in some cases. Stay updated, clear culverts and water channels of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3452-flood",
+       "municipality_id": "3452",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er varslet flomfare i Vestre Slidre, i varselet for vestlige deler av Sør-Norge. Vedvarende snøsmelting vil gi økende vannføring i vassdrag med mye snø igjen, og enkelte vassdrag kan etter hvert nå et høyere varslingsnivå. Rens stikkrenner og vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood warning for Vestre Slidre, part of the warning for western parts of southern Norway. Persistent snowmelt will increase water flow in watercourses with much snow remaining, and some may later reach a higher warning level. Clear culverts and water channels of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3453-flood",
+       "municipality_id": "3453",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er varslet flomfare i Øystre Slidre, i varselet for vestlige deler av Sør-Norge. Vedvarende snøsmelting vil gi økende vannføring i vassdrag med mye snø igjen, og enkelte vassdrag kan etter hvert nå et høyere varslingsnivå. Rens stikkrenner og vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood warning for Øystre Slidre, part of the warning for western parts of southern Norway. Persistent snowmelt will increase water flow in watercourses with much snow remaining, and some may later reach a higher warning level. Clear culverts and water channels of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow."
+      }
+     ]
+    },
+    "ttft_ms": 14990,
+    "type": "result",
+    "duration_ms": 23525,
+    "uuid": "56283c30-b1ac-4a05-8ddf-a325ea74c052",
+    "ttft_stream_ms": 1653,
+    "time_to_request_ms": 61,
+    "first_content_frame_ms": 1654,
+    "queued_turn_count": 0,
+    "result_index": 0
+   },
+   "subtype": "success",
+   "is_error": false,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3498,
+    "cache_read_input_tokens": 1695,
+    "output_tokens": 6627,
+    "output_tokens_details": {
+     "thinking_tokens": 3369
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 3498
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 6627,
+      "cache_read_input_tokens": 1695,
+      "cache_creation_input_tokens": 3498,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3498,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "models_observed": [
+    "claude-haiku-5-5"
+   ],
+   "cost_reported_raw": 0.0037679000000000002,
+   "chunk": 1,
+   "ids_returned": [
+    "3434-flood",
+    "3437-flood",
+    "3433-flood",
+    "3435-flood",
+    "3431-flood",
+    "3432-flood",
+    "3436-flood",
+    "3439-flood",
+    "3438-flood",
+    "3440-flood",
+    "3454-flood",
+    "3452-flood",
+    "3453-flood"
+   ]
+  }
+ ]
+}

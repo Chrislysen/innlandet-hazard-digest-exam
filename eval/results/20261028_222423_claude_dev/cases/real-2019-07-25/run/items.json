@@ -1,0 +1,74 @@
+[
+ {
+  "id": "3433-flood",
+  "municipality_id": "3433",
+  "municipality_name": "Skjåk",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2019-07-25",
+    "level": 2
+   },
+   {
+    "date": "2019-07-26",
+    "level": 2
+   },
+   {
+    "date": "2019-07-27",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for brefelt rundt Jostedalsbreen",
+   "Det ventes høye temperaturer over 30 grader i flere dager og det vil gi økende snø- og bresmelting. Vannføringen vil øke i elver som har stor andel bre i nedbørfeltet. Elver rundt Jostedalsbreen er mest utsatt.",
+   "Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring.",
+   "Det ventes høye temperaturer i flere dager som vil gi økende snø- og bresmelting. Vannføringen vil øke i elver som har stor andel bre i nedbørfeltet. Flere vassdrag ventes å få vannføring på gult varslingsnivå. Enkelte kan få vannføring som tilsvarer nedre del av oransje nivå. Elver rundt Jostedalsbreen er mest utsatt.",
+   "Høye temperaturer de siste dagene har ført til stor bre- og snøsmelting. Vannføringen er stor i elver med avrenning fra bre. Det er ventet høye temperaturer fram mot tirsdag. Flere vassdrag er ventet å ha vannføring på gult varslingsnivå. Enkelte vassdrag kan få vannføring på oransje nivå. Elver rundt Jostedalsbreen er mest utsatt."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for brefelt rundt Jostedalsbreen",
+    "warning": "Det ventes høye temperaturer over 30 grader i flere dager og det vil gi økende snø- og bresmelting. Vannføringen vil øke i elver som har stor andel bre i nedbørfeltet. Elver rundt Jostedalsbreen er mest utsatt.",
+    "advice": "Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2019-07-25T07:00:00",
+    "valid_to": "2019-07-26T06:59:00",
+    "version": 1,
+    "dates": [
+     "2019-07-25"
+    ]
+   },
+   {
+    "main": "Varsel om flomfare, gult nivå for brefelt rundt Jostedalsbreen",
+    "warning": "Det ventes høye temperaturer i flere dager som vil gi økende snø- og bresmelting. Vannføringen vil øke i elver som har stor andel bre i nedbørfeltet. Flere vassdrag ventes å få vannføring på gult varslingsnivå. Enkelte kan få vannføring som tilsvarer nedre del av oransje nivå. Elver rundt Jostedalsbreen er mest utsatt.",
+    "advice": "Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2019-07-26T07:00:00",
+    "valid_to": "2019-07-27T06:59:00",
+    "version": 3,
+    "dates": [
+     "2019-07-26"
+    ]
+   },
+   {
+    "main": "Varsel om flomfare, gult nivå for brefelt rundt Jostedalsbreen",
+    "warning": "Høye temperaturer de siste dagene har ført til stor bre- og snøsmelting. Vannføringen er stor i elver med avrenning fra bre. Det er ventet høye temperaturer fram mot tirsdag. Flere vassdrag er ventet å ha vannføring på gult varslingsnivå. Enkelte vassdrag kan få vannføring på oransje nivå. Elver rundt Jostedalsbreen er mest utsatt.",
+    "advice": "Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2019-07-27T07:00:00",
+    "valid_to": "2019-07-28T06:59:00",
+    "version": 4,
+    "dates": [
+     "2019-07-27"
+    ]
+   }
+  ]
+ }
+]

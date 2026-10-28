@@ -1,0 +1,16 @@
+{
+ "id": "real-2020-06-01",
+ "split": "dev",
+ "family": "2020-06-early",
+ "provenance": "real archived NVE data",
+ "purpose": "Flood grows from 1 to 7 municipalities; one orange on day 3.",
+ "input": "data/cases/real/2020-06-01",
+ "expected": {
+  "outcome": "digest"
+ },
+ "reviewed_by": [],
+ "source_window": "data/cases/real/2020-06-01",
+ "parent_case": null,
+ "review_disputed_by": [],
+ "review_stale_by": []
+}

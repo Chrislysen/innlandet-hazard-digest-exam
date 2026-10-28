@@ -31,6 +31,9 @@ class AppExportTests(unittest.TestCase):
     def run_fixture(self, name):
         return pipeline.run("template", FIX / name)
 
+    def test_every_scenario_has_a_norwegian_title(self):
+        self.assertEqual({s[0] for s in app.SCENARIOS}, set(app.SCENARIOS_NB))
+
     def test_pending_run_exports_no_text(self):
         feed = app.export_run(self.run_fixture("synthetic_mixed"))
         self.assertEqual(feed["status"], "pending")

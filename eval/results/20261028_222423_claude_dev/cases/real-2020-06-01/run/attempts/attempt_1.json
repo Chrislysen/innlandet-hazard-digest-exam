@@ -1,0 +1,817 @@
+{
+ "backend": "claude",
+ "feedback": null,
+ "granted_usd": 0.6,
+ "entries": [
+  {
+   "id": "3430-flood",
+   "municipality_id": "3430",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Det er allerede høy vannføring i elvene i Os etter kraftig snøsmelting, og vannføringen ventes å forbli høy. Kombinasjonen av mye regn og vedvarende snøsmelting kan gi økende vannføring, særlig der bygene treffer, og reguleringer kan i noen tilfeller dempe flommen. Hold deg oppdatert, sikre verdier, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "High water flow is already present in the rivers in Os after heavy snowmelt, and it is expected to stay high. The combination of heavy rain and lasting snowmelt may cause further rising water flow, especially where the showers hit, and regulated rivers may in some cases be dampened. Stay updated, secure valuables, clear culverts and waterways, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3428-flood",
+   "municipality_id": "3428",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er allerede høy vannføring i elvene i Alvdal. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer, og reguleringer kan i noen tilfeller dempe flommen. Hold deg oppdatert, sikre verdier, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is already high water flow in the rivers in Alvdal. The combination of heavy rain and lasting snowmelt will increase water flow where the showers hit, and regulated rivers may in some cases be dampened. Stay updated, secure valuables, clear culverts and waterways, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3428-landslide",
+   "municipality_id": "3428",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varslet jord-, sørpe- og flomskredfare i Alvdal. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.",
+   "text_en": "A warning of soil, slush and flood slide hazard applies to Alvdal. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow."
+  },
+  {
+   "id": "3431-landslide",
+   "municipality_id": "3431",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varslet jord-, sørpe- og flomskredfare i Dovre. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.",
+   "text_en": "A warning of soil, slush and flood slide hazard applies to Dovre. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow."
+  },
+  {
+   "id": "3425-flood",
+   "municipality_id": "3425",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er allerede høy vannføring i elvene i Engerdal. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer, og reguleringer kan i noen tilfeller dempe flommen. Hold deg oppdatert, sikre verdier, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is already high water flow in the rivers in Engerdal. The combination of heavy rain and lasting snowmelt will increase water flow where the showers hit, and regulated rivers may in some cases be dampened. Stay updated, secure valuables, clear culverts and waterways, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3429-flood",
+   "municipality_id": "3429",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er allerede høy vannføring i elvene i Folldal. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer, og reguleringer kan i noen tilfeller dempe flommen. Hold deg oppdatert, sikre verdier, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is already high water flow in the rivers in Folldal. The combination of heavy rain and lasting snowmelt will increase water flow where the showers hit, and regulated rivers may in some cases be dampened. Stay updated, secure valuables, clear culverts and waterways, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3429-landslide",
+   "municipality_id": "3429",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varslet jord-, sørpe- og flomskredfare i Folldal. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.",
+   "text_en": "A warning of soil, slush and flood slide hazard applies to Folldal. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow."
+  },
+  {
+   "id": "3441-landslide",
+   "municipality_id": "3441",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varslet jord-, sørpe- og flomskredfare i Gausdal. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.",
+   "text_en": "A warning of soil, slush and flood slide hazard applies to Gausdal. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow."
+  },
+  {
+   "id": "3432-landslide",
+   "municipality_id": "3432",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varslet jord-, sørpe- og flomskredfare i Lesja. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.",
+   "text_en": "A warning of soil, slush and flood slide hazard applies to Lesja. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow."
+  },
+  {
+   "id": "3434-landslide",
+   "municipality_id": "3434",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varslet jord-, sørpe- og flomskredfare i Lom. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.",
+   "text_en": "A warning of soil, slush and flood slide hazard applies to Lom. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow."
+  },
+  {
+   "id": "3451-landslide",
+   "municipality_id": "3451",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varslet jord-, sørpe- og flomskredfare i Nord-Aurdal. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.",
+   "text_en": "A warning of soil, slush and flood slide hazard applies to Nord-Aurdal. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow."
+  },
+  {
+   "id": "3436-landslide",
+   "municipality_id": "3436",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varslet jord-, sørpe- og flomskredfare i Nord-Fron. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.",
+   "text_en": "A warning of soil, slush and flood slide hazard applies to Nord-Fron. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow."
+  },
+  {
+   "id": "3430-landslide",
+   "municipality_id": "3430",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varslet jord-, sørpe- og flomskredfare i Os. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.",
+   "text_en": "A warning of soil, slush and flood slide hazard applies to Os. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow."
+  },
+  {
+   "id": "3424-flood",
+   "municipality_id": "3424",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er allerede høy vannføring i elvene i Rendalen. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer, og reguleringer kan i noen tilfeller dempe flommen. Hold deg oppdatert, sikre verdier, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is already high water flow in the rivers in Rendalen. The combination of heavy rain and lasting snowmelt will increase water flow where the showers hit, and regulated rivers may in some cases be dampened. Stay updated, secure valuables, clear culverts and waterways, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3439-landslide",
+   "municipality_id": "3439",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varslet jord-, sørpe- og flomskredfare i Ringebu. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.",
+   "text_en": "A warning of soil, slush and flood slide hazard applies to Ringebu. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow."
+  },
+  {
+   "id": "3437-landslide",
+   "municipality_id": "3437",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varsel om jord-, sørpe- og flomskred i Sel kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.",
+   "text_en": "There is a warning for landslides, slush avalanches and flood slides in Sel municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow."
+  },
+  {
+   "id": "3433-landslide",
+   "municipality_id": "3433",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varsel om jord-, sørpe- og flomskred i Skjåk kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.",
+   "text_en": "There is a warning for landslides, slush avalanches and flood slides in Skjåk municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow."
+  },
+  {
+   "id": "3438-landslide",
+   "municipality_id": "3438",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varsel om jord-, sørpe- og flomskred i Sør-Fron kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.",
+   "text_en": "There is a warning for landslides, slush avalanches and flood slides in Sør-Fron municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow."
+  },
+  {
+   "id": "3426-flood",
+   "municipality_id": "3426",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varsel om flomfare i Tolga kommune, for Trøndelag og øvre deler av Østerdalen. Vannføringen er allerede høy, og mye regn og vedvarende snøsmelting vil gi økende vannføring der regnbygene treffer; varselet gjelder ikke nødvendigvis alle regulerte vassdrag. Hold deg oppdatert og unngå elver og bekker med stor vannføring.",
+   "text_en": "There is a flood warning for Tolga municipality, covering Trøndelag and upper Østerdalen. Water flow is already high, and heavy rain combined with lasting snowmelt will increase flow where the showers hit; the warning does not necessarily apply to all regulated watercourses. Stay updated and keep away from rivers and streams with high flow."
+  },
+  {
+   "id": "3426-landslide",
+   "municipality_id": "3426",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varsel om jord-, sørpe- og flomskred i Tolga kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.",
+   "text_en": "There is a warning for landslides, slush avalanches and flood slides in Tolga municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow."
+  },
+  {
+   "id": "3427-flood",
+   "municipality_id": "3427",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varsel om flomfare i Tynset kommune, for Trøndelag og øvre deler av Østerdalen. Vannføringen er allerede høy, og mye regn og vedvarende snøsmelting vil gi økende vannføring der regnbygene treffer; varselet gjelder ikke nødvendigvis alle regulerte vassdrag. Hold deg oppdatert og unngå elver og bekker med stor vannføring.",
+   "text_en": "There is a flood warning for Tynset municipality, covering Trøndelag and upper Østerdalen. Water flow is already high, and heavy rain combined with lasting snowmelt will increase flow where the showers hit; the warning does not necessarily apply to all regulated watercourses. Stay updated and keep away from rivers and streams with high flow."
+  },
+  {
+   "id": "3427-landslide",
+   "municipality_id": "3427",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varsel om jord-, sørpe- og flomskred i Tynset kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.",
+   "text_en": "There is a warning for landslides, slush avalanches and flood slides in Tynset municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow."
+  },
+  {
+   "id": "3454-landslide",
+   "municipality_id": "3454",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varsel om jord-, sørpe- og flomskred i Vang kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.",
+   "text_en": "There is a warning for landslides, slush avalanches and flood slides in Vang municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow."
+  },
+  {
+   "id": "3452-landslide",
+   "municipality_id": "3452",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varsel om jord-, sørpe- og flomskred i Vestre Slidre kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.",
+   "text_en": "There is a warning for landslides, slush avalanches and flood slides in Vestre Slidre municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow."
+  },
+  {
+   "id": "3435-landslide",
+   "municipality_id": "3435",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varsel om jord-, sørpe- og flomskred i Vågå kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.",
+   "text_en": "There is a warning for landslides, slush avalanches and flood slides in Vågå municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow."
+  },
+  {
+   "id": "3453-landslide",
+   "municipality_id": "3453",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varsel om jord-, sørpe- og flomskred i Øystre Slidre kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.",
+   "text_en": "There is a warning for landslides, slush avalanches and flood slides in Øystre Slidre municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow."
+  }
+ ],
+ "ok": false,
+ "problems": [
+  "3430-flood.text_en: does not mention the hazard (flood)",
+  "3428-flood.text_en: does not mention the hazard (flood)",
+  "3428-landslide.text_en: mentions the wrong hazard (flood)",
+  "3431-landslide.text_en: mentions the wrong hazard (flood)",
+  "3425-flood.text_en: does not mention the hazard (flood)",
+  "3429-flood.text_en: does not mention the hazard (flood)",
+  "3429-landslide.text_en: mentions the wrong hazard (flood)",
+  "3441-landslide.text_en: mentions the wrong hazard (flood)",
+  "3432-landslide.text_en: mentions the wrong hazard (flood)",
+  "3434-landslide.text_en: mentions the wrong hazard (flood)",
+  "3451-landslide.text_en: mentions the wrong hazard (flood)",
+  "3436-landslide.text_en: mentions the wrong hazard (flood)",
+  "3430-landslide.text_en: mentions the wrong hazard (flood)",
+  "3424-flood.text_en: does not mention the hazard (flood)",
+  "3439-landslide.text_en: mentions the wrong hazard (flood)"
+ ],
+ "call_log": [
+  {
+   "ids": [
+    "3430-flood",
+    "3428-flood",
+    "3428-landslide",
+    "3431-landslide",
+    "3425-flood",
+    "3429-flood",
+    "3429-landslide",
+    "3441-landslide",
+    "3432-landslide",
+    "3434-landslide",
+    "3451-landslide",
+    "3436-landslide",
+    "3430-landslide",
+    "3424-flood",
+    "3439-landslide"
+   ],
+   "granted_usd": 0.3,
+   "model_requested": [
+    "haiku"
+   ],
+   "billing": "api_key",
+   "prompt": "<items>\n{\"texts\":{\"T1\":\"Varsel om flomfare, gult nivå for Trøndelag, Nord-Norge og nord i Østerdalen\",\"T2\":\"Kraftig snøsmelting fører allerede til høy vannføring i elvene. Vannføringen forventes å være høy videre denne uka (uke 23). Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"T3\":\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\",\"T4\":\"Kraftig snøsmelting gir allerede høy vannføring i elvene. Fra lørdag er flere elver på gult nivå. Vannføringen forventes å forbli høy videre ut over denne uka (uke 23). Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"T5\":\"Varsel om flomfare, oransje nivå for indre Trøndelag og øvre deler av Østerdalen\",\"T6\":\"Det er allerede høy vannføring og flere steder flom i elvene. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi ytterligere økende vannføring, særlig der bygene treffer. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"T7\":\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"T8\":\"Varsel om flomfare, gult nivå for Trøndelag og øvre deler av Østerdalen\",\"T9\":\"Det er allerede høy vannføring. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"T10\":\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge\",\"T11\":\"Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\",\"T12\":\"Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.\"},\"items\":[{\"id\":\"3430-flood\",\"municipality_id\":\"3430\",\"municipality_name\":\"Os\",\"hazard\":\"flood\",\"max_level\":3,\"days\":[{\"date\":\"2020-06-01\",\"level\":2},{\"date\":\"2020-06-02\",\"level\":2},{\"date\":\"2020-06-03\",\"level\":3}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\",\"T5\",\"T6\",\"T7\"]},{\"id\":\"3428-flood\",\"municipality_id\":\"3428\",\"municipality_name\":\"Alvdal\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-03\",\"level\":2}],\"text_refs\":[\"T8\",\"T9\",\"T3\"]},{\"id\":\"3428-landslide\",\"municipality_id\":\"3428\",\"municipality_name\":\"Alvdal\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-01\",\"level\":2},{\"date\":\"2020-06-02\",\"level\":2},{\"date\":\"2020-06-03\",\"level\":2}],\"text_refs\":[\"T10\",\"T11\",\"T12\"]},{\"id\":\"3431-landslide\",\"municipality_id\":\"3431\",\"municipality_name\":\"Dovre\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-01\",\"level\":2},{\"date\":\"2020-06-02\",\"level\":2},{\"date\":\"2020-06-03\",\"level\":2}],\"text_refs\":[\"T10\",\"T11\",\"T12\"]},{\"id\":\"3425-flood\",\"municipality_id\":\"3425\",\"municipality_name\":\"Engerdal\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-03\",\"level\":2}],\"text_refs\":[\"T8\",\"T9\",\"T3\"]},{\"id\":\"3429-flood\",\"municipality_id\":\"3429\",\"municipality_name\":\"Folldal\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-03\",\"level\":2}],\"text_refs\":[\"T8\",\"T9\",\"T3\"]},{\"id\":\"3429-landslide\",\"municipality_id\":\"3429\",\"municipality_name\":\"Folldal\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-01\",\"level\":2},{\"date\":\"2020-06-02\",\"level\":2},{\"date\":\"2020-06-03\",\"level\":2}],\"text_refs\":[\"T10\",\"T11\",\"T12\"]},{\"id\":\"3441-landslide\",\"municipality_id\":\"3441\",\"municipality_name\":\"Gausdal\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-01\",\"level\":2}],\"text_refs\":[\"T10\",\"T11\",\"T12\"]},{\"id\":\"3432-landslide\",\"municipality_id\":\"3432\",\"municipality_name\":\"Lesja\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-01\",\"level\":2},{\"date\":\"2020-06-02\",\"level\":2},{\"date\":\"2020-06-03\",\"level\":2}],\"text_refs\":[\"T10\",\"T11\",\"T12\"]},{\"id\":\"3434-landslide\",\"municipality_id\":\"3434\",\"municipality_name\":\"Lom\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-01\",\"level\":2},{\"date\":\"2020-06-02\",\"level\":2},{\"date\":\"2020-06-03\",\"level\":2}],\"text_refs\":[\"T10\",\"T11\",\"T12\"]},{\"id\":\"3451-landslide\",\"municipality_id\":\"3451\",\"municipality_name\":\"Nord-Aurdal\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-01\",\"level\":2}],\"text_refs\":[\"T10\",\"T11\",\"T12\"]},{\"id\":\"3436-landslide\",\"municipality_id\":\"3436\",\"municipality_name\":\"Nord-Fron\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-01\",\"level\":2},{\"date\":\"2020-06-02\",\"level\":2},{\"date\":\"2020-06-03\",\"level\":2}],\"text_refs\":[\"T10\",\"T11\",\"T12\"]},{\"id\":\"3430-landslide\",\"municipality_id\":\"3430\",\"municipality_name\":\"Os\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-01\",\"level\":2},{\"date\":\"2020-06-02\",\"level\":2},{\"date\":\"2020-06-03\",\"level\":2}],\"text_refs\":[\"T10\",\"T11\",\"T12\"]},{\"id\":\"3424-flood\",\"municipality_id\":\"3424\",\"municipality_name\":\"Rendalen\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-03\",\"level\":2}],\"text_refs\":[\"T8\",\"T9\",\"T3\"]},{\"id\":\"3439-landslide\",\"municipality_id\":\"3439\",\"municipality_name\":\"Ringebu\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-01\",\"level\":2}],\"text_refs\":[\"T10\",\"T11\",\"T12\"]}]}\n</items>",
+   "cost_usd": 0.004328525,
+   "exit_code": 0,
+   "latency_s": 28.33,
+   "envelope": {
+    "duration_api_ms": 25488,
+    "stop_reason": "tool_use",
+    "session_id": "dead9bf7-97f0-4d8b-93fc-37e037725f01",
+    "total_cost_usd": 0.004328525,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 3527,
+     "cache_read_input_tokens": 1695,
+     "output_tokens": 7741,
+     "output_tokens_details": {
+      "thinking_tokens": 3067
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 3527
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 7741,
+       "cache_read_input_tokens": 1695,
+       "cache_creation_input_tokens": 3527,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 3527,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "modelUsage": {
+     "claude-haiku-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 7741,
+      "cacheReadInputTokens": 1695,
+      "cacheCreationInputTokens": 3527,
+      "webSearchRequests": 0,
+      "costUSD": 0.004328525,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3067,
+      "cacheCreationEphemeral5mInputTokens": 3527,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+     }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+     "spawned": 0,
+     "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+     },
+     "started_in_background": 0,
+     "max_depth": 0,
+     "spawned_by_subagents": 0,
+     "completed": 0,
+     "failed": 0,
+     "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+     },
+     "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+     },
+     "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "{\"entries\":[{\"id\":\"3430-flood\",\"municipality_id\":\"3430\",\"hazard\":\"flood\",\"max_level\":3,\"text_nb\":\"Det er allerede høy vannføring i elvene i Os etter kraftig snøsmelting, og vannføringen ventes å forbli høy. Kombinasjonen av mye regn og vedvarende snøsmelting kan gi økende vannføring, særlig der bygene treffer, og reguleringer kan i noen tilfeller dempe flommen. Hold deg oppdatert, sikre verdier, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"High water flow is already present in the rivers in Os after heavy snowmelt, and it is expected to stay high. The combination of heavy rain and lasting snowmelt may cause further rising water flow, especially where the showers hit, and regulated rivers may in some cases be dampened. Stay updated, secure valuables, clear culverts and waterways, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3428-flood\",\"municipality_id\":\"3428\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er allerede høy vannføring i elvene i Alvdal. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer, og reguleringer kan i noen tilfeller dempe flommen. Hold deg oppdatert, sikre verdier, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"There is already high water flow in the rivers in Alvdal. The combination of heavy rain and lasting snowmelt will increase water flow where the showers hit, and regulated rivers may in some cases be dampened. Stay updated, secure valuables, clear culverts and waterways, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3428-landslide\",\"municipality_id\":\"3428\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varslet jord-, sørpe- og flomskredfare i Alvdal. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.\",\"text_en\":\"A warning of soil, slush and flood slide hazard applies to Alvdal. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow.\"},{\"id\":\"3431-landslide\",\"municipality_id\":\"3431\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varslet jord-, sørpe- og flomskredfare i Dovre. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.\",\"text_en\":\"A warning of soil, slush and flood slide hazard applies to Dovre. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow.\"},{\"id\":\"3425-flood\",\"municipality_id\":\"3425\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er allerede høy vannføring i elvene i Engerdal. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer, og reguleringer kan i noen tilfeller dempe flommen. Hold deg oppdatert, sikre verdier, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"There is already high water flow in the rivers in Engerdal. The combination of heavy rain and lasting snowmelt will increase water flow where the showers hit, and regulated rivers may in some cases be dampened. Stay updated, secure valuables, clear culverts and waterways, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3429-flood\",\"municipality_id\":\"3429\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er allerede høy vannføring i elvene i Folldal. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer, og reguleringer kan i noen tilfeller dempe flommen. Hold deg oppdatert, sikre verdier, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"There is already high water flow in the rivers in Folldal. The combination of heavy rain and lasting snowmelt will increase water flow where the showers hit, and regulated rivers may in some cases be dampened. Stay updated, secure valuables, clear culverts and waterways, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3429-landslide\",\"municipality_id\":\"3429\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varslet jord-, sørpe- og flomskredfare i Folldal. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.\",\"text_en\":\"A warning of soil, slush and flood slide hazard applies to Folldal. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow.\"},{\"id\":\"3441-landslide\",\"municipality_id\":\"3441\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varslet jord-, sørpe- og flomskredfare i Gausdal. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.\",\"text_en\":\"A warning of soil, slush and flood slide hazard applies to Gausdal. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow.\"},{\"id\":\"3432-landslide\",\"municipality_id\":\"3432\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varslet jord-, sørpe- og flomskredfare i Lesja. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.\",\"text_en\":\"A warning of soil, slush and flood slide hazard applies to Lesja. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow.\"},{\"id\":\"3434-landslide\",\"municipality_id\":\"3434\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varslet jord-, sørpe- og flomskredfare i Lom. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.\",\"text_en\":\"A warning of soil, slush and flood slide hazard applies to Lom. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow.\"},{\"id\":\"3451-landslide\",\"municipality_id\":\"3451\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varslet jord-, sørpe- og flomskredfare i Nord-Aurdal. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.\",\"text_en\":\"A warning of soil, slush and flood slide hazard applies to Nord-Aurdal. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow.\"},{\"id\":\"3436-landslide\",\"municipality_id\":\"3436\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varslet jord-, sørpe- og flomskredfare i Nord-Fron. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.\",\"text_en\":\"A warning of soil, slush and flood slide hazard applies to Nord-Fron. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow.\"},{\"id\":\"3430-landslide\",\"municipality_id\":\"3430\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varslet jord-, sørpe- og flomskredfare i Os. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.\",\"text_en\":\"A warning of soil, slush and flood slide hazard applies to Os. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow.\"},{\"id\":\"3424-flood\",\"municipality_id\":\"3424\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er allerede høy vannføring i elvene i Rendalen. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer, og reguleringer kan i noen tilfeller dempe flommen. Hold deg oppdatert, sikre verdier, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"There is already high water flow in the rivers in Rendalen. The combination of heavy rain and lasting snowmelt will increase water flow where the showers hit, and regulated rivers may in some cases be dampened. Stay updated, secure valuables, clear culverts and waterways, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3439-landslide\",\"municipality_id\":\"3439\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varslet jord-, sørpe- og flomskredfare i Ringebu. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.\",\"text_en\":\"A warning of soil, slush and flood slide hazard applies to Ringebu. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow.\"}]}",
+    "structured_output": {
+     "entries": [
+      {
+       "id": "3430-flood",
+       "municipality_id": "3430",
+       "hazard": "flood",
+       "max_level": 3,
+       "text_nb": "Det er allerede høy vannføring i elvene i Os etter kraftig snøsmelting, og vannføringen ventes å forbli høy. Kombinasjonen av mye regn og vedvarende snøsmelting kan gi økende vannføring, særlig der bygene treffer, og reguleringer kan i noen tilfeller dempe flommen. Hold deg oppdatert, sikre verdier, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "High water flow is already present in the rivers in Os after heavy snowmelt, and it is expected to stay high. The combination of heavy rain and lasting snowmelt may cause further rising water flow, especially where the showers hit, and regulated rivers may in some cases be dampened. Stay updated, secure valuables, clear culverts and waterways, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3428-flood",
+       "municipality_id": "3428",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er allerede høy vannføring i elvene i Alvdal. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer, og reguleringer kan i noen tilfeller dempe flommen. Hold deg oppdatert, sikre verdier, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "There is already high water flow in the rivers in Alvdal. The combination of heavy rain and lasting snowmelt will increase water flow where the showers hit, and regulated rivers may in some cases be dampened. Stay updated, secure valuables, clear culverts and waterways, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3428-landslide",
+       "municipality_id": "3428",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varslet jord-, sørpe- og flomskredfare i Alvdal. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.",
+       "text_en": "A warning of soil, slush and flood slide hazard applies to Alvdal. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow."
+      },
+      {
+       "id": "3431-landslide",
+       "municipality_id": "3431",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varslet jord-, sørpe- og flomskredfare i Dovre. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.",
+       "text_en": "A warning of soil, slush and flood slide hazard applies to Dovre. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow."
+      },
+      {
+       "id": "3425-flood",
+       "municipality_id": "3425",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er allerede høy vannføring i elvene i Engerdal. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer, og reguleringer kan i noen tilfeller dempe flommen. Hold deg oppdatert, sikre verdier, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "There is already high water flow in the rivers in Engerdal. The combination of heavy rain and lasting snowmelt will increase water flow where the showers hit, and regulated rivers may in some cases be dampened. Stay updated, secure valuables, clear culverts and waterways, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3429-flood",
+       "municipality_id": "3429",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er allerede høy vannføring i elvene i Folldal. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer, og reguleringer kan i noen tilfeller dempe flommen. Hold deg oppdatert, sikre verdier, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "There is already high water flow in the rivers in Folldal. The combination of heavy rain and lasting snowmelt will increase water flow where the showers hit, and regulated rivers may in some cases be dampened. Stay updated, secure valuables, clear culverts and waterways, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3429-landslide",
+       "municipality_id": "3429",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varslet jord-, sørpe- og flomskredfare i Folldal. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.",
+       "text_en": "A warning of soil, slush and flood slide hazard applies to Folldal. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow."
+      },
+      {
+       "id": "3441-landslide",
+       "municipality_id": "3441",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varslet jord-, sørpe- og flomskredfare i Gausdal. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.",
+       "text_en": "A warning of soil, slush and flood slide hazard applies to Gausdal. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow."
+      },
+      {
+       "id": "3432-landslide",
+       "municipality_id": "3432",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varslet jord-, sørpe- og flomskredfare i Lesja. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.",
+       "text_en": "A warning of soil, slush and flood slide hazard applies to Lesja. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow."
+      },
+      {
+       "id": "3434-landslide",
+       "municipality_id": "3434",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varslet jord-, sørpe- og flomskredfare i Lom. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.",
+       "text_en": "A warning of soil, slush and flood slide hazard applies to Lom. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow."
+      },
+      {
+       "id": "3451-landslide",
+       "municipality_id": "3451",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varslet jord-, sørpe- og flomskredfare i Nord-Aurdal. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.",
+       "text_en": "A warning of soil, slush and flood slide hazard applies to Nord-Aurdal. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow."
+      },
+      {
+       "id": "3436-landslide",
+       "municipality_id": "3436",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varslet jord-, sørpe- og flomskredfare i Nord-Fron. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.",
+       "text_en": "A warning of soil, slush and flood slide hazard applies to Nord-Fron. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow."
+      },
+      {
+       "id": "3430-landslide",
+       "municipality_id": "3430",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varslet jord-, sørpe- og flomskredfare i Os. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.",
+       "text_en": "A warning of soil, slush and flood slide hazard applies to Os. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow."
+      },
+      {
+       "id": "3424-flood",
+       "municipality_id": "3424",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er allerede høy vannføring i elvene i Rendalen. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer, og reguleringer kan i noen tilfeller dempe flommen. Hold deg oppdatert, sikre verdier, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "There is already high water flow in the rivers in Rendalen. The combination of heavy rain and lasting snowmelt will increase water flow where the showers hit, and regulated rivers may in some cases be dampened. Stay updated, secure valuables, clear culverts and waterways, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3439-landslide",
+       "municipality_id": "3439",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varslet jord-, sørpe- og flomskredfare i Ringebu. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut i områder med mer enn 50 cm snø. Hold deg oppdatert om været og skred- og flomsituasjonen, og hold deg unna bratte skråninger og bekker med stor vannføring.",
+       "text_en": "A warning of soil, slush and flood slide hazard applies to Ringebu. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow."
+      }
+     ]
+    },
+    "ttft_ms": 13213,
+    "type": "result",
+    "duration_ms": 25548,
+    "uuid": "b23cb1eb-60a1-4f24-9814-8fcbfbd8abbb",
+    "ttft_stream_ms": 1624,
+    "time_to_request_ms": 59,
+    "first_content_frame_ms": 1625,
+    "queued_turn_count": 0,
+    "result_index": 0
+   },
+   "subtype": "success",
+   "is_error": false,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3527,
+    "cache_read_input_tokens": 1695,
+    "output_tokens": 7741,
+    "output_tokens_details": {
+     "thinking_tokens": 3067
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 3527
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 7741,
+      "cache_read_input_tokens": 1695,
+      "cache_creation_input_tokens": 3527,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3527,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "models_observed": [
+    "claude-haiku-5-5"
+   ],
+   "cost_reported_raw": 0.004328525,
+   "chunk": 1,
+   "ids_returned": [
+    "3430-flood",
+    "3428-flood",
+    "3428-landslide",
+    "3431-landslide",
+    "3425-flood",
+    "3429-flood",
+    "3429-landslide",
+    "3441-landslide",
+    "3432-landslide",
+    "3434-landslide",
+    "3451-landslide",
+    "3436-landslide",
+    "3430-landslide",
+    "3424-flood",
+    "3439-landslide"
+   ]
+  },
+  {
+   "ids": [
+    "3437-landslide",
+    "3433-landslide",
+    "3438-landslide",
+    "3426-flood",
+    "3426-landslide",
+    "3427-flood",
+    "3427-landslide",
+    "3454-landslide",
+    "3452-landslide",
+    "3435-landslide",
+    "3453-landslide"
+   ],
+   "granted_usd": 0.5957,
+   "model_requested": [
+    "haiku"
+   ],
+   "billing": "api_key",
+   "prompt": "<items>\n{\"texts\":{\"T1\":\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge\",\"T2\":\"Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\",\"T3\":\"Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.\",\"T4\":\"Varsel om flomfare, gult nivå for Trøndelag og øvre deler av Østerdalen\",\"T5\":\"Det er allerede høy vannføring. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi økende vannføring der bygene treffer. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"T6\":\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"},\"items\":[{\"id\":\"3437-landslide\",\"municipality_id\":\"3437\",\"municipality_name\":\"Sel\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-01\",\"level\":2},{\"date\":\"2020-06-02\",\"level\":2},{\"date\":\"2020-06-03\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3433-landslide\",\"municipality_id\":\"3433\",\"municipality_name\":\"Skjåk\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-01\",\"level\":2},{\"date\":\"2020-06-02\",\"level\":2},{\"date\":\"2020-06-03\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3438-landslide\",\"municipality_id\":\"3438\",\"municipality_name\":\"Sør-Fron\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-01\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3426-flood\",\"municipality_id\":\"3426\",\"municipality_name\":\"Tolga\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-03\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\"]},{\"id\":\"3426-landslide\",\"municipality_id\":\"3426\",\"municipality_name\":\"Tolga\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-01\",\"level\":2},{\"date\":\"2020-06-02\",\"level\":2},{\"date\":\"2020-06-03\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3427-flood\",\"municipality_id\":\"3427\",\"municipality_name\":\"Tynset\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-03\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\"]},{\"id\":\"3427-landslide\",\"municipality_id\":\"3427\",\"municipality_name\":\"Tynset\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-01\",\"level\":2},{\"date\":\"2020-06-02\",\"level\":2},{\"date\":\"2020-06-03\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3454-landslide\",\"municipality_id\":\"3454\",\"municipality_name\":\"Vang\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-01\",\"level\":2},{\"date\":\"2020-06-02\",\"level\":2},{\"date\":\"2020-06-03\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3452-landslide\",\"municipality_id\":\"3452\",\"municipality_name\":\"Vestre Slidre\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-01\",\"level\":2},{\"date\":\"2020-06-02\",\"level\":2},{\"date\":\"2020-06-03\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3435-landslide\",\"municipality_id\":\"3435\",\"municipality_name\":\"Vågå\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-01\",\"level\":2},{\"date\":\"2020-06-02\",\"level\":2},{\"date\":\"2020-06-03\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3453-landslide\",\"municipality_id\":\"3453\",\"municipality_name\":\"Øystre Slidre\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2020-06-01\",\"level\":2},{\"date\":\"2020-06-02\",\"level\":2},{\"date\":\"2020-06-03\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]}]}\n</items>",
+   "cost_usd": 0.0031264,
+   "exit_code": 0,
+   "latency_s": 21.26,
+   "envelope": {
+    "duration_api_ms": 18419,
+    "stop_reason": "tool_use",
+    "session_id": "342522e2-217b-4e15-9ebc-a52fec3b334e",
+    "total_cost_usd": 0.0031264,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 2426,
+     "cache_read_input_tokens": 1695,
+     "output_tokens": 5612,
+     "output_tokens_details": {
+      "thinking_tokens": 2236
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 2426
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 5612,
+       "cache_read_input_tokens": 1695,
+       "cache_creation_input_tokens": 2426,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 2426,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "modelUsage": {
+     "claude-haiku-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 5612,
+      "cacheReadInputTokens": 1695,
+      "cacheCreationInputTokens": 2426,
+      "webSearchRequests": 0,
+      "costUSD": 0.0031264,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2236,
+      "cacheCreationEphemeral5mInputTokens": 2426,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+     }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+     "spawned": 0,
+     "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+     },
+     "started_in_background": 0,
+     "max_depth": 0,
+     "spawned_by_subagents": 0,
+     "completed": 0,
+     "failed": 0,
+     "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+     },
+     "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+     },
+     "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "{\"entries\":[{\"id\":\"3437-landslide\",\"municipality_id\":\"3437\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varsel om jord-, sørpe- og flomskred i Sel kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.\",\"text_en\":\"There is a warning for landslides, slush avalanches and flood slides in Sel municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow.\"},{\"id\":\"3433-landslide\",\"municipality_id\":\"3433\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varsel om jord-, sørpe- og flomskred i Skjåk kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.\",\"text_en\":\"There is a warning for landslides, slush avalanches and flood slides in Skjåk municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow.\"},{\"id\":\"3438-landslide\",\"municipality_id\":\"3438\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varsel om jord-, sørpe- og flomskred i Sør-Fron kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.\",\"text_en\":\"There is a warning for landslides, slush avalanches and flood slides in Sør-Fron municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow.\"},{\"id\":\"3426-flood\",\"municipality_id\":\"3426\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er varsel om flomfare i Tolga kommune, for Trøndelag og øvre deler av Østerdalen. Vannføringen er allerede høy, og mye regn og vedvarende snøsmelting vil gi økende vannføring der regnbygene treffer; varselet gjelder ikke nødvendigvis alle regulerte vassdrag. Hold deg oppdatert og unngå elver og bekker med stor vannføring.\",\"text_en\":\"There is a flood warning for Tolga municipality, covering Trøndelag and upper Østerdalen. Water flow is already high, and heavy rain combined with lasting snowmelt will increase flow where the showers hit; the warning does not necessarily apply to all regulated watercourses. Stay updated and keep away from rivers and streams with high flow.\"},{\"id\":\"3426-landslide\",\"municipality_id\":\"3426\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varsel om jord-, sørpe- og flomskred i Tolga kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.\",\"text_en\":\"There is a warning for landslides, slush avalanches and flood slides in Tolga municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow.\"},{\"id\":\"3427-flood\",\"municipality_id\":\"3427\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er varsel om flomfare i Tynset kommune, for Trøndelag og øvre deler av Østerdalen. Vannføringen er allerede høy, og mye regn og vedvarende snøsmelting vil gi økende vannføring der regnbygene treffer; varselet gjelder ikke nødvendigvis alle regulerte vassdrag. Hold deg oppdatert og unngå elver og bekker med stor vannføring.\",\"text_en\":\"There is a flood warning for Tynset municipality, covering Trøndelag and upper Østerdalen. Water flow is already high, and heavy rain combined with lasting snowmelt will increase flow where the showers hit; the warning does not necessarily apply to all regulated watercourses. Stay updated and keep away from rivers and streams with high flow.\"},{\"id\":\"3427-landslide\",\"municipality_id\":\"3427\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varsel om jord-, sørpe- og flomskred i Tynset kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.\",\"text_en\":\"There is a warning for landslides, slush avalanches and flood slides in Tynset municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow.\"},{\"id\":\"3454-landslide\",\"municipality_id\":\"3454\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varsel om jord-, sørpe- og flomskred i Vang kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.\",\"text_en\":\"There is a warning for landslides, slush avalanches and flood slides in Vang municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow.\"},{\"id\":\"3452-landslide\",\"municipality_id\":\"3452\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varsel om jord-, sørpe- og flomskred i Vestre Slidre kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.\",\"text_en\":\"There is a warning for landslides, slush avalanches and flood slides in Vestre Slidre municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow.\"},{\"id\":\"3435-landslide\",\"municipality_id\":\"3435\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varsel om jord-, sørpe- og flomskred i Vågå kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.\",\"text_en\":\"There is a warning for landslides, slush avalanches and flood slides in Vågå municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow.\"},{\"id\":\"3453-landslide\",\"municipality_id\":\"3453\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varsel om jord-, sørpe- og flomskred i Øystre Slidre kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.\",\"text_en\":\"There is a warning for landslides, slush avalanches and flood slides in Øystre Slidre municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow.\"}]}",
+    "structured_output": {
+     "entries": [
+      {
+       "id": "3437-landslide",
+       "municipality_id": "3437",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varsel om jord-, sørpe- og flomskred i Sel kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.",
+       "text_en": "There is a warning for landslides, slush avalanches and flood slides in Sel municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow."
+      },
+      {
+       "id": "3433-landslide",
+       "municipality_id": "3433",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varsel om jord-, sørpe- og flomskred i Skjåk kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.",
+       "text_en": "There is a warning for landslides, slush avalanches and flood slides in Skjåk municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow."
+      },
+      {
+       "id": "3438-landslide",
+       "municipality_id": "3438",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varsel om jord-, sørpe- og flomskred i Sør-Fron kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.",
+       "text_en": "There is a warning for landslides, slush avalanches and flood slides in Sør-Fron municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow."
+      },
+      {
+       "id": "3426-flood",
+       "municipality_id": "3426",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er varsel om flomfare i Tolga kommune, for Trøndelag og øvre deler av Østerdalen. Vannføringen er allerede høy, og mye regn og vedvarende snøsmelting vil gi økende vannføring der regnbygene treffer; varselet gjelder ikke nødvendigvis alle regulerte vassdrag. Hold deg oppdatert og unngå elver og bekker med stor vannføring.",
+       "text_en": "There is a flood warning for Tolga municipality, covering Trøndelag and upper Østerdalen. Water flow is already high, and heavy rain combined with lasting snowmelt will increase flow where the showers hit; the warning does not necessarily apply to all regulated watercourses. Stay updated and keep away from rivers and streams with high flow."
+      },
+      {
+       "id": "3426-landslide",
+       "municipality_id": "3426",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varsel om jord-, sørpe- og flomskred i Tolga kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.",
+       "text_en": "There is a warning for landslides, slush avalanches and flood slides in Tolga municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow."
+      },
+      {
+       "id": "3427-flood",
+       "municipality_id": "3427",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er varsel om flomfare i Tynset kommune, for Trøndelag og øvre deler av Østerdalen. Vannføringen er allerede høy, og mye regn og vedvarende snøsmelting vil gi økende vannføring der regnbygene treffer; varselet gjelder ikke nødvendigvis alle regulerte vassdrag. Hold deg oppdatert og unngå elver og bekker med stor vannføring.",
+       "text_en": "There is a flood warning for Tynset municipality, covering Trøndelag and upper Østerdalen. Water flow is already high, and heavy rain combined with lasting snowmelt will increase flow where the showers hit; the warning does not necessarily apply to all regulated watercourses. Stay updated and keep away from rivers and streams with high flow."
+      },
+      {
+       "id": "3427-landslide",
+       "municipality_id": "3427",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varsel om jord-, sørpe- og flomskred i Tynset kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.",
+       "text_en": "There is a warning for landslides, slush avalanches and flood slides in Tynset municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow."
+      },
+      {
+       "id": "3454-landslide",
+       "municipality_id": "3454",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varsel om jord-, sørpe- og flomskred i Vang kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.",
+       "text_en": "There is a warning for landslides, slush avalanches and flood slides in Vang municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow."
+      },
+      {
+       "id": "3452-landslide",
+       "municipality_id": "3452",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varsel om jord-, sørpe- og flomskred i Vestre Slidre kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.",
+       "text_en": "There is a warning for landslides, slush avalanches and flood slides in Vestre Slidre municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow."
+      },
+      {
+       "id": "3435-landslide",
+       "municipality_id": "3435",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varsel om jord-, sørpe- og flomskred i Vågå kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.",
+       "text_en": "There is a warning for landslides, slush avalanches and flood slides in Vågå municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow."
+      },
+      {
+       "id": "3453-landslide",
+       "municipality_id": "3453",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varsel om jord-, sørpe- og flomskred i Øystre Slidre kommune. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med stor vannføring.",
+       "text_en": "There is a warning for landslides, slush avalanches and flood slides in Øystre Slidre municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow."
+      }
+     ]
+    },
+    "ttft_ms": 9748,
+    "type": "result",
+    "duration_ms": 18481,
+    "uuid": "9de38ce8-939e-46cf-9602-444ddc09ee45",
+    "ttft_stream_ms": 1655,
+    "time_to_request_ms": 63,
+    "first_content_frame_ms": 1655,
+    "queued_turn_count": 0,
+    "result_index": 0
+   },
+   "subtype": "success",
+   "is_error": false,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2426,
+    "cache_read_input_tokens": 1695,
+    "output_tokens": 5612,
+    "output_tokens_details": {
+     "thinking_tokens": 2236
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 2426
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 5612,
+      "cache_read_input_tokens": 1695,
+      "cache_creation_input_tokens": 2426,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 2426,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "models_observed": [
+    "claude-haiku-5-5"
+   ],
+   "cost_reported_raw": 0.0031264,
+   "chunk": 2,
+   "ids_returned": [
+    "3437-landslide",
+    "3433-landslide",
+    "3438-landslide",
+    "3426-flood",
+    "3426-landslide",
+    "3427-flood",
+    "3427-landslide",
+    "3454-landslide",
+    "3452-landslide",
+    "3435-landslide",
+    "3453-landslide"
+   ]
+  }
+ ]
+}

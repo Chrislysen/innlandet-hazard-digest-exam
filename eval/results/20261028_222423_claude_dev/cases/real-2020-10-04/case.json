@@ -1,0 +1,16 @@
+{
+ "id": "real-2020-10-04",
+ "split": "dev",
+ "family": "2020-10-autumn",
+ "provenance": "real archived NVE data",
+ "purpose": "All 46 municipalities flood-warned on one day, then almost none.",
+ "input": "data/cases/real/2020-10-04",
+ "expected": {
+  "outcome": "digest"
+ },
+ "reviewed_by": [],
+ "source_window": "data/cases/real/2020-10-04",
+ "parent_case": null,
+ "review_disputed_by": [],
+ "review_stale_by": []
+}

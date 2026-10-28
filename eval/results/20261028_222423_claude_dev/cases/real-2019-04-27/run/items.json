@@ -1,0 +1,688 @@
+[
+ {
+  "id": "3428-flood",
+  "municipality_id": "3428",
+  "municipality_name": "Alvdal",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2019-04-28",
+    "level": 2
+   },
+   {
+    "date": "2019-04-29",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Deler av Trøndelag, Møre og Romsdal og Hedmark",
+   "Kraftig snøsmelting vil føre til økende vannføring i vassdrag som drenerer områder der det fortsatt ligger snø. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Deler av Trøndelag, Møre og Romsdal og Hedmark",
+    "warning": "Kraftig snøsmelting vil føre til økende vannføring i vassdrag som drenerer områder der det fortsatt ligger snø. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og elver. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2019-04-28T07:00:00",
+    "valid_to": "2019-04-29T06:59:00",
+    "version": 2,
+    "dates": [
+     "2019-04-28",
+     "2019-04-29"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3425-flood",
+  "municipality_id": "3425",
+  "municipality_name": "Engerdal",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2019-04-28",
+    "level": 2
+   },
+   {
+    "date": "2019-04-29",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Deler av Trøndelag, Møre og Romsdal og Hedmark",
+   "Kraftig snøsmelting vil føre til økende vannføring i vassdrag som drenerer områder der det fortsatt ligger snø. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Deler av Trøndelag, Møre og Romsdal og Hedmark",
+    "warning": "Kraftig snøsmelting vil føre til økende vannføring i vassdrag som drenerer områder der det fortsatt ligger snø. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og elver. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2019-04-28T07:00:00",
+    "valid_to": "2019-04-29T06:59:00",
+    "version": 2,
+    "dates": [
+     "2019-04-28",
+     "2019-04-29"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3450-landslide",
+  "municipality_id": "3450",
+  "municipality_name": "Etnedal",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2019-04-27",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+   "Grunnvannstanden og vannmetningsgraden i bakken er svært høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 40 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er svært høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 40 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring. Sørpeskred: En strøm av vannmettet snø. Denne skredtypen utløses i slakt terreng og deretter følge bekkeløp og bratte skråninger.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2019-04-27T07:00:00",
+    "valid_to": "2019-04-28T06:59:00",
+    "version": 2,
+    "dates": [
+     "2019-04-27"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3429-flood",
+  "municipality_id": "3429",
+  "municipality_name": "Folldal",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2019-04-28",
+    "level": 2
+   },
+   {
+    "date": "2019-04-29",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Deler av Trøndelag, Møre og Romsdal og Hedmark",
+   "Kraftig snøsmelting vil føre til økende vannføring i vassdrag som drenerer områder der det fortsatt ligger snø. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Deler av Trøndelag, Møre og Romsdal og Hedmark",
+    "warning": "Kraftig snøsmelting vil føre til økende vannføring i vassdrag som drenerer områder der det fortsatt ligger snø. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og elver. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2019-04-28T07:00:00",
+    "valid_to": "2019-04-29T06:59:00",
+    "version": 2,
+    "dates": [
+     "2019-04-28",
+     "2019-04-29"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3451-flood",
+  "municipality_id": "3451",
+  "municipality_name": "Nord-Aurdal",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2019-04-27",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Aust-Agder, Telemark, Vestfold, Buskerud og Oppland",
+   "Kombinasjonen mye regn og vedvarende snøsmelting vil gi økende vannføring i elver som drenerer områder hvor det ligger igjen snø. Også i områder der det ikke ligger snø ventes økende vannføring pga. mye regn. Flomnivå gjelder både små og store elver. Det er noe usikkerhet i ventede nedbørmengder og plassering. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Aust-Agder, Telemark, Vestfold, Buskerud og Oppland",
+    "warning": "Kombinasjonen mye regn og vedvarende snøsmelting vil gi økende vannføring i elver som drenerer områder hvor det ligger igjen snø. Også i områder der det ikke ligger snø ventes økende vannføring pga. mye regn. Flomnivå gjelder både små og store elver. Det er noe usikkerhet i ventede nedbørmengder og plassering. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og elver. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2019-04-27T07:00:00",
+    "valid_to": "2019-04-28T06:59:00",
+    "version": 4,
+    "dates": [
+     "2019-04-27"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3451-landslide",
+  "municipality_id": "3451",
+  "municipality_name": "Nord-Aurdal",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2019-04-27",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+   "Grunnvannstanden og vannmetningsgraden i bakken er svært høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 40 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er svært høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 40 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring. Sørpeskred: En strøm av vannmettet snø. Denne skredtypen utløses i slakt terreng og deretter følge bekkeløp og bratte skråninger.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2019-04-27T07:00:00",
+    "valid_to": "2019-04-28T06:59:00",
+    "version": 2,
+    "dates": [
+     "2019-04-27"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3430-flood",
+  "municipality_id": "3430",
+  "municipality_name": "Os",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2019-04-28",
+    "level": 2
+   },
+   {
+    "date": "2019-04-29",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Deler av Trøndelag, Møre og Romsdal og Hedmark",
+   "Kraftig snøsmelting vil føre til økende vannføring i vassdrag som drenerer områder der det fortsatt ligger snø. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Deler av Trøndelag, Møre og Romsdal og Hedmark",
+    "warning": "Kraftig snøsmelting vil føre til økende vannføring i vassdrag som drenerer områder der det fortsatt ligger snø. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og elver. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2019-04-28T07:00:00",
+    "valid_to": "2019-04-29T06:59:00",
+    "version": 2,
+    "dates": [
+     "2019-04-28",
+     "2019-04-29"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3424-flood",
+  "municipality_id": "3424",
+  "municipality_name": "Rendalen",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2019-04-28",
+    "level": 2
+   },
+   {
+    "date": "2019-04-29",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Deler av Trøndelag, Møre og Romsdal og Hedmark",
+   "Kraftig snøsmelting vil føre til økende vannføring i vassdrag som drenerer områder der det fortsatt ligger snø. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Deler av Trøndelag, Møre og Romsdal og Hedmark",
+    "warning": "Kraftig snøsmelting vil føre til økende vannføring i vassdrag som drenerer områder der det fortsatt ligger snø. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og elver. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2019-04-28T07:00:00",
+    "valid_to": "2019-04-29T06:59:00",
+    "version": 2,
+    "dates": [
+     "2019-04-28",
+     "2019-04-29"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3449-flood",
+  "municipality_id": "3449",
+  "municipality_name": "Sør-Aurdal",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2019-04-27",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Aust-Agder, Telemark, Vestfold, Buskerud og Oppland",
+   "Kombinasjonen mye regn og vedvarende snøsmelting vil gi økende vannføring i elver som drenerer områder hvor det ligger igjen snø. Også i områder der det ikke ligger snø ventes økende vannføring pga. mye regn. Flomnivå gjelder både små og store elver. Det er noe usikkerhet i ventede nedbørmengder og plassering. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Aust-Agder, Telemark, Vestfold, Buskerud og Oppland",
+    "warning": "Kombinasjonen mye regn og vedvarende snøsmelting vil gi økende vannføring i elver som drenerer områder hvor det ligger igjen snø. Også i områder der det ikke ligger snø ventes økende vannføring pga. mye regn. Flomnivå gjelder både små og store elver. Det er noe usikkerhet i ventede nedbørmengder og plassering. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og elver. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2019-04-27T07:00:00",
+    "valid_to": "2019-04-28T06:59:00",
+    "version": 4,
+    "dates": [
+     "2019-04-27"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3449-landslide",
+  "municipality_id": "3449",
+  "municipality_name": "Sør-Aurdal",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2019-04-27",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+   "Grunnvannstanden og vannmetningsgraden i bakken er svært høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 40 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er svært høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 40 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring. Sørpeskred: En strøm av vannmettet snø. Denne skredtypen utløses i slakt terreng og deretter følge bekkeløp og bratte skråninger.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2019-04-27T07:00:00",
+    "valid_to": "2019-04-28T06:59:00",
+    "version": 2,
+    "dates": [
+     "2019-04-27"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3426-flood",
+  "municipality_id": "3426",
+  "municipality_name": "Tolga",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2019-04-28",
+    "level": 2
+   },
+   {
+    "date": "2019-04-29",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Deler av Trøndelag, Møre og Romsdal og Hedmark",
+   "Kraftig snøsmelting vil føre til økende vannføring i vassdrag som drenerer områder der det fortsatt ligger snø. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Deler av Trøndelag, Møre og Romsdal og Hedmark",
+    "warning": "Kraftig snøsmelting vil føre til økende vannføring i vassdrag som drenerer områder der det fortsatt ligger snø. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og elver. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2019-04-28T07:00:00",
+    "valid_to": "2019-04-29T06:59:00",
+    "version": 2,
+    "dates": [
+     "2019-04-28",
+     "2019-04-29"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3421-flood",
+  "municipality_id": "3421",
+  "municipality_name": "Trysil",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2019-04-28",
+    "level": 2
+   },
+   {
+    "date": "2019-04-29",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Deler av Trøndelag, Møre og Romsdal og Hedmark",
+   "Kraftig snøsmelting vil føre til økende vannføring i vassdrag som drenerer områder der det fortsatt ligger snø. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Deler av Trøndelag, Møre og Romsdal og Hedmark",
+    "warning": "Kraftig snøsmelting vil føre til økende vannføring i vassdrag som drenerer områder der det fortsatt ligger snø. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og elver. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2019-04-28T07:00:00",
+    "valid_to": "2019-04-29T06:59:00",
+    "version": 2,
+    "dates": [
+     "2019-04-28",
+     "2019-04-29"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3427-flood",
+  "municipality_id": "3427",
+  "municipality_name": "Tynset",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2019-04-28",
+    "level": 2
+   },
+   {
+    "date": "2019-04-29",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Deler av Trøndelag, Møre og Romsdal og Hedmark",
+   "Kraftig snøsmelting vil føre til økende vannføring i vassdrag som drenerer områder der det fortsatt ligger snø. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Deler av Trøndelag, Møre og Romsdal og Hedmark",
+    "warning": "Kraftig snøsmelting vil føre til økende vannføring i vassdrag som drenerer områder der det fortsatt ligger snø. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og elver. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2019-04-28T07:00:00",
+    "valid_to": "2019-04-29T06:59:00",
+    "version": 2,
+    "dates": [
+     "2019-04-28",
+     "2019-04-29"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3454-flood",
+  "municipality_id": "3454",
+  "municipality_name": "Vang",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2019-04-27",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Aust-Agder, Telemark, Vestfold, Buskerud og Oppland",
+   "Kombinasjonen mye regn og vedvarende snøsmelting vil gi økende vannføring i elver som drenerer områder hvor det ligger igjen snø. Også i områder der det ikke ligger snø ventes økende vannføring pga. mye regn. Flomnivå gjelder både små og store elver. Det er noe usikkerhet i ventede nedbørmengder og plassering. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Aust-Agder, Telemark, Vestfold, Buskerud og Oppland",
+    "warning": "Kombinasjonen mye regn og vedvarende snøsmelting vil gi økende vannføring i elver som drenerer områder hvor det ligger igjen snø. Også i områder der det ikke ligger snø ventes økende vannføring pga. mye regn. Flomnivå gjelder både små og store elver. Det er noe usikkerhet i ventede nedbørmengder og plassering. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og elver. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2019-04-27T07:00:00",
+    "valid_to": "2019-04-28T06:59:00",
+    "version": 4,
+    "dates": [
+     "2019-04-27"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3454-landslide",
+  "municipality_id": "3454",
+  "municipality_name": "Vang",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2019-04-27",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+   "Grunnvannstanden og vannmetningsgraden i bakken er svært høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 40 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er svært høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 40 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring. Sørpeskred: En strøm av vannmettet snø. Denne skredtypen utløses i slakt terreng og deretter følge bekkeløp og bratte skråninger.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2019-04-27T07:00:00",
+    "valid_to": "2019-04-28T06:59:00",
+    "version": 2,
+    "dates": [
+     "2019-04-27"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3452-flood",
+  "municipality_id": "3452",
+  "municipality_name": "Vestre Slidre",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2019-04-27",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Aust-Agder, Telemark, Vestfold, Buskerud og Oppland",
+   "Kombinasjonen mye regn og vedvarende snøsmelting vil gi økende vannføring i elver som drenerer områder hvor det ligger igjen snø. Også i områder der det ikke ligger snø ventes økende vannføring pga. mye regn. Flomnivå gjelder både små og store elver. Det er noe usikkerhet i ventede nedbørmengder og plassering. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Aust-Agder, Telemark, Vestfold, Buskerud og Oppland",
+    "warning": "Kombinasjonen mye regn og vedvarende snøsmelting vil gi økende vannføring i elver som drenerer områder hvor det ligger igjen snø. Også i områder der det ikke ligger snø ventes økende vannføring pga. mye regn. Flomnivå gjelder både små og store elver. Det er noe usikkerhet i ventede nedbørmengder og plassering. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og elver. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2019-04-27T07:00:00",
+    "valid_to": "2019-04-28T06:59:00",
+    "version": 4,
+    "dates": [
+     "2019-04-27"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3452-landslide",
+  "municipality_id": "3452",
+  "municipality_name": "Vestre Slidre",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2019-04-27",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+   "Grunnvannstanden og vannmetningsgraden i bakken er svært høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 40 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er svært høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 40 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring. Sørpeskred: En strøm av vannmettet snø. Denne skredtypen utløses i slakt terreng og deretter følge bekkeløp og bratte skråninger.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2019-04-27T07:00:00",
+    "valid_to": "2019-04-28T06:59:00",
+    "version": 2,
+    "dates": [
+     "2019-04-27"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3453-flood",
+  "municipality_id": "3453",
+  "municipality_name": "Øystre Slidre",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2019-04-27",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for deler av Aust-Agder, Telemark, Vestfold, Buskerud og Oppland",
+   "Kombinasjonen mye regn og vedvarende snøsmelting vil gi økende vannføring i elver som drenerer områder hvor det ligger igjen snø. Også i områder der det ikke ligger snø ventes økende vannføring pga. mye regn. Flomnivå gjelder både små og store elver. Det er noe usikkerhet i ventede nedbørmengder og plassering. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for deler av Aust-Agder, Telemark, Vestfold, Buskerud og Oppland",
+    "warning": "Kombinasjonen mye regn og vedvarende snøsmelting vil gi økende vannføring i elver som drenerer områder hvor det ligger igjen snø. Også i områder der det ikke ligger snø ventes økende vannføring pga. mye regn. Flomnivå gjelder både små og store elver. Det er noe usikkerhet i ventede nedbørmengder og plassering. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og elver. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2019-04-27T07:00:00",
+    "valid_to": "2019-04-28T06:59:00",
+    "version": 4,
+    "dates": [
+     "2019-04-27"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3453-landslide",
+  "municipality_id": "3453",
+  "municipality_name": "Øystre Slidre",
+  "hazard": "landslide",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2019-04-27",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+   "Grunnvannstanden og vannmetningsgraden i bakken er svært høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 40 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+   "Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred."
+  ],
+  "official": [
+   {
+    "main": "Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge",
+    "warning": "Grunnvannstanden og vannmetningsgraden i bakken er svært høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 40 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.",
+    "advice": "Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.",
+    "consequence": "Det ventes noen skredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Jordskred: Utglidninger og rask bevegelse av vannmettet jord i bratte skråninger. Flomskred: En flom av vann, jord og stein i bratte bekkeløp. Vann på avveie i bratt terreng som kan medføre bekkeløpsendring. Sørpeskred: En strøm av vannmettet snø. Denne skredtypen utløses i slakt terreng og deretter følge bekkeløp og bratte skråninger.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt. Gult nivå er det laveste av våre varslingsnivåer.",
+    "level": 2,
+    "valid_from": "2019-04-27T07:00:00",
+    "valid_to": "2019-04-28T06:59:00",
+    "version": 2,
+    "dates": [
+     "2019-04-27"
+    ]
+   }
+  ]
+ }
+]

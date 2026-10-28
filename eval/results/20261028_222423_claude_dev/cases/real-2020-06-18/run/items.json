@@ -1,0 +1,703 @@
+[
+ {
+  "id": "3434-flood",
+  "municipality_id": "3434",
+  "municipality_name": "Lom",
+  "hazard": "flood",
+  "max_level": 3,
+  "days": [
+   {
+    "date": "2020-06-18",
+    "level": 3
+   },
+   {
+    "date": "2020-06-19",
+    "level": 3
+   },
+   {
+    "date": "2020-06-20",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, oransje nivå for Ottadalen",
+   "Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er oppgradert fra gult til oransje nivå i øvre deler av Ottavassdraget.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.",
+   "Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er oppgradert fra gult til oransje nivå.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.",
+   "Varsel om flomfare, gult nivå for Ottadalen",
+   "Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er nedgradert fra oransje nivå til gult."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, oransje nivå for Ottadalen",
+    "warning": "Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er oppgradert fra gult til oransje nivå i øvre deler av Ottavassdraget.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.",
+    "consequence": "Omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Gjentaksintervallet er mer enn 5 år. Alvorlig situasjon som forekommer sjelden, krever beredskapsmessige forberedelser og kan medføre alvorlige skader.",
+    "level": 3,
+    "valid_from": "2020-06-18T07:00:00",
+    "valid_to": "2020-06-19T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-06-18"
+    ]
+   },
+   {
+    "main": "Varsel om flomfare, oransje nivå for Ottadalen",
+    "warning": "Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er oppgradert fra gult til oransje nivå.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.",
+    "consequence": "Omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Gjentaksintervallet er mer enn 5 år. Alvorlig situasjon som forekommer sjelden, krever beredskapsmessige forberedelser og kan medføre alvorlige skader.",
+    "level": 3,
+    "valid_from": "2020-06-19T07:00:00",
+    "valid_to": "2020-06-20T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-06-19"
+    ]
+   },
+   {
+    "main": "Varsel om flomfare, gult nivå for Ottadalen",
+    "warning": "Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er nedgradert fra oransje nivå til gult.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-06-20T07:00:00",
+    "valid_to": "2020-06-21T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-06-20"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3437-flood",
+  "municipality_id": "3437",
+  "municipality_name": "Sel",
+  "hazard": "flood",
+  "max_level": 3,
+  "days": [
+   {
+    "date": "2020-06-18",
+    "level": 3
+   },
+   {
+    "date": "2020-06-19",
+    "level": 3
+   },
+   {
+    "date": "2020-06-20",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, oransje nivå for Ottadalen",
+   "Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er oppgradert fra gult til oransje nivå i øvre deler av Ottavassdraget.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.",
+   "Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er oppgradert fra gult til oransje nivå.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.",
+   "Varsel om flomfare, gult nivå for Ottadalen",
+   "Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er nedgradert fra oransje nivå til gult."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, oransje nivå for Ottadalen",
+    "warning": "Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er oppgradert fra gult til oransje nivå i øvre deler av Ottavassdraget.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.",
+    "consequence": "Omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Gjentaksintervallet er mer enn 5 år. Alvorlig situasjon som forekommer sjelden, krever beredskapsmessige forberedelser og kan medføre alvorlige skader.",
+    "level": 3,
+    "valid_from": "2020-06-18T07:00:00",
+    "valid_to": "2020-06-19T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-06-18"
+    ]
+   },
+   {
+    "main": "Varsel om flomfare, oransje nivå for Ottadalen",
+    "warning": "Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er oppgradert fra gult til oransje nivå.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.",
+    "consequence": "Omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Gjentaksintervallet er mer enn 5 år. Alvorlig situasjon som forekommer sjelden, krever beredskapsmessige forberedelser og kan medføre alvorlige skader.",
+    "level": 3,
+    "valid_from": "2020-06-19T07:00:00",
+    "valid_to": "2020-06-20T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-06-19"
+    ]
+   },
+   {
+    "main": "Varsel om flomfare, gult nivå for Ottadalen",
+    "warning": "Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er nedgradert fra oransje nivå til gult.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-06-20T07:00:00",
+    "valid_to": "2020-06-21T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-06-20"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3433-flood",
+  "municipality_id": "3433",
+  "municipality_name": "Skjåk",
+  "hazard": "flood",
+  "max_level": 3,
+  "days": [
+   {
+    "date": "2020-06-18",
+    "level": 3
+   },
+   {
+    "date": "2020-06-19",
+    "level": 3
+   },
+   {
+    "date": "2020-06-20",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, oransje nivå for Ottadalen",
+   "Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er oppgradert fra gult til oransje nivå i øvre deler av Ottavassdraget.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.",
+   "Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er oppgradert fra gult til oransje nivå.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.",
+   "Varsel om flomfare, gult nivå for Ottadalen",
+   "Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er nedgradert fra oransje nivå til gult."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, oransje nivå for Ottadalen",
+    "warning": "Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er oppgradert fra gult til oransje nivå i øvre deler av Ottavassdraget.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.",
+    "consequence": "Omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Gjentaksintervallet er mer enn 5 år. Alvorlig situasjon som forekommer sjelden, krever beredskapsmessige forberedelser og kan medføre alvorlige skader.",
+    "level": 3,
+    "valid_from": "2020-06-18T07:00:00",
+    "valid_to": "2020-06-19T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-06-18"
+    ]
+   },
+   {
+    "main": "Varsel om flomfare, oransje nivå for Ottadalen",
+    "warning": "Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er oppgradert fra gult til oransje nivå.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.",
+    "consequence": "Omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Gjentaksintervallet er mer enn 5 år. Alvorlig situasjon som forekommer sjelden, krever beredskapsmessige forberedelser og kan medføre alvorlige skader.",
+    "level": 3,
+    "valid_from": "2020-06-19T07:00:00",
+    "valid_to": "2020-06-20T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-06-19"
+    ]
+   },
+   {
+    "main": "Varsel om flomfare, gult nivå for Ottadalen",
+    "warning": "Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er nedgradert fra oransje nivå til gult.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-06-20T07:00:00",
+    "valid_to": "2020-06-21T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-06-20"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3435-flood",
+  "municipality_id": "3435",
+  "municipality_name": "Vågå",
+  "hazard": "flood",
+  "max_level": 3,
+  "days": [
+   {
+    "date": "2020-06-18",
+    "level": 3
+   },
+   {
+    "date": "2020-06-19",
+    "level": 3
+   },
+   {
+    "date": "2020-06-20",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, oransje nivå for Ottadalen",
+   "Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er oppgradert fra gult til oransje nivå i øvre deler av Ottavassdraget.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.",
+   "Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er oppgradert fra gult til oransje nivå.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.",
+   "Varsel om flomfare, gult nivå for Ottadalen",
+   "Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er nedgradert fra oransje nivå til gult."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, oransje nivå for Ottadalen",
+    "warning": "Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er oppgradert fra gult til oransje nivå i øvre deler av Ottavassdraget.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.",
+    "consequence": "Omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Gjentaksintervallet er mer enn 5 år. Alvorlig situasjon som forekommer sjelden, krever beredskapsmessige forberedelser og kan medføre alvorlige skader.",
+    "level": 3,
+    "valid_from": "2020-06-18T07:00:00",
+    "valid_to": "2020-06-19T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-06-18"
+    ]
+   },
+   {
+    "main": "Varsel om flomfare, oransje nivå for Ottadalen",
+    "warning": "Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er oppgradert fra gult til oransje nivå.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.",
+    "consequence": "Omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Gjentaksintervallet er mer enn 5 år. Alvorlig situasjon som forekommer sjelden, krever beredskapsmessige forberedelser og kan medføre alvorlige skader.",
+    "level": 3,
+    "valid_from": "2020-06-19T07:00:00",
+    "valid_to": "2020-06-20T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-06-19"
+    ]
+   },
+   {
+    "main": "Varsel om flomfare, gult nivå for Ottadalen",
+    "warning": "Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er nedgradert fra oransje nivå til gult.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-06-20T07:00:00",
+    "valid_to": "2020-06-21T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-06-20"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3431-flood",
+  "municipality_id": "3431",
+  "municipality_name": "Dovre",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-18",
+    "level": 2
+   },
+   {
+    "date": "2020-06-19",
+    "level": 2
+   },
+   {
+    "date": "2020-06-20",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Gudbrandsdalslågen",
+   "Kraftig snøsmelting i vestlige sideelver til Gudbrandalslågen vi føre til vannføring på gult nivå i Gudbrandalslågen.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Gudbrandsdalslågen",
+    "warning": "Kraftig snøsmelting i vestlige sideelver til Gudbrandalslågen vi føre til vannføring på gult nivå i Gudbrandalslågen.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-06-18T07:00:00",
+    "valid_to": "2020-06-19T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-18",
+     "2020-06-19",
+     "2020-06-20"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3432-flood",
+  "municipality_id": "3432",
+  "municipality_name": "Lesja",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-18",
+    "level": 2
+   },
+   {
+    "date": "2020-06-19",
+    "level": 2
+   },
+   {
+    "date": "2020-06-20",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Gudbrandsdalslågen",
+   "Kraftig snøsmelting i vestlige sideelver til Gudbrandalslågen vi føre til vannføring på gult nivå i Gudbrandalslågen.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Gudbrandsdalslågen",
+    "warning": "Kraftig snøsmelting i vestlige sideelver til Gudbrandalslågen vi føre til vannføring på gult nivå i Gudbrandalslågen.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-06-18T07:00:00",
+    "valid_to": "2020-06-19T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-18",
+     "2020-06-19",
+     "2020-06-20"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3436-flood",
+  "municipality_id": "3436",
+  "municipality_name": "Nord-Fron",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-18",
+    "level": 2
+   },
+   {
+    "date": "2020-06-19",
+    "level": 2
+   },
+   {
+    "date": "2020-06-20",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Gudbrandsdalslågen",
+   "Kraftig snøsmelting i vestlige sideelver til Gudbrandalslågen vi føre til vannføring på gult nivå i Gudbrandalslågen.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Gudbrandsdalslågen",
+    "warning": "Kraftig snøsmelting i vestlige sideelver til Gudbrandalslågen vi føre til vannføring på gult nivå i Gudbrandalslågen.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-06-18T07:00:00",
+    "valid_to": "2020-06-19T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-18",
+     "2020-06-19",
+     "2020-06-20"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3439-flood",
+  "municipality_id": "3439",
+  "municipality_name": "Ringebu",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-18",
+    "level": 2
+   },
+   {
+    "date": "2020-06-19",
+    "level": 2
+   },
+   {
+    "date": "2020-06-20",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Gudbrandsdalslågen",
+   "Kraftig snøsmelting i vestlige sideelver til Gudbrandalslågen vi føre til vannføring på gult nivå i Gudbrandalslågen.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Gudbrandsdalslågen",
+    "warning": "Kraftig snøsmelting i vestlige sideelver til Gudbrandalslågen vi føre til vannføring på gult nivå i Gudbrandalslågen.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-06-18T07:00:00",
+    "valid_to": "2020-06-19T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-18",
+     "2020-06-19",
+     "2020-06-20"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3438-flood",
+  "municipality_id": "3438",
+  "municipality_name": "Sør-Fron",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-18",
+    "level": 2
+   },
+   {
+    "date": "2020-06-19",
+    "level": 2
+   },
+   {
+    "date": "2020-06-20",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Gudbrandsdalslågen",
+   "Kraftig snøsmelting i vestlige sideelver til Gudbrandalslågen vi føre til vannføring på gult nivå i Gudbrandalslågen.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Gudbrandsdalslågen",
+    "warning": "Kraftig snøsmelting i vestlige sideelver til Gudbrandalslågen vi føre til vannføring på gult nivå i Gudbrandalslågen.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-06-18T07:00:00",
+    "valid_to": "2020-06-19T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-18",
+     "2020-06-19",
+     "2020-06-20"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3454-flood",
+  "municipality_id": "3454",
+  "municipality_name": "Vang",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-18",
+    "level": 2
+   },
+   {
+    "date": "2020-06-19",
+    "level": 2
+   },
+   {
+    "date": "2020-06-20",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for østlige deler av Langfjella",
+   "Kombinasjonen byger og vedvarende snøsmelting vil gi økende vannføring i alle vassdrag der det er mye snø igjen. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+   "Vedvarende snøsmelting vil gi økende vannføring i alle vassdrag der det er mye snø igjen. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Varsel om flomfare, gult nivå for vestlige deler av Sør-Norge",
+   "Vedvarende snøsmelting vil gi økende vannføring i alle vassdrag der det er mye snø igjen. Enkelte vassdrag kan etter hvert nå oransje nivå. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for østlige deler av Langfjella",
+    "warning": "Kombinasjonen byger og vedvarende snøsmelting vil gi økende vannføring i alle vassdrag der det er mye snø igjen. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag. Lokale oversvømmelser der elve-/bekkeløp er fylt opp med is. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-06-18T07:00:00",
+    "valid_to": "2020-06-19T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-06-18"
+    ]
+   },
+   {
+    "main": "Varsel om flomfare, gult nivå for østlige deler av Langfjella",
+    "warning": "Vedvarende snøsmelting vil gi økende vannføring i alle vassdrag der det er mye snø igjen. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag. Lokale oversvømmelser der elve-/bekkeløp er fylt opp med is. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-06-19T07:00:00",
+    "valid_to": "2020-06-20T06:59:00",
+    "version": 4,
+    "dates": [
+     "2020-06-19"
+    ]
+   },
+   {
+    "main": "Varsel om flomfare, gult nivå for vestlige deler av Sør-Norge",
+    "warning": "Vedvarende snøsmelting vil gi økende vannføring i alle vassdrag der det er mye snø igjen. Enkelte vassdrag kan etter hvert nå oransje nivå. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-06-20T07:00:00",
+    "valid_to": "2020-06-21T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-06-20"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3452-flood",
+  "municipality_id": "3452",
+  "municipality_name": "Vestre Slidre",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-20",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for vestlige deler av Sør-Norge",
+   "Vedvarende snøsmelting vil gi økende vannføring i alle vassdrag der det er mye snø igjen. Enkelte vassdrag kan etter hvert nå oransje nivå. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for vestlige deler av Sør-Norge",
+    "warning": "Vedvarende snøsmelting vil gi økende vannføring i alle vassdrag der det er mye snø igjen. Enkelte vassdrag kan etter hvert nå oransje nivå. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-06-20T07:00:00",
+    "valid_to": "2020-06-21T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-06-20"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3440-flood",
+  "municipality_id": "3440",
+  "municipality_name": "Øyer",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-18",
+    "level": 2
+   },
+   {
+    "date": "2020-06-19",
+    "level": 2
+   },
+   {
+    "date": "2020-06-20",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Gudbrandsdalslågen",
+   "Kraftig snøsmelting i vestlige sideelver til Gudbrandalslågen vi føre til vannføring på gult nivå i Gudbrandalslågen.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Gudbrandsdalslågen",
+    "warning": "Kraftig snøsmelting i vestlige sideelver til Gudbrandalslågen vi føre til vannføring på gult nivå i Gudbrandalslågen.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-06-18T07:00:00",
+    "valid_to": "2020-06-19T06:59:00",
+    "version": 2,
+    "dates": [
+     "2020-06-18",
+     "2020-06-19",
+     "2020-06-20"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3453-flood",
+  "municipality_id": "3453",
+  "municipality_name": "Øystre Slidre",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2020-06-20",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for vestlige deler av Sør-Norge",
+   "Vedvarende snøsmelting vil gi økende vannføring i alle vassdrag der det er mye snø igjen. Enkelte vassdrag kan etter hvert nå oransje nivå. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for vestlige deler av Sør-Norge",
+    "warning": "Vedvarende snøsmelting vil gi økende vannføring i alle vassdrag der det er mye snø igjen. Enkelte vassdrag kan etter hvert nå oransje nivå. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og/eller erosjonsskader i bekker og mindre elver. Rask økning av vannføring i små vassdrag. Kan føre til stengte veier og bruer.",
+    "level_meaning": "Utfordrende situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2020-06-20T07:00:00",
+    "valid_to": "2020-06-21T06:59:00",
+    "version": 3,
+    "dates": [
+     "2020-06-20"
+    ]
+   }
+  ]
+ }
+]

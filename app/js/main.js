@@ -15,6 +15,8 @@ const $ = id => document.getElementById(id);
 const t = key => T[S.lang][key];
 const hz = k => t(k);
 const colour = d => (S.lang === "nb" ? d.nb : d.en);
+const stitle = s => (S.lang === "nb" && s.title_nb) || s.title;
+const snote = s => (S.lang === "nb" && s.note_nb) || s.note;
 const isPhone = () => window.matchMedia("(max-width: 759px)").matches;
 let load = null, view = null, zoneReq = 0;
 
@@ -77,7 +79,7 @@ async function startFeed() {
 
 async function choose(slug, want = {}) {
   const sc = S.feedInfo.index.scenarios.find(s => s.slug === slug);
-  S.loading = sc ? sc.title : slug; S.loadError = null;
+  S.loading = sc ? stitle(sc) : slug; S.loadError = null;
   renderNotice(); renderDrawer(); announce(t("loading")(S.loading));
   await load(slug, (s, feed) => {  // committed together, and only if this is still the latest request
     Object.assign(S, { slug: s, feed, loading: null, loadError: null, warningId: null, day: null, filter: "all",
@@ -87,9 +89,9 @@ async function choose(slug, want = {}) {
     if (w) { S.warningId = w.id; S.day = w.days.some(d => d.date === want.day) ? want.day : maxDay(w); }
     render();
     syncMap(false);
-    announce(`${t("scenario")}: ${sc ? sc.title : s}`);
+    announce(`${t("scenario")}: ${sc ? stitle(sc) : s}`);
   }, (s, e) => {
-    S.loading = null; S.loadError = { slug: s, title: sc ? sc.title : s, msg: String(e.message || e) };
+    S.loading = null; S.loadError = { slug: s, title: sc ? stitle(sc) : s, msg: String(e.message || e) };
     renderNotice(); renderDrawer(); announce(t("loadFailed")(S.loadError.title));
   });
 }
@@ -195,7 +197,7 @@ function stateBadge(f) {
 function renderTop() {
   $("app-name").textContent = t("appName");
   const sc = S.feedInfo && S.feedInfo.index.scenarios.find(s => s.slug === S.slug);
-  $("scenario-title").textContent = sc ? sc.title : "";
+  $("scenario-title").textContent = sc ? stitle(sc) : "";
   $("state-badge").replaceChildren(...[stateBadge(S.feed)].filter(Boolean));
   $("lang-slot").replaceChildren(langToggle());
   $("btn-drawer").textContent = isPhone() ? t("scenario") : t("scenarios");
@@ -538,8 +540,8 @@ function renderDrawer() {
   const scen = fi ? fi.index.scenarios : [];
   ol.replaceChildren(...scen.map(s => h("li", null, h("button", { type: "button", "aria-current": s.slug === S.slug ? "true" : null,
     onclick: () => { $("drawer").close(); choose(s.slug); } },
-  h("span", { class: "st" }, h("b", null, s.title), " ", h("span", { class: `pill ${s.status}` }, t("st_" + s.status) || s.status),
-    S.loading === s.title ? h("span", { class: "small muted" }, " …") : null), h("small", null, s.note)))));
+  h("span", { class: "st" }, h("b", null, stitle(s)), " ", h("span", { class: `pill ${s.status}` }, t("st_" + s.status) || s.status),
+    S.loading === stitle(s) ? h("span", { class: "small muted" }, " …") : null), h("small", null, snote(s))))));
   if (!scen.length) ol.append(h("li", { class: "note" },
     "No exported runs. Run: python -m hazard app run, approve, then python -m hazard app export."));
   $("btn-demo").textContent = t("demo");

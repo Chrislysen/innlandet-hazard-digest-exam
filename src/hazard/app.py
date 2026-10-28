@@ -35,6 +35,18 @@ SCENARIOS = [  # (slug, source dir relative to ROOT, title, note)
     ("truncated", f"{FIX}/synthetic_truncated", "Broken data feed",
      "A cut-off download. The app must say 'unable to determine', not 'all clear'."),
 ]
+SCENARIOS_NB = {  # slug -> (title, note) in Norwegian
+    "hans-2023-08-07": ("Ekstremværet Hans, 7.–9. aug. 2023",
+                        "Ekte arkiverte NVE-varsler. Mange kommuner, flom og jordskred."),
+    "hans-2023-08-10": ("Etter Hans, 10.–12. aug. 2023",
+                        "Ekte arkiverte NVE-varsler mens Mjøsa steg mot toppen 13. aug."),
+    "gran-2025-10-03": ("Gran, 3.–5. okt. 2025", "Ekte arkivert varsel der nivået endres fra dag til dag."),
+    "hamar-2023": ("Hamar, 10. aug. 2023", "Ekte arkivert oransje flomvarsel for Hamar."),
+    "mixed": ("Syntetisk nivåendring", "Hamar gult én dag, oransje dagen etter."),
+    "injection": ("Syntetisk instruksjonsangrep", "Varselteksten inneholder instruksjoner; den offisielle teksten holdes tilbake."),
+    "green": ("Ekte NVE-data, alt grønt", "Ingen varsler på gult nivå eller høyere."),
+    "truncated": ("Ødelagt datastrøm", "En avbrutt nedlasting. Appen må si «kan ikke avgjøre», ikke «alt klart»."),
+}
 
 
 def _load(path: Path):
@@ -145,7 +157,9 @@ def export() -> Path:
         except pipeline.Halted as e:
             feed = {"run": runs[src].name, "source": src, "status": "failed", "reason": f"integrity check failed: {e}"}
         (tmp / f"{slug}.json").write_text(json.dumps(feed, ensure_ascii=False, indent=1), encoding="utf-8")
-        index.append({"slug": slug, "title": title, "note": note, "status": feed["status"]})
+        title_nb, note_nb = SCENARIOS_NB.get(slug, (title, note))
+        index.append({"slug": slug, "title": title, "note": note, "title_nb": title_nb, "note_nb": note_nb,
+                      "status": feed["status"]})
     exported = now.isoformat(timespec="seconds")
     (tmp / "index.json").write_text(json.dumps(
         {"generation": gen_id, "exported": exported, "scenarios": index, "unreadable_runs": unreadable},
