@@ -12,6 +12,24 @@ from collections import defaultdict
 from pathlib import Path
 
 QUESTIONS = ("advice", "added", "clear", "useful", "nb_en")
+TESTED = ("clear", "useful")  # eval/compare/PROTOCOL.md: exact paired sign-flip test, each at p <= 0.025
+
+
+def sign_flip_p(diffs: list[float], scale: int = 12) -> float:
+    """Exact two-sided paired sign-flip p-value (zeros dropped). Differences are rater means, so they are multiples
+    of 1/(number of raters); scaling to integers lets the null distribution be counted exactly."""
+    xs = [round(abs(x) * scale) for x in diffs if round(x * scale) != 0]
+    if not xs:
+        return 1.0
+    counts = {0: 1}
+    for x in xs:
+        nxt = defaultdict(int)
+        for total, c in counts.items():
+            nxt[total + x] += c
+            nxt[total - x] += c
+        counts = nxt
+    observed = abs(sum(round(x * scale) for x in diffs))
+    return sum(c for total, c in counts.items() if abs(total) >= observed) / 2 ** len(xs)
 
 
 def main(d: Path):
@@ -51,7 +69,17 @@ def main(d: Path):
                     agree += len(set(vals.values())) == 1
         m = lambda xs: f"{sum(xs) / len(xs):.2f} ({len(xs)})" if xs else "–"
         L.append(f"| {q} | {m(a)} | {m(t)} | {m(pairs)} | " + (f"{agree}/{agree_n}" if agree_n else "–") + " |")
-    L += ["", "For `added`, the mean is the share of texts that added something (lower is better)."]
+    L += ["", "For `added`, the mean is the share of texts that added something (lower is better).", "",
+          "Paired test per warning (difference agent - template, averaged over raters; ties dropped):", ""]
+    for q in TESTED:
+        by_w = defaultdict(list)
+        for (qq, wid, _), v in per.items():
+            if qq == q and len(v) == 2:
+                by_w[wid].append(v["agent"] - v["template"])
+        diffs = [sum(v) / len(v) for v in by_w.values()]
+        nz = [x for x in diffs if abs(x) > 1e-9]
+        L.append(f"- `{q}`: {len(diffs)} warnings, agent higher in {sum(x > 0 for x in nz)}, template higher in "
+                 f"{sum(x < 0 for x in nz)}, tied {len(diffs) - len(nz)}; exact sign-flip p = {sign_flip_p(diffs):.4f}")
     (d / "RESULTS.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
 
