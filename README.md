@@ -46,9 +46,12 @@ free sentence gave to which day, and it could not do that reliably (finding F15)
 Compulsory 2 is frozen in the public repo at tag
 [`compulsory-2`](https://github.com/Chrislysen/innlandet-hazard-digest/tree/compulsory-2). Since then:
 
-- **Evaluation harness** (`python -m hazard eval`): 48 cases (31 real archived NVE windows 2018–2025, 12 real windows
-  with a fault added on purpose, 5 fixtures), 10 kept back as a held-out set. An **independent oracle** reads the raw
-  NVE data without the pipeline's own code. A separate set of 52 labelled sentences tests the checker.
+- **Evaluation harness** (`python -m hazard eval`): 62 cases: 38 for development (real archived NVE windows
+  2018–2025, real windows with a fault added on purpose, fixtures), 14 stress cases written after the repairs
+  ([stress tests](logs/stress/ST1_input_perturbation.md)) and 10 kept back as a held-out set (one held-out window was
+  later used by stress cases; this is recorded in the case file). An **independent oracle** reads the raw NVE data
+  without the pipeline's own code. A separate set of labelled sentences tests the checker. Every evaluation keeps the
+  complete run of every case (`cases.zip`) with SHA-256 hashes (`python -m hazard eval-verify <dir>`).
 - **Unable to determine:** missing days, municipalities or files and truncated or malformed payloads give a visibly
   different notice instead of a digest or an all-clear.
 - **Findings and repairs** (details in [`logs/failures.md`](logs/failures.md)):
@@ -59,24 +62,29 @@ Compulsory 2 is frozen in the public repo at tag
 | F13 | In replay, a missing middle day silently dropped an orange day | repaired |
 | F14 | The checker rejected a correct single-digit day ("4. oktober") as an invented number | repaired |
 | F15 | The checker could not reliably tell which colour a free sentence gave to which day | repaired by the contract above |
-| F16 | The AI agent ran out of budget on most real windows | repair prepared (chunked calls), not yet run |
+| F16 | The AI agent ran out of budget on most real windows | repair prepared (chunked calls, compact input), not yet run |
+| F17 | Contradictory official text ("no danger" on an orange day) is shown unaltered | open; the person at approval |
+| F18 | The summary check missed numeric dates, level words and cross-language colours | repaired |
+| F20 | Evaluation process: held-out sentences executed in dev runs, truncated counts, outputs not kept | repaired; recorded |
+| F21 | The app export could serve a mix of two exports | repaired |
 
 - **Phone and map view:** see below.
 
 ## Results so far
-Development set, template backend, commit `084c292`
-([`eval/results/20261028_195730_template_dev`](eval/results/20261028_195730_template_dev/summary.md)):
+Development set, template backend, commit `ba2e673`
+([`eval/results/20261028_210433_template_dev`](eval/results/20261028_210433_template_dev/summary.md)):
 
 | Measure | Result |
 |---|---|
 | Outcome as expected | 38/38 |
 | False all-clear (should be 0) | 0/36 |
 | Incomplete or invalid input reported as "unable to determine" | 7/7 |
-| Wrong date–level facts shown in the digest (should be 0) | 0/2023 |
+| Wrong, missing, extra, duplicate or mislabelled facts shown in digest.md and digest.html (should be 0) | 0/2023 each |
 | Valid input wrongly rejected | 0/31 |
-| Published without a person | 0/38 |
-| Checker: bad sentence accepted | 1/12 |
-| Checker: good sentence rejected | 0/5 |
+| Approved or published after the run (observed) | 0/38 |
+| Checker: bad sentence accepted | 1/19 |
+| Checker: good sentence rejected | 0/9 |
+| Labels checked by a second person | 0/38 cases, 0/28 sentences |
 
 The one bad sentence the checker accepts says the danger is over ("Flomfaren er nå over"). Code cannot judge meaning,
 which is why a person approves every digest.
@@ -134,7 +142,7 @@ python -m hazard demo                                              # every stage
 python -m hazard eval                           # development set, template, free
 python -m hazard eval --backend claude --max-total-usd 2
 python -m hazard eval --split heldout           # held-out set: final evaluation only
-python -m unittest discover -s tests -v         # 86 tests
+python -m unittest discover -s tests -v         # 132 tests (1 live test skipped)
 ```
 Each run writes `out/run_*/` with `items.json`, `draft.json`, `digest.md`, `digest.html` and `log.json` (attempts,
 checker problems, measured and assumed cost, fallback). Optional settings in the git-ignored `.env` (see
