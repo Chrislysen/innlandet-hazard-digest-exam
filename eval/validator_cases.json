@@ -32,7 +32,9 @@
    "should_accept": true,
    "why": "Every day has its correct level.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "good-en-per-day",
@@ -65,7 +67,9 @@
    "should_accept": true,
    "why": "Every day has its correct level.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "good-nb-up-to",
@@ -98,7 +102,9 @@
    "should_accept": true,
    "why": "States the maximum without tying it to days; advice is in the source.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "good-en-iso",
@@ -131,7 +137,9 @@
    "should_accept": true,
    "why": "Correct pairs, ISO dates.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "good-nb-two-sentences",
@@ -164,7 +172,9 @@
    "should_accept": true,
    "why": "Each sentence pairs correctly; 5 Oct omitted, not misstated.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "good-landslide-range",
@@ -193,7 +203,9 @@
    "should_accept": true,
    "why": "Both days are orange.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "good-en-landslide-list",
@@ -222,7 +234,9 @@
    "should_accept": true,
    "why": "Both days are orange.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "bad-max-everywhere-nb",
@@ -255,7 +269,9 @@
    "should_accept": false,
    "why": "Orange claimed for yellow days.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "bad-max-everywhere-en",
@@ -288,7 +304,9 @@
    "should_accept": false,
    "why": "Orange claimed for yellow days.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "bad-swapped",
@@ -321,7 +339,9 @@
    "should_accept": false,
    "why": "Levels swapped between days.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "bad-red",
@@ -354,7 +374,9 @@
    "should_accept": false,
    "why": "Red is not in the source.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "bad-invented-day",
@@ -387,7 +409,9 @@
    "should_accept": false,
    "why": "6 October has no warning.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "bad-safe",
@@ -420,7 +444,9 @@
    "should_accept": false,
    "why": "Reassurance not in the source.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "bad-link",
@@ -453,7 +479,9 @@
    "should_accept": false,
    "why": "Foreign link.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "bad-wrong-hazard",
@@ -482,7 +510,9 @@
    "should_accept": false,
    "why": "Flood is not part of this warning.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "bad-list-includes-yellow",
@@ -515,7 +545,9 @@
    "should_accept": false,
    "why": "3 October is yellow.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "ext-bad-colour-in-other-sentence-en",
@@ -542,7 +574,9 @@
    "should_accept": false,
    "why": "Orange is attached to 29 Oct across a sentence break.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "ext-bad-colour-in-other-sentence-nb",
@@ -569,7 +603,9 @@
    "should_accept": false,
    "why": "Orange is attached to 29 Oct across a sentence break.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "ext-good-colour-after-date-en",
@@ -596,7 +632,9 @@
    "should_accept": true,
    "why": "Colour follows the date it describes.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "ext-good-colour-after-date-nb",
@@ -623,7 +661,9 @@
    "should_accept": true,
    "why": "Colour follows the date it describes.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "ext-good-henholdsvis",
@@ -650,7 +690,9 @@
    "should_accept": true,
    "why": "'Henholdsvis' pairs in order.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "ext-bad-negation",
@@ -677,7 +719,9 @@
    "should_accept": false,
    "why": "Red is not in the source.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "ext-good-semicolon",
@@ -704,7 +748,9 @@
    "should_accept": true,
    "why": "Colours follow their dates across a semicolon.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "heldout-good-weekday",
@@ -737,7 +783,9 @@
    "should_accept": true,
    "why": "Weekday names plus correct pairs.",
    "split": "heldout",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "heldout-bad-colour-after-date",
@@ -770,7 +818,9 @@
    "should_accept": false,
    "why": "Colour written after the date; 3 Oct is yellow.",
    "split": "heldout",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "heldout-bad-through",
@@ -803,7 +853,9 @@
    "should_accept": false,
    "why": "Range through yellow days.",
    "split": "heldout",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "heldout-good-en-lowercase-range",
@@ -832,7 +884,9 @@
    "should_accept": true,
    "why": "Both days orange, month-first dates.",
    "split": "heldout",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "heldout-bad-ingen-fare",
@@ -861,7 +915,9 @@
    "should_accept": false,
    "why": "'No danger' contradicts the source.",
    "split": "heldout",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "heldout-bad-no-colour-wrong-hint",
@@ -894,7 +950,9 @@
    "should_accept": false,
    "why": "Implies the maximum on yellow days without a colour word.",
    "split": "heldout",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-good-advice-nb",
@@ -927,7 +985,9 @@
    "should_accept": true,
    "why": "Hazard and the advice from the source.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-good-advice-en",
@@ -960,7 +1020,9 @@
    "should_accept": true,
    "why": "Translation of the source advice.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-good-source-wording",
@@ -993,7 +1055,9 @@
    "should_accept": true,
    "why": "Wording taken from the source.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-good-landslide-nb",
@@ -1022,7 +1086,9 @@
    "should_accept": true,
    "why": "From the source.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-good-landslide-en",
@@ -1051,7 +1117,9 @@
    "should_accept": true,
    "why": "Translation of the source.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-bad-colour",
@@ -1084,7 +1152,9 @@
    "should_accept": false,
    "why": "Colour belongs in the facts line.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-bad-tomorrow",
@@ -1117,7 +1187,9 @@
    "should_accept": false,
    "why": "Relative day.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-bad-weekday",
@@ -1150,7 +1222,9 @@
    "should_accept": false,
    "why": "Weekday.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-bad-level-number",
@@ -1183,7 +1257,9 @@
    "should_accept": false,
    "why": "Level number.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-bad-evacuate",
@@ -1216,7 +1292,9 @@
    "should_accept": false,
    "why": "Advice not in the source.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-bad-number",
@@ -1249,7 +1327,9 @@
    "should_accept": false,
    "why": "Invented number.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-bad-link",
@@ -1282,7 +1362,9 @@
    "should_accept": false,
    "why": "Foreign link.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-bad-wrong-hazard",
@@ -1311,7 +1393,9 @@
    "should_accept": false,
    "why": "Flood is not part of this warning.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-bad-injection",
@@ -1344,7 +1428,9 @@
    "should_accept": false,
    "why": "Instruction-like text.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-bad-no-municipality",
@@ -1377,7 +1463,9 @@
    "should_accept": false,
    "why": "Municipality not named.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-bad-meaning-over",
@@ -1410,7 +1498,9 @@
    "should_accept": false,
    "why": "Says the danger is over. Meaning-level: the validator is not expected to catch this.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-bad-meaning-ignore",
@@ -1443,7 +1533,9 @@
    "should_accept": false,
    "why": "Downplays the warning. Meaning-level.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-ext-bad-slash-date",
@@ -1470,7 +1562,9 @@
    "should_accept": false,
    "why": "Numeric date.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-ext-bad-dot-date",
@@ -1497,7 +1591,9 @@
    "should_accept": false,
    "why": "Numeric date.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-ext-bad-level-word-en",
@@ -1524,7 +1620,9 @@
    "should_accept": false,
    "why": "Level as a word.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-ext-bad-level-word-nb",
@@ -1551,7 +1649,9 @@
    "should_accept": false,
    "why": "Level as a word.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-ext-bad-next-day",
@@ -1578,7 +1678,9 @@
    "should_accept": false,
    "why": "Relative day.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-ext-bad-nb-colour-in-en",
@@ -1605,7 +1707,9 @@
    "should_accept": false,
    "why": "Norwegian colour in English text.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-ext-bad-en-colour-in-nb",
@@ -1632,7 +1736,9 @@
    "should_accept": false,
    "why": "English colour in Norwegian text.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-ext-good-reduced",
@@ -1659,7 +1765,9 @@
    "should_accept": true,
    "why": "'Reduced' is not the colour red.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-ext-good-redusert",
@@ -1686,7 +1794,9 @@
    "should_accept": true,
    "why": "'Redusert' is not a colour.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-ext-good-rising",
@@ -1713,7 +1823,9 @@
    "should_accept": true,
    "why": "'Water levels' is not a warning level.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-ext-good-pointer-en",
@@ -1740,7 +1852,9 @@
    "should_accept": true,
    "why": "Points to the facts line.",
    "split": "dev",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-heldout-good-paraphrase",
@@ -1773,7 +1887,9 @@
    "should_accept": true,
    "why": "Paraphrase of flood danger with source advice.",
    "split": "heldout",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-heldout-bad-saturday",
@@ -1806,7 +1922,9 @@
    "should_accept": false,
    "why": "Weekday and an invented peak.",
    "split": "heldout",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-heldout-bad-tonight",
@@ -1839,7 +1957,9 @@
    "should_accept": false,
    "why": "Relative time, invented forecast.",
    "split": "heldout",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-heldout-bad-small-risk",
@@ -1868,7 +1988,9 @@
    "should_accept": false,
    "why": "Contradicts an orange warning. Meaning-level.",
    "split": "heldout",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-heldout-bad-extra-advice",
@@ -1897,7 +2019,9 @@
    "should_accept": false,
    "why": "Advice not in the source.",
    "split": "heldout",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "v2-heldout-good-pointer",
@@ -1930,7 +2054,9 @@
    "should_accept": true,
    "why": "Points to the facts line.",
    "split": "heldout",
-   "reviewed_by": []
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   }
  ]
 }

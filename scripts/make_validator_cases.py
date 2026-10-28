@@ -4,17 +4,14 @@ The items below use the real municipality, hazard and days of the cases they are
 short stand-ins written for this test set, not the official NVE wording.
 """
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from hazard import review  # noqa: E402
 
 
-def reviewers(case_id: str) -> list[str]:
-    """People who agreed with this label in eval/reviews.json (written by scripts/record_review.py)."""
-    f = ROOT / "eval" / "reviews.json"
-    if not f.exists():
-        return []
-    return sorted(n for n, v in json.loads(f.read_text(encoding="utf-8")).get(case_id, {}).items() if v == "agree")
 GRAN = {"id": "3446-flood", "municipality_id": "3446", "municipality_name": "Gran", "hazard": "flood",
         "days": [{"date": "2025-10-03", "level": 2}, {"date": "2025-10-04", "level": 3}, {"date": "2025-10-05", "level": 2}],
         "texts": ["Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."]}
@@ -100,8 +97,7 @@ cases = [{"id": i, "contract": "free_text_v1", "item": it, "field": f, "text": t
           "split": s, "reviewed_by": []} for i, it, f, t, a, w, s in V]
 cases += [{"id": i, "contract": "summary_v2", "item": it, "field": f, "text": t, "should_accept": a, "why": w,
            "split": s, "reviewed_by": []} for i, it, f, t, a, w, s in V2]
-for c in cases:
-    c["reviewed_by"] = reviewers(c["id"])
+review.apply(cases)  # verdicts only count for unchanged content
 (ROOT / "eval" / "validator_cases.json").write_text(json.dumps(
     {"note": "Labels are by meaning, decided by the project team; reviewed_by lists who checked each label. "
              "Only cases whose contract equals validate.CONTRACT are run; free_text_v1 is kept as F15 evidence. "

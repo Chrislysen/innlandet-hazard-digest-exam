@@ -125,3 +125,55 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
   recorded as measured instead of assuming the whole remainder. Tested with a fake CLI (`tests/test_draft_chunks.py`).
 - **Still open:** the $0.25 cap per run may be too small for 90-item windows even in chunks; the next paid run shows
   the real error and cost per chunk.
+- **Follow-up (2026-10-28, second external review):** a successful call without a usable cost, or with a negative,
+  NaN or infinite one, was counted as free, so the next chunk received more budget (mocked: $0.10 then $0.20 under a
+  $0.20 run limit; a cost of -0.10 gave the next chunk $0.30). Now such a call is counted at its full grant, a reported
+  overrun stops the run, known spend and assumed spend stay separate when a later chunk fails, and the whole drafting
+  stage has a deadline. Every attempt (candidate draft, validator result, prompt, CLI envelope, error) is stored in
+  `run_*/attempts/`. Evidence before the repair: `logs/stress/F18_F19_before/probe.json`; tests:
+  `tests/test_cost_accounting.py`. These were mocked accounting defects, not observed bills.
+
+## F18 — contract v2 screen missed several forms of dates, levels and colours — 2026-10-28 (second external review)
+- **What:** "29/10/2026", "29.10.2026", "level three", "nivå tre", "neste dag", "oransje" in English text and "orange"
+  in Norwegian text all passed the summary check, although the summary may state no day or level.
+- **Evidence before repair:** `logs/stress/F18_F19_before/probe.json` (7 of 7 accepted).
+- **Repair:** `validate.stated_facts` also recognises numeric dates, level numbers written as words, relative days
+  ("neste dag", "next few days", "i helgen") and the colour words of both languages in both fields. Seven new bad
+  sentences and four new good controls in the development sentence set (words such as "reduced" and "water levels"
+  must still pass). After: development sentences bad accepted 1/19 (the known meaning-level "danger is over"), good
+  rejected 0/9.
+- **Limit:** a lexical screen recognises the listed forms only; it does not prove a sentence states no time or level.
+
+## F20 — evaluation process faults: hidden held-out runs, truncated counts, lost artifacts — 2026-10-28 (second external review)
+- **Held-out sentences executed during development runs:** `run_validator_cases()` ran every summary_v2 sentence
+  and only then dropped the held-out ones from the summary. Every development evaluation since contract v2 therefore
+  executed the 6 held-out sentences internally. Nobody looked at those results, but a strict "never executed" claim
+  is not possible for that set; a newly frozen held-out sentence set would be needed for it. I also repeated the
+  mistake once while checking the new sentences on 2026-10-28 (only development results were printed). **Repair:**
+  cases are selected by split before anything runs (`select_validator_cases`); spy test `SplitIsolationTests`.
+- **Held-out source window used by stress cases:** four stress cases written on 2026-10-28 were built on the held-out
+  window 2025-10-10 and run, and its levels were inspected. Recorded in `eval/cases.json` (`exposure`) and flagged
+  in every evaluation summary; held-out results on that window must be reported separately. Every case now records
+  its `source_window`, `parent_case`, and for held-out cases which other cases use the same window.
+- **Counts that undercounted:** wrong displayed facts were counted from a list cut at 10 examples; colour words and
+  the heading's "highest level" were not checked at all ("2026-10-29 rød/red (2)" counted as a correct level-2
+  fact). **Repair:** `evaluate.check_shown` checks digest.md and digest.html for wrong, missing, extra, duplicate and
+  conflicting days, wrong colour labels and wrong maxima, with full counts and at most 10 examples per kind. Tests:
+  `ShownFactsTests`. The template development result is unchanged at 0 wrong of 2023 in both formats.
+- **"Published without a person" was a constant:** it is now observed (run status and the published folder).
+- **Runs were deleted after metrics were taken:** every case's complete run is now kept (`cases.zip`) with a
+  `manifest.json` of SHA-256 hashes; `python -m hazard eval-verify <dir>` detects edits. Earlier result folders
+  still contain only their summaries; their raw outputs are not recoverable, and re-running them is new evidence.
+- **Label reviews:** a verdict now stores its date and a hash of the exact label; if the label changes it becomes
+  stale and stops counting. Disagreements are counted separately; unknown `--except` ids are refused; the review sheet
+  leaves held-out labels out by default and shows the exact fault and the reference text for each row.
+
+## F21 — app export could serve a mix of two exports — 2026-10-28 (second external review)
+- **What:** `app.export` wrote scenario files one by one and then the index. When a later run failed its integrity
+  check, the export stopped half-way: some scenarios showed the new export, others and the index the old one. Approval
+  checked only the digests, so a run with edited `items.json` could be approved and was refused only at export.
+- **Repair:** one integrity check (`pipeline.verify_run`) for approval and export; each export is written as a
+  complete generation (`app/feed/gen/<id>/`) and `current.json` is switched to it atomically; a run that fails the
+  check is exported as "failed" with the reason and no text; an unreadable run log is reported in the index instead
+  of aborting. Tests: `test_export_never_mixes_generations`, `test_interrupted_export_keeps_the_previous_generation`,
+  `test_items_edited_before_approval_are_refused_at_approval`, `test_unreadable_unrelated_log_is_reported_not_fatal`.

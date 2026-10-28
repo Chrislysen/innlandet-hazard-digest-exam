@@ -108,5 +108,34 @@ class EvidenceRetentionTests(unittest.TestCase):
             self.assertEqual(evaluate.verify_manifest(out), ["changed: cases/synthetic-mixed/run/digest.md"])
 
 
+class ReviewRecordTests(unittest.TestCase):
+    """A reviewer's verdict counts only for the exact label it was given for."""
+
+    def test_changed_label_makes_the_verdict_stale(self):
+        from hazard import review
+        case = {"id": "x", "expected": {"outcome": "digest"}, "reviewed_by": []}
+        reviews = {"x": {"Sindre": {"verdict": "agree", "content_sha256": review.label_hash(case)}}}
+        self.assertEqual(review.status(case, reviews)["reviewed_by"], ["Sindre"])
+        case["expected"]["outcome"] = "all_clear"
+        st = review.status(case, reviews)
+        self.assertEqual((st["reviewed_by"], st["review_stale_by"]), ([], ["Sindre"]))
+
+    def test_disagreement_is_counted_separately(self):
+        from hazard import review
+        case = {"id": "x", "expected": {"outcome": "digest"}}
+        reviews = {"x": {"Sindre": {"verdict": "disagree", "note": "n", "content_sha256": review.label_hash(case)}}}
+        self.assertEqual(review.status(case, reviews)["review_disputed_by"], ["Sindre"])
+
+    def test_unknown_except_id_is_refused(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import record_review
+        with mock.patch.object(record_review.subprocess, "run") as sub, \
+                mock.patch.object(record_review.review, "REVIEWS", Path(tempfile.gettempdir()) / "never-written.json"):
+            with self.assertRaises(SystemExit) as cm:
+                record_review.main(["--by", "T", "--agree-all", "--except", "no-such-case"])
+        self.assertIn("no-such-case", str(cm.exception))
+        sub.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()

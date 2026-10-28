@@ -227,7 +227,7 @@ def run_case(case: dict, backend: str, keep_dir: Path | None = None) -> dict:
     """Run one case. With keep_dir, the complete run directory (log, items, every attempt and agent call, draft,
     digest.md/html) is kept there, so every reported number can be traced and re-read later."""
     exp = case["expected"]
-    rec = {k: case.get(k) for k in ("id", "split", "family", "provenance", "purpose")}
+    rec = {k: case.get(k) for k in ("id", "split", "family", "provenance", "purpose", "source_window", "exposure")}
     rec["expected_outcome"] = exp["outcome"]
     rec["reviewed_by"] = case.get("reviewed_by", [])
     with tempfile.TemporaryDirectory() as tmp:
@@ -354,6 +354,7 @@ def summarise(recs: list[dict], vrecs: list[dict], meta: dict) -> tuple[dict, st
         "valid_input_rejected": [sum(1 for r in usable if r["actual_outcome"] in ("unable_to_determine", "failed")), len(usable)],
         "cases_selected": len(meta.get("selected", [])) or n,
         "cases_skipped_for_budget": len(meta.get("skipped_for_budget", [])),
+        "cases_with_recorded_exposure": cnt(lambda r: r.get("exposure")),
         "fact_pairs_correct": [fc, fe],
         "fact_pairs_missing": sum(r.get("fact_pairs_missing_n", 0) for r in recs),
         "fact_pairs_extra": sum(r.get("fact_pairs_extra_n", 0) for r in recs),
@@ -400,6 +401,10 @@ def summarise(recs: list[dict], vrecs: list[dict], meta: dict) -> tuple[dict, st
     L.insert(-2, f"Cases selected {m['cases_selected']}, run {n}, skipped for budget {m['cases_skipped_for_budget']}. "
                  "Full per-case runs are kept in `cases/`; `manifest.json` lists a SHA-256 for every file.")
     L.insert(-2, "")
+    if m["cases_with_recorded_exposure"]:
+        L.insert(-2, f"**{m['cases_with_recorded_exposure']} case(s) use a source window that was run or inspected "
+                     "during development (field `exposure` in eval/cases.json); report them separately.**")
+        L.insert(-2, "")
     for k, lab in labels.items():
         L.append(f"| {lab} | {_frac(*m[k])} |")
     L += [f"| Item facts missing / extra (vs. oracle) | {m['fact_pairs_missing']} / {m['fact_pairs_extra']} |",

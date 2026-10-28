@@ -1,16 +1,13 @@
 """Writes eval/cases.json. Outcomes and splits are decided here by hand, case by case."""
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from hazard import review  # noqa: E402
 
 
-def reviewers(case_id: str) -> list[str]:
-    """People who agreed with this label in eval/reviews.json (written by scripts/record_review.py)."""
-    f = ROOT / "eval" / "reviews.json"
-    if not f.exists():
-        return []
-    return sorted(n for n, v in json.loads(f.read_text(encoding="utf-8")).get(case_id, {}).items() if v == "agree")
 R = "data/cases/real/"
 F = "data/fixtures/"
 
@@ -160,8 +157,24 @@ cases += [
     pert("stress-empty-counties", ST, "st2-malformed", R + "2024-05-28", "Both responses contain no counties.",
          "unable_to_determine", [{"kind": "empty_counties"}]),
 ]
+# lineage: which source window each case is built on, and where a held-out window is also used elsewhere
+EXPOSED = {  # held-out source windows that were run or inspected during development (recorded, not hidden)
+    R + "2025-10-10": "2026-10-28: four stress cases (stress-level-five, stress-injection-main-en, "
+                      "stress-contradiction-safe, stress-drop-municipality-lesja) were built on this window and run, "
+                      "and its levels were inspected while writing them. Held-out results on it are not independent.",
+}
+by_window: dict[str, list[str]] = {}
 for c in cases:
-    c["reviewed_by"] = reviewers(c["id"])
+    c["source_window"] = c["input"]
+    by_window.setdefault(c["input"], []).append(c["id"])
+for c in cases:
+    c["parent_case"] = next((o for o in by_window[c["input"]] if o != c["id"] and not o.startswith(("fault", "stress",
+                             "hostile", "heldout-"))), None) if c.get("perturb") else None
+    if c["split"] == "heldout":
+        c["window_also_used_by"] = [o for o in by_window[c["input"]] if o != c["id"]]
+        if c["input"] in EXPOSED:
+            c["exposure"] = EXPOSED[c["input"]]
+review.apply(cases)  # verdicts only count for unchanged content
 (ROOT / "eval").mkdir(exist_ok=True)
 (ROOT / "eval" / "cases.json").write_text(json.dumps(
     {"note": "Expected outcomes are decided by hand; expected facts come from evaluate.oracle(). reviewed_by lists the "

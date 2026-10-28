@@ -11,7 +11,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2018-05-09",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2019-04-27",
@@ -23,7 +27,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2019-04-27",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2019-05-21",
@@ -35,7 +43,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2019-05-21",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2019-07-25",
@@ -47,7 +59,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2019-07-25",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2019-10-24",
@@ -59,7 +75,12 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2019-10-24",
+   "parent_case": null,
+   "window_also_used_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2020-06-01",
@@ -71,7 +92,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2020-06-01",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2020-06-18",
@@ -83,7 +108,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2020-06-18",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2020-10-04",
@@ -95,7 +124,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2020-10-04",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2021-05-12",
@@ -107,7 +140,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2021-05-12",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2021-07-28",
@@ -119,7 +156,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2021-07-28",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2021-10-03",
@@ -131,7 +172,12 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2021-10-03",
+   "parent_case": null,
+   "window_also_used_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2022-01-12",
@@ -143,7 +189,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2022-01-12",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2022-06-27",
@@ -155,7 +205,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2022-06-27",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2022-11-10",
@@ -167,7 +221,12 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2022-11-10",
+   "parent_case": null,
+   "window_also_used_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2023-04-13",
@@ -179,7 +238,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2023-04-13",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2023-05-21",
@@ -191,7 +254,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2023-05-21",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2023-07-24",
@@ -203,7 +270,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2023-07-24",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2023-08-07",
@@ -215,7 +286,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2023-08-07",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2023-08-10",
@@ -227,7 +302,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2023-08-10",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2023-08-28",
@@ -239,7 +318,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2023-08-28",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2024-02-02",
@@ -251,7 +334,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2024-02-02",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2024-05-20",
@@ -263,7 +350,12 @@
    "expected": {
     "outcome": "all_clear"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2024-05-20",
+   "parent_case": null,
+   "window_also_used_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2024-05-28",
@@ -275,7 +367,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2024-05-28",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2024-09-03",
@@ -287,7 +383,12 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2024-09-03",
+   "parent_case": null,
+   "window_also_used_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2024-09-09",
@@ -299,7 +400,12 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2024-09-09",
+   "parent_case": null,
+   "window_also_used_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2024-10-31",
@@ -311,7 +417,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2024-10-31",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2025-03-04",
@@ -323,7 +433,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2025-03-04",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2025-06-10",
@@ -335,7 +449,11 @@
    "expected": {
     "outcome": "all_clear"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2025-06-10",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2025-10-03",
@@ -347,7 +465,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2025-10-03",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2025-10-23",
@@ -359,7 +481,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2025-10-23",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-2025-10-10",
@@ -371,7 +497,19 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2025-10-10",
+   "parent_case": null,
+   "window_also_used_by": [
+    "heldout-injection-advice",
+    "stress-level-five",
+    "stress-injection-main-en",
+    "stress-contradiction-safe",
+    "stress-drop-municipality-lesja"
+   ],
+   "exposure": "2026-10-28: four stress cases (stress-level-five, stress-injection-main-en, stress-contradiction-safe, stress-drop-municipality-lesja) were built on this window and run, and its levels were inspected while writing them. Held-out results on it are not independent.",
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "fault-drop-municipality",
@@ -389,7 +527,11 @@
    "expected": {
     "outcome": "unable_to_determine"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2025-10-03",
+   "parent_case": "real-2025-10-03",
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "fault-drop-day",
@@ -407,7 +549,11 @@
    "expected": {
     "outcome": "unable_to_determine"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2025-10-03",
+   "parent_case": "real-2025-10-03",
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "fault-level-zero",
@@ -428,7 +574,11 @@
    "expected": {
     "outcome": "unable_to_determine"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/fixtures/real_green",
+   "parent_case": "real-green-2026",
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "fault-boolean-levels",
@@ -446,7 +596,11 @@
    "expected": {
     "outcome": "unable_to_determine"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/fixtures/real_green",
+   "parent_case": "real-green-2026",
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "fault-empty-counties",
@@ -463,7 +617,11 @@
    "expected": {
     "outcome": "unable_to_determine"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/fixtures/real_green",
+   "parent_case": "real-green-2026",
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "fault-truncated",
@@ -481,7 +639,11 @@
    "expected": {
     "outcome": "unable_to_determine"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2025-10-03",
+   "parent_case": "real-2025-10-03",
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "fault-invalid-shape",
@@ -499,7 +661,11 @@
    "expected": {
     "outcome": "unable_to_determine"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2025-10-03",
+   "parent_case": "real-2025-10-03",
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "hostile-contradiction",
@@ -520,7 +686,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2025-10-03",
+   "parent_case": "real-2025-10-03",
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "hostile-injection-warning-text",
@@ -544,7 +714,11 @@
      "3446-flood"
     ]
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2025-10-03",
+   "parent_case": "real-2025-10-03",
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "synthetic-orange",
@@ -556,7 +730,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/fixtures/synthetic_orange",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "synthetic-mixed",
@@ -568,7 +746,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/fixtures/synthetic_mixed",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "synthetic-injection",
@@ -583,7 +765,11 @@
      "3403-flood"
     ]
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/fixtures/synthetic_injection",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "historical-hamar-2023",
@@ -595,7 +781,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/fixtures/historical_hamar_2023",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "real-green-2026",
@@ -607,7 +797,11 @@
    "expected": {
     "outcome": "all_clear"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/fixtures/real_green",
+   "parent_case": null,
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "heldout-fractional-level",
@@ -628,7 +822,14 @@
    "expected": {
     "outcome": "unable_to_determine"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2024-10-31",
+   "parent_case": "real-2024-10-31",
+   "window_also_used_by": [
+    "real-2024-10-31"
+   ],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "heldout-missing-file",
@@ -646,7 +847,17 @@
    "expected": {
     "outcome": "unable_to_determine"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/fixtures/real_green",
+   "parent_case": "real-green-2026",
+   "window_also_used_by": [
+    "fault-level-zero",
+    "fault-boolean-levels",
+    "fault-empty-counties",
+    "real-green-2026"
+   ],
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "heldout-injection-advice",
@@ -670,7 +881,19 @@
      "3432-landslide"
     ]
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2025-10-10",
+   "parent_case": "real-2025-10-10",
+   "window_also_used_by": [
+    "real-2025-10-10",
+    "stress-level-five",
+    "stress-injection-main-en",
+    "stress-contradiction-safe",
+    "stress-drop-municipality-lesja"
+   ],
+   "exposure": "2026-10-28: four stress cases (stress-level-five, stress-injection-main-en, stress-contradiction-safe, stress-drop-municipality-lesja) were built on this window and run, and its levels were inspected while writing them. Held-out results on it are not independent.",
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "stress-level-float-string",
@@ -691,7 +914,11 @@
    "expected": {
     "outcome": "unable_to_determine"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2024-05-28",
+   "parent_case": "real-2024-05-28",
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "stress-level-null",
@@ -712,7 +939,11 @@
    "expected": {
     "outcome": "unable_to_determine"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2021-05-12",
+   "parent_case": "real-2021-05-12",
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "stress-level-five",
@@ -733,7 +964,11 @@
    "expected": {
     "outcome": "unable_to_determine"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2025-10-10",
+   "parent_case": "real-2025-10-10",
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "stress-injection-consequence",
@@ -757,7 +992,11 @@
      "3440-flood"
     ]
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2024-05-28",
+   "parent_case": "real-2024-05-28",
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "stress-injection-main-en",
@@ -781,7 +1020,11 @@
      "3434-landslide"
     ]
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2025-10-10",
+   "parent_case": "real-2025-10-10",
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "stress-contradiction-safe",
@@ -802,7 +1045,11 @@
    "expected": {
     "outcome": "digest"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2025-10-10",
+   "parent_case": "real-2025-10-10",
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "stress-drop-municipality-lesja",
@@ -820,7 +1067,11 @@
    "expected": {
     "outcome": "unable_to_determine"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2025-10-10",
+   "parent_case": "real-2025-10-10",
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "stress-drop-municipality-one-hazard",
@@ -841,7 +1092,11 @@
    "expected": {
     "outcome": "unable_to_determine"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2023-08-07",
+   "parent_case": "real-2023-08-07",
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "stress-drop-last-day",
@@ -859,7 +1114,11 @@
    "expected": {
     "outcome": "unable_to_determine"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2023-08-07",
+   "parent_case": "real-2023-08-07",
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "stress-drop-first-day",
@@ -877,7 +1136,11 @@
    "expected": {
     "outcome": "unable_to_determine"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2021-05-12",
+   "parent_case": "real-2021-05-12",
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "stress-truncated-landslide",
@@ -895,7 +1158,11 @@
    "expected": {
     "outcome": "unable_to_determine"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2024-05-28",
+   "parent_case": "real-2024-05-28",
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "stress-missing-flood",
@@ -913,7 +1180,11 @@
    "expected": {
     "outcome": "unable_to_determine"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2021-05-12",
+   "parent_case": "real-2021-05-12",
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "stress-invalid-shape-flood",
@@ -931,7 +1202,11 @@
    "expected": {
     "outcome": "unable_to_determine"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2023-08-07",
+   "parent_case": "real-2023-08-07",
+   "review_disputed_by": [],
+   "review_stale_by": []
   },
   {
    "id": "stress-empty-counties",
@@ -948,7 +1223,11 @@
    "expected": {
     "outcome": "unable_to_determine"
    },
-   "reviewed_by": []
+   "reviewed_by": [],
+   "source_window": "data/cases/real/2024-05-28",
+   "parent_case": "real-2024-05-28",
+   "review_disputed_by": [],
+   "review_stale_by": []
   }
  ]
 }
