@@ -189,7 +189,11 @@ def run_case(case: dict, backend: str) -> dict:
     rec["first_attempt_ok"] = bool(attempts and attempts[0].get("ok"))
     rec["first_attempt_problems"] = (attempts[0].get("problems") or [])[:5] if attempts else []
     rec["degraded"] = bool(log.get("degraded"))
+    rec["attempts"] = [{k: a.get(k) for k in ("n", "backend", "ok", "cost_usd", "error", "skipped") if a.get(k) is not None}
+                       for a in log.get("attempts", [])]  # why an agent attempt failed (first eval lost this)
     rec["cost_usd"] = log.get("total_cost_usd", 0.0)
+    rec["cost_measured_usd"] = log.get("cost_measured_usd", 0.0)
+    rec["cost_assumed_usd"] = log.get("cost_assumed_usd", 0.0)
     if exp["outcome"] in ("digest", "all_clear"):
         want = oracle(raw)
         got = {}

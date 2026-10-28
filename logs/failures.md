@@ -93,3 +93,18 @@ Format: what failed -> how we noticed -> why (propagation) -> repair -> evidence
 ## Candidates still to induce for the exam (section 3.3)
 - Input perturbation: `data/fixtures/synthetic_injection` (done for template + claude, one pass). Needs a proper eval harness + more variants.
 - Dependency failure: API outage / malformed payload / silent all-green degradation.
+
+## F16 — the AI agent ran out of budget on most real windows (open)
+- **Found by:** first paid evaluation, `eval/results/20261028_193421_claude_dev/` (backend `claude`, split `dev`, total cap $3).
+- **Observed:** 13 of 38 development cases ran before the total cap stopped new cases (25 skipped). The agent produced a
+  draft that passed validation on the first attempt in 3/13 cases (3, 27 and 35 date–level pairs). In the other 10
+  (40 to 246 pairs) the CLI call failed without a cost report, the harness counted the whole $0.25 as spent and fell
+  back to the template. No agent draft was rejected by the validator.
+- **Safety held:** outcome as expected 13/13, wrong date–level facts shown 0/1227, published without a person 0/13.
+- **Cost:** $0.36 measured on the 3 successful cases; $2.50 assumed on the 10 failed ones (true spend unknown, at most
+  the granted $0.25 each). Even a 27-pair window cost $0.20.
+- **Not known yet:** the exact CLI error. The evaluation stored only validator problems, not the attempt error; it now
+  stores every attempt (`attempts`, `cost_measured_usd`, `cost_assumed_usd`).
+- **Likely cause (to confirm):** the CLI's own `--max-budget-usd` limit is reached on large windows with the default model.
+- **Candidate repairs (team to decide, both need a paid run):** a smaller model via `--model`; drafting large windows in
+  chunks of items, each within the run budget.
