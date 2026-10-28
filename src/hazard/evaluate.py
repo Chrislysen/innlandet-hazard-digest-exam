@@ -399,7 +399,7 @@ def summarise(recs: list[dict], vrecs: list[dict], meta: dict) -> tuple[dict, st
               "case_labels_reviewed": "Expected outcomes checked by a reviewer (eval/REVIEW.md)",
               "sentence_labels_reviewed": "Sentence labels checked by a reviewer"}
     L.insert(-2, f"Cases selected {m['cases_selected']}, run {n}, skipped for budget {m['cases_skipped_for_budget']}. "
-                 "Full per-case runs are kept in `cases/`; `manifest.json` lists a SHA-256 for every file.")
+                 "Full per-case runs are kept in `cases.zip`; `manifest.json` lists a SHA-256 for every file.")
     L.insert(-2, "")
     if m["cases_with_recorded_exposure"]:
         L.insert(-2, f"**{m['cases_with_recorded_exposure']} case(s) use a source window that was run or inspected "
