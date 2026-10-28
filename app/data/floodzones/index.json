@@ -1,0 +1,615 @@
+{
+ "generated": "2026-10-28T19:49:58+00:00",
+ "source": {
+  "20": "https://kart.nve.no/enterprise/rest/services/Flomsoner2/MapServer/14",
+  "200": "https://kart.nve.no/enterprise/rest/services/Flomsoner2/MapServer/17",
+  "1000": "https://kart.nve.no/enterprise/rest/services/Flomsoner2/MapServer/19"
+ },
+ "method": "bounding-box query, then shapely intersects() with the full-resolution Kartverket municipality polygon (make_valid applied); zones are stored whole, not clipped",
+ "states": {
+  "available": "at least one zone intersects the municipality",
+  "verified-empty": "the query succeeded and no zone intersects the municipality",
+  "partial": "some return periods could not be fetched",
+  "unavailable": "the request failed; nothing is known"
+ },
+ "municipalities": {
+  "3401": {
+   "name": "Kongsvinger",
+   "status": "available",
+   "periods": {
+    "20": "available",
+    "200": "available",
+    "1000": "verified-empty"
+   },
+   "features": 1511,
+   "bbox_candidates": 1844,
+   "retrieved": "2026-10-28T19:50:03+00:00",
+   "error": null
+  },
+  "3403": {
+   "name": "Hamar",
+   "status": "available",
+   "periods": {
+    "20": "available",
+    "200": "available",
+    "1000": "available"
+   },
+   "features": 98,
+   "bbox_candidates": 126,
+   "retrieved": "2026-10-28T19:50:04+00:00",
+   "error": null
+  },
+  "3405": {
+   "name": "Lillehammer",
+   "status": "available",
+   "periods": {
+    "20": "available",
+    "200": "available",
+    "1000": "available"
+   },
+   "features": 49,
+   "bbox_candidates": 56,
+   "retrieved": "2026-10-28T19:50:04+00:00",
+   "error": null
+  },
+  "3407": {
+   "name": "Gjøvik",
+   "status": "available",
+   "periods": {
+    "20": "available",
+    "200": "available",
+    "1000": "available"
+   },
+   "features": 124,
+   "bbox_candidates": 174,
+   "retrieved": "2026-10-28T19:50:06+00:00",
+   "error": null
+  },
+  "3411": {
+   "name": "Ringsaker",
+   "status": "available",
+   "periods": {
+    "20": "available",
+    "200": "available",
+    "1000": "available"
+   },
+   "features": 148,
+   "bbox_candidates": 419,
+   "retrieved": "2026-10-28T19:50:07+00:00",
+   "error": null
+  },
+  "3412": {
+   "name": "Løten",
+   "status": "verified-empty",
+   "periods": {
+    "20": "verified-empty",
+    "200": "verified-empty",
+    "1000": "verified-empty"
+   },
+   "features": 0,
+   "bbox_candidates": 107,
+   "retrieved": "2026-10-28T19:50:07+00:00",
+   "error": null
+  },
+  "3413": {
+   "name": "Stange",
+   "status": "available",
+   "periods": {
+    "20": "available",
+    "200": "available",
+    "1000": "available"
+   },
+   "features": 85,
+   "bbox_candidates": 159,
+   "retrieved": "2026-10-28T19:50:08+00:00",
+   "error": null
+  },
+  "3414": {
+   "name": "Nord-Odal",
+   "status": "verified-empty",
+   "periods": {
+    "20": "verified-empty",
+    "200": "verified-empty",
+    "1000": "verified-empty"
+   },
+   "features": 0,
+   "bbox_candidates": 41,
+   "retrieved": "2026-10-28T19:50:09+00:00",
+   "error": null
+  },
+  "3415": {
+   "name": "Sør-Odal",
+   "status": "available",
+   "periods": {
+    "20": "available",
+    "200": "available",
+    "1000": "verified-empty"
+   },
+   "features": 970,
+   "bbox_candidates": 1200,
+   "retrieved": "2026-10-28T19:50:11+00:00",
+   "error": null
+  },
+  "3416": {
+   "name": "Eidskog",
+   "status": "verified-empty",
+   "periods": {
+    "20": "verified-empty",
+    "200": "verified-empty",
+    "1000": "verified-empty"
+   },
+   "features": 0,
+   "bbox_candidates": 10,
+   "retrieved": "2026-10-28T19:50:12+00:00",
+   "error": null
+  },
+  "3417": {
+   "name": "Grue",
+   "status": "available",
+   "periods": {
+    "20": "available",
+    "200": "available",
+    "1000": "verified-empty"
+   },
+   "features": 557,
+   "bbox_candidates": 1411,
+   "retrieved": "2026-10-28T19:50:14+00:00",
+   "error": null
+  },
+  "3418": {
+   "name": "Åsnes",
+   "status": "available",
+   "periods": {
+    "20": "available",
+    "200": "available",
+    "1000": "verified-empty"
+   },
+   "features": 413,
+   "bbox_candidates": 750,
+   "retrieved": "2026-10-28T19:50:16+00:00",
+   "error": null
+  },
+  "3419": {
+   "name": "Våler",
+   "status": "available",
+   "periods": {
+    "20": "verified-empty",
+    "200": "available",
+    "1000": "verified-empty"
+   },
+   "features": 18,
+   "bbox_candidates": 364,
+   "retrieved": "2026-10-28T19:50:17+00:00",
+   "error": null
+  },
+  "3420": {
+   "name": "Elverum",
+   "status": "available",
+   "periods": {
+    "20": "verified-empty",
+    "200": "available",
+    "1000": "verified-empty"
+   },
+   "features": 149,
+   "bbox_candidates": 330,
+   "retrieved": "2026-10-28T19:50:18+00:00",
+   "error": null
+  },
+  "3421": {
+   "name": "Trysil",
+   "status": "available",
+   "periods": {
+    "20": "available",
+    "200": "available",
+    "1000": "verified-empty"
+   },
+   "features": 172,
+   "bbox_candidates": 172,
+   "retrieved": "2026-10-28T19:50:18+00:00",
+   "error": null
+  },
+  "3422": {
+   "name": "Åmot",
+   "status": "available",
+   "periods": {
+    "20": "available",
+    "200": "available",
+    "1000": "verified-empty"
+   },
+   "features": 173,
+   "bbox_candidates": 449,
+   "retrieved": "2026-10-28T19:50:19+00:00",
+   "error": null
+  },
+  "3423": {
+   "name": "Stor-Elvdal",
+   "status": "available",
+   "periods": {
+    "20": "available",
+    "200": "available",
+    "1000": "verified-empty"
+   },
+   "features": 578,
+   "bbox_candidates": 782,
+   "retrieved": "2026-10-28T19:50:20+00:00",
+   "error": null
+  },
+  "3424": {
+   "name": "Rendalen",
+   "status": "available",
+   "periods": {
+    "20": "available",
+    "200": "available",
+    "1000": "verified-empty"
+   },
+   "features": 112,
+   "bbox_candidates": 706,
+   "retrieved": "2026-10-28T19:50:22+00:00",
+   "error": null
+  },
+  "3425": {
+   "name": "Engerdal",
+   "status": "verified-empty",
+   "periods": {
+    "20": "verified-empty",
+    "200": "verified-empty",
+    "1000": "verified-empty"
+   },
+   "features": 0,
+   "bbox_candidates": 0,
+   "retrieved": "2026-10-28T19:50:22+00:00",
+   "error": null
+  },
+  "3426": {
+   "name": "Tolga",
+   "status": "available",
+   "periods": {
+    "20": "verified-empty",
+    "200": "available",
+    "1000": "verified-empty"
+   },
+   "features": 5,
+   "bbox_candidates": 186,
+   "retrieved": "2026-10-28T19:50:22+00:00",
+   "error": null
+  },
+  "3427": {
+   "name": "Tynset",
+   "status": "available",
+   "periods": {
+    "20": "verified-empty",
+    "200": "available",
+    "1000": "verified-empty"
+   },
+   "features": 152,
+   "bbox_candidates": 195,
+   "retrieved": "2026-10-28T19:50:23+00:00",
+   "error": null
+  },
+  "3428": {
+   "name": "Alvdal",
+   "status": "available",
+   "periods": {
+    "20": "verified-empty",
+    "200": "available",
+    "1000": "verified-empty"
+   },
+   "features": 41,
+   "bbox_candidates": 153,
+   "retrieved": "2026-10-28T19:50:24+00:00",
+   "error": null
+  },
+  "3429": {
+   "name": "Folldal",
+   "status": "verified-empty",
+   "periods": {
+    "20": "verified-empty",
+    "200": "verified-empty",
+    "1000": "verified-empty"
+   },
+   "features": 0,
+   "bbox_candidates": 0,
+   "retrieved": "2026-10-28T19:50:24+00:00",
+   "error": null
+  },
+  "3430": {
+   "name": "Os",
+   "status": "verified-empty",
+   "periods": {
+    "20": "verified-empty",
+    "200": "verified-empty",
+    "1000": "verified-empty"
+   },
+   "features": 0,
+   "bbox_candidates": 149,
+   "retrieved": "2026-10-28T19:50:24+00:00",
+   "error": null
+  },
+  "3431": {
+   "name": "Dovre",
+   "status": "verified-empty",
+   "periods": {
+    "20": "verified-empty",
+    "200": "verified-empty",
+    "1000": "verified-empty"
+   },
+   "features": 0,
+   "bbox_candidates": 0,
+   "retrieved": "2026-10-28T19:50:25+00:00",
+   "error": null
+  },
+  "3432": {
+   "name": "Lesja",
+   "status": "verified-empty",
+   "periods": {
+    "20": "verified-empty",
+    "200": "verified-empty",
+    "1000": "verified-empty"
+   },
+   "features": 0,
+   "bbox_candidates": 0,
+   "retrieved": "2026-10-28T19:50:25+00:00",
+   "error": null
+  },
+  "3433": {
+   "name": "Skjåk",
+   "status": "available",
+   "periods": {
+    "20": "available",
+    "200": "available",
+    "1000": "available"
+   },
+   "features": 11,
+   "bbox_candidates": 11,
+   "retrieved": "2026-10-28T19:50:25+00:00",
+   "error": null
+  },
+  "3434": {
+   "name": "Lom",
+   "status": "verified-empty",
+   "periods": {
+    "20": "verified-empty",
+    "200": "verified-empty",
+    "1000": "verified-empty"
+   },
+   "features": 0,
+   "bbox_candidates": 11,
+   "retrieved": "2026-10-28T19:50:25+00:00",
+   "error": null
+  },
+  "3435": {
+   "name": "Vågå",
+   "status": "verified-empty",
+   "periods": {
+    "20": "verified-empty",
+    "200": "verified-empty",
+    "1000": "verified-empty"
+   },
+   "features": 0,
+   "bbox_candidates": 99,
+   "retrieved": "2026-10-28T19:50:26+00:00",
+   "error": null
+  },
+  "3436": {
+   "name": "Nord-Fron",
+   "status": "verified-empty",
+   "periods": {
+    "20": "verified-empty",
+    "200": "verified-empty",
+    "1000": "verified-empty"
+   },
+   "features": 0,
+   "bbox_candidates": 223,
+   "retrieved": "2026-10-28T19:50:27+00:00",
+   "error": null
+  },
+  "3437": {
+   "name": "Sel",
+   "status": "available",
+   "periods": {
+    "20": "available",
+    "200": "available",
+    "1000": "verified-empty"
+   },
+   "features": 186,
+   "bbox_candidates": 186,
+   "retrieved": "2026-10-28T19:50:28+00:00",
+   "error": null
+  },
+  "3438": {
+   "name": "Sør-Fron",
+   "status": "available",
+   "periods": {
+    "20": "verified-empty",
+    "200": "available",
+    "1000": "verified-empty"
+   },
+   "features": 20,
+   "bbox_candidates": 278,
+   "retrieved": "2026-10-28T19:50:29+00:00",
+   "error": null
+  },
+  "3439": {
+   "name": "Ringebu",
+   "status": "available",
+   "periods": {
+    "20": "verified-empty",
+    "200": "available",
+    "1000": "verified-empty"
+   },
+   "features": 73,
+   "bbox_candidates": 92,
+   "retrieved": "2026-10-28T19:50:30+00:00",
+   "error": null
+  },
+  "3440": {
+   "name": "Øyer",
+   "status": "verified-empty",
+   "periods": {
+    "20": "verified-empty",
+    "200": "verified-empty",
+    "1000": "verified-empty"
+   },
+   "features": 0,
+   "bbox_candidates": 18,
+   "retrieved": "2026-10-28T19:50:30+00:00",
+   "error": null
+  },
+  "3441": {
+   "name": "Gausdal",
+   "status": "verified-empty",
+   "periods": {
+    "20": "verified-empty",
+    "200": "verified-empty",
+    "1000": "verified-empty"
+   },
+   "features": 0,
+   "bbox_candidates": 11,
+   "retrieved": "2026-10-28T19:50:30+00:00",
+   "error": null
+  },
+  "3442": {
+   "name": "Østre Toten",
+   "status": "available",
+   "periods": {
+    "20": "available",
+    "200": "available",
+    "1000": "available"
+   },
+   "features": 31,
+   "bbox_candidates": 67,
+   "retrieved": "2026-10-28T19:50:31+00:00",
+   "error": null
+  },
+  "3443": {
+   "name": "Vestre Toten",
+   "status": "verified-empty",
+   "periods": {
+    "20": "verified-empty",
+    "200": "verified-empty",
+    "1000": "verified-empty"
+   },
+   "features": 0,
+   "bbox_candidates": 6,
+   "retrieved": "2026-10-28T19:50:32+00:00",
+   "error": null
+  },
+  "3446": {
+   "name": "Gran",
+   "status": "available",
+   "periods": {
+    "20": "available",
+    "200": "available",
+    "1000": "available"
+   },
+   "features": 59,
+   "bbox_candidates": 59,
+   "retrieved": "2026-10-28T19:50:32+00:00",
+   "error": null
+  },
+  "3447": {
+   "name": "Søndre Land",
+   "status": "available",
+   "periods": {
+    "20": "available",
+    "200": "available",
+    "1000": "available"
+   },
+   "features": 4,
+   "bbox_candidates": 107,
+   "retrieved": "2026-10-28T19:50:33+00:00",
+   "error": null
+  },
+  "3448": {
+   "name": "Nordre Land",
+   "status": "available",
+   "periods": {
+    "20": "available",
+    "200": "available",
+    "1000": "available"
+   },
+   "features": 106,
+   "bbox_candidates": 107,
+   "retrieved": "2026-10-28T19:50:34+00:00",
+   "error": null
+  },
+  "3449": {
+   "name": "Sør-Aurdal",
+   "status": "verified-empty",
+   "periods": {
+    "20": "verified-empty",
+    "200": "verified-empty",
+    "1000": "verified-empty"
+   },
+   "features": 0,
+   "bbox_candidates": 3,
+   "retrieved": "2026-10-28T19:50:35+00:00",
+   "error": null
+  },
+  "3450": {
+   "name": "Etnedal",
+   "status": "verified-empty",
+   "periods": {
+    "20": "verified-empty",
+    "200": "verified-empty",
+    "1000": "verified-empty"
+   },
+   "features": 0,
+   "bbox_candidates": 0,
+   "retrieved": "2026-10-28T19:50:35+00:00",
+   "error": null
+  },
+  "3451": {
+   "name": "Nord-Aurdal",
+   "status": "available",
+   "periods": {
+    "20": "available",
+    "200": "available",
+    "1000": "available"
+   },
+   "features": 171,
+   "bbox_candidates": 173,
+   "retrieved": "2026-10-28T19:50:36+00:00",
+   "error": null
+  },
+  "3452": {
+   "name": "Vestre Slidre",
+   "status": "available",
+   "periods": {
+    "20": "verified-empty",
+    "200": "available",
+    "1000": "verified-empty"
+   },
+   "features": 2,
+   "bbox_candidates": 66,
+   "retrieved": "2026-10-28T19:50:37+00:00",
+   "error": null
+  },
+  "3453": {
+   "name": "Øystre Slidre",
+   "status": "verified-empty",
+   "periods": {
+    "20": "verified-empty",
+    "200": "verified-empty",
+    "1000": "verified-empty"
+   },
+   "features": 0,
+   "bbox_candidates": 0,
+   "retrieved": "2026-10-28T19:50:37+00:00",
+   "error": null
+  },
+  "3454": {
+   "name": "Vang",
+   "status": "verified-empty",
+   "periods": {
+    "20": "verified-empty",
+    "200": "verified-empty",
+    "1000": "verified-empty"
+   },
+   "features": 0,
+   "bbox_candidates": 0,
+   "retrieved": "2026-10-28T19:50:37+00:00",
+   "error": null
+  }
+ }
+}

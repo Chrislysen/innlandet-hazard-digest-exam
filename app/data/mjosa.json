@@ -2,14 +2,20 @@
  "station": "2.101.0 Hamar (Mjøsa)",
  "datum": "NN2000",
  "conversion": "NN2000 = NN1954 + 0.21 m (NVE report 3/2025)",
+ "retrieved": "2026-10-28T19:52:12+00:00",
+ "latest_time": "2026-10-28T19:00:00Z",
  "latest": {
   "time": "2026-10-28T19:00:00Z",
   "nn1954": 122.9414,
-  "nn2000": 123.15
+  "nn2000": 123.15,
+  "quality": 1,
+  "correction": 0,
+  "note": "saved observation at the time of retrieval, not a live value"
  },
  "hans_2023_peak": {
   "date": "2023-08-13",
   "kind": "highest daily mean",
+  "window": "2023-08-01/2023-09-15",
   "nn1954": 125.1377,
   "nn2000": 125.35
  },
@@ -73,6 +79,48 @@
   "2025-10-09": 122.66,
   "2025-10-10": 122.67,
   "2025-10-11": 122.67
+ },
+ "daily_mean_coverage": {
+  "2023-08-01/2023-09-15": {
+   "days_requested": 46,
+   "days_with_value": 45,
+   "missing_days": [
+    "2023-09-15"
+   ]
+  },
+  "2025-09-28/2025-10-12": {
+   "days_requested": 15,
+   "days_with_value": 14,
+   "missing_days": [
+    "2025-10-12"
+   ]
+  }
+ },
+ "series": {
+  "latest": {
+   "requested_resolution": "0 (instantaneous)",
+   "method": "Instantaneous",
+   "unit": "m",
+   "parameterName": "Vannstand",
+   "serieVersionNo": 3,
+   "observationCount": 1
+  },
+  "daily_2023-08-01_2023-09-15": {
+   "requested_resolution": "day",
+   "method": "Mean",
+   "unit": "m",
+   "parameterName": "Vannstand",
+   "serieVersionNo": 3,
+   "observationCount": 45
+  },
+  "daily_2025-09-28_2025-10-12": {
+   "requested_resolution": "day",
+   "method": "Mean",
+   "unit": "m",
+   "parameterName": "Vannstand",
+   "serieVersionNo": 3,
+   "observationCount": 14
+  }
  },
  "statistical_levels_nn2000": {
   "mean": 123.7,
