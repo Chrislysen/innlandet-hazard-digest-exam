@@ -159,9 +159,41 @@ def _parse_cli(out: str) -> dict | None:
     return env if isinstance(env, dict) else None
 
 
+def model_payload(items: list[Item]) -> dict | list:
+    """What the agent reads. Official texts repeat across municipalities (storm Hans: 550 text occurrences, 27
+    distinct), so each distinct text is sent once under "texts" and items point to theirs, in order, via "text_refs".
+    Used only when it is shorter; expand_payload() must give back every item's texts exactly."""
+    plain = [i.to_model_dict() for i in items]
+    texts: dict[str, str] = {}
+    refs: dict[str, str] = {}
+    out_items = []
+    for d in plain:
+        d = dict(d)
+        keys = []
+        for t in d.pop("texts"):
+            if t not in refs:
+                refs[t] = f"T{len(refs) + 1}"
+                texts[refs[t]] = t
+            keys.append(refs[t])
+        d["text_refs"] = keys
+        out_items.append(d)
+    compact = {"texts": texts, "items": out_items}
+    return compact if len(_dump(compact)) < len(_dump(plain)) else plain
+
+
+def expand_payload(payload) -> list[dict]:
+    if isinstance(payload, list):
+        return payload
+    return [{**{k: v for k, v in d.items() if k != "text_refs"}, "texts": [payload["texts"][r] for r in d["text_refs"]]}
+            for d in payload["items"]]
+
+
+def _dump(x) -> str:
+    return json.dumps(x, ensure_ascii=False, separators=(",", ":"))
+
+
 def build_prompt(items: list[Item], feedback: str | None) -> str:
-    payload = json.dumps([i.to_model_dict() for i in items], ensure_ascii=False, indent=1)
-    prompt = f"<items>\n{payload}\n</items>"
+    prompt = f"<items>\n{_dump(model_payload(items))}\n</items>"
     if feedback:
         prompt += f"\n\nYour previous draft failed automatic checks. Fix exactly these problems:\n{feedback}"
     return prompt

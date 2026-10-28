@@ -29,7 +29,7 @@ class ScriptedCLI:
         a = self.answers[len(self.calls) - 1]
         if callable(a):
             return a(cmd, input)
-        got = json.loads(input.split("<items>\n", 1)[1].split("\n</items>", 1)[0])
+        got = draft.expand_payload(json.loads(input.split("<items>\n", 1)[1].split("\n</items>", 1)[0]))
         entries = [{"id": i["id"], "municipality_id": i["municipality_id"], "hazard": i["hazard"],
                     "max_level": i["max_level"], "text_nb": f"{i['municipality_name']}: NVE varsler fare for {NB[i['hazard']]}.",
                     "text_en": f"{i['municipality_name']}: NVE has issued a {i['hazard']} warning."} for i in got]
@@ -92,7 +92,7 @@ class CostAccountingTests(unittest.TestCase):
 
     def test_event_array_envelope(self):
         def arr(cmd, input):
-            got = json.loads(input.split("<items>\n", 1)[1].split("\n</items>", 1)[0])
+            got = draft.expand_payload(json.loads(input.split("<items>\n", 1)[1].split("\n</items>", 1)[0]))
             entries = [{"id": i["id"], "municipality_id": i["municipality_id"], "hazard": i["hazard"],
                         "max_level": i["max_level"], "text_nb": "x", "text_en": "y"} for i in got]
             ev = [{"type": "system", "subtype": "init"},
@@ -157,7 +157,7 @@ class CostAccountingTests(unittest.TestCase):
         config.KILL_FILE = Path(tmp.name) / "KILL"
 
         def bad_text(cmd, input):  # valid shape, but states a colour: rejected, then repaired
-            got = json.loads(input.split("<items>\n", 1)[1].split("\n</items>", 1)[0])
+            got = draft.expand_payload(json.loads(input.split("<items>\n", 1)[1].split("\n</items>", 1)[0]))
             entries = [{"id": i["id"], "municipality_id": i["municipality_id"], "hazard": i["hazard"],
                         "max_level": i["max_level"], "text_nb": f"{i['municipality_name']}: oransje farevarsel for {NB[i['hazard']]}.",
                         "text_en": f"{i['municipality_name']}: NVE has issued a {i['hazard']} warning."} for i in got]

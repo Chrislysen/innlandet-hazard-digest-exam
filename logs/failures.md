@@ -177,3 +177,8 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
   check is exported as "failed" with the reason and no text; an unreadable run log is reported in the index instead
   of aborting. Tests: `test_export_never_mixes_generations`, `test_interrupted_export_keeps_the_previous_generation`,
   `test_items_edited_before_approval_are_refused_at_approval`, `test_unreadable_unrelated_log_is_reported_not_fatal`.
+- **Prompt size (2026-10-28, not yet run against the real CLI):** each distinct official text is now sent once, and
+  items refer to their own texts in order (`draft.model_payload`; round-trip test on three real windows in
+  `tests/test_payload.py`). Storm Hans 7 Aug 2023 (92 items): one 239,686-character payload before; now 7 chunk
+  prompts totalling 72,001 characters. Gran 3 Oct 2025 (2 items): 3,849 → 3,661. These are character counts, not tokens
+  or cost; whether the agent writes equally good text from this format is not yet measured.

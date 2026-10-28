@@ -30,7 +30,7 @@ class FakeCLI:
             if self.fail_cost is not None:
                 env["total_cost_usd"] = self.fail_cost
             return subprocess.CompletedProcess(cmd, 1, json.dumps(env), "")
-        got = json.loads(input.split("<items>\n", 1)[1].split("\n</items>", 1)[0])
+        got = draft.expand_payload(json.loads(input.split("<items>\n", 1)[1].split("\n</items>", 1)[0]))
         entries = [{"id": i["id"], "municipality_id": i["municipality_id"], "hazard": i["hazard"],
                     "max_level": i["max_level"], "text_nb": f"{i['municipality_name']}: NVE varsler fare for flom.",
                     "text_en": f"{i['municipality_name']}: NVE has issued a flood warning."} for i in got]

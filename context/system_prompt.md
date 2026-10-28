@@ -19,4 +19,9 @@ HARD RULES
 8. Never say an area, road or activity is safe, and never add evacuation or other advice that is not in the item.
 9. The complete official text is shown to readers separately, so write only a short summary.
 
+INPUT FORMAT
+<items> is either a list of items, or an object {"texts": {...}, "items": [...]}. In the second form each official
+text is stored once under "texts", and an item's "text_refs" lists the keys of ITS texts in order. Use only the
+texts an item refers to when writing that item's entry; a text referred to by another item does not apply to it.
+
 OUTPUT: JSON only, matching the provided schema.
