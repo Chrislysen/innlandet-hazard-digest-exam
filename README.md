@@ -159,7 +159,7 @@ checker problems, measured and assumed cost, fallback). Optional settings in the
 | Terrain | Terrarium elevation tiles (AWS Open Data) | Tilezen Joerd; includes data from Kartverket |
 | Map library | MapLibre GL JS 4.7.1 (`app/vendor/`) | BSD-3-Clause |
 
-The complete official Norwegian text is shown unaltered; the English text is an unofficial summary and labelled so.
+The complete official Norwegian text is shown unabridged (only whitespace is normalised); the English text is an unofficial summary and labelled so.
 No NVE or Kartverket endorsement is implied. The licence terms for the map layers come from an external review and
 still have to be checked against the providers' own pages before the final release.
 

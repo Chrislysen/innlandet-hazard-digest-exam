@@ -41,7 +41,7 @@ def _official(it):
         return "<p class=\"bad\">Official text withheld: it contains a link or instruction-like text. Read the original at varsom.no.</p>"
     rows = "".join(f"<p><b>{html.escape(k)}:</b> {html.escape(o[k])}</p>"
                    for o in it.official for k in ("main", "warning", "advice", "consequence") if o[k])
-    return f"<details><summary>Complete official NVE text (unaltered, Norwegian)</summary>{rows}</details>"
+    return f"<details><summary>Complete official NVE text (Norwegian; only whitespace normalised)</summary>{rows}</details>"
 
 
 def _scenario(name, title, note, backend, source_dir=None):

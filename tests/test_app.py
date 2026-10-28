@@ -82,11 +82,73 @@ class AppExportTests(unittest.TestCase):
         second = self.run_fixture("historical_hamar_2023")
         pipeline.approve(second)
         app.export()
-        index = json.loads((app.FEED_DIR / "index.json").read_text(encoding="utf-8"))
+        index, feeds = self.current()
         self.assertEqual([s["slug"] for s in index["scenarios"]], ["hamar-2023"])
-        feed = json.loads((app.FEED_DIR / "hamar-2023.json").read_text(encoding="utf-8"))
-        self.assertEqual((feed["run"], feed["status"]), (second.name, "approved"))
+        self.assertEqual((feeds["hamar-2023"]["run"], feeds["hamar-2023"]["status"]), (second.name, "approved"))
         self.assertNotEqual(first.name, second.name)
+
+    def current(self):
+        """What the app loads: current.json -> one generation's index and feeds."""
+        ptr = json.loads((app.FEED_DIR / "current.json").read_text(encoding="utf-8"))
+        base = app.FEED_DIR / ptr["base"]
+        index = json.loads((base / "index.json").read_text(encoding="utf-8"))
+        self.assertEqual(index["generation"], ptr["generation"])
+        return index, {s["slug"]: json.loads((base / f"{s['slug']}.json").read_text(encoding="utf-8"))
+                       for s in index["scenarios"]}
+
+    def test_items_edited_before_approval_are_refused_at_approval(self):
+        d = self.run_fixture("synthetic_mixed")
+        items = json.loads((d / "items.json").read_text(encoding="utf-8"))
+        items[0]["max_level"] = 2
+        (d / "items.json").write_text(json.dumps(items), encoding="utf-8")
+        with self.assertRaisesRegex(pipeline.Halted, "items.json differs"):
+            pipeline.approve(d)  # before: approval only checked the digests, then the app refused the run
+
+    def test_export_never_mixes_generations(self):
+        a1, b1 = self.run_fixture("historical_hamar_2023"), self.run_fixture("synthetic_mixed")
+        pipeline.approve(a1)
+        pipeline.approve(b1)
+        app.export()
+        a2, b2 = self.run_fixture("historical_hamar_2023"), self.run_fixture("synthetic_mixed")
+        pipeline.approve(a2)
+        pipeline.approve(b2)
+        draft = json.loads((b2 / "draft.json").read_text(encoding="utf-8"))
+        draft["entries"][0]["text_en"] = "Hamar: all safe."
+        (b2 / "draft.json").write_text(json.dumps(draft), encoding="utf-8")
+        app.export()
+        index, feeds = self.current()
+        self.assertEqual(feeds["hamar-2023"]["run"], a2.name)
+        self.assertEqual(feeds["mixed"]["status"], "failed")  # visible, with no text, in the same generation
+        self.assertIn("integrity check failed", feeds["mixed"]["reason"])
+        self.assertNotIn("all safe", json.dumps(feeds))
+        self.assertEqual({s["slug"]: s["status"] for s in index["scenarios"]}, {"hamar-2023": "approved", "mixed": "failed"})
+
+    def test_interrupted_export_keeps_the_previous_generation(self):
+        pipeline.approve(self.run_fixture("historical_hamar_2023"))
+        app.export()
+        before = (app.FEED_DIR / "current.json").read_text(encoding="utf-8")
+        real = app.export_run
+
+        def crash(run_dir):
+            raise OSError("disk full")
+        app.export_run = crash
+        try:
+            with self.assertRaises(OSError):
+                app.export()
+        finally:
+            app.export_run = real
+        self.assertEqual((app.FEED_DIR / "current.json").read_text(encoding="utf-8"), before)
+        self.assertEqual(self.current()[1]["hamar-2023"]["status"], "approved")
+
+    def test_unreadable_unrelated_log_is_reported_not_fatal(self):
+        pipeline.approve(self.run_fixture("historical_hamar_2023"))
+        bad = config.OUT_DIR / "run_00000000_000000_000000"
+        bad.mkdir(parents=True)
+        (bad / "log.json").write_text("{not json", encoding="utf-8")
+        app.export()
+        index, feeds = self.current()
+        self.assertEqual(feeds["hamar-2023"]["status"], "approved")
+        self.assertEqual(index["unreadable_runs"][0]["run"], bad.name)
 
 
 if __name__ == "__main__":

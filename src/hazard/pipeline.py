@@ -146,7 +146,7 @@ def render(items, draft: dict, today: date, label: str | None = None, flags: dic
                 L += [f"**{WITHHELD}**", ""]
                 continue
             for o in it.official:
-                L += [f"**Official NVE text (Norwegian, complete, unaltered)** — valid {', '.join(o['dates'])}:"]
+                L += [f"**Official NVE text (Norwegian, complete; only whitespace normalised)** — valid {', '.join(o['dates'])}:"]
                 for label_, key in OFFICIAL_LABELS:
                     if o[key]:
                         L += [f"- *{label_}:* {o[key]}"]
@@ -179,9 +179,10 @@ def render_html(items, draft: dict, today: date, label: str | None = None, flags
         if flags.get(it.id):
             official = f'<p class="warn"><b>{esc(WITHHELD)}</b></p>'
         else:
-            rows = "".join(f"<p><b>{esc(k_)}:</b> {esc(o[k])}</p>" for o in it.official
-                           for k_, k in OFFICIAL_LABELS if o[k])
-            official = (f"<details><summary>Official NVE text (Norwegian, complete, unaltered)</summary>{rows}"
+            rows = "".join(f"<p><i>Valid {esc(', '.join(o['dates']))}:</i></p>"  # advice can change between days
+                           + "".join(f"<p><b>{esc(k_)}:</b> {esc(o[k])}</p>" for k_, k in OFFICIAL_LABELS if o[k])
+                           for o in it.official)
+            official = (f"<details><summary>Official NVE text (Norwegian, complete; only whitespace normalised)</summary>{rows}"
                         "</details>") if rows else ""
         cards.append(
             f'<section><h2>{esc(it.municipality_name)} <span class="b" style="background:{bg};color:{fg}">'
@@ -356,16 +357,28 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+RUN_FILES = ("digest.md", "digest.html", "items.json", "draft.json")
+
+
+def verify_run(run_dir: Path, log: dict | None = None):
+    """One integrity check for approval and for the app export: every file a reader or the app uses must be exactly
+    what passed validation. Detects later edits to these files; it is not protection against a process that can
+    rewrite log.json as well."""
+    log = log or json.loads((run_dir / "log.json").read_text("utf-8"))
+    recorded = {**(log.get("digest_sha256") or {}), **(log.get("data_sha256") or {})}
+    for name in RUN_FILES:
+        if not (run_dir / name).exists() or recorded.get(name) != _sha256(run_dir / name):
+            raise Halted(f"{run_dir.name}/{name} differs from the version that passed validation; "
+                         "re-run the pipeline instead of editing")
+
+
 def approve(run_dir: Path, allow_flagged: bool = False) -> Path:
     log = json.loads((run_dir / "log.json").read_text("utf-8"))
     if not log.get("ok") or log.get("status") != "pending_approval":
         raise Halted("run is not approvable (failed validation or already handled)")
     if log.get("flags") and not allow_flagged:
         raise Halted(f"run has flagged official text for {sorted(log['flags'])}; read the source, then use --allow-flagged")
-    recorded = log.get("digest_sha256") or {}
-    for name in ("digest.md", "digest.html"):
-        if recorded.get(name) != _sha256(run_dir / name):
-            raise Halted(f"{name} differs from the version that passed validation; re-run the pipeline instead of editing")
+    verify_run(run_dir, log)
     pub = config.OUT_DIR / "published"
     pub.mkdir(parents=True, exist_ok=True)
     target = pub / f"{run_dir.name}.md"

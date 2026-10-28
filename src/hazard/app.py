@@ -9,6 +9,7 @@ What reaches the app for a run:
 import functools
 import http.server
 import json
+import os
 import shutil
 from datetime import datetime
 from pathlib import Path
@@ -51,10 +52,7 @@ def export_run(run_dir: Path) -> dict:
         return {**out, "status": "failed"}
     if log.get("status") != "approved":
         return {**out, "status": "pending"}
-    recorded = {**(log.get("digest_sha256") or {}), **(log.get("data_sha256") or {})}
-    for name in ("digest.md", "digest.html", "items.json", "draft.json"):
-        if recorded.get(name) != pipeline._sha256(run_dir / name):
-            raise pipeline.Halted(f"{run_dir.name}/{name} differs from the version that passed validation")
+    pipeline.verify_run(run_dir, log)
     items, draft = _load(run_dir / "items.json"), _load(run_dir / "draft.json")
     digest = (run_dir / "digest.md").read_text(encoding="utf-8")
     by_id = {e["id"]: e for e in draft["entries"]}
@@ -85,14 +83,18 @@ def export_run(run_dir: Path) -> dict:
             "review_note": pipeline.REVIEW_NOTE, "withheld_text": pipeline.WITHHELD}
 
 
-def _runs_by_source() -> dict[str, Path]:
-    """Latest run per source directory."""
-    latest = {}
+def _runs_by_source() -> tuple[dict[str, Path], list[dict]]:
+    """Latest run per source directory, and the run folders whose log could not be read (reported, not fatal)."""
+    latest, unreadable = {}, []
     for log in sorted(config.OUT_DIR.glob("run_*/log.json")):
-        src = _load(log).get("source")
+        try:
+            src = _load(log).get("source")
+        except (OSError, ValueError, AttributeError) as e:
+            unreadable.append({"run": log.parent.name, "error": str(e)[:200]})
+            continue
         if src:
             latest[src] = log.parent
-    return latest
+    return latest, unreadable
 
 
 def make_truncated_fixture():
@@ -120,20 +122,43 @@ def run_scenarios(backend: str = "template") -> list[tuple[str, Path | None, str
     return done
 
 
+KEEP_GENERATIONS = 3
+
+
 def export() -> Path:
+    """Write one complete feed generation (feed/gen/<id>/), then switch feed/current.json to it in one atomic step.
+    The app never sees a mix of two exports; an interrupted export leaves the previous generation in place.
+    A run that fails its integrity check is exported as 'failed' with the reason, never with its text."""
     FEED_DIR.mkdir(parents=True, exist_ok=True)
-    runs = _runs_by_source()
+    runs, unreadable = _runs_by_source()
+    now = datetime.now()
+    gen_id = now.strftime("%Y%m%d_%H%M%S_%f")
+    gen = FEED_DIR / "gen" / gen_id
+    tmp = FEED_DIR / "gen" / f".{gen_id}.partial"
+    tmp.mkdir(parents=True)
     index = []
     for slug, src, title, note in SCENARIOS:
         if src not in runs:
             continue
-        feed = export_run(runs[src])
-        (FEED_DIR / f"{slug}.json").write_text(json.dumps(feed, ensure_ascii=False, indent=1), encoding="utf-8")
+        try:
+            feed = export_run(runs[src])
+        except pipeline.Halted as e:
+            feed = {"run": runs[src].name, "source": src, "status": "failed", "reason": f"integrity check failed: {e}"}
+        (tmp / f"{slug}.json").write_text(json.dumps(feed, ensure_ascii=False, indent=1), encoding="utf-8")
         index.append({"slug": slug, "title": title, "note": note, "status": feed["status"]})
-    (FEED_DIR / "index.json").write_text(json.dumps(
-        {"exported": datetime.now().isoformat(timespec="seconds"), "scenarios": index}, ensure_ascii=False, indent=1),
-        encoding="utf-8")
-    return FEED_DIR
+    exported = now.isoformat(timespec="seconds")
+    (tmp / "index.json").write_text(json.dumps(
+        {"generation": gen_id, "exported": exported, "scenarios": index, "unreadable_runs": unreadable},
+        ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp.rename(gen)  # complete before anyone can point to it
+    pointer = FEED_DIR / ".current.json.tmp"
+    pointer.write_text(json.dumps({"generation": gen_id, "exported": exported, "base": f"gen/{gen_id}/"}), "utf-8")
+    os.replace(pointer, FEED_DIR / "current.json")
+    for old in sorted(p for p in (FEED_DIR / "gen").iterdir() if p.is_dir())[:-KEEP_GENERATIONS]:
+        shutil.rmtree(old, ignore_errors=True)
+    for legacy in [FEED_DIR / "index.json", *(FEED_DIR / f"{s[0]}.json" for s in SCENARIOS)]:
+        legacy.unlink(missing_ok=True)  # the pre-generation layout would otherwise be served as a fallback
+    return gen
 
 
 def serve(port: int = 8000, lan: bool = False):
