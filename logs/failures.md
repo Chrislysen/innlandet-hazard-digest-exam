@@ -182,3 +182,9 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
   `tests/test_payload.py`). Storm Hans 7 Aug 2023 (92 items): one 239,686-character payload before; now 7 chunk
   prompts totalling 72,001 characters. Gran 3 Oct 2025 (2 items): 3,849 → 3,661. These are character counts, not tokens
   or cost; whether the agent writes equally good text from this format is not yet measured.
+- **Cause confirmed (2026-10-28, paid test, `eval/results/20261028_211358_claude_dev`, Sonnet, 2 cases, $0.12):** the
+  first chunk of both large windows stopped with `error_max_budget_usd`. One 15-item chunk costs about $0.061 (4,786
+  output tokens), but the $0.25 run budget split over 6–7 chunks gave each only $0.036–0.042. Both fell back to the
+  template with correct facts (0 wrong of 476 shown). Estimated need: about $0.004 per item with Sonnet, so $0.37
+  for the 92-item storm Hans window. **Decision (Christian, 2026-10-28):** run cap raised to $0.60; the full
+  development comparison runs on Haiku within a $2 total cap (Sonnet for all 38 cases was estimated at $3.70).

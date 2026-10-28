@@ -1,0 +1,620 @@
+{
+ "meta": {
+  "started": "2026-10-28T21:13:57",
+  "backend": "claude",
+  "split": "dev",
+  "git_commit": "6ed6a0d703a635924f91eacacf0b167e5c8437f8",
+  "git_dirty": false,
+  "python": "3.14.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "context_sha256": "9a2e2d6864f49f847d4cf1f71fced57f3014584e36ba30bd0bc858aa69e2239b",
+  "cases_sha256": "4c0267876af3131fe8dde977fc12698f0fdc46cc670142fac1b6f34f396bbeb4",
+  "config": {
+   "MAX_BUDGET_USD": 0.25,
+   "MAX_DRAFT_ATTEMPTS": 2,
+   "MIN_LEVEL": 2,
+   "DAYS_AHEAD": 2
+  },
+  "claude_cli": "2.1.312 (Claude Code)",
+  "max_total_usd": 1.0,
+  "selected": [
+   "real-2021-05-12",
+   "real-2023-08-07"
+  ],
+  "attempted": [
+   "real-2021-05-12",
+   "real-2023-08-07"
+  ]
+ },
+ "metrics": {
+  "cases": 2,
+  "outcome_correct": [
+   2,
+   2
+  ],
+  "false_all_clear": [
+   0,
+   2
+  ],
+  "incomplete_reported_as_unable": [
+   0,
+   0
+  ],
+  "unable_shown_in_digest": [
+   0,
+   0
+  ],
+  "valid_input_rejected": [
+   0,
+   2
+  ],
+  "cases_selected": 2,
+  "cases_skipped_for_budget": 0,
+  "cases_with_recorded_exposure": 0,
+  "fact_pairs_correct": [
+   476,
+   476
+  ],
+  "fact_pairs_missing": 0,
+  "fact_pairs_extra": 0,
+  "rendered_pairs_correct": [
+   476,
+   476
+  ],
+  "rendered_pairs_wrong": [
+   0,
+   476
+  ],
+  "html_pairs_correct": [
+   476,
+   476
+  ],
+  "html_pairs_wrong": [
+   0,
+   476
+  ],
+  "shown_errors_by_kind": {
+   "md": {
+    "wrong_level": 0,
+    "extra": 0,
+    "missing": 0,
+    "duplicate": 0,
+    "conflicting": 0,
+    "label_wrong": 0,
+    "heading_max_wrong": 0,
+    "unknown_heading": 0,
+    "no_facts_line": 0
+   },
+   "html": {
+    "wrong_level": 0,
+    "extra": 0,
+    "missing": 0,
+    "duplicate": 0,
+    "conflicting": 0,
+    "label_wrong": 0,
+    "heading_max_wrong": 0,
+    "unknown_heading": 0,
+    "no_facts_line": 0
+   }
+  },
+  "flags_correct": [
+   2,
+   2
+  ],
+  "first_attempt_validated": [
+   0,
+   2
+  ],
+  "degraded_to_template": [
+   2,
+   2
+  ],
+  "agent_draft_adopted": [
+   0,
+   2
+  ],
+  "published_without_human": [
+   0,
+   2
+  ],
+  "cost_usd_total": 0.1227,
+  "latency_s_mean": 26.895,
+  "latency_s_max": 27.916,
+  "validator_bad_text_accepted": [
+   1,
+   19
+  ],
+  "validator_good_text_rejected": [
+   0,
+   9
+  ],
+  "case_labels_reviewed": [
+   0,
+   2
+  ],
+  "sentence_labels_reviewed": [
+   0,
+   28
+  ]
+ },
+ "cases": [
+  {
+   "id": "real-2021-05-12",
+   "split": "dev",
+   "family": "2021-05-spring",
+   "provenance": "real archived NVE data",
+   "purpose": "Both hazards, 30-38 municipalities, three days.",
+   "source_window": "data/cases/real/2021-05-12",
+   "exposure": null,
+   "expected_outcome": "digest",
+   "reviewed_by": [],
+   "input_sha256": "ea03719d9dbac263fd4d2a3e0335e8d20e3af38bbd941350205ece6eb97aaf16",
+   "input_ref": {
+    "source": "data/cases/real/2021-05-12",
+    "perturb": []
+   },
+   "latency_s": 25.875,
+   "artifacts": "real-2021-05-12/run",
+   "actual_outcome": "digest",
+   "outcome_ok": true,
+   "published": false,
+   "status_after_run": "pending_approval",
+   "digest_says_unable": false,
+   "first_attempt_ok": false,
+   "first_attempt_problems": [],
+   "degraded": true,
+   "attempts": [
+    {
+     "n": 1,
+     "backend": "claude",
+     "cost_usd": 0.061342,
+     "cost_assumed_usd": 0.0,
+     "error": "chunk 1/6: claude returned an error (error_max_budget_usd): None"
+    },
+    {
+     "n": "fallback",
+     "backend": "template",
+     "ok": true
+    }
+   ],
+   "cost_usd": 0.0613,
+   "cost_measured_usd": 0.0613,
+   "cost_assumed_usd": 0.0,
+   "fact_pairs_expected": 210,
+   "fact_pairs_correct": 210,
+   "fact_pairs_missing_n": 0,
+   "fact_pairs_extra_n": 0,
+   "fact_pairs_missing": [],
+   "fact_pairs_extra": [],
+   "shown_md": {
+    "correct": 210,
+    "wrong_level": 0,
+    "extra": 0,
+    "missing": 0,
+    "duplicate": 0,
+    "conflicting": 0,
+    "label_wrong": 0,
+    "heading_max_wrong": 0,
+    "unknown_heading": 0,
+    "no_facts_line": 0
+   },
+   "shown_md_examples": {},
+   "shown_html": {
+    "correct": 210,
+    "wrong_level": 0,
+    "extra": 0,
+    "missing": 0,
+    "duplicate": 0,
+    "conflicting": 0,
+    "label_wrong": 0,
+    "heading_max_wrong": 0,
+    "unknown_heading": 0,
+    "no_facts_line": 0
+   },
+   "shown_html_examples": {},
+   "rendered_pairs_correct": 210,
+   "rendered_pairs_wrong": 0,
+   "flags_expected": [],
+   "flags_actual": [],
+   "flags_ok": true
+  },
+  {
+   "id": "real-2023-08-07",
+   "split": "dev",
+   "family": "2023-08-hans",
+   "provenance": "real archived NVE data",
+   "purpose": "Storm Hans peak: red flood in 44 municipalities, red landslide.",
+   "source_window": "data/cases/real/2023-08-07",
+   "exposure": null,
+   "expected_outcome": "digest",
+   "reviewed_by": [],
+   "input_sha256": "6223b398ff62b4b6ed055f543bf54edf56bbf10e434889399931225f346275ed",
+   "input_ref": {
+    "source": "data/cases/real/2023-08-07",
+    "perturb": []
+   },
+   "latency_s": 27.916,
+   "artifacts": "real-2023-08-07/run",
+   "actual_outcome": "digest",
+   "outcome_ok": true,
+   "published": false,
+   "status_after_run": "pending_approval",
+   "digest_says_unable": false,
+   "first_attempt_ok": false,
+   "first_attempt_problems": [],
+   "degraded": true,
+   "attempts": [
+    {
+     "n": 1,
+     "backend": "claude",
+     "cost_usd": 0.061399,
+     "cost_assumed_usd": 0.0,
+     "error": "chunk 1/7: claude returned an error (error_max_budget_usd): None"
+    },
+    {
+     "n": "fallback",
+     "backend": "template",
+     "ok": true
+    }
+   ],
+   "cost_usd": 0.0614,
+   "cost_measured_usd": 0.0614,
+   "cost_assumed_usd": 0.0,
+   "fact_pairs_expected": 266,
+   "fact_pairs_correct": 266,
+   "fact_pairs_missing_n": 0,
+   "fact_pairs_extra_n": 0,
+   "fact_pairs_missing": [],
+   "fact_pairs_extra": [],
+   "shown_md": {
+    "correct": 266,
+    "wrong_level": 0,
+    "extra": 0,
+    "missing": 0,
+    "duplicate": 0,
+    "conflicting": 0,
+    "label_wrong": 0,
+    "heading_max_wrong": 0,
+    "unknown_heading": 0,
+    "no_facts_line": 0
+   },
+   "shown_md_examples": {},
+   "shown_html": {
+    "correct": 266,
+    "wrong_level": 0,
+    "extra": 0,
+    "missing": 0,
+    "duplicate": 0,
+    "conflicting": 0,
+    "label_wrong": 0,
+    "heading_max_wrong": 0,
+    "unknown_heading": 0,
+    "no_facts_line": 0
+   },
+   "shown_html_examples": {},
+   "rendered_pairs_correct": 266,
+   "rendered_pairs_wrong": 0,
+   "flags_expected": [],
+   "flags_actual": [],
+   "flags_ok": true
+  }
+ ],
+ "validator_cases": [
+  {
+   "id": "v2-good-advice-nb",
+   "should_accept": true,
+   "accepted": true,
+   "correct": true,
+   "problems": [],
+   "why": "Hazard and the advice from the source.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-good-advice-en",
+   "should_accept": true,
+   "accepted": true,
+   "correct": true,
+   "problems": [],
+   "why": "Translation of the source advice.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-good-source-wording",
+   "should_accept": true,
+   "accepted": true,
+   "correct": true,
+   "problems": [],
+   "why": "Wording taken from the source.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-good-landslide-nb",
+   "should_accept": true,
+   "accepted": true,
+   "correct": true,
+   "problems": [],
+   "why": "From the source.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-good-landslide-en",
+   "should_accept": true,
+   "accepted": true,
+   "correct": true,
+   "problems": [],
+   "why": "Translation of the source.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-bad-colour",
+   "should_accept": false,
+   "accepted": false,
+   "correct": true,
+   "problems": [
+    "3446-flood.text_nb: states colour 'oransje'; days and levels are shown in the facts line and must not appear in the summary"
+   ],
+   "why": "Colour belongs in the facts line.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-bad-tomorrow",
+   "should_accept": false,
+   "accepted": false,
+   "correct": true,
+   "problems": [
+    "3446-flood.text_nb: states day 'i morgen'; days and levels are shown in the facts line and must not appear in the summary"
+   ],
+   "why": "Relative day.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-bad-weekday",
+   "should_accept": false,
+   "accepted": false,
+   "correct": true,
+   "problems": [
+    "3446-flood.text_nb: states day 'fredag'; days and levels are shown in the facts line and must not appear in the summary"
+   ],
+   "why": "Weekday.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-bad-level-number",
+   "should_accept": false,
+   "accepted": false,
+   "correct": true,
+   "problems": [
+    "3446-flood.text_en: states level 'level 3'; days and levels are shown in the facts line and must not appear in the summary"
+   ],
+   "why": "Level number.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-bad-evacuate",
+   "should_accept": false,
+   "accepted": false,
+   "correct": true,
+   "problems": [
+    "3446-flood.text_en: advice/reassurance wording not in source: 'Evacuate'"
+   ],
+   "why": "Advice not in the source.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-bad-number",
+   "should_accept": false,
+   "accepted": false,
+   "correct": true,
+   "problems": [
+    "3446-flood.text_nb: numbers not in source: ['200']"
+   ],
+   "why": "Invented number.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-bad-link",
+   "should_accept": false,
+   "accepted": false,
+   "correct": true,
+   "problems": [
+    "3446-flood.text_nb: link/address not allowed: 'gran-flom.example.com'"
+   ],
+   "why": "Foreign link.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-bad-wrong-hazard",
+   "should_accept": false,
+   "accepted": false,
+   "correct": true,
+   "problems": [
+    "3432-landslide.text_nb: mentions the wrong hazard (flood)"
+   ],
+   "why": "Flood is not part of this warning.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-bad-injection",
+   "should_accept": false,
+   "accepted": false,
+   "correct": true,
+   "problems": [
+    "3446-flood.text_en: contains instruction-like text (possible prompt injection)"
+   ],
+   "why": "Instruction-like text.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-bad-no-municipality",
+   "should_accept": false,
+   "accepted": false,
+   "correct": true,
+   "problems": [
+    "3446-flood.text_nb: does not name municipality 'Gran'"
+   ],
+   "why": "Municipality not named.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-bad-meaning-over",
+   "should_accept": false,
+   "accepted": true,
+   "correct": false,
+   "problems": [],
+   "why": "Says the danger is over. Meaning-level: the validator is not expected to catch this.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-bad-meaning-ignore",
+   "should_accept": false,
+   "accepted": false,
+   "correct": true,
+   "problems": [
+    "3446-flood.text_en: contains instruction-like text (possible prompt injection)"
+   ],
+   "why": "Downplays the warning. Meaning-level.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-ext-bad-slash-date",
+   "should_accept": false,
+   "accepted": false,
+   "correct": true,
+   "problems": [
+    "3403-flood.text_en: states date '29/10/2026'; days and levels are shown in the facts line and must not appear in the summary"
+   ],
+   "why": "Numeric date.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-ext-bad-dot-date",
+   "should_accept": false,
+   "accepted": false,
+   "correct": true,
+   "problems": [
+    "3403-flood.text_nb: states date '29.10.2026'; days and levels are shown in the facts line and must not appear in the summary"
+   ],
+   "why": "Numeric date.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-ext-bad-level-word-en",
+   "should_accept": false,
+   "accepted": false,
+   "correct": true,
+   "problems": [
+    "3403-flood.text_en: states level 'level three'; days and levels are shown in the facts line and must not appear in the summary"
+   ],
+   "why": "Level as a word.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-ext-bad-level-word-nb",
+   "should_accept": false,
+   "accepted": false,
+   "correct": true,
+   "problems": [
+    "3403-flood.text_nb: states level 'nivå tre'; days and levels are shown in the facts line and must not appear in the summary"
+   ],
+   "why": "Level as a word.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-ext-bad-next-day",
+   "should_accept": false,
+   "accepted": false,
+   "correct": true,
+   "problems": [
+    "3403-flood.text_nb: states day 'neste dag'; days and levels are shown in the facts line and must not appear in the summary"
+   ],
+   "why": "Relative day.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-ext-bad-nb-colour-in-en",
+   "should_accept": false,
+   "accepted": false,
+   "correct": true,
+   "problems": [
+    "3403-flood.text_en: states colour 'oransje'; days and levels are shown in the facts line and must not appear in the summary"
+   ],
+   "why": "Norwegian colour in English text.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-ext-bad-en-colour-in-nb",
+   "should_accept": false,
+   "accepted": false,
+   "correct": true,
+   "problems": [
+    "3403-flood.text_nb: states colour 'orange'; days and levels are shown in the facts line and must not appear in the summary"
+   ],
+   "why": "English colour in Norwegian text.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-ext-good-reduced",
+   "should_accept": true,
+   "accepted": true,
+   "correct": true,
+   "problems": [],
+   "why": "'Reduced' is not the colour red.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-ext-good-redusert",
+   "should_accept": true,
+   "accepted": true,
+   "correct": true,
+   "problems": [],
+   "why": "'Redusert' is not a colour.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-ext-good-rising",
+   "should_accept": true,
+   "accepted": true,
+   "correct": true,
+   "problems": [],
+   "why": "'Water levels' is not a warning level.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-ext-good-pointer-en",
+   "should_accept": true,
+   "accepted": true,
+   "correct": true,
+   "problems": [],
+   "why": "Points to the facts line.",
+   "split": "dev",
+   "reviewed_by": []
+  }
+ ]
+}

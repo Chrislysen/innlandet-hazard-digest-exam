@@ -5,6 +5,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -611,7 +612,8 @@ class RunBudgetAndContextTests(unittest.TestCase):
             config.KILL_FILE = Path(tmp) / "KILL"
             pipeline.draft_mod.BACKENDS["fake"] = expensive_bad
             try:
-                run_dir = pipeline.run("fake", FIX / "synthetic_orange")
+                with mock.patch.object(config, "MAX_BUDGET_USD", 0.25):  # the mocked costs assume this cap
+                    run_dir = pipeline.run("fake", FIX / "synthetic_orange")
                 log = json.loads((run_dir / "log.json").read_text(encoding="utf-8"))
             finally:
                 del pipeline.draft_mod.BACKENDS["fake"]

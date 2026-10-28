@@ -1,0 +1,22 @@
+{
+ "files": {
+  "cases/real-2021-05-12/case.json": "4c101cc3a9ccdd630d6c6ff2bccf5a4cb8c07084437dc8078d2d3134fc96bb43",
+  "cases/real-2021-05-12/record.json": "e898319cd5c5e5763c36b6fafda23c5005bd9b0e201a0866a71c5ed180046793",
+  "cases/real-2021-05-12/run/attempts/attempt_1.json": "bcdca3833e359840461e4d0f57a8510e12cfbbcf4106198c830037c2c0e78a10",
+  "cases/real-2021-05-12/run/digest.html": "17048ce409efd2dc2a70795f47862de7b0505e34b5250a209c88b02c30b578bb",
+  "cases/real-2021-05-12/run/digest.md": "39b8f4d51b3db8a376bb905e65d5e1b6f503b361b4a4e5ea4251dc63d01d6f62",
+  "cases/real-2021-05-12/run/draft.json": "ff19a6e73f3f18965a9ca1c2b5683fc38e1ce3cd73fff0f8722599768bb238f4",
+  "cases/real-2021-05-12/run/items.json": "10ec7dec12db29d25421dbb3682c802c8acb542b756b6cf916755729b6e7decb",
+  "cases/real-2021-05-12/run/log.json": "9f2ce2cec07561045877c6ac39912e48e2712908684b621eeb48d4dfcd5f41e8",
+  "cases/real-2023-08-07/case.json": "3e55b97f363da71255dacea13fe7ec5bcacbaaba47dd1072c30327b77bdfc255",
+  "cases/real-2023-08-07/record.json": "2602e634c4a1737f748697d55626f8be08e080f0d990e8b31e2580d6b3f2784b",
+  "cases/real-2023-08-07/run/attempts/attempt_1.json": "3dcdc8b12fe697631c7cb8f04fcb7539f6c7cd2f2e2618efd5043d57d3288bfd",
+  "cases/real-2023-08-07/run/digest.html": "57f3f52cd8b75018f3f5682ac6b46c1ca68991d209a2cd4dd5da5428acf3fcf8",
+  "cases/real-2023-08-07/run/digest.md": "d56f49cc24b427985597ebfecb864bfeedb5c05a065bbfe0e0223e7e1d5cfb34",
+  "cases/real-2023-08-07/run/draft.json": "4ff9f952cf8ffe7eb0ffc9466090035ffc5be3813fc5b43a5eb7f22c2b152295",
+  "cases/real-2023-08-07/run/items.json": "bc8b59614dcd74fe33bfe80f1be2531e938c25335175890d050ab47e203b951b",
+  "cases/real-2023-08-07/run/log.json": "e714825bbfc88dab4065b804185e14ec97b97764d84351ef90c52112e1979a17",
+  "results.json": "45afccdfb26759ab06e6563ff2c8210baf58e38c3bdb40d5737391b1d9dc36f7",
+  "summary.md": "5d67f6fa96282d49544ce91af06500b5ddf9bd116eea38fa70db80f9b6a2e0ac"
+ }
+}

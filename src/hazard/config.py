@@ -29,7 +29,7 @@ ATTRIBUTION = {
 }
 
 # Safe operation
-MAX_BUDGET_USD = 0.25          # hard cap for the WHOLE run (all attempts share it)
+MAX_BUDGET_USD = 0.60          # cap for the WHOLE run (all attempts share it); 0.25 was too small, see F16
 MIN_ATTEMPT_BUDGET_USD = 0.02  # do not start another attempt with less than this left
 MAX_DRAFT_ATTEMPTS = 2         # first try + one repair attempt with validator feedback
 MAX_ITEMS_PER_CALL = 15        # larger windows are drafted in several agent calls (F16)
