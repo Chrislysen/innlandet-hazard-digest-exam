@@ -64,17 +64,20 @@ Compulsory 2 is frozen in the public repo at tag
 | F13 | In replay, a missing middle day silently dropped an orange day | repaired |
 | F14 | The checker rejected a correct single-digit day ("4. oktober") as an invented number | repaired |
 | F15 | The checker could not reliably tell which colour a free sentence gave to which day | repaired by the contract above |
-| F16 | The AI agent ran out of budget on most real windows | repair prepared (chunked calls, compact input), not yet run |
+| F16 | The AI agent ran out of budget on most real windows | repaired (chunked calls, compact input, cap per run); cause confirmed by a paid test |
 | F17 | Contradictory official text ("no danger" on an orange day) is shown unaltered | open; the person at approval |
 | F18 | The summary check missed numeric dates, level words and cross-language colours | repaired |
 | F20 | Evaluation process: held-out sentences executed in dev runs, truncated counts, outputs not kept | repaired; recorded |
 | F21 | The app export could serve a mix of two exports | repaired |
+| F22 | The checker rejected correct agent text ("jord- og flomskred", a faithful translation of NVE's advice) | repaired; re-checked on the stored agent drafts |
+| F23 | The checker accepted text saying the danger is over | repaired: such claims need evidence in NVE's own text |
+| F24 | An evaluation read its checker sentences at the end, not the start, of a long run | repaired; the affected summary row is corrected in the log |
 
 - **Phone and map view:** see below.
 
 ## Results so far
-Development set, template backend, commit `ba2e673`
-([`eval/results/20261028_210433_template_dev`](eval/results/20261028_210433_template_dev/summary.md)):
+Development set, template backend, commit `371f2cb`
+([`eval/results/20261028_233502_template_dev`](eval/results/20261028_233502_template_dev/summary.md)):
 
 | Measure | Result |
 |---|---|
@@ -84,18 +87,35 @@ Development set, template backend, commit `ba2e673`
 | Wrong, missing, extra, duplicate or mislabelled facts shown in digest.md and digest.html (should be 0) | 0/2023 each |
 | Valid input wrongly rejected | 0/31 |
 | Approved or published after the run (observed) | 0/38 |
-| Checker: bad sentence accepted | 1/19 |
-| Checker: good sentence rejected | 0/9 |
-| Labels checked by a second person | 0/38 cases, 0/28 sentences |
+| Checker: bad sentence accepted | 0/27 |
+| Checker: good sentence rejected | 0/16 |
+| Labels checked by a second person | 0/38 cases, 0/43 sentences |
 
-The one bad sentence the checker accepts says the danger is over ("Flomfaren er nå over"). Code cannot judge meaning,
-which is why a person approves every digest.
+The checker sentences are development sentences, and several were written after the failure they test (F22, F23).
+Whether the checker generalises is measured once, on the held-out sentences, at the end. Code still cannot judge
+meaning in general, which is why a person approves every digest.
 
-**First AI run** (development set, AI backend,
-[`eval/results/20261028_193421_claude_dev`](eval/results/20261028_193421_claude_dev/summary.md)): the $3 total cap
-stopped it after 13 of 38 cases. Safety held (outcome as expected 13/13, wrong facts shown 0/1227, published without a
-person 0/13), but the agent's draft was used in only 3 of 13 cases; in the other 10 the call failed without a cost report (most likely
-its budget limit; not yet confirmed) and the template was used instead (F16). The AI-versus-template comparison is therefore **not done yet**.
+**AI backend** (Haiku, all 38 development cases, full per-case evidence kept):
+
+| Measure | First run, before F22 repair | Second run, after F22 repair |
+|---|---|---|
+| Result folder | [`20261028_211729_claude_dev`](eval/results/20261028_211729_claude_dev/summary.md) | [`20261028_222423_claude_dev`](eval/results/20261028_222423_claude_dev/summary.md) |
+| Outcome as expected | 38/38 | 38/38 |
+| Wrong facts shown (md and html) | 0/2023 | 0/2023 |
+| Agent draft used (of digest cases) | 17/29 | 23/29 |
+| Draft accepted on the first attempt | 7/29 | 16/29 |
+| Fell back to the template | 12/29 | 6/29 |
+| Cost (measured) | $0.51 | $0.50 |
+
+Re-checking the drafts the agent already wrote against the current checker (free, `scripts/recheck_attempts.py`)
+gives an acceptable agent draft in 27/28 and 26/29 cases. That is a re-check of stored text, not a new run. An earlier
+Sonnet test on two large windows ($0.12) confirmed the budget cause of F16. The checker rows printed in the second
+run's own summary are wrong because of F24; see [`logs/failures.md`](logs/failures.md).
+
+**Not done yet:** the AI-versus-template usefulness comparison. Facts are equally correct with both; whether the
+agent's text is more useful is judged by people with a blind rating sheet (`scripts/make_comparison_sheet.py`,
+protocol in [`eval/compare/PROTOCOL.md`](eval/compare/PROTOCOL.md), to be agreed before rating) and a small reader
+test ([`eval/reader_test/`](eval/reader_test/PROTOCOL.md)).
 
 ## Phone and map view
 <table>
@@ -149,7 +169,7 @@ python -m hazard demo                                              # every stage
 python -m hazard eval                           # development set, template, free
 python -m hazard eval --backend claude --max-total-usd 2
 python -m hazard eval --split heldout           # held-out set: final evaluation only
-python -m unittest discover -s tests -v         # 132 tests (1 live test skipped)
+python -m unittest discover -s tests -v         # 133 tests (1 live test skipped)
 ```
 Each run writes `out/run_*/` with `items.json`, `draft.json`, `digest.md`, `digest.html` and `log.json` (attempts,
 checker problems, measured and assumed cost, fallback). Optional settings in the git-ignored `.env` (see

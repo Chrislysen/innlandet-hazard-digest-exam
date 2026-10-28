@@ -75,7 +75,7 @@ source facts and detecting incomplete warning data?
 - Template, development set: `eval/results/20261028_210433_template_dev`.
 - First complete AI run (Haiku, 38 development cases, $0.51): `eval/results/20261028_211729_claude_dev`; outcome as
   expected 38/38, wrong facts shown 0/2023, agent draft used 17/29. Found F22 (checker too strict); repaired.
-- Re-run after the F22 repair: in progress. Then: blind AI-vs-template rating sheet (`scripts/make_comparison_sheet.py`),
+- Second AI run after the F22 repair: `eval/results/20261028_222423_claude_dev` (agent draft used 23/29). Next: blind AI-vs-template rating sheet (`scripts/make_comparison_sheet.py`),
   rated by Christian and Sindre.
 - Held-out set: not run. Run once, at the end.
 
