@@ -396,8 +396,8 @@ class FifthReviewTests(unittest.TestCase):
 
     def test_template_does_not_bridge_a_green_day(self):
         e = draft.draft_template([self.gap_item()])["entries"][0]
-        self.assertIn("den 2026-10-28 og den 2026-10-30", e["text_nb"])
-        self.assertIn("on 2026-10-28 and on 2026-10-30", e["text_en"])
+        self.assertIn("oransje nivå den 2026-10-28 og oransje nivå den 2026-10-30", e["text_nb"])
+        self.assertIn("orange level on 2026-10-28 and orange level on 2026-10-30", e["text_en"])
         self.assertNotIn("til 2026-10-30", e["text_nb"])
         self.assertTrue(validate.validate([self.gap_item()], draft.draft_template([self.gap_item()])).ok)
 
@@ -462,6 +462,58 @@ class FifthReviewTests(unittest.TestCase):
     def test_demo_all_clear_names_the_covered_days(self):
         page = demo._scenario("real_green", "Real", "", "template")
         self.assertIn("No warnings at yellow level or above for 2026-10-28 – 2026-10-30", page)
+
+
+class LevelPerDayTests(unittest.TestCase):
+    """F12: a level must stay tied to its day (yellow 29 Oct, orange 30 Oct is not 'orange from 29 to 30 Oct')."""
+
+    def item(self):
+        return normalize.Item("3403-flood", "3403", "Hamar", "flood", 3,
+                              [{"date": "2026-10-29", "level": 2}, {"date": "2026-10-30", "level": 3}])
+
+    def check(self, nb, en="Hamar: flood warning (NVE/Varsom), see the Norwegian text."):
+        it = self.item()
+        d = draft.draft_template([it])
+        d["entries"][0].update(text_nb=nb, text_en=en)
+        return validate.validate([it], d)
+
+    def test_template_states_each_level_on_its_own_day(self):
+        e = draft.draft_template([self.item()])["entries"][0]
+        self.assertIn("gult nivå den 2026-10-29 og oransje nivå den 2026-10-30", e["text_nb"])
+        self.assertIn("yellow level on 2026-10-29 and orange level on 2026-10-30", e["text_en"])
+        self.assertTrue(validate.validate([self.item()], draft.draft_template([self.item()])).ok)
+
+    def test_template_merges_only_same_level_consecutive_days(self):
+        it = normalize.Item("3403-flood", "3403", "Hamar", "flood", 3,
+                            [{"date": "2026-10-28", "level": 2}, {"date": "2026-10-29", "level": 2},
+                             {"date": "2026-10-30", "level": 3}])
+        self.assertEqual(draft.level_runs(it), [("2026-10-28", "2026-10-29", 2), ("2026-10-30", "2026-10-30", 3)])
+
+    def test_validator_rejects_max_level_applied_to_every_day(self):
+        for nb in ("Hamar: oransje varsel om flom fra 2026-10-29 til 2026-10-30 (NVE/Varsom).",
+                   "Oransje farenivå for flom i Hamar 29. og 30. oktober.",
+                   "Oransje farenivå for flom i Hamar 29.–30. oktober.",
+                   "Hamar: flom, gult nivå 30. oktober og oransje nivå 29. oktober."):
+            res = self.check(nb)
+            self.assertTrue(any("level does not match the day" in p for p in res.problems), (nb, res.problems))
+
+    def test_validator_accepts_correct_pairings(self):
+        for nb in ("Hamar: flom, gult nivå 29. oktober og oransje nivå 30. oktober.",
+                   "Gult farenivå for flom i Hamar 29. oktober. Oransje nivå 30. oktober.",
+                   "Flomvarsel for Hamar, opptil oransje nivå (NVE/Varsom)."):
+            res = self.check(nb)
+            self.assertTrue(res.ok, (nb, res.problems))
+
+    def test_english_pairing_is_checked_too(self):
+        res = self.check("Hamar: gult nivå 29. oktober og oransje nivå 30. oktober for flom.",
+                         "Hamar: orange flood warning on 29 and 30 October.")
+        self.assertTrue(any("text_en: level does not match the day" in p for p in res.problems), res.problems)
+
+    def test_mixed_fixture_end_to_end(self):
+        items, stats = normalize.normalize(fetch.load_dir(FIX / "synthetic_mixed"))
+        self.assertTrue(pipeline.check_data_quality(stats))
+        self.assertEqual(items[0].days, [{"date": "2026-10-29", "level": 2}, {"date": "2026-10-30", "level": 3}])
+        self.assertTrue(validate.validate(items, draft.draft_template(items)).ok)
 
 
 class RunBudgetAndContextTests(unittest.TestCase):

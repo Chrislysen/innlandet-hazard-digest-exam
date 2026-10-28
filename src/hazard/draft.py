@@ -70,23 +70,43 @@ def _join(parts: list[str], word: str) -> str:
     return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + f" {word} " + parts[-1]
 
 
+def day_levels(it: Item) -> dict[str, int]:
+    """Highest level per day. The digest never states one level for days that had another."""
+    out: dict[str, int] = {}
+    for d in it.days:
+        out[d["date"]] = max(out.get(d["date"], 0), d["level"])
+    return out
+
+
+def level_runs(it: Item) -> list[tuple[str, str, int]]:
+    """(first, last, level) for consecutive days at the same level. A gap or a level change starts a new run."""
+    runs: list[tuple[str, str, int]] = []
+    for d, lv in sorted(day_levels(it).items()):
+        if runs and runs[-1][2] == lv and (date.fromisoformat(d) - date.fromisoformat(runs[-1][1])).days == 1:
+            runs[-1] = (runs[-1][0], d, lv)
+        else:
+            runs.append((d, d, lv))
+    return runs
+
+
 def _periods(it: Item) -> tuple[str, str]:
-    runs = date_runs(d["date"] for d in it.days)
-    nb = _join([f"den {a}" if a == b else f"fra {a} til {b}" for a, b in runs], "og")
-    en = _join([f"on {a}" if a == b else f"from {a} to {b}" for a, b in runs], "and")
-    return nb, en
+    nb, en = [], []
+    for a, b, lv in level_runs(it):
+        c_nb, c_en = config.LEVEL_COLORS[lv]
+        nb.append(f"{c_nb} nivå den {a}" if a == b else f"{c_nb} nivå fra {a} til {b}")
+        en.append(f"{c_en} level on {a}" if a == b else f"{c_en} level from {a} to {b}")
+    return _join(nb, "og"), _join(en, "and")
 
 
 def draft_template(items: list[Item], feedback: str | None = None, budget: float | None = None) -> dict:
     entries = []
     for it in items:
-        nb_c, en_c = config.LEVEL_COLORS[it.max_level]
         nb_h, en_h = config.HAZARD_NAMES[it.hazard]
         span_nb, span_en = _periods(it)
         entries.append({
             "id": it.id, "municipality_id": it.municipality_id, "hazard": it.hazard, "max_level": it.max_level,
-            "text_nb": f"{it.municipality_name}: {nb_c} varsel om {nb_h} {span_nb} (NVE/Varsom).",
-            "text_en": f"{it.municipality_name}: {en_c} warning for {en_h} {span_en} (NVE/Varsom).",
+            "text_nb": f"{it.municipality_name}: varsel om {nb_h}, {span_nb} (NVE/Varsom).",
+            "text_en": f"{it.municipality_name}: {en_h} warning, {span_en} (NVE/Varsom).",
         })
     return {"entries": entries, "backend": "template", "cost_usd": 0.0}
 

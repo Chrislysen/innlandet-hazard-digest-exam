@@ -1,0 +1,1 @@
+SYNTHETIC TEST DATA: one warning that changes level between days. Not real warnings.

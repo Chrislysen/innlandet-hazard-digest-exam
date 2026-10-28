@@ -62,6 +62,12 @@ Format: what failed -> how we noticed -> why (propagation) -> repair -> evidence
 - **Validator crash:** a list-valued `id` raised `TypeError` instead of returning problems, bypassing retry/fallback. **Repair:** type checks on id, municipality_id, hazard (strings) and max_level (integer, not boolean).
 - **Proof:** `FifthReviewTests` (10 tests). Run against the previous source, 8 of them fail; the other 2 confirm that the normal path (approving an unchanged digest, a genuinely consecutive period) still passes.
 
+## F12 — the highest level was applied to every day — 2026-10-28 (external review, after the Compulsory 2 freeze)
+- **What:** with yellow on 29 Oct and orange on 30 Oct, the template wrote "orange warning for flood from 2026-10-29 to 2026-10-30" and the validator accepted it. The validator only checked that each colour and each date occurred somewhere in the source, not that they belong together. The F11 repair (no bridged gaps) did not cover this. **The version submitted for Compulsory 2 (tag `compulsory-2`) still has this bug.** No fixture had a level change, so no test exercised it.
+- **Repair:** the template states one run per consecutive days at the same level ("gult nivå den 2026-10-29 og oransje nivå den 2026-10-30"). The validator pairs every stated day (single dates, ranges, and lists such as "29. og 30. oktober") with the colour word governing it in the same sentence and rejects the text if that day has another level. New fixture `synthetic_mixed`, also shown in the demo.
+- **Proof:** `LevelPerDayTests` (6 tests). Against the previous source, 4 fail; the other 2 check that correct pairings and the fixture still pass.
+- **Limit:** the pairing is a heuristic over sentence structure (nearest preceding colour word). Unusual phrasing can still be misread in either direction; this is a candidate measure for the evaluation (incorrect acceptance and incorrect rejection).
+
 ## Candidates still to induce for the exam (section 3.3)
 - Input perturbation: `data/fixtures/synthetic_injection` (done for template + claude, one pass). Needs a proper eval harness + more variants.
 - Dependency failure: API outage / malformed payload / silent all-green degradation.

@@ -102,6 +102,9 @@ def _date_problems(t: str, iso: set[str], md: set[tuple[int, int]]) -> list[str]
     for mo, d in _MONTH_DAY.findall(t):
         if (_MONTHS[mo.lower()], int(d)) not in md:
             bad.append(f"{mo} {d}")
+    for _, (mo, d) in _list_days(t):
+        if (mo, d) not in md:
+            bad.append(f"{d}.{mo}")
     return bad
 
 
@@ -143,6 +146,72 @@ def _range_problems(t: str, warned: set[tuple[int, int]]) -> list[str]:
         if any(d not in warned for d in days):
             bad.append(text)
     return bad
+
+
+_LIST_DM = re.compile(rf"((?:\b\d{{1,2}}\.?\s*(?:,|og|and)\s*)+)\d{{1,2}}\.?\s+(?:av\s+)?({_MONTH_RE})\b", re.I)
+_LIST_MD = re.compile(rf"\b({_MONTH_RE})\s+\d{{1,2}}((?:\s*(?:,|and)\s*\d{{1,2}}\b)+)", re.I)
+
+
+def _list_days(t: str) -> list[tuple[int, tuple[int, int]]]:
+    """Days written as a list sharing one month ('29. og 30. oktober', 'October 29 and 30'); the day carrying the
+    month itself is already found by the single-date patterns."""
+    out = []
+    for m in _LIST_DM.finditer(t):
+        mo = _MONTHS[m.group(2).lower()]
+        out += [(m.start(1) + d.start(), (mo, int(d.group()))) for d in re.finditer(r"\d{1,2}", m.group(1))]
+    for m in _LIST_MD.finditer(t):
+        mo = _MONTHS[m.group(1).lower()]
+        out += [(m.start(2) + d.start(), (mo, int(d.group()))) for d in re.finditer(r"\d{1,2}", m.group(2))]
+    return out
+
+
+_SENTENCE = re.compile(r"(?<!\d)[.!?](?=\s+[A-ZÆØÅ])|;")
+
+
+def _color_mentions(t: str, table: dict, norwegian: bool) -> list[tuple[int, int]]:
+    out = []
+    for stem, lvl in table.items():
+        pat = rf"\b{stem}\w*" if norwegian else rf"\b{stem}\b"
+        out += [(m.start(), lvl) for m in re.finditer(pat, t, re.I)]
+    return out
+
+
+def _day_mentions(t: str) -> list[tuple[int, tuple[int, int]]]:
+    """(position, (month, day)) for every stated day, including each day inside a stated range."""
+    out = [(s, md) for s, _, md in _mentions(t)] + _list_days(t)
+    for rx, mo_g, a_g, b_g in ((_BARE_RANGE_NB, 3, 1, 2), (_BARE_RANGE_EN, 1, 2, 3)):
+        for m in rx.finditer(t):
+            mo = _MONTHS[m.group(mo_g).lower()]
+            try:
+                out += [(m.start(), md) for md in _between((mo, int(m.group(a_g))), (mo, int(m.group(b_g))))]
+            except ValueError:
+                pass
+    ms = _mentions(t)
+    for (s1, e1, a), (s2, _, b) in zip(ms, ms[1:]):
+        if re.fullmatch(_SEP, t[e1:s2], re.I):
+            try:
+                out += [(s1, md) for md in _between(a, b)]
+            except ValueError:
+                pass
+    return out
+
+
+def _association_problems(t: str, table: dict, norwegian: bool, levels_by_day: dict) -> list[str]:
+    """Within a sentence, each stated day is paired with the nearest colour word; that day must have that level."""
+    bad = []
+    bounds = [0] + [m.end() for m in _SENTENCE.finditer(t)] + [len(t)]
+    for lo, hi in zip(bounds, bounds[1:]):
+        colours = [(p, lv) for p, lv in _color_mentions(t, table, norwegian) if lo <= p < hi]
+        if not colours:
+            continue
+        for pos, md in _day_mentions(t):
+            if not lo <= pos < hi or md not in levels_by_day:
+                continue
+            before = [c for c in colours if c[0] <= pos]  # the colour word governing a date precedes it
+            lv = (max(before) if before else min(colours))[1]
+            if lv not in levels_by_day[md]:
+                bad.append(f"{md[1]}.{md[0]}: stated as level {lv}, source has {sorted(levels_by_day[md])}")
+    return sorted(set(bad))
 
 
 def validate(items: list[Item], draft: dict) -> Result:
@@ -205,6 +274,11 @@ def validate(items: list[Item], draft: dict) -> Result:
             warned = {(int(d["date"][5:7]), int(d["date"][8:10])) for d in it.days}
             for span in _range_problems(t, warned):
                 r.problems.append(f"{eid}.{key}: period includes days without a warning: {span!r}")
+            by_day: dict[tuple[int, int], set[int]] = {}
+            for d in it.days:
+                by_day.setdefault((int(d["date"][5:7]), int(d["date"][8:10])), set()).add(d["level"])
+            for p in _association_problems(t, table, lang == "nb", by_day):
+                r.problems.append(f"{eid}.{key}: level does not match the day: {p}")
             for m in foreign_links(t):
                 r.problems.append(f"{eid}.{key}: link/address not allowed: {m!r}")
             for m in _RISKY.finditer(t):
