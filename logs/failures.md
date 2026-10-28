@@ -202,3 +202,14 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
 - **Correct rejections:** 139 flood summaries never said flom/flood (e.g. "Kraftig snøsmelting og regn fører til økende
   vannføring i elver og bekker i Alvdal ..."), 15 entries missing, 2 stated a day.
 - **Counts are heuristic** (pattern search over the stored texts), not hand-labelled.
+- **Repair (commit `b20209b`):** the landslide hazard is also named by "jord-/flom-/sørpeskred", "jord- og flomskred",
+  "flood-type landslides", "flood slides" and "debris flow"; these no longer count as a flood mention. Six new
+  development sentences, including two bad controls (a flood summary that never says flom, a landslide summary that
+  adds a river flood). Before the repair the four good ones were all rejected; after, all accepted.
+- **Offline re-check of the stored drafts** (`scripts/recheck_attempts.py`, no model call,
+  `logs/stress/F22/recheck_20261028_211729_claude_dev_b20209b.json`): attempts that pass 17/49 → 30/49; cases with an
+  acceptable agent draft 17/28 → 25/28; first attempt 7 → 14. This re-checks the texts the agent wrote; it is not a
+  re-run (the agent's repair attempts answered the old feedback).
+- **Left as is:** remaining rejections are mostly flood summaries that never name the flood (correct to reject) and
+  English landslide texts that use "floods" or "debris floods" (a judgment call; not loosened, to avoid tuning the
+  checker to one run).

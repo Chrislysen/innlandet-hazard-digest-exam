@@ -1,6 +1,6 @@
 """Re-check the stored agent drafts of an evaluation with the current checker (free; no model call).
 
-  python scripts/recheck_attempts.py eval/results/<run>      # prints and writes <run>/recheck_<commit>.json
+  python scripts/recheck_attempts.py eval/results/<run>      # prints and writes logs/stress/F22/recheck_<run>_<commit>.json
 
 This answers "would the drafts the agent actually wrote pass the checker now?" It is not a re-run: the repair
 attempt the agent wrote in response to the old feedback is kept as it was.
@@ -47,7 +47,8 @@ def main(run: Path):
     out["summary"] = {"attempts": sum(before.values()), "attempts_ok_then": before[True], "attempts_ok_now": after[True],
                       "cases_with_agent_draft": len(out["cases"]), "cases_adoptable_then": adopt_then,
                       "cases_adoptable_now": adopt_now, "first_attempt_ok_now": first_now}
-    (run / f"recheck_{commit}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    (ROOT / "logs" / "stress" / "F22").mkdir(parents=True, exist_ok=True)
+    (ROOT / "logs" / "stress" / "F22" / f"recheck_{run.name}_{commit}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(out["summary"], indent=1))
 
 
