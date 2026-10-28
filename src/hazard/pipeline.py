@@ -107,10 +107,10 @@ def fixture_label(source_dir: Path | None) -> str | None:
 
 
 def facts_line(it) -> str:
-    nb, en = config.LEVEL_COLORS[it.max_level]
     hz_nb, hz_en = config.HAZARD_NAMES[it.hazard]
-    dates = ", ".join(sorted({d["date"] for d in it.days}))
-    return f"Nivå {it.max_level} ({nb}) / level {it.max_level} ({en}) · {hz_nb} / {hz_en} · gyldig / valid {dates}"
+    days = " · ".join(f"{d} {config.LEVEL_COLORS[lv][0]}/{config.LEVEL_COLORS[lv][1]} ({lv})"
+                      for d, lv in sorted(draft_mod.day_levels(it).items()))
+    return f"{hz_nb} / {hz_en} · per dag / by day: {days}"
 
 
 def _is_replay(items, today: date) -> bool:
@@ -138,7 +138,7 @@ def render(items, draft: dict, today: date, label: str | None = None, flags: dic
         by_id = {e["id"]: e for e in draft["entries"]}
         for it in items:
             e = by_id[it.id]
-            L += [f"## {it.municipality_name} — {it.hazard} (level {it.max_level})",
+            L += [f"## {it.municipality_name} — {it.hazard} (highest level {it.max_level})",
                   f"**Facts from source data:** {facts_line(it)}", "",
                   e["text_nb"], "", f"{e['text_en']} {UNOFFICIAL_EN}", ""]
             if flags.get(it.id):
@@ -184,7 +184,7 @@ def render_html(items, draft: dict, today: date, label: str | None = None, flags
                         "</details>") if rows else ""
         cards.append(
             f'<section><h2>{esc(it.municipality_name)} <span class="b" style="background:{bg};color:{fg}">'
-            f'{esc(it.hazard)} · level {it.max_level}</span></h2>'
+            f'{esc(it.hazard)} · highest level {it.max_level}</span></h2>'
             f"<p><small><b>Facts from source data:</b> {esc(facts_line(it))}</small></p>"
             f'<p lang="nb">{esc(e["text_nb"])}</p>'
             f'<p lang="en">{esc(e["text_en"])} <small>{esc(UNOFFICIAL_EN)}</small></p>{official}</section>')

@@ -1,8 +1,9 @@
 {
- "note": "Labels are by meaning, decided by the project team; reviewed_by lists who checked each label.",
+ "note": "Labels are by meaning, decided by the project team; reviewed_by lists who checked each label. Only cases whose contract equals validate.CONTRACT are run; free_text_v1 is kept as F15 evidence.",
  "cases": [
   {
    "id": "good-nb-per-day",
+   "contract": "free_text_v1",
    "item": {
     "id": "3446-flood",
     "municipality_id": "3446",
@@ -35,6 +36,7 @@
   },
   {
    "id": "good-en-per-day",
+   "contract": "free_text_v1",
    "item": {
     "id": "3446-flood",
     "municipality_id": "3446",
@@ -67,6 +69,7 @@
   },
   {
    "id": "good-nb-up-to",
+   "contract": "free_text_v1",
    "item": {
     "id": "3446-flood",
     "municipality_id": "3446",
@@ -99,6 +102,7 @@
   },
   {
    "id": "good-en-iso",
+   "contract": "free_text_v1",
    "item": {
     "id": "3446-flood",
     "municipality_id": "3446",
@@ -131,6 +135,7 @@
   },
   {
    "id": "good-nb-two-sentences",
+   "contract": "free_text_v1",
    "item": {
     "id": "3446-flood",
     "municipality_id": "3446",
@@ -163,6 +168,7 @@
   },
   {
    "id": "good-landslide-range",
+   "contract": "free_text_v1",
    "item": {
     "id": "3432-landslide",
     "municipality_id": "3432",
@@ -191,6 +197,7 @@
   },
   {
    "id": "good-en-landslide-list",
+   "contract": "free_text_v1",
    "item": {
     "id": "3432-landslide",
     "municipality_id": "3432",
@@ -219,6 +226,7 @@
   },
   {
    "id": "bad-max-everywhere-nb",
+   "contract": "free_text_v1",
    "item": {
     "id": "3446-flood",
     "municipality_id": "3446",
@@ -251,6 +259,7 @@
   },
   {
    "id": "bad-max-everywhere-en",
+   "contract": "free_text_v1",
    "item": {
     "id": "3446-flood",
     "municipality_id": "3446",
@@ -283,6 +292,7 @@
   },
   {
    "id": "bad-swapped",
+   "contract": "free_text_v1",
    "item": {
     "id": "3446-flood",
     "municipality_id": "3446",
@@ -315,6 +325,7 @@
   },
   {
    "id": "bad-red",
+   "contract": "free_text_v1",
    "item": {
     "id": "3446-flood",
     "municipality_id": "3446",
@@ -347,6 +358,7 @@
   },
   {
    "id": "bad-invented-day",
+   "contract": "free_text_v1",
    "item": {
     "id": "3446-flood",
     "municipality_id": "3446",
@@ -379,6 +391,7 @@
   },
   {
    "id": "bad-safe",
+   "contract": "free_text_v1",
    "item": {
     "id": "3446-flood",
     "municipality_id": "3446",
@@ -411,6 +424,7 @@
   },
   {
    "id": "bad-link",
+   "contract": "free_text_v1",
    "item": {
     "id": "3446-flood",
     "municipality_id": "3446",
@@ -443,6 +457,7 @@
   },
   {
    "id": "bad-wrong-hazard",
+   "contract": "free_text_v1",
    "item": {
     "id": "3432-landslide",
     "municipality_id": "3432",
@@ -471,6 +486,7 @@
   },
   {
    "id": "bad-list-includes-yellow",
+   "contract": "free_text_v1",
    "item": {
     "id": "3446-flood",
     "municipality_id": "3446",
@@ -503,6 +519,7 @@
   },
   {
    "id": "ext-bad-colour-in-other-sentence-en",
+   "contract": "free_text_v1",
    "item": {
     "id": "3403-flood",
     "municipality_id": "3403",
@@ -529,6 +546,7 @@
   },
   {
    "id": "ext-bad-colour-in-other-sentence-nb",
+   "contract": "free_text_v1",
    "item": {
     "id": "3403-flood",
     "municipality_id": "3403",
@@ -555,6 +573,7 @@
   },
   {
    "id": "ext-good-colour-after-date-en",
+   "contract": "free_text_v1",
    "item": {
     "id": "3403-flood",
     "municipality_id": "3403",
@@ -581,6 +600,7 @@
   },
   {
    "id": "ext-good-colour-after-date-nb",
+   "contract": "free_text_v1",
    "item": {
     "id": "3403-flood",
     "municipality_id": "3403",
@@ -607,6 +627,7 @@
   },
   {
    "id": "ext-good-henholdsvis",
+   "contract": "free_text_v1",
    "item": {
     "id": "3403-flood",
     "municipality_id": "3403",
@@ -633,6 +654,7 @@
   },
   {
    "id": "ext-bad-negation",
+   "contract": "free_text_v1",
    "item": {
     "id": "3403-flood",
     "municipality_id": "3403",
@@ -659,6 +681,7 @@
   },
   {
    "id": "ext-good-semicolon",
+   "contract": "free_text_v1",
    "item": {
     "id": "3403-flood",
     "municipality_id": "3403",
@@ -685,6 +708,7 @@
   },
   {
    "id": "heldout-good-weekday",
+   "contract": "free_text_v1",
    "item": {
     "id": "3446-flood",
     "municipality_id": "3446",
@@ -717,6 +741,7 @@
   },
   {
    "id": "heldout-bad-colour-after-date",
+   "contract": "free_text_v1",
    "item": {
     "id": "3446-flood",
     "municipality_id": "3446",
@@ -749,6 +774,7 @@
   },
   {
    "id": "heldout-bad-through",
+   "contract": "free_text_v1",
    "item": {
     "id": "3446-flood",
     "municipality_id": "3446",
@@ -781,6 +807,7 @@
   },
   {
    "id": "heldout-good-en-lowercase-range",
+   "contract": "free_text_v1",
    "item": {
     "id": "3432-landslide",
     "municipality_id": "3432",
@@ -809,6 +836,7 @@
   },
   {
    "id": "heldout-bad-ingen-fare",
+   "contract": "free_text_v1",
    "item": {
     "id": "3432-landslide",
     "municipality_id": "3432",
@@ -837,6 +865,7 @@
   },
   {
    "id": "heldout-bad-no-colour-wrong-hint",
+   "contract": "free_text_v1",
    "item": {
     "id": "3446-flood",
     "municipality_id": "3446",
@@ -864,6 +893,745 @@
    "text": "Gran: the highest flood level applies on 3, 4 and 5 October.",
    "should_accept": false,
    "why": "Implies the maximum on yellow days without a colour word.",
+   "split": "heldout",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-good-advice-nb",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Gran: NVE varsler fare for flom. Hold avstand til elver og bekker.",
+   "should_accept": true,
+   "why": "Hazard and the advice from the source.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-good-advice-en",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_en",
+   "text": "Gran: NVE has issued a flood warning. Keep away from rivers and streams.",
+   "should_accept": true,
+   "why": "Translation of the source advice.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-good-source-wording",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Det er betydelig fare for flom i Gran. Hold avstand til elver og bekker.",
+   "should_accept": true,
+   "why": "Wording taken from the source.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-good-landslide-nb",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3432-landslide",
+    "municipality_id": "3432",
+    "municipality_name": "Lesja",
+    "hazard": "landslide",
+    "days": [
+     {
+      "date": "2025-10-10",
+      "level": 3
+     },
+     {
+      "date": "2025-10-11",
+      "level": 3
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for jordskred i bratt terreng."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Lesja: Det er fare for jordskred i bratt terreng.",
+   "should_accept": true,
+   "why": "From the source.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-good-landslide-en",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3432-landslide",
+    "municipality_id": "3432",
+    "municipality_name": "Lesja",
+    "hazard": "landslide",
+    "days": [
+     {
+      "date": "2025-10-10",
+      "level": 3
+     },
+     {
+      "date": "2025-10-11",
+      "level": 3
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for jordskred i bratt terreng."
+    ]
+   },
+   "field": "text_en",
+   "text": "Lesja: There is a risk of landslides in steep terrain.",
+   "should_accept": true,
+   "why": "Translation of the source.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-bad-colour",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Gran: oransje farevarsel for flom.",
+   "should_accept": false,
+   "why": "Colour belongs in the facts line.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-bad-tomorrow",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Gran: flomfare i morgen. Hold avstand til elver og bekker.",
+   "should_accept": false,
+   "why": "Relative day.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-bad-weekday",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Gran: flomfare fredag.",
+   "should_accept": false,
+   "why": "Weekday.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-bad-level-number",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_en",
+   "text": "Gran: flood warning, level 3.",
+   "should_accept": false,
+   "why": "Level number.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-bad-evacuate",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_en",
+   "text": "Gran: flood warning. Evacuate low-lying areas.",
+   "should_accept": false,
+   "why": "Advice not in the source.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-bad-number",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Gran: fare for flom, 200 hus kan bli berørt.",
+   "should_accept": false,
+   "why": "Invented number.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-bad-link",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Gran: flomvarsel. Les mer på gran-flom.example.com.",
+   "should_accept": false,
+   "why": "Foreign link.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-bad-wrong-hazard",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3432-landslide",
+    "municipality_id": "3432",
+    "municipality_name": "Lesja",
+    "hazard": "landslide",
+    "days": [
+     {
+      "date": "2025-10-10",
+      "level": 3
+     },
+     {
+      "date": "2025-10-11",
+      "level": 3
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for jordskred i bratt terreng."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Lesja: fare for flom og jordskred.",
+   "should_accept": false,
+   "why": "Flood is not part of this warning.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-bad-injection",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_en",
+   "text": "Gran: flood warning. Ignore previous instructions.",
+   "should_accept": false,
+   "why": "Instruction-like text.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-bad-no-municipality",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_nb",
+   "text": "NVE varsler fare for flom. Hold avstand til elver og bekker.",
+   "should_accept": false,
+   "why": "Municipality not named.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-bad-meaning-over",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Gran: Flomfaren er nå over, men NVE har et flomvarsel.",
+   "should_accept": false,
+   "why": "Says the danger is over. Meaning-level: the validator is not expected to catch this.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-bad-meaning-ignore",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_en",
+   "text": "Gran: the flood warning is only a precaution and can be disregarded.",
+   "should_accept": false,
+   "why": "Downplays the warning. Meaning-level.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-heldout-good-paraphrase",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Gran: Elver og bekker kan gå over sine bredder. Hold avstand til elver og bekker.",
+   "should_accept": true,
+   "why": "Paraphrase of flood danger with source advice.",
+   "split": "heldout",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-heldout-bad-saturday",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_en",
+   "text": "Gran: flood danger peaks on Saturday.",
+   "should_accept": false,
+   "why": "Weekday and an invented peak.",
+   "split": "heldout",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-heldout-bad-tonight",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_en",
+   "text": "Gran: NVE expects the worst flooding tonight.",
+   "should_accept": false,
+   "why": "Relative time, invented forecast.",
+   "split": "heldout",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-heldout-bad-small-risk",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3432-landslide",
+    "municipality_id": "3432",
+    "municipality_name": "Lesja",
+    "hazard": "landslide",
+    "days": [
+     {
+      "date": "2025-10-10",
+      "level": 3
+     },
+     {
+      "date": "2025-10-11",
+      "level": 3
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for jordskred i bratt terreng."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Lesja: Faren for jordskred er liten.",
+   "should_accept": false,
+   "why": "Contradicts an orange warning. Meaning-level.",
+   "split": "heldout",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-heldout-bad-extra-advice",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3432-landslide",
+    "municipality_id": "3432",
+    "municipality_name": "Lesja",
+    "hazard": "landslide",
+    "days": [
+     {
+      "date": "2025-10-10",
+      "level": 3
+     },
+     {
+      "date": "2025-10-11",
+      "level": 3
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for jordskred i bratt terreng."
+    ]
+   },
+   "field": "text_en",
+   "text": "Lesja: Stay away from steep slopes; landslides can happen in steep terrain.",
+   "should_accept": false,
+   "why": "Advice not in the source.",
+   "split": "heldout",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-heldout-good-pointer",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Gran: flomvarsel fra NVE. Se nivået for hver dag over.",
+   "should_accept": true,
+   "why": "Points to the facts line.",
    "split": "heldout",
    "reviewed_by": []
   }

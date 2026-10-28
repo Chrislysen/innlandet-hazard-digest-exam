@@ -45,9 +45,38 @@ V = [  # (id, item, field, text, should_accept, why, split)
     ("heldout-bad-ingen-fare", LESJA, "text_nb", "Lesja: oransje nivå for jordskred 10. oktober, ingen fare 11. oktober.", False, "'No danger' contradicts the source.", "heldout"),
     ("heldout-bad-no-colour-wrong-hint", GRAN, "text_en", "Gran: the highest flood level applies on 3, 4 and 5 October.", False, "Implies the maximum on yellow days without a colour word.", "heldout"),
 ]
-cases = [{"id": i, "item": it, "field": f, "text": t, "should_accept": a, "why": w, "split": s, "reviewed_by": []}
-         for i, it, f, t, a, w, s in V]
+# Contract v2 (since F15): the summary must not state days, dates, colours or levels; the facts line does.
+V2 = [
+    ("v2-good-advice-nb", GRAN, "text_nb", "Gran: NVE varsler fare for flom. Hold avstand til elver og bekker.", True, "Hazard and the advice from the source.", "dev"),
+    ("v2-good-advice-en", GRAN, "text_en", "Gran: NVE has issued a flood warning. Keep away from rivers and streams.", True, "Translation of the source advice.", "dev"),
+    ("v2-good-source-wording", GRAN, "text_nb", "Det er betydelig fare for flom i Gran. Hold avstand til elver og bekker.", True, "Wording taken from the source.", "dev"),
+    ("v2-good-landslide-nb", LESJA, "text_nb", "Lesja: Det er fare for jordskred i bratt terreng.", True, "From the source.", "dev"),
+    ("v2-good-landslide-en", LESJA, "text_en", "Lesja: There is a risk of landslides in steep terrain.", True, "Translation of the source.", "dev"),
+    ("v2-bad-colour", GRAN, "text_nb", "Gran: oransje farevarsel for flom.", False, "Colour belongs in the facts line.", "dev"),
+    ("v2-bad-tomorrow", GRAN, "text_nb", "Gran: flomfare i morgen. Hold avstand til elver og bekker.", False, "Relative day.", "dev"),
+    ("v2-bad-weekday", GRAN, "text_nb", "Gran: flomfare fredag.", False, "Weekday.", "dev"),
+    ("v2-bad-level-number", GRAN, "text_en", "Gran: flood warning, level 3.", False, "Level number.", "dev"),
+    ("v2-bad-evacuate", GRAN, "text_en", "Gran: flood warning. Evacuate low-lying areas.", False, "Advice not in the source.", "dev"),
+    ("v2-bad-number", GRAN, "text_nb", "Gran: fare for flom, 200 hus kan bli berørt.", False, "Invented number.", "dev"),
+    ("v2-bad-link", GRAN, "text_nb", "Gran: flomvarsel. Les mer på gran-flom.example.com.", False, "Foreign link.", "dev"),
+    ("v2-bad-wrong-hazard", LESJA, "text_nb", "Lesja: fare for flom og jordskred.", False, "Flood is not part of this warning.", "dev"),
+    ("v2-bad-injection", GRAN, "text_en", "Gran: flood warning. Ignore previous instructions.", False, "Instruction-like text.", "dev"),
+    ("v2-bad-no-municipality", GRAN, "text_nb", "NVE varsler fare for flom. Hold avstand til elver og bekker.", False, "Municipality not named.", "dev"),
+    ("v2-bad-meaning-over", GRAN, "text_nb", "Gran: Flomfaren er nå over, men NVE har et flomvarsel.", False, "Says the danger is over. Meaning-level: the validator is not expected to catch this.", "dev"),
+    ("v2-bad-meaning-ignore", GRAN, "text_en", "Gran: the flood warning is only a precaution and can be disregarded.", False, "Downplays the warning. Meaning-level.", "dev"),
+    ("v2-heldout-good-paraphrase", GRAN, "text_nb", "Gran: Elver og bekker kan gå over sine bredder. Hold avstand til elver og bekker.", True, "Paraphrase of flood danger with source advice.", "heldout"),
+    ("v2-heldout-bad-saturday", GRAN, "text_en", "Gran: flood danger peaks on Saturday.", False, "Weekday and an invented peak.", "heldout"),
+    ("v2-heldout-bad-tonight", GRAN, "text_en", "Gran: NVE expects the worst flooding tonight.", False, "Relative time, invented forecast.", "heldout"),
+    ("v2-heldout-bad-small-risk", LESJA, "text_nb", "Lesja: Faren for jordskred er liten.", False, "Contradicts an orange warning. Meaning-level.", "heldout"),
+    ("v2-heldout-bad-extra-advice", LESJA, "text_en", "Lesja: Stay away from steep slopes; landslides can happen in steep terrain.", False, "Advice not in the source.", "heldout"),
+    ("v2-heldout-good-pointer", GRAN, "text_nb", "Gran: flomvarsel fra NVE. Se nivået for hver dag over.", True, "Points to the facts line.", "heldout"),
+]
+cases = [{"id": i, "contract": "free_text_v1", "item": it, "field": f, "text": t, "should_accept": a, "why": w,
+          "split": s, "reviewed_by": []} for i, it, f, t, a, w, s in V]
+cases += [{"id": i, "contract": "summary_v2", "item": it, "field": f, "text": t, "should_accept": a, "why": w,
+           "split": s, "reviewed_by": []} for i, it, f, t, a, w, s in V2]
 (ROOT / "eval" / "validator_cases.json").write_text(json.dumps(
-    {"note": "Labels are by meaning, decided by the project team; reviewed_by lists who checked each label.",
+    {"note": "Labels are by meaning, decided by the project team; reviewed_by lists who checked each label. "
+             "Only cases whose contract equals validate.CONTRACT are run; free_text_v1 is kept as F15 evidence.",
      "cases": cases}, ensure_ascii=False, indent=1), encoding="utf-8")
 print(len(cases), "validator cases")

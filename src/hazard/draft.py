@@ -66,10 +66,6 @@ def date_runs(days) -> list[tuple[str, str]]:
     return runs
 
 
-def _join(parts: list[str], word: str) -> str:
-    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + f" {word} " + parts[-1]
-
-
 def day_levels(it: Item) -> dict[str, int]:
     """Highest level per day. The digest never states one level for days that had another."""
     out: dict[str, int] = {}
@@ -89,24 +85,16 @@ def level_runs(it: Item) -> list[tuple[str, str, int]]:
     return runs
 
 
-def _periods(it: Item) -> tuple[str, str]:
-    nb, en = [], []
-    for a, b, lv in level_runs(it):
-        c_nb, c_en = config.LEVEL_COLORS[lv]
-        nb.append(f"{c_nb} nivå den {a}" if a == b else f"{c_nb} nivå fra {a} til {b}")
-        en.append(f"{c_en} level on {a}" if a == b else f"{c_en} level from {a} to {b}")
-    return _join(nb, "og"), _join(en, "and")
-
-
 def draft_template(items: list[Item], feedback: str | None = None, budget: float | None = None) -> dict:
     entries = []
     for it in items:
         nb_h, en_h = config.HAZARD_NAMES[it.hazard]
-        span_nb, span_en = _periods(it)
         entries.append({
             "id": it.id, "municipality_id": it.municipality_id, "hazard": it.hazard, "max_level": it.max_level,
-            "text_nb": f"{it.municipality_name}: varsel om {nb_h}, {span_nb} (NVE/Varsom).",
-            "text_en": f"{it.municipality_name}: {en_h} warning, {span_en} (NVE/Varsom).",
+            "text_nb": f"{it.municipality_name}: NVE varsler fare for {nb_h}. Se nivået for hver dag over, og følg "
+                       "rådene i den offisielle teksten.",
+            "text_en": f"{it.municipality_name}: NVE has issued a {en_h} warning. See the level for each day above "
+                       "and follow the advice in the official text.",
         })
     return {"entries": entries, "backend": "template", "cost_usd": 0.0}
 

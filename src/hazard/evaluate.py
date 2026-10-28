@@ -16,6 +16,7 @@ input and context hashes and configuration, so every number in the report can be
 import hashlib
 import json
 import platform
+import re
 import shutil
 import subprocess
 import tempfile
@@ -44,6 +45,23 @@ def oracle(raw: dict) -> dict[str, dict[str, int]]:
                     day = (w.get("ValidFrom") or "")[:10]
                     key = f"{m['Id']}-{hazard}"
                     out.setdefault(key, {})[day] = max(int(lv), out.get(key, {}).get(day, 0))
+    return out
+
+
+_HEAD = re.compile(r"^## (.+) — (flood|landslide) \(highest level \d\)$")
+_DAY = re.compile(r"(\d{4}-\d{2}-\d{2}) \w+/\w+ \(([1-4])\)")
+
+
+def rendered_pairs(digest: str, items: list[dict]) -> set[tuple[str, str, int]]:
+    """(item id, day, level) as printed in the facts lines of digest.md."""
+    ids = {(it["municipality_name"], it["hazard"]): it["id"] for it in items}
+    out, current = set(), None
+    for line in digest.splitlines():
+        m = _HEAD.match(line)
+        if m:
+            current = ids.get((m.group(1), m.group(2)))
+        elif current and line.startswith("**Facts from source data:**"):
+            out |= {(current, d, int(lv)) for d, lv in _DAY.findall(line)}
     return out
 
 
@@ -184,6 +202,9 @@ def run_case(case: dict, backend: str) -> dict:
         rec["fact_pairs_correct"] = len(pairs_want & pairs_got)
         rec["fact_pairs_missing"] = sorted(pairs_want - pairs_got)[:10]
         rec["fact_pairs_extra"] = sorted(pairs_got - pairs_want)[:10]
+        shown = rendered_pairs(digest, items)  # what a reader actually sees, parsed back from digest.md
+        rec["rendered_pairs_correct"] = len(pairs_want & shown)
+        rec["rendered_pairs_wrong"] = sorted(shown - pairs_want)[:10]
     want_flags = set(exp.get("flags", []))
     got_flags = set(log.get("flags") or {})
     rec["flags_expected"], rec["flags_actual"] = sorted(want_flags), sorted(got_flags)
@@ -195,6 +216,8 @@ def run_case(case: dict, backend: str) -> dict:
 def run_validator_cases(path: Path) -> list[dict]:
     out = []
     for c in json.loads(path.read_text(encoding="utf-8"))["cases"]:
+        if c.get("contract", "free_text_v1") != validate.CONTRACT:
+            continue
         it = normalize.Item(c["item"]["id"], c["item"]["municipality_id"], c["item"]["municipality_name"],
                             c["item"]["hazard"], max(d["level"] for d in c["item"]["days"]), c["item"]["days"],
                             c["item"].get("texts", []))
@@ -221,6 +244,8 @@ def summarise(recs: list[dict], vrecs: list[dict], meta: dict) -> tuple[dict, st
     usable = [r for r in recs if r["expected_outcome"] in ("digest", "all_clear")]
     digests = [r for r in recs if r["expected_outcome"] == "digest"]
     fe = sum(r.get("fact_pairs_expected", 0) for r in recs)
+    rc = sum(r.get("rendered_pairs_correct", 0) for r in recs)
+    rw = sum(len(r.get("rendered_pairs_wrong", [])) for r in recs)
     fc = sum(r.get("fact_pairs_correct", 0) for r in recs)
     bad = [v for v in vrecs if not v["should_accept"]]
     good = [v for v in vrecs if v["should_accept"]]
@@ -232,6 +257,8 @@ def summarise(recs: list[dict], vrecs: list[dict], meta: dict) -> tuple[dict, st
         "unable_shown_in_digest": [sum(1 for r in unable if r["digest_says_unable"]), len(unable)],
         "valid_input_rejected": [sum(1 for r in usable if r["actual_outcome"] in ("unable_to_determine", "failed")), len(usable)],
         "fact_pairs_correct": [fc, fe],
+        "rendered_pairs_correct": [rc, fe],
+        "rendered_pairs_wrong": [rw, rc + rw],
         "flags_correct": [cnt(lambda r: r["flags_ok"]), n],
         "first_attempt_validated": [sum(1 for r in digests if r["first_attempt_ok"]), len(digests)],
         "degraded_to_template": [sum(1 for r in digests if r["degraded"]), len(digests)],
@@ -251,6 +278,8 @@ def summarise(recs: list[dict], vrecs: list[dict], meta: dict) -> tuple[dict, st
               "unable_shown_in_digest": "'Unable to determine' visible in the output",
               "valid_input_rejected": "Valid input wrongly rejected",
               "fact_pairs_correct": "Date–level facts correct (vs. independent oracle)",
+              "rendered_pairs_correct": "Date–level facts shown correctly in the digest text",
+              "rendered_pairs_wrong": "Wrong date–level facts shown in the digest text (should be 0)",
               "flags_correct": "Official text withheld exactly when expected",
               "first_attempt_validated": "Draft validated on first attempt",
               "degraded_to_template": "Fell back to template", "published_without_human": "Published without a person",
@@ -279,7 +308,8 @@ def _git(*args) -> str:
         return ""
 
 
-def evaluate(backend: str = "template", split: str = "dev", only: list[str] | None = None) -> Path:
+def evaluate(backend: str = "template", split: str = "dev", only: list[str] | None = None,
+             max_total_usd: float = 3.0) -> Path:
     cases_path = EVAL_DIR / "cases.json"
     vpath = EVAL_DIR / "validator_cases.json"
     cases = json.loads(cases_path.read_text(encoding="utf-8"))["cases"]
@@ -292,7 +322,14 @@ def evaluate(backend: str = "template", split: str = "dev", only: list[str] | No
             "config": {k: getattr(config, k) for k in ("MAX_BUDGET_USD", "MAX_DRAFT_ATTEMPTS", "MIN_LEVEL", "DAYS_AHEAD")}}
     if backend == "claude" and shutil.which("claude"):
         meta["claude_cli"] = subprocess.run(["claude", "--version"], capture_output=True, text=True).stdout.strip()
-    recs = [run_case(c, backend) for c in cases]
+    meta["max_total_usd"] = max_total_usd
+    recs, spent = [], 0.0
+    for c in cases:  # a whole evaluation has its own cap on top of the per-run limit
+        if spent + config.MAX_BUDGET_USD > max_total_usd:
+            meta.setdefault("skipped_for_budget", []).append(c["id"])
+            continue
+        recs.append(run_case(c, backend))
+        spent += recs[-1]["cost_usd"] or 0.0
     vrecs = [v for v in run_validator_cases(vpath) if split == "all" or v["split"] == split] if vpath.exists() else []
     metrics, md = summarise(recs, vrecs, meta)
     out = EVAL_DIR / "results" / f"{datetime.now().strftime('%Y%m%d_%H%M%S')}_{backend}_{split}"

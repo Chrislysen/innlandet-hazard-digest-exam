@@ -389,30 +389,22 @@ class FifthReviewTests(unittest.TestCase):
         return normalize.Item("3403-flood", "3403", "Hamar", "flood", 3,
                               [{"date": "2026-10-28", "level": 3}, {"date": "2026-10-30", "level": 3}])
 
-    def test_template_does_not_bridge_a_green_day(self):
-        e = draft.draft_template([self.gap_item()])["entries"][0]
-        self.assertIn("oransje nivå den 2026-10-28 og oransje nivå den 2026-10-30", e["text_nb"])
-        self.assertIn("orange level on 2026-10-28 and orange level on 2026-10-30", e["text_en"])
-        self.assertNotIn("til 2026-10-30", e["text_nb"])
+    def test_facts_line_does_not_bridge_a_green_day(self):
+        line = pipeline.facts_line(self.gap_item())
+        self.assertIn("2026-10-28 oransje/orange (3) · 2026-10-30 oransje/orange (3)", line)
+        self.assertNotIn("2026-10-29", line)
         self.assertTrue(validate.validate([self.gap_item()], draft.draft_template([self.gap_item()])).ok)
 
-    def test_validator_rejects_a_bridged_period(self):
+    def test_validator_rejects_any_period_in_the_summary(self):
+        # since F15 a stated period is rejected whether or not it is correct; the facts line states the days
         it = self.gap_item()
-        for nb, en in (("Hamar: oransje flom fra 2026-10-28 til 2026-10-30.", "Hamar: orange flood warning, 28 October."),
-                       ("Hamar: oransje farenivå for flom 28.–30. oktober.", "Hamar: orange flood warning, 28 October."),
-                       ("Hamar: oransje farenivå for flom 28. oktober.", "Hamar: orange flood warning October 28-30.")):
+        for nb, en in (("Hamar: oransje flom fra 2026-10-28 til 2026-10-30.", "Hamar: flood warning from NVE."),
+                       ("Hamar: farenivå for flom 28.–30. oktober.", "Hamar: flood warning from NVE."),
+                       ("Hamar: flomvarsel fra NVE.", "Hamar: flood warning October 28-30.")):
             d = draft.draft_template([it])
             d["entries"][0].update(text_nb=nb, text_en=en)
             res = validate.validate([it], d)
-            self.assertTrue(any("period includes days without a warning" in p for p in res.problems), (nb, en, res.problems))
-
-    def test_validator_accepts_a_true_consecutive_period(self):
-        it = normalize.Item("3403-flood", "3403", "Hamar", "flood", 3,
-                            [{"date": f"2026-10-{d}", "level": 3} for d in (28, 29, 30)])
-        d = draft.draft_template([it])
-        d["entries"][0].update(text_nb="Hamar: oransje farenivå for flom 28.–30. oktober.",
-                               text_en="Hamar: orange flood warning from 28 October to 30 October.")
-        self.assertTrue(validate.validate([it], d).ok, validate.validate([it], d).problems)
+            self.assertTrue(any("must not appear in the summary" in p for p in res.problems), (nb, en, res.problems))
 
     def test_validator_reports_wrong_types_instead_of_crashing(self):
         it = self.gap_item()
@@ -460,23 +452,32 @@ class FifthReviewTests(unittest.TestCase):
 
 
 class LevelPerDayTests(unittest.TestCase):
-    """F12: a level must stay tied to its day (yellow 29 Oct, orange 30 Oct is not 'orange from 29 to 30 Oct')."""
+    """F12/F15: a level stays tied to its day. Since F15 the facts line (code) states days and levels; the summary
+    (agent or template) must not state any of them."""
 
     def item(self):
         return normalize.Item("3403-flood", "3403", "Hamar", "flood", 3,
                               [{"date": "2026-10-29", "level": 2}, {"date": "2026-10-30", "level": 3}])
 
-    def check(self, nb, en="Hamar: flood warning (NVE/Varsom), see the Norwegian text."):
+    def check(self, nb, en="Hamar: flood warning from NVE, see the official text."):
         it = self.item()
         d = draft.draft_template([it])
         d["entries"][0].update(text_nb=nb, text_en=en)
         return validate.validate([it], d)
 
-    def test_template_states_each_level_on_its_own_day(self):
+    def test_facts_line_states_each_level_on_its_own_day(self):
+        line = pipeline.facts_line(self.item())
+        self.assertIn("2026-10-29 gult/yellow (2) · 2026-10-30 oransje/orange (3)", line)
         e = draft.draft_template([self.item()])["entries"][0]
-        self.assertIn("gult nivå den 2026-10-29 og oransje nivå den 2026-10-30", e["text_nb"])
-        self.assertIn("yellow level on 2026-10-29 and orange level on 2026-10-30", e["text_en"])
+        for word in ("gult", "oransje", "2026", "oktober"):
+            self.assertNotIn(word, e["text_nb"])
         self.assertTrue(validate.validate([self.item()], draft.draft_template([self.item()])).ok)
+
+    def test_rendered_digest_shows_per_day_levels(self):
+        items = [self.item()]
+        md = pipeline.render(items, draft.draft_template(items), date(2026, 10, 28), None, {}, ["2026-10-28"])
+        self.assertIn("2026-10-29 gult/yellow (2) · 2026-10-30 oransje/orange (3)", md)
+        self.assertNotIn("level 3 (orange)", md)
 
     def test_template_merges_only_same_level_consecutive_days(self):
         it = normalize.Item("3403-flood", "3403", "Hamar", "flood", 3,
@@ -490,19 +491,25 @@ class LevelPerDayTests(unittest.TestCase):
                    "Oransje farenivå for flom i Hamar 29.–30. oktober.",
                    "Hamar: flom, gult nivå 30. oktober og oransje nivå 29. oktober."):
             res = self.check(nb)
-            self.assertTrue(any("level does not match the day" in p for p in res.problems), (nb, res.problems))
+            self.assertTrue(any("must not appear in the summary" in p for p in res.problems), (nb, res.problems))
 
-    def test_validator_accepts_correct_pairings(self):
-        for nb in ("Hamar: flom, gult nivå 29. oktober og oransje nivå 30. oktober.",
-                   "Gult farenivå for flom i Hamar 29. oktober. Oransje nivå 30. oktober.",
-                   "Flomvarsel for Hamar, opptil oransje nivå (NVE/Varsom)."):
+    def test_summary_without_days_or_levels_is_accepted(self):
+        for nb in ("Hamar: NVE varsler fare for flom. Følg med på vannstanden i Mjøsa.",
+                   "Det er flomfare i Hamar. Se den offisielle teksten for råd."):
             res = self.check(nb)
             self.assertTrue(res.ok, (nb, res.problems))
 
-    def test_english_pairing_is_checked_too(self):
-        res = self.check("Hamar: gult nivå 29. oktober og oransje nivå 30. oktober for flom.",
-                         "Hamar: orange flood warning on 29 and 30 October.")
-        self.assertTrue(any("text_en: level does not match the day" in p for p in res.problems), res.problems)
+    def test_even_correct_pairings_are_out_of_contract(self):
+        # the F15 review sentences: correct or not, a colour or day in the summary is rejected
+        for nb in ("Hamar: flomvarselet 29. oktober er gult, og 30. oktober er oransje.",
+                   "Hamar har oransje flomvarsel. Det gjelder 29. oktober.",
+                   "Hamar: flomfare i dag og i morgen.", "Hamar: flom, nivå 3."):
+            res = self.check(nb)
+            self.assertFalse(res.ok, nb)
+
+    def test_english_summary_is_checked_too(self):
+        res = self.check("Hamar: NVE varsler fare for flom.", "Hamar: orange flood warning on 29 and 30 October.")
+        self.assertTrue(any("text_en: states" in p for p in res.problems), res.problems)
 
     def test_mixed_fixture_end_to_end(self):
         items, stats = normalize.normalize(fetch.load_dir(FIX / "synthetic_mixed"))
@@ -515,13 +522,17 @@ class EvaluationFindingsTests(unittest.TestCase):
     """F13 and F14, found by the first evaluation run (evidence in logs/stress/F13_F14_before/)."""
 
     def test_single_digit_day_is_not_an_invented_number(self):
+        # F14 repair kept: "4" from "2025-10-04" is not an invented number (since F15 the date itself is
+        # rejected as a stated date, with its own message)
         it = normalize.Item("3446-flood", "3446", "Gran", "flood", 3,
                             [{"date": "2025-10-03", "level": 2}, {"date": "2025-10-04", "level": 3}])
         d = draft.draft_template([it])
-        d["entries"][0]["text_nb"] = "Gran: gult farenivå for flom 3. oktober og oransje 4. oktober."
-        self.assertTrue(validate.validate([it], d).ok, validate.validate([it], d).problems)
-        d["entries"][0]["text_nb"] = "Gran: oransje farenivå for flom 4. oktober, 7 hus truet."
-        self.assertFalse(validate.validate([it], d).ok)  # a real invented number is still caught
+        d["entries"][0]["text_nb"] = "Gran: farenivå for flom 4. oktober."
+        problems = validate.validate([it], d).problems
+        self.assertFalse(any("numbers not in source" in p for p in problems), problems)
+        self.assertTrue(any("must not appear in the summary" in p for p in problems), problems)
+        d["entries"][0]["text_nb"] = "Gran: fare for flom, 7 hus truet."
+        self.assertTrue(any("numbers not in source" in p for p in validate.validate([it], d).problems))
 
     def gran_without(self, day, keep_source=True):
         tmp = tempfile.TemporaryDirectory()
