@@ -582,7 +582,7 @@ class EvaluationHarnessTests(unittest.TestCase):
         self.assertEqual(len({c["id"] for c in cases}), len(cases))
         for c in cases:
             self.assertTrue((ROOT / c["input"]).is_dir(), c["id"])
-            self.assertIn(c["split"], ("dev", "heldout"))
+            self.assertIn(c["split"], ("dev", "heldout", "stress"))
             self.assertIn(c["expected"]["outcome"], ("digest", "all_clear", "unable_to_determine"))
 
     def test_unable_to_determine_is_visibly_different_from_all_clear(self):

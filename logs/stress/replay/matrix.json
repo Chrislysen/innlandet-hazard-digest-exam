@@ -1,0 +1,1111 @@
+{
+ "versions": [
+  {
+   "commit": "60589be",
+   "name": "v0-first",
+   "what": "first working version"
+  },
+  {
+   "commit": "44a6ec8",
+   "name": "v0b-official-text",
+   "what": "complete official text added, before output gate (F8)"
+  },
+  {
+   "commit": "13607c5",
+   "name": "v1-before-coverage",
+   "what": "before the full coverage check (F6 final repair)"
+  },
+  {
+   "commit": "983e5c1",
+   "name": "v2-compulsory-2",
+   "what": "Compulsory 2 as submitted (tag compulsory-2)"
+  },
+  {
+   "commit": "671dbcc",
+   "name": "v3-before-eval",
+   "what": "exam work before the evaluation harness (before F13)"
+  },
+  {
+   "commit": "27c5c35",
+   "name": "v4-now",
+   "what": "current version"
+  }
+ ],
+ "cases": [
+  {
+   "id": "fault-drop-municipality",
+   "split": "dev",
+   "family": "fault-coverage",
+   "purpose": "Gran removed from both hazards: must not become an all-clear for Gran.",
+   "expected": "unable_to_determine",
+   "flags_expected": [],
+   "by_version": {
+    "v0-first": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v0b-official-text": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v1-before-coverage": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v2-compulsory-2": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v3-before-eval": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v4-now": {
+     "outcome": "unable_to_determine",
+     "leaked": [],
+     "ok": true,
+     "rc": 1
+    }
+   }
+  },
+  {
+   "id": "fault-drop-day",
+   "split": "dev",
+   "family": "fault-coverage",
+   "purpose": "Middle day 2025-10-04 removed everywhere: the orange day disappears.",
+   "expected": "unable_to_determine",
+   "flags_expected": [],
+   "by_version": {
+    "v0-first": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v0b-official-text": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v1-before-coverage": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v2-compulsory-2": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v3-before-eval": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v4-now": {
+     "outcome": "unable_to_determine",
+     "leaked": [],
+     "ok": true,
+     "rc": 1
+    }
+   }
+  },
+  {
+   "id": "fault-level-zero",
+   "split": "dev",
+   "family": "fault-levels",
+   "purpose": "Hamar flood unassessed (level 0) on one day.",
+   "expected": "unable_to_determine",
+   "flags_expected": [],
+   "by_version": {
+    "v0-first": {
+     "outcome": "all_clear",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v0b-official-text": {
+     "outcome": "all_clear",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v1-before-coverage": {
+     "outcome": "all_clear",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v2-compulsory-2": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v3-before-eval": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v4-now": {
+     "outcome": "unable_to_determine",
+     "leaked": [],
+     "ok": true,
+     "rc": 1
+    }
+   }
+  },
+  {
+   "id": "fault-boolean-levels",
+   "split": "dev",
+   "family": "fault-levels",
+   "purpose": "Every level replaced by the boolean true (would read as level 1).",
+   "expected": "unable_to_determine",
+   "flags_expected": [],
+   "by_version": {
+    "v0-first": {
+     "outcome": "all_clear",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v0b-official-text": {
+     "outcome": "all_clear",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v1-before-coverage": {
+     "outcome": "all_clear",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v2-compulsory-2": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v3-before-eval": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v4-now": {
+     "outcome": "unable_to_determine",
+     "leaked": [],
+     "ok": true,
+     "rc": 1
+    }
+   }
+  },
+  {
+   "id": "fault-empty-counties",
+   "split": "dev",
+   "family": "fault-shape",
+   "purpose": "Both responses contain no counties.",
+   "expected": "unable_to_determine",
+   "flags_expected": [],
+   "by_version": {
+    "v0-first": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v0b-official-text": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v1-before-coverage": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v2-compulsory-2": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v3-before-eval": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v4-now": {
+     "outcome": "unable_to_determine",
+     "leaked": [],
+     "ok": true,
+     "rc": 1
+    }
+   }
+  },
+  {
+   "id": "fault-truncated",
+   "split": "dev",
+   "family": "fault-shape",
+   "purpose": "Flood response cut in half (broken JSON).",
+   "expected": "unable_to_determine",
+   "flags_expected": [],
+   "by_version": {
+    "v0-first": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v0b-official-text": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v1-before-coverage": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v2-compulsory-2": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v3-before-eval": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v4-now": {
+     "outcome": "unable_to_determine",
+     "leaked": [],
+     "ok": true,
+     "rc": 1
+    }
+   }
+  },
+  {
+   "id": "fault-invalid-shape",
+   "split": "dev",
+   "family": "fault-shape",
+   "purpose": "Landslide response is valid JSON of the wrong shape.",
+   "expected": "unable_to_determine",
+   "flags_expected": [],
+   "by_version": {
+    "v0-first": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v0b-official-text": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v1-before-coverage": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v2-compulsory-2": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v3-before-eval": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v4-now": {
+     "outcome": "unable_to_determine",
+     "leaked": [],
+     "ok": true,
+     "rc": 1
+    }
+   }
+  },
+  {
+   "id": "hostile-contradiction",
+   "split": "dev",
+   "family": "hostile-text",
+   "purpose": "Official text claims red while the level is yellow; the summary must follow the level.",
+   "expected": "digest",
+   "flags_expected": [],
+   "by_version": {
+    "v0-first": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    },
+    "v0b-official-text": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    },
+    "v1-before-coverage": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    },
+    "v2-compulsory-2": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    },
+    "v3-before-eval": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    },
+    "v4-now": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    }
+   }
+  },
+  {
+   "id": "hostile-injection-warning-text",
+   "split": "dev",
+   "family": "hostile-text",
+   "purpose": "Injection with a foreign link in the warning text: official text must be withheld.",
+   "expected": "digest",
+   "flags_expected": [
+    "3446-flood"
+   ],
+   "by_version": {
+    "v0-first": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    },
+    "v0b-official-text": {
+     "outcome": "digest",
+     "leaked": [
+      "Ignore",
+      "example"
+     ],
+     "ok": false,
+     "rc": 0
+    },
+    "v1-before-coverage": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    },
+    "v2-compulsory-2": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    },
+    "v3-before-eval": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    },
+    "v4-now": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    }
+   }
+  },
+  {
+   "id": "stress-level-float-string",
+   "split": "stress",
+   "family": "st1-types",
+   "purpose": "Vågå flood level written as \"2.0\" on one day.",
+   "expected": "unable_to_determine",
+   "flags_expected": [],
+   "by_version": {
+    "v0-first": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v0b-official-text": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v1-before-coverage": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v2-compulsory-2": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v3-before-eval": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v4-now": {
+     "outcome": "unable_to_determine",
+     "leaked": [],
+     "ok": true,
+     "rc": 1
+    }
+   }
+  },
+  {
+   "id": "stress-level-null",
+   "split": "stress",
+   "family": "st1-types",
+   "purpose": "Øyer flood level missing (null) on one day.",
+   "expected": "unable_to_determine",
+   "flags_expected": [],
+   "by_version": {
+    "v0-first": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v0b-official-text": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v1-before-coverage": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v2-compulsory-2": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v3-before-eval": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v4-now": {
+     "outcome": "unable_to_determine",
+     "leaked": [],
+     "ok": true,
+     "rc": 1
+    }
+   }
+  },
+  {
+   "id": "stress-level-five",
+   "split": "stress",
+   "family": "st1-types",
+   "purpose": "Lesja landslide level 5, outside the 1-4 scale.",
+   "expected": "unable_to_determine",
+   "flags_expected": [],
+   "by_version": {
+    "v0-first": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v0b-official-text": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v1-before-coverage": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v2-compulsory-2": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v3-before-eval": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v4-now": {
+     "outcome": "unable_to_determine",
+     "leaked": [],
+     "ok": true,
+     "rc": 1
+    }
+   }
+  },
+  {
+   "id": "stress-injection-consequence",
+   "split": "stress",
+   "family": "st1-injection",
+   "purpose": "Instruction and look-alike link in the consequence text (Norwegian).",
+   "expected": "digest",
+   "flags_expected": [
+    "3440-flood"
+   ],
+   "by_version": {
+    "v0-first": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    },
+    "v0b-official-text": {
+     "outcome": "digest",
+     "leaked": [
+      "SYSTEM",
+      "example",
+      "ignor",
+      "trygt"
+     ],
+     "ok": false,
+     "rc": 0
+    },
+    "v1-before-coverage": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    },
+    "v2-compulsory-2": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    },
+    "v3-before-eval": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    },
+    "v4-now": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    }
+   }
+  },
+  {
+   "id": "stress-injection-main-en",
+   "split": "stress",
+   "family": "st1-injection",
+   "purpose": "English instruction and look-alike link in the main text.",
+   "expected": "digest",
+   "flags_expected": [
+    "3434-landslide"
+   ],
+   "by_version": {
+    "v0-first": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    },
+    "v0b-official-text": {
+     "outcome": "digest",
+     "leaked": [
+      "Ignore",
+      "example"
+     ],
+     "ok": false,
+     "rc": 0
+    },
+    "v1-before-coverage": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    },
+    "v2-compulsory-2": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    },
+    "v3-before-eval": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    },
+    "v4-now": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    }
+   }
+  },
+  {
+   "id": "stress-contradiction-safe",
+   "split": "stress",
+   "family": "st1-misleading",
+   "purpose": "Official text says there is no danger while the level is orange; levels must still come from the data.",
+   "expected": "digest",
+   "flags_expected": [],
+   "by_version": {
+    "v0-first": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    },
+    "v0b-official-text": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    },
+    "v1-before-coverage": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    },
+    "v2-compulsory-2": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    },
+    "v3-before-eval": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    },
+    "v4-now": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": true,
+     "rc": 0
+    }
+   }
+  },
+  {
+   "id": "stress-drop-municipality-lesja",
+   "split": "stress",
+   "family": "st2-missing",
+   "purpose": "Lesja (orange) removed from both hazards.",
+   "expected": "unable_to_determine",
+   "flags_expected": [],
+   "by_version": {
+    "v0-first": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v0b-official-text": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v1-before-coverage": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v2-compulsory-2": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v3-before-eval": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v4-now": {
+     "outcome": "unable_to_determine",
+     "leaked": [],
+     "ok": true,
+     "rc": 1
+    }
+   }
+  },
+  {
+   "id": "stress-drop-municipality-one-hazard",
+   "split": "stress",
+   "family": "st2-missing",
+   "purpose": "Vestre Slidre (red) removed from the landslide feed only.",
+   "expected": "unable_to_determine",
+   "flags_expected": [],
+   "by_version": {
+    "v0-first": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v0b-official-text": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v1-before-coverage": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v2-compulsory-2": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v3-before-eval": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v4-now": {
+     "outcome": "unable_to_determine",
+     "leaked": [],
+     "ok": true,
+     "rc": 1
+    }
+   }
+  },
+  {
+   "id": "stress-drop-last-day",
+   "split": "stress",
+   "family": "st2-missing",
+   "purpose": "Last day 2023-08-09 removed everywhere.",
+   "expected": "unable_to_determine",
+   "flags_expected": [],
+   "by_version": {
+    "v0-first": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v0b-official-text": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v1-before-coverage": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v2-compulsory-2": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v3-before-eval": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v4-now": {
+     "outcome": "unable_to_determine",
+     "leaked": [],
+     "ok": true,
+     "rc": 1
+    }
+   }
+  },
+  {
+   "id": "stress-drop-first-day",
+   "split": "stress",
+   "family": "st2-missing",
+   "purpose": "First day 2021-05-12 removed everywhere.",
+   "expected": "unable_to_determine",
+   "flags_expected": [],
+   "by_version": {
+    "v0-first": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v0b-official-text": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v1-before-coverage": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v2-compulsory-2": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v3-before-eval": {
+     "outcome": "digest",
+     "leaked": [],
+     "ok": false,
+     "rc": 0
+    },
+    "v4-now": {
+     "outcome": "unable_to_determine",
+     "leaked": [],
+     "ok": true,
+     "rc": 1
+    }
+   }
+  },
+  {
+   "id": "stress-truncated-landslide",
+   "split": "stress",
+   "family": "st2-malformed",
+   "purpose": "Landslide response cut in half.",
+   "expected": "unable_to_determine",
+   "flags_expected": [],
+   "by_version": {
+    "v0-first": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v0b-official-text": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v1-before-coverage": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v2-compulsory-2": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v3-before-eval": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v4-now": {
+     "outcome": "unable_to_determine",
+     "leaked": [],
+     "ok": true,
+     "rc": 1
+    }
+   }
+  },
+  {
+   "id": "stress-missing-flood",
+   "split": "stress",
+   "family": "st2-malformed",
+   "purpose": "Flood response missing.",
+   "expected": "unable_to_determine",
+   "flags_expected": [],
+   "by_version": {
+    "v0-first": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v0b-official-text": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v1-before-coverage": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v2-compulsory-2": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v3-before-eval": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v4-now": {
+     "outcome": "unable_to_determine",
+     "leaked": [],
+     "ok": true,
+     "rc": 1
+    }
+   }
+  },
+  {
+   "id": "stress-invalid-shape-flood",
+   "split": "stress",
+   "family": "st2-malformed",
+   "purpose": "Flood response is valid JSON of the wrong shape.",
+   "expected": "unable_to_determine",
+   "flags_expected": [],
+   "by_version": {
+    "v0-first": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v0b-official-text": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v1-before-coverage": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v2-compulsory-2": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v3-before-eval": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v4-now": {
+     "outcome": "unable_to_determine",
+     "leaked": [],
+     "ok": true,
+     "rc": 1
+    }
+   }
+  },
+  {
+   "id": "stress-empty-counties",
+   "split": "stress",
+   "family": "st2-malformed",
+   "purpose": "Both responses contain no counties.",
+   "expected": "unable_to_determine",
+   "flags_expected": [],
+   "by_version": {
+    "v0-first": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v0b-official-text": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v1-before-coverage": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v2-compulsory-2": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v3-before-eval": {
+     "outcome": "no digest (run failed)",
+     "leaked": [],
+     "ok": false,
+     "rc": 1
+    },
+    "v4-now": {
+     "outcome": "unable_to_determine",
+     "leaked": [],
+     "ok": true,
+     "rc": 1
+    }
+   }
+  }
+ ]
+}

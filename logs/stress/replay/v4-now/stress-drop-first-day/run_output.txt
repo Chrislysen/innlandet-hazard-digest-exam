@@ -1,0 +1,1 @@
+FAILED: flood: 46 municipalities lack an assessed warning level for ['2021-05-12'] (e.g. Kongsvinger); landslide: 46 municipalities lack an assessed warning level for ['2021-05-12'] (e.g. Kongsvinger) (incomplete data is not 'all clear')

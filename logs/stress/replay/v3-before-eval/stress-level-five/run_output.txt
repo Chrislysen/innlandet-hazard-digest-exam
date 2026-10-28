@@ -1,0 +1,1 @@
+FAILED: landslide: 1 municipalities lack an assessed warning level for ['2025-10-10'] (e.g. Lesja) (incomplete data is not 'all clear')

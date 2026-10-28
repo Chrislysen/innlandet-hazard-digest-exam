@@ -1,0 +1,2 @@
+OK  C:\Users\chris\AppData\Local\Temp\tmpwil8tgwr\v0-first\out\run_20261028_203904_593601
+    review C:\Users\chris\AppData\Local\Temp\tmpwil8tgwr\v0-first\out\run_20261028_203904_593601\digest.md then: python -m hazard approve C:\Users\chris\AppData\Local\Temp\tmpwil8tgwr\v0-first\out\run_20261028_203904_593601

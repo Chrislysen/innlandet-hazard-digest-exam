@@ -1,0 +1,1 @@
+FAILED: flood: 1 municipalities lack an assessed warning level for ['2024-05-29'] (e.g. Vågå) (incomplete data is not 'all clear')

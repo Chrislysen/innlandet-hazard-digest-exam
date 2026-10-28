@@ -1,0 +1,1 @@
+FAILED: flood: 1 municipalities lack an assessed warning level for ['2021-05-13'] (e.g. Øyer) (incomplete data is not 'all clear')

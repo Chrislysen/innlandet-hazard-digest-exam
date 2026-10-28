@@ -1,0 +1,1 @@
+FAILED: no forecast day is covered for all municipalities (incomplete data is not 'all clear')

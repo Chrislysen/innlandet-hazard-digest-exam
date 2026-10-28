@@ -1,0 +1,1 @@
+FAILED: flood: 1 expected municipalities missing from the feed: Lesja (3432); landslide: 1 expected municipalities missing from the feed: Lesja (3432) (incomplete data is not 'all clear')

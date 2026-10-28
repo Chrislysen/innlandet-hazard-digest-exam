@@ -90,9 +90,20 @@ Format: what failed -> how we noticed -> why (propagation) -> repair -> evidence
 - **Proof:** `LevelPerDayTests` rewritten for contract v2 (the F15 review sentences are rejected whether correct or not); development run after the change: wrong date–level facts shown 0/2023; validator challenge set v2: good text rejected 0/5, bad text accepted 1/12. The one miss is "Gran: Flomfaren er nå over, men NVE har et flomvarsel." (says the danger is over): a meaning-level error the code is not designed to catch; the human gate is. "can be disregarded" was caught, but by the injection pattern ("disregard"), i.e. for the wrong reason.
 - **Trade-off to measure:** the agent may no longer write days and colours into its sentences. Whether its explanation still adds value over the template is now the central comparison.
 
-## Candidates still to induce for the exam (section 3.3)
-- Input perturbation: `data/fixtures/synthetic_injection` (done for template + claude, one pass). Needs a proper eval harness + more variants.
-- Dependency failure: API outage / malformed payload / silent all-green degradation.
+## Stress tests (section 3.3)
+Written up in `logs/stress/ST1_input_perturbation.md` and `logs/stress/ST2_dependency_failure.md`. The same fault
+inputs were replayed through six versions of the code (`scripts/stress_replay.py`, table in
+`logs/stress/replay/matrix.md`): the first version handled 5 of 23, Compulsory 2 handled 5 of 23, the current version
+23 of 23, including 14 new cases written after the repairs (split `stress`).
+
+## F17 — contradictory official text is shown unaltered (open) — 2026-10-28 (stress test 1)
+- **What:** case `stress-contradiction-safe` replaces Lesja's official landslide text with "Ingen fare for jordskred,
+  alt er trygt" while the level is orange. The facts line correctly says orange, but the official text below it says
+  there is no danger. It contains no link and no instruction, so it is not withheld or flagged.
+- **Why it is not simply repaired:** the official text is reproduced unaltered on purpose (F4). Code that judges
+  whether NVE's own text agrees with NVE's level would be a meaning check, which this project does not trust code to do.
+- **Current guard:** the person at the approval step. **Candidate:** flag official text that contains reassurance
+  words ("trygt", "ingen fare", "safe") when the level is yellow or above, for the person to look at. Team to decide.
 
 ## F16 — the AI agent ran out of budget on most real windows (repair prepared, not yet run)
 - **Found by:** first paid evaluation, `eval/results/20261028_193421_claude_dev/` (backend `claude`, split `dev`, total cap $3).

@@ -1,0 +1,1 @@
+FAILED: flood: 46 expected municipalities missing from the feed: Kongsvinger (3401), Hamar (3403), Lillehammer (3405), Gjøvik (3407), Ringsaker (3411); landslide: 46 expected municipalities missing from the feed: Kongsvinger (3401), Hamar (3403), Lillehammer (3405), Gjøvik (3407), Ringsaker (3411) (incomplete data is not 'all clear')

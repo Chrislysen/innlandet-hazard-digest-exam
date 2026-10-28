@@ -1,0 +1,1 @@
+FAILED: flood: only 0 municipalities have an assessed warning level, expected >= 40 (missing, unassessed or invalid data is not 'all clear')
