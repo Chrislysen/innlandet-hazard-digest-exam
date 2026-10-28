@@ -41,14 +41,30 @@ source facts and detecting incomplete warning data?
 - Flood zones: `https://kart.nve.no/enterprise/rest/services/Flomsoner2/MapServer` (no key, GeoJSON). Hamar mapped May 2025
   (NVE report 2025/03); also Stange, Ringsaker, Lillehammer, Gjøvik, Elverum, Kongsvinger; not Otta.
 - Water level: NVE HydAPI station 2.101.0 "Hamar (Mjøsa)", parameter 1000; key in `.env` (see `.env.example`).
-  28 Oct 2026: 122.94 m; Aug 2023 daily peak 125.14 m (13 Aug).
+  Stored in **NN1954**; at Hamar NN2000 = NN1954 + 0.21 m (NVE report 3/2025, sect. 2.2). 28 Oct 2026 16:00 UTC:
+  122.94 m NN1954 = 123.15 m NN2000. Aug 2023 daily peak 125.14 m NN1954 (13 Aug) = 125.35 m NN2000.
+- Mjøsa statistical flood levels (NVE report 3/2025, Table 1-1, NN2000, valid for the whole lake except north of
+  Lillehammer, unchanged to 2100): mean flood 123.7, 5-yr 124.1, 10-yr 124.4, 20-yr 124.8, 50-yr 125.7, 100-yr 126.3,
+  200-yr 127.0, 1000-yr 128.9 m. NVE recommends adding 30 cm safety margin in practical use, and 50 cm for waves at Hamar.
+- Warning levels (Varsom, "Slik lages flomvarsel"): yellow = flow between mean flood (2–3-year) and 5-year flood;
+  orange = 5- to 50-year; red = above 50-year. Varsom: locally there can be little connection between return period
+  and damage. These are flow thresholds per area, so the 20/200/1000-year map layers are NOT yellow/orange/red.
 - Terrain: Terrarium elevation tiles; base map: Kartverket topo cache (no key).
+- Licences (per external review, to be checked before use): NVE flood zones NLOD, credit "Kilde: NVE"; HydAPI NLOD;
+  Kartverket topo CC BY 4.0 "© Kartverket" (zoom 12–20 contains Geovekst data: no offline tile bundle without
+  permission); Terrarium: keep Tilezen/Joerd source attributions.
+
+## Map view: what may be shown
+- Measured Mjøsa level (converted to NN2000) on a scale with NVE's statistical levels (mean, 5, 20, 50, 200, 1000-yr)
+  and the Aug 2023 peak. Labelled as a comparison, not as the warning.
+- Flood-zone layers labelled by return period ("area under water in a 200-year flood"), never by warning colour.
+- The warning's colours only from the warning itself.
 
 ## Open questions
-1. Height datum of HydAPI levels vs. NN2000 flood zones (must match before comparing).
-2. NVE's current official definition of flood warning levels in terms of return period. Do not link a warning colour
-   to a flood zone until confirmed from an NVE source.
+1. ~~Height datum~~ resolved: NN1954 + 0.21 m.
+2. ~~Warning levels vs. return period~~ resolved (see above); the link is via flow, not via map layers.
 3. Whether this repository is made public at the end or examiners are given access.
+4. F15 (open): the validator cannot reliably judge which colour a free sentence assigns to which day; see failures.md.
 
 ## Rules
 - Never fabricate measurements, participants, meeting reports or evidence of a repair.

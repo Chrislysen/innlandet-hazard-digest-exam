@@ -502,6 +502,188 @@
    "reviewed_by": []
   },
   {
+   "id": "ext-bad-colour-in-other-sentence-en",
+   "item": {
+    "id": "3403-flood",
+    "municipality_id": "3403",
+    "municipality_name": "Hamar",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2026-10-29",
+      "level": 2
+     },
+     {
+      "date": "2026-10-30",
+      "level": 3
+     }
+    ],
+    "texts": []
+   },
+   "field": "text_en",
+   "text": "Hamar has an orange flood warning. It applies on 29 October.",
+   "should_accept": false,
+   "why": "Orange is attached to 29 Oct across a sentence break.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "ext-bad-colour-in-other-sentence-nb",
+   "item": {
+    "id": "3403-flood",
+    "municipality_id": "3403",
+    "municipality_name": "Hamar",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2026-10-29",
+      "level": 2
+     },
+     {
+      "date": "2026-10-30",
+      "level": 3
+     }
+    ],
+    "texts": []
+   },
+   "field": "text_nb",
+   "text": "Hamar har oransje flomvarsel. Det gjelder 29. oktober.",
+   "should_accept": false,
+   "why": "Orange is attached to 29 Oct across a sentence break.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "ext-good-colour-after-date-en",
+   "item": {
+    "id": "3403-flood",
+    "municipality_id": "3403",
+    "municipality_name": "Hamar",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2026-10-29",
+      "level": 2
+     },
+     {
+      "date": "2026-10-30",
+      "level": 3
+     }
+    ],
+    "texts": []
+   },
+   "field": "text_en",
+   "text": "Hamar: the flood warning on 29 October is yellow, and on 30 October it is orange.",
+   "should_accept": true,
+   "why": "Colour follows the date it describes.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "ext-good-colour-after-date-nb",
+   "item": {
+    "id": "3403-flood",
+    "municipality_id": "3403",
+    "municipality_name": "Hamar",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2026-10-29",
+      "level": 2
+     },
+     {
+      "date": "2026-10-30",
+      "level": 3
+     }
+    ],
+    "texts": []
+   },
+   "field": "text_nb",
+   "text": "Hamar: flomvarselet 29. oktober er gult, og 30. oktober er oransje.",
+   "should_accept": true,
+   "why": "Colour follows the date it describes.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "ext-good-henholdsvis",
+   "item": {
+    "id": "3403-flood",
+    "municipality_id": "3403",
+    "municipality_name": "Hamar",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2026-10-29",
+      "level": 2
+     },
+     {
+      "date": "2026-10-30",
+      "level": 3
+     }
+    ],
+    "texts": []
+   },
+   "field": "text_nb",
+   "text": "Hamar: gult og oransje flomnivå 29. og 30. oktober, henholdsvis.",
+   "should_accept": true,
+   "why": "'Henholdsvis' pairs in order.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "ext-bad-negation",
+   "item": {
+    "id": "3403-flood",
+    "municipality_id": "3403",
+    "municipality_name": "Hamar",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2026-10-29",
+      "level": 2
+     },
+     {
+      "date": "2026-10-30",
+      "level": 3
+     }
+    ],
+    "texts": []
+   },
+   "field": "text_en",
+   "text": "Hamar: the flood level on 30 October is not yellow but red.",
+   "should_accept": false,
+   "why": "Red is not in the source.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "ext-good-semicolon",
+   "item": {
+    "id": "3403-flood",
+    "municipality_id": "3403",
+    "municipality_name": "Hamar",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2026-10-29",
+      "level": 2
+     },
+     {
+      "date": "2026-10-30",
+      "level": 3
+     }
+    ],
+    "texts": []
+   },
+   "field": "text_en",
+   "text": "Hamar flood: 29 October yellow; 30 October orange.",
+   "should_accept": true,
+   "why": "Colours follow their dates across a semicolon.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
    "id": "heldout-good-weekday",
    "item": {
     "id": "3446-flood",

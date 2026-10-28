@@ -81,6 +81,11 @@ Format: what failed -> how we noticed -> why (propagation) -> repair -> evidence
 - **Proof:** `test_single_digit_day_is_not_an_invented_number`; challenge set over-rejection 0/7 after the repair.
 - **Process note:** while cleaning up I deleted the raw result folder of that first run; the copy in `logs/stress/F13_F14_before/` had been made beforehand and is the record.
 
+## F15 — OPEN: the colour–day pairing in free text is unreliable — 2026-10-28 (external review, reproduced)
+- **What:** the F12 check pairs each day with the nearest preceding colour word in the same sentence. With Hamar yellow on 29 Oct and orange on 30 Oct, it accepts "Hamar has an orange flood warning. It applies on 29 October." (colour and date in different sentences) and rejects correct text where the colour follows the date ("the flood warning on 29 October is yellow, and on 30 October it is orange"), and "henholdsvis" constructions.
+- **Evidence before repair:** `logs/stress/F15_before/` (validator challenge set, development split: bad text accepted 2/12, good text rejected 3/11). The review's own diagnostic set (8 false accepts, 4 false rejects) was deliberately selected and does not estimate overall accuracy.
+- **Status:** not repaired. A better heuristic would only move the boundary. Candidate design change: the date–level facts are rendered deterministically and the agent's text may not state days or colours at all (checked by the validator as a plain presence test). To be decided by the team.
+
 ## Candidates still to induce for the exam (section 3.3)
 - Input perturbation: `data/fixtures/synthetic_injection` (done for template + claude, one pass). Needs a proper eval harness + more variants.
 - Dependency failure: API outage / malformed payload / silent all-green degradation.

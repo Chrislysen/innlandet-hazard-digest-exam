@@ -2,6 +2,18 @@
  "note": "Expected outcomes are decided by hand; expected facts come from evaluate.oracle(). reviewed_by lists the people who checked a case. Held-out cases are not run while developing.",
  "cases": [
   {
+   "id": "real-2018-05-09",
+   "split": "dev",
+   "family": "2018-05-spring",
+   "provenance": "real archived NVE data",
+   "purpose": "Spring flood 2018: Trysil and Sør-Aurdal orange, orange, red (found by external review).",
+   "input": "data/cases/real/2018-05-09",
+   "expected": {
+    "outcome": "digest"
+   },
+   "reviewed_by": []
+  },
+  {
    "id": "real-2019-04-27",
    "split": "dev",
    "family": "2019-04-spring",
@@ -266,6 +278,18 @@
    "reviewed_by": []
   },
   {
+   "id": "real-2024-09-03",
+   "split": "heldout",
+   "family": "2024-09-autumn",
+   "provenance": "real archived NVE data",
+   "purpose": "Sør-Aurdal landslide orange then yellow (found by external review).",
+   "input": "data/cases/real/2024-09-03",
+   "expected": {
+    "outcome": "digest"
+   },
+   "reviewed_by": []
+  },
+  {
    "id": "real-2024-09-09",
    "split": "heldout",
    "family": "2024-09-autumn",
@@ -320,6 +344,18 @@
    "provenance": "real archived NVE data",
    "purpose": "Real level change: Gran flood yellow, orange, yellow.",
    "input": "data/cases/real/2025-10-03",
+   "expected": {
+    "outcome": "digest"
+   },
+   "reviewed_by": []
+  },
+  {
+   "id": "real-2025-10-23",
+   "split": "dev",
+   "family": "2025-10-late",
+   "provenance": "real archived NVE data",
+   "purpose": "Sør-Aurdal: green on day 1, orange landslide on day 2 (found by external review).",
+   "input": "data/cases/real/2025-10-23",
    "expected": {
     "outcome": "digest"
    },
