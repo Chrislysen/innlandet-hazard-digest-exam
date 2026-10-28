@@ -27,6 +27,7 @@ HYDAPI = "https://hydapi.nve.no/api/v1/Observations"
 NN1954_TO_NN2000_HAMAR = 0.21  # NVE report 3/2025, sect. 2.2
 MJOSA_LEVELS_NN2000 = {"mean": 123.7, "5": 124.1, "10": 124.4, "20": 124.8, "50": 125.7, "100": 126.3, "200": 127.0,
                        "1000": 128.9}  # NVE report 3/2025, Table 1-1
+DAILY_RANGES = [("2023-08-01", "2023-09-15"), ("2025-09-28", "2025-10-12")]  # Hans; Oct 2025 scenario
 MJOSA_MUNICIPALITIES = ["3403", "3405", "3407", "3411", "3413", "3442"]  # Hamar, Lillehammer, Gjøvik, Ringsaker, Stange, Østre Toten
 
 
@@ -105,11 +106,18 @@ def mjosa():
     hans = get(HYDAPI + "?" + urllib.parse.urlencode({"StationId": "2.101.0", "Parameter": "1000", "ResolutionTime": "day",
                                                       "ReferenceTime": "2023-08-01/2023-09-15"}), h)
     peak = max((o for o in hans["data"][0]["observations"] if o.get("value") is not None), key=lambda o: o["value"])
+    daily = {}
+    for start, end in DAILY_RANGES:  # daily means around the real scenario dates, so the app can show "on that day"
+        g = get(HYDAPI + "?" + urllib.parse.urlencode({"StationId": "2.101.0", "Parameter": "1000", "ResolutionTime": "day",
+                                                       "ReferenceTime": f"{start}/{end}"}), h)
+        daily.update({o["time"][:10]: round(o["value"] + NN1954_TO_NN2000_HAMAR, 2)
+                      for o in g["data"][0]["observations"] if o.get("value") is not None})
     out = {"station": "2.101.0 Hamar (Mjøsa)", "datum": "NN2000",
            "conversion": f"NN2000 = NN1954 + {NN1954_TO_NN2000_HAMAR} m (NVE report 3/2025)",
            "latest": {"time": obs["time"], "nn1954": obs["value"], "nn2000": round(obs["value"] + NN1954_TO_NN2000_HAMAR, 2)},
-           "hans_2023_peak": {"date": peak["time"][:10], "nn1954": peak["value"],
+           "hans_2023_peak": {"date": peak["time"][:10], "kind": "highest daily mean", "nn1954": peak["value"],
                               "nn2000": round(peak["value"] + NN1954_TO_NN2000_HAMAR, 2)},
+           "daily_mean_nn2000": dict(sorted(daily.items())),
            "statistical_levels_nn2000": MJOSA_LEVELS_NN2000, "municipalities": MJOSA_MUNICIPALITIES,
            "note": "Statistical flood levels for the lake surface, not a forecast. Warning colours are set from river "
                    "flow per area and are not the same as these levels."}
@@ -120,6 +128,9 @@ def mjosa():
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
+    if "--only-mjosa" in sys.argv:  # refresh the gauge without refetching outlines and flood zones
+        mjosa()
+        sys.exit(0)
     feats = municipalities()
     covered = floodzones(feats)
     m = mjosa()

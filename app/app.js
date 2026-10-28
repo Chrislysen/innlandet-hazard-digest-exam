@@ -16,8 +16,8 @@ const T = {
     zoneNote: "Flomsonene viser beregnede områder for en gitt flomstørrelse. De er ikke en prognose, og varselnivået sier ikke hvilken sone som blir rammet.",
     noZones: "NVE har ikke flomsonekart for denne kommunen.",
     offline: "Uten nett: ingen bakgrunnskart eller terreng. Kommunegrense og flomsoner er lagret lokalt.",
-    gauge: "Mjøsa ved Hamar: vannstand", gaugeNote: "Til sammenligning, ikke selve varselet. Høyder i meter over havet (NN2000). Statistiske flomnivåer fra NVE-rapport 3/2025.",
-    measured: "Målt", peak: "Topp Hans", mean: "Middelflom", yr: y => `${y}-årsflom`,
+    gauge: "Mjøsa ved Hamar: vannstand", gaugeNote: "Til sammenligning, ikke selve varselet. Høyder i meter over havet (NN2000). Varselets dager og topp Hans er døgnmiddel. Statistiske flomnivåer fra NVE-rapport 3/2025.",
+    measured: "Målt nå", peak: "Topp Hans", during: "Varselets dager", mean: "Middelflom", yr: y => `${y}-årsflom`,
     prov: "Kilde og status", source: "Datakilde", run: "Kjøring", backend: "Tekst skrevet av", approved: "Godkjent av person",
     retrieved: "Kartdata hentet", unofficial: "", withheld: "Offisiell tekst holdt tilbake",
     tapDay: "Trykk på en dag for å vise nivået på kartet.", lockHint: "Trykk på varselet",
@@ -38,8 +38,8 @@ const T = {
     zoneNote: "Flood zones show modelled areas for a given flood size. They are not a forecast, and the warning level does not say which zone will be reached.",
     noZones: "NVE has no flood-zone map for this municipality.",
     offline: "Offline: no base map or terrain. Municipality outline and flood zones are stored locally.",
-    gauge: "Lake Mjøsa at Hamar: water level", gaugeNote: "For comparison, not the warning itself. Heights in metres above sea level (NN2000). Statistical flood levels from NVE report 3/2025.",
-    measured: "Measured", peak: "Hans peak", mean: "Mean flood", yr: y => `${y}-year flood`,
+    gauge: "Lake Mjøsa at Hamar: water level", gaugeNote: "For comparison, not the warning itself. Heights in metres above sea level (NN2000). Warning days and the Hans peak are daily means. Statistical flood levels from NVE report 3/2025.",
+    measured: "Measured now", peak: "Hans peak", during: "Warning days", mean: "Mean flood", yr: y => `${y}-year flood`,
     prov: "Source and status", source: "Data source", run: "Run", backend: "Text written by", approved: "Approved by a person",
     retrieved: "Map data retrieved", withheld: "Official text withheld",
     tapDay: "Tap a day to show its level on the map.", lockHint: "Tap the alert",
@@ -305,7 +305,7 @@ function provenance(f, w) {
 function gauge(mj) {
   const NS = "http://www.w3.org/2000/svg";
   const s = (tag, a, txt) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); if (txt) e.textContent = txt; return e; };
-  const lv = mj.statistical_levels_nn2000, lo = 122.6, hi = 129.3, W = 330, H = 270, top = 10, bot = H - 14;
+  const lv = mj.statistical_levels_nn2000, lo = 122.6, hi = 129.3, W = 370, H = 290, top = 10, bot = H - 14;
   const y = v => bot - (v - lo) / (hi - lo) * (bot - top);
   const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": t("gauge") });
   svg.append(s("rect", { x: 40, y: top, width: 26, height: bot - top, rx: 4, fill: "#e8edf3" }));
@@ -317,18 +317,33 @@ function gauge(mj) {
       s("text", { x: 30, y: yy + 4, "text-anchor": "end", "font-size": 10, fill: "#5b6474" }, lv[k].toFixed(1)),
       s("text", { x: 78, y: yy + 4, "font-size": 11, fill: "#1b2230" }, label));
   }
-  const mark = (v, line1, line2, colour) => {  // arrow pointing at the bar, two short lines of text
-    const yy = y(v);
-    svg.append(s("path", { d: `M${178} ${yy} l9 -5 v10 z`, fill: colour }),
-      s("line", { x1: 66, x2: 178, y1: yy, y2: yy, stroke: colour, "stroke-width": 1.5, "stroke-dasharray": "3 2" }),
-      s("text", { x: 191, y: yy - 2, "font-size": 11, "font-weight": 600, fill: colour }, line1),
-      s("text", { x: 191, y: yy + 11, "font-size": 10, fill: colour }, line2));
-  };
   const loc = S.lang === "nb" ? "nb-NO" : "en-GB";
-  mark(mj.hans_2023_peak.nn2000, `${t("peak")}: ${mj.hans_2023_peak.nn2000.toFixed(2)}`,
-    new Date(mj.hans_2023_peak.date + "T12:00:00").toLocaleDateString(loc, { day: "numeric", month: "short", year: "numeric" }), "#8f1c1c");
-  mark(water, `${t("measured")}: ${water.toFixed(2)}`,
-    new Date(mj.latest.time).toLocaleString(loc, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }), "#08519c");
+  const day = iso => new Date(iso + "T12:00:00").toLocaleDateString(loc, { day: "numeric", month: "short", year: "numeric" });
+  const short = iso => new Date(iso + "T12:00:00").toLocaleDateString(loc, { day: "numeric", month: "short" });
+  const marks = [];
+  const during = (S.warning.days || []).map(d => [d.date, (mj.daily_mean_nn2000 || {})[d.date]]).filter(([, v]) => v !== undefined);
+  if (during.length) {  // the lake on the warning's own days, when NVE has measurements for them
+    const vs = during.map(([, v]) => v), lo = Math.min(...vs), hi = Math.max(...vs);
+    marks.push({ v: hi, colour: "#5b3fa0", l1: `${t("during")}: ${lo === hi ? hi.toFixed(2) : `${lo.toFixed(2)}–${hi.toFixed(2)}`}`,
+      l2: during.length > 1 ? `${short(during[0][0])} – ${day(during[during.length - 1][0])}` : day(during[0][0]),
+      band: [lo, hi] });
+  }
+  marks.push({ v: mj.hans_2023_peak.nn2000, colour: "#8f1c1c", l1: `${t("peak")}: ${mj.hans_2023_peak.nn2000.toFixed(2)}`,
+    l2: day(mj.hans_2023_peak.date) });
+  marks.push({ v: water, colour: "#08519c", l1: `${t("measured")}: ${water.toFixed(2)}`,
+    l2: new Date(mj.latest.time).toLocaleString(loc, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) });
+  // arrows sit at the true height; labels are pushed apart so they never overlap
+  const placed = marks.map(m => ({ ...m, y: y(m.v), ly: y(m.v) })).sort((a, b) => a.y - b.y);
+  for (let k = 1; k < placed.length; k++) placed[k].ly = Math.max(placed[k].ly, placed[k - 1].ly + 30);
+  for (const m of placed) {
+    if (m.band) svg.append(s("rect", { x: 40, y: y(m.band[1]), width: 26, height: Math.max(3, y(m.band[0]) - y(m.band[1])), rx: 3,
+      fill: m.colour, opacity: 0.55 }));
+    svg.append(s("line", { x1: 66, x2: 176, y1: m.y, y2: m.y, stroke: m.colour, "stroke-width": 1.5, "stroke-dasharray": "3 2" }),
+      s("path", { d: `M176 ${m.y} l9 -5 v10 z`, fill: m.colour }),
+      s("path", { d: `M185 ${m.y} L189 ${m.ly}`, stroke: m.colour, fill: "none" }),
+      s("text", { x: 191, y: m.ly - 2, "font-size": 11, "font-weight": 600, fill: m.colour }, m.l1),
+      s("text", { x: 191, y: m.ly + 11, "font-size": 10, fill: m.colour }, m.l2));
+  }
   return h("div", { class: "card gauge" }, h("h3", null, t("gauge")), svg, h("p", { class: "small muted" }, t("gaugeNote")),
     h("p", { class: "small muted" }, mj.conversion));
 }

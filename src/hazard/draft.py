@@ -125,7 +125,25 @@ def load_context() -> str:
     return "\n\n".join(parts)
 
 
-def draft_claude(items: list[Item], feedback: str | None = None, budget: float | None = None) -> dict:
+class DraftError(RuntimeError):
+    """A failed agent call. cost_usd is what the CLI reported, or None when it reported nothing."""
+
+    def __init__(self, msg: str, cost_usd: float | None = None):
+        super().__init__(msg)
+        self.cost_usd = cost_usd
+
+
+def _parse_cli(out: str) -> dict | None:
+    try:
+        env = json.loads(out)
+    except ValueError:
+        return None
+    if isinstance(env, list):  # some CLI versions emit an event array
+        env = next((x for x in env if isinstance(x, dict) and x.get("type") == "result"), None)
+    return env if isinstance(env, dict) else None
+
+
+def _call_claude(items: list[Item], feedback: str | None, budget: float) -> tuple[list[dict], float]:
     system = load_context()
     payload = json.dumps([i.to_model_dict() for i in items], ensure_ascii=False, indent=1)
     prompt = f"<items>\n{payload}\n</items>"
@@ -133,24 +151,51 @@ def draft_claude(items: list[Item], feedback: str | None = None, budget: float |
         prompt += f"\n\nYour previous draft failed automatic checks. Fix exactly these problems:\n{feedback}"
     cmd = [
         "claude", "-p", "--output-format", "json", *LOCKDOWN_FLAGS,
-        "--max-budget-usd", str(round(budget if budget is not None else config.MAX_BUDGET_USD, 4)),  # cost control
+        "--max-budget-usd", str(round(budget, 4)),  # cost control
         *model_flags(), "--system-prompt", system, "--json-schema", json.dumps(SCHEMA),
     ]
-    cli_env, billing = claude_env()
-    proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8", timeout=300, env=cli_env)
-    out = proc.stdout.strip()
-    if proc.returncode != 0 or not out:
-        raise RuntimeError(f"claude CLI failed ({proc.returncode}): {(proc.stderr or out).strip()[:500]}")
-    env = json.loads(out)
-    if isinstance(env, list):  # some CLI versions emit an event array
-        env = next(x for x in env if x.get("type") == "result")
-    if env.get("is_error"):
-        raise RuntimeError(f"claude returned an error: {str(env.get('result'))[:300]}")
+    proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8", timeout=300,
+                          env=claude_env()[0])
+    env = _parse_cli(proc.stdout.strip())
+    if env is None:
+        raise DraftError(f"claude CLI failed ({proc.returncode}): {(proc.stderr or proc.stdout).strip()[:500]}")
+    cost = env.get("total_cost_usd")
+    cost = float(cost) if cost is not None else None
+    if proc.returncode != 0 or env.get("is_error"):  # e.g. its own budget limit; keep the reported cost
+        raise DraftError(f"claude returned an error ({env.get('subtype') or proc.returncode}): "
+                         f"{str(env.get('result'))[:300]}", cost)
     data = env.get("structured_output")
     if data is None:
         data = json.loads(env["result"])
-    return {"entries": data["entries"], "backend": "claude", "cost_usd": float(env.get("total_cost_usd", 0.0)),
-            "billing": billing, "model": config.env_value("HAZARD_CLAUDE_MODEL") or "cli default"}
+    return data["entries"], cost or 0.0
+
+
+def _feedback_for(feedback: str | None, ids: set[str]) -> str | None:
+    """Only the validator lines about these items ("- 3446-flood.text_nb: ...")."""
+    if not feedback:
+        return None
+    keep = [l for l in feedback.splitlines() if l.lstrip("- ").split(":", 1)[0].split(".", 1)[0] in ids]
+    return "\n".join(keep) or None
+
+
+def draft_claude(items: list[Item], feedback: str | None = None, budget: float | None = None) -> dict:
+    """Large windows go in chunks of config.MAX_ITEMS_PER_CALL items (F16); the budget is shared, and what a chunk
+    does not spend carries over to the next."""
+    budget = config.MAX_BUDGET_USD if budget is None else budget
+    parts = [items[k:k + config.MAX_ITEMS_PER_CALL] for k in range(0, len(items), config.MAX_ITEMS_PER_CALL)] or [[]]
+    entries, spent = [], 0.0
+    for n, part in enumerate(parts):
+        share = round((budget - spent) / (len(parts) - n), 4)
+        if share < config.MIN_ATTEMPT_BUDGET_USD:
+            raise DraftError(f"chunk {n + 1}/{len(parts)}: budget left per chunk (${share}) is below the minimum", spent)
+        try:
+            got, cost = _call_claude(part, _feedback_for(feedback, {i.id for i in part}), share)
+        except DraftError as e:
+            raise DraftError(f"chunk {n + 1}/{len(parts)}: {e}", None if e.cost_usd is None else spent + e.cost_usd) from e
+        entries += got
+        spent += cost
+    return {"entries": entries, "backend": "claude", "cost_usd": round(spent, 6), "calls": len(parts),
+            "billing": claude_env()[1], "model": config.env_value("HAZARD_CLAUDE_MODEL") or "cli default"}
 
 
 BACKENDS = {"template": draft_template, "claude": draft_claude}

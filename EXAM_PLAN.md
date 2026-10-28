@@ -63,8 +63,9 @@ source facts and detecting incomplete warning data?
 ## Phone and map view: status (28 Oct 2026)
 - Built: `app/` (`python -m hazard app run|export|serve`), 8 scenarios incl. Storm Hans (real), Gran level change (real),
   injection and broken feed. Tests: `tests/test_app.py`.
-- Still to do: Christian/Sindre approve the scenario runs; try it on a real phone (`--lan`); decide whether the Mjøsa
-  gauge also shows the level on the scenario's own dates (today it shows the latest measurement and the 2023 peak).
+- Mjøsa gauge shows the daily mean on the warning's own days (HydAPI, real scenarios), the 2023 peak and the latest value.
+- Still to do: Christian/Sindre approve the scenario runs; try it on a real phone (`--lan`).
+- Fresh clone checked 2026-10-28 (commit f0abea8): 80 tests pass and the development evaluation gives identical results.
 
 ## Open questions
 1. ~~Height datum~~ resolved: NN1954 + 0.21 m.

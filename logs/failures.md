@@ -94,7 +94,7 @@ Format: what failed -> how we noticed -> why (propagation) -> repair -> evidence
 - Input perturbation: `data/fixtures/synthetic_injection` (done for template + claude, one pass). Needs a proper eval harness + more variants.
 - Dependency failure: API outage / malformed payload / silent all-green degradation.
 
-## F16 — the AI agent ran out of budget on most real windows (open)
+## F16 — the AI agent ran out of budget on most real windows (repair prepared, not yet run)
 - **Found by:** first paid evaluation, `eval/results/20261028_193421_claude_dev/` (backend `claude`, split `dev`, total cap $3).
 - **Observed:** 13 of 38 development cases ran before the total cap stopped new cases (25 skipped). The agent produced a
   draft that passed validation on the first attempt in 3/13 cases (3, 27 and 35 date–level pairs). In the other 10
@@ -108,3 +108,9 @@ Format: what failed -> how we noticed -> why (propagation) -> repair -> evidence
 - **Likely cause (to confirm):** the CLI's own `--max-budget-usd` limit is reached on large windows with the default model.
 - **Candidate repairs (team to decide, both need a paid run):** a smaller model via `--model`; drafting large windows in
   chunks of items, each within the run budget.
+- **Repair prepared (2026-10-28, not yet run against the real CLI):** windows with more than 15 items are drafted in
+  several calls (`config.MAX_ITEMS_PER_CALL`) that share the run budget, with unspent budget carried over; repair
+  feedback goes only to the chunk it concerns. When the CLI reports a cost together with an error, that cost is now
+  recorded as measured instead of assuming the whole remainder. Tested with a fake CLI (`tests/test_draft_chunks.py`).
+- **Still open:** the $0.25 cap per run may be too small for 90-item windows even in chunks; the next paid run shows
+  the real error and cost per chunk.

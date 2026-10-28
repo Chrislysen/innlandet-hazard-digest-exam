@@ -265,15 +265,20 @@ def run(backend: str = "template", source_dir: Path | None = None, today: date |
                     break
                 try:
                     cand = draft_mod.BACKENDS[backend](items, feedback, remaining)
-                except Exception as e:  # agent/CLI failure: assume the whole remaining budget may be gone
-                    log["attempts"].append({"n": attempt, "backend": backend, "error": str(e)[:300]})
-                    assumed += remaining  # no cost report: treat what we granted as spent
+                except Exception as e:  # agent/CLI failure
+                    reported = getattr(e, "cost_usd", None)
+                    log["attempts"].append({"n": attempt, "backend": backend, "error": str(e)[:300],
+                                            "cost_usd": reported})
+                    if reported is None:
+                        assumed += remaining  # no cost report: treat what we granted as spent
+                    else:
+                        measured += reported
                     break
                 measured += cand.get("cost_usd", 0.0)
                 res = validate_mod.validate(items, cand)
                 log["attempts"].append({"n": attempt, "backend": backend, "ok": res.ok,
                                         "problems": res.problems, "cost_usd": cand.get("cost_usd", 0),
-                                        **{k: cand[k] for k in ("billing", "model") if k in cand}})
+                                        **{k: cand[k] for k in ("billing", "model", "calls") if k in cand}})
                 if res.ok:
                     draft, result = cand, res
                     break

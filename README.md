@@ -59,7 +59,7 @@ Compulsory 2 is frozen in the public repo at tag
 | F13 | In replay, a missing middle day silently dropped an orange day | repaired |
 | F14 | The checker rejected a correct single-digit day ("4. oktober") as an invented number | repaired |
 | F15 | The checker could not reliably tell which colour a free sentence gave to which day | repaired by the contract above |
-| F16 | The AI agent ran out of budget on most real windows | open |
+| F16 | The AI agent ran out of budget on most real windows | repair prepared (chunked calls), not yet run |
 
 - **Phone and map view:** see below.
 
@@ -92,7 +92,7 @@ its budget limit; not yet confirmed) and the template was used instead (F16). Th
 <tr>
 <td align="center"><img src="docs/img/phone_list.png" width="230" alt="List of 92 warnings during storm Hans with search and filters"><br><sub>Storm Hans, Aug 2023: 92 warnings</sub></td>
 <td align="center"><img src="docs/img/phone_map_hamar.png" width="230" alt="Hamar flood warning with 3D map and NVE flood zones along Lake Mjøsa"><br><sub>Hamar: outline in the warning's colour, NVE flood zones in blue</sub></td>
-<td align="center"><img src="docs/img/gauge_and_withheld.png" width="300" alt="Lake Mjøsa gauge: measured 123.15 m, Hans peak 125.35 m, statistical flood levels; official text withheld notice"><br><sub>Mjøsa level against NVE's flood levels; official text withheld when it contains instructions</sub></td>
+<td align="center"><img src="docs/img/gauge_hans.png" width="300" alt="Lake Mjøsa gauge for the warning of 10 to 12 August 2023: 124.63 to 125.28 m on the warning days, Hans peak 125.35 m, measured now 123.15 m, with NVE's statistical flood levels"><br><sub>Mjøsa on the warning's own days (10–12 Aug 2023), the Hans peak and today, against NVE's flood levels</sub></td>
 </tr>
 </table>
 
@@ -102,7 +102,8 @@ What the map may show, and what it may not:
   modelled areas and not a forecast. Warning levels are set from river flow per area, so a yellow or orange warning
   does not correspond to a flood zone.
 - **Mjøsa at Hamar** (HydAPI station 2.101.0, converted NN1954 → NN2000 with +0.21 m) is shown against NVE's statistical
-  flood levels (NVE report 3/2025) and the 13 Aug 2023 peak, labelled as a comparison and not the warning.
+  flood levels (NVE report 3/2025): the daily mean on the warning's own days when NVE has them, the 13 Aug 2023 peak and
+  the latest measurement, labelled as a comparison and not the warning.
 
 ```powershell
 $env:PYTHONPATH = "src"
@@ -128,7 +129,7 @@ python -m hazard demo                                              # every stage
 python -m hazard eval                           # development set, template, free
 python -m hazard eval --backend claude --max-total-usd 2
 python -m hazard eval --split heldout           # held-out set: final evaluation only
-python -m unittest discover -s tests -v         # 80 tests
+python -m unittest discover -s tests -v         # 86 tests
 ```
 Each run writes `out/run_*/` with `items.json`, `draft.json`, `digest.md`, `digest.html` and `log.json` (attempts,
 checker problems, measured and assumed cost, fallback). Optional settings in the git-ignored `.env` (see
@@ -164,7 +165,8 @@ still have to be checked against the providers' own pages before the final relea
 
 ## Limits and what is next
 - The AI-versus-template comparison waits on F16 (budget per run) and on a reader test with real people.
-- Expected outcomes and sentence labels were written by the team and still need a second review (`reviewed_by`).
+- Expected outcomes and sentence labels were written by the team and still need a second review: 0 of 48 cases and
+  0 of 23 sentences so far ([`eval/REVIEW.md`](eval/REVIEW.md), recorded with `scripts/record_review.py`).
 - The checker cannot judge meaning (1 of 12 bad sentences gets through); the human gate is the safeguard.
 - Meeting reports: 1 of at least 8 so far (`logs/meetings/`). White paper and tag `exam` by 3 Dec.
 

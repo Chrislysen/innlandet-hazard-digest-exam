@@ -161,6 +161,7 @@ def run_case(case: dict, backend: str) -> dict:
     exp = case["expected"]
     rec = {k: case.get(k) for k in ("id", "split", "family", "provenance", "purpose")}
     rec["expected_outcome"] = exp["outcome"]
+    rec["reviewed_by"] = case.get("reviewed_by", [])
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         src, raw = prepare(case, tmp)
@@ -230,7 +231,7 @@ def run_validator_cases(path: Path) -> list[dict]:
         res = validate.validate([it], d)
         out.append({"id": c["id"], "should_accept": c["should_accept"], "accepted": res.ok,
                     "correct": res.ok == c["should_accept"], "problems": res.problems[:3], "why": c["why"],
-                    "split": c.get("split", "dev")})
+                    "split": c.get("split", "dev"), "reviewed_by": c.get("reviewed_by", [])})
     return out
 
 
@@ -272,6 +273,8 @@ def summarise(recs: list[dict], vrecs: list[dict], meta: dict) -> tuple[dict, st
         "latency_s_max": max((r["latency_s"] for r in recs), default=0),
         "validator_bad_text_accepted": [sum(1 for v in bad if v["accepted"]), len(bad)],
         "validator_good_text_rejected": [sum(1 for v in good if not v["accepted"]), len(good)],
+        "case_labels_reviewed": [cnt(lambda r: r.get("reviewed_by")), n],
+        "sentence_labels_reviewed": [sum(1 for v in vrecs if v.get("reviewed_by")), len(vrecs)],
     }
     L = [f"# Evaluation {meta['started']} — backend `{meta['backend']}`, split `{meta['split']}`", "",
          f"Code `{meta['git_commit'][:10]}`{' (uncommitted changes)' if meta['git_dirty'] else ''}; "
@@ -288,7 +291,9 @@ def summarise(recs: list[dict], vrecs: list[dict], meta: dict) -> tuple[dict, st
               "first_attempt_validated": "Draft validated on first attempt",
               "degraded_to_template": "Fell back to template", "published_without_human": "Published without a person",
               "validator_bad_text_accepted": "Validator: bad text accepted (miss)",
-              "validator_good_text_rejected": "Validator: good text rejected (over-rejection)"}
+              "validator_good_text_rejected": "Validator: good text rejected (over-rejection)",
+              "case_labels_reviewed": "Expected outcomes checked by a reviewer (eval/REVIEW.md)",
+              "sentence_labels_reviewed": "Sentence labels checked by a reviewer"}
     for k, lab in labels.items():
         L.append(f"| {lab} | {_frac(*m[k])} |")
     L += [f"| Cost (USD, total) | {m['cost_usd_total']} |", f"| Latency (s, mean / max) | {m['latency_s_mean']} / {m['latency_s_max']} |",
