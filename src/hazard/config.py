@@ -33,6 +33,8 @@ MAX_BUDGET_USD = 0.25          # hard cap for the WHOLE run (all attempts share 
 MIN_ATTEMPT_BUDGET_USD = 0.02  # do not start another attempt with less than this left
 MAX_DRAFT_ATTEMPTS = 2         # first try + one repair attempt with validator feedback
 MAX_ITEMS_PER_CALL = 15        # larger windows are drafted in several agent calls (F16)
+CALL_TIMEOUT_S = 300           # one agent call
+DRAFT_DEADLINE_S = 900         # all drafting attempts of one run together
 MAX_CONSECUTIVE_FAILURES = 3   # kill switch: halt autonomous runs after this many failed runs
 MAX_SOURCE_TEXT_CHARS = 1200   # cap on untrusted text passed to the agent per field
 

@@ -4,8 +4,11 @@ template : deterministic, offline, free. Baseline + fallback.
 claude   : headless Claude Code CLI, NO tools, hard budget cap, structured JSON output.
 """
 import json
+import math
 import os
+import re
 import subprocess
+import time
 from datetime import date
 
 from . import config
@@ -102,7 +105,8 @@ def level_runs(it: Item) -> list[tuple[str, str, int]]:
     return runs
 
 
-def draft_template(items: list[Item], feedback: str | None = None, budget: float | None = None) -> dict:
+def draft_template(items: list[Item], feedback: str | None = None, budget: float | None = None,
+                   deadline: float | None = None) -> dict:
     entries = []
     for it in items:
         nb_h, en_h = config.HAZARD_NAMES[it.hazard]
@@ -126,11 +130,23 @@ def load_context() -> str:
 
 
 class DraftError(RuntimeError):
-    """A failed agent call. cost_usd is what the CLI reported, or None when it reported nothing."""
+    """A failed agent call. cost_usd is the spend the CLI reported (None when nothing usable was reported);
+    assumed_usd is budget granted to calls that reported nothing usable, counted as spent; calls holds the
+    per-call records made so far."""
 
-    def __init__(self, msg: str, cost_usd: float | None = None):
+    def __init__(self, msg: str, cost_usd: float | None = None, assumed_usd: float = 0.0,
+                 calls: list[dict] | None = None):
         super().__init__(msg)
         self.cost_usd = cost_usd
+        self.assumed_usd = assumed_usd
+        self.calls = calls or []
+
+
+def usable_cost(value) -> float | None:
+    """A reported cost we can count, or None. Missing, negative, NaN or infinite values are never read as free."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return float(value) if math.isfinite(value) and value >= 0 else None
 
 
 def _parse_cli(out: str) -> dict | None:
@@ -143,59 +159,128 @@ def _parse_cli(out: str) -> dict | None:
     return env if isinstance(env, dict) else None
 
 
-def _call_claude(items: list[Item], feedback: str | None, budget: float) -> tuple[list[dict], float]:
-    system = load_context()
+def build_prompt(items: list[Item], feedback: str | None) -> str:
     payload = json.dumps([i.to_model_dict() for i in items], ensure_ascii=False, indent=1)
     prompt = f"<items>\n{payload}\n</items>"
     if feedback:
         prompt += f"\n\nYour previous draft failed automatic checks. Fix exactly these problems:\n{feedback}"
+    return prompt
+
+
+def _call_claude(items: list[Item], feedback: str | None, budget: float, timeout_s: float = 300) -> tuple[list[dict], dict]:
+    """One CLI call. Returns (entries, record); raises DraftError carrying the record on any failure.
+    record["cost_usd"] is None when the CLI reported no usable cost."""
+    prompt = build_prompt(items, feedback)
+    rec = {"ids": [i.id for i in items], "granted_usd": round(budget, 4), "model_requested": model_flags()[1:] or None,
+           "billing": claude_env()[1], "prompt": prompt, "cost_usd": None}
     cmd = [
         "claude", "-p", "--output-format", "json", *LOCKDOWN_FLAGS,
-        "--max-budget-usd", str(round(budget, 4)),  # cost control
-        *model_flags(), "--system-prompt", system, "--json-schema", json.dumps(SCHEMA),
+        "--max-budget-usd", str(round(budget, 4)),  # the CLI's own estimate-based cap, not a billing guarantee
+        *model_flags(), "--system-prompt", load_context(), "--json-schema", json.dumps(SCHEMA),
     ]
-    proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8", timeout=300,
-                          env=claude_env()[0])
+    t0 = time.monotonic()
+    try:
+        proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8", timeout=timeout_s,
+                              env=claude_env()[0])
+    except subprocess.TimeoutExpired:
+        rec.update(timeout=True, latency_s=round(time.monotonic() - t0, 2), error=f"timed out after {timeout_s:.0f} s")
+        raise DraftError(f"claude CLI timed out after {timeout_s:.0f} s", calls=[rec])
+    rec.update(exit_code=proc.returncode, latency_s=round(time.monotonic() - t0, 2))
     env = _parse_cli(proc.stdout.strip())
     if env is None:
-        raise DraftError(f"claude CLI failed ({proc.returncode}): {(proc.stderr or proc.stdout).strip()[:500]}")
-    cost = env.get("total_cost_usd")
-    cost = float(cost) if cost is not None else None
+        rec["error"] = (proc.stderr or proc.stdout).strip()[:500]
+        raise DraftError(f"claude CLI failed ({proc.returncode}): {rec['error']}", calls=[rec])
+    rec.update(envelope=env, subtype=env.get("subtype"), is_error=bool(env.get("is_error")), usage=env.get("usage"),
+               models_observed=sorted((env.get("modelUsage") or {}).keys()) or None,
+               cost_usd=usable_cost(env.get("total_cost_usd")), cost_reported_raw=env.get("total_cost_usd"))
     if proc.returncode != 0 or env.get("is_error"):  # e.g. its own budget limit; keep the reported cost
-        raise DraftError(f"claude returned an error ({env.get('subtype') or proc.returncode}): "
-                         f"{str(env.get('result'))[:300]}", cost)
+        rec["error"] = str(env.get("result"))[:300]
+        raise DraftError(f"claude returned an error ({env.get('subtype') or proc.returncode}): {rec['error']}",
+                         calls=[rec])
+    if rec["cost_usd"] is not None and rec["cost_usd"] > budget + 1e-9:
+        rec["error"] = f"reported cost ${rec['cost_usd']} exceeds the granted ${budget}"
+        rec["overrun"] = True
+        raise DraftError(rec["error"], calls=[rec])
     data = env.get("structured_output")
     if data is None:
-        data = json.loads(env["result"])
-    return data["entries"], cost or 0.0
+        try:
+            data = json.loads(env["result"])
+        except (KeyError, TypeError, ValueError) as e:
+            rec["error"] = f"no structured output: {e}"[:300]
+            raise DraftError(rec["error"], calls=[rec])
+    if not isinstance(data, dict) or not isinstance(data.get("entries"), list):
+        rec["error"] = "structured output has no entries list"
+        raise DraftError(rec["error"], calls=[rec])
+    return data["entries"], rec
 
 
-def _feedback_for(feedback: str | None, ids: set[str]) -> str | None:
-    """Only the validator lines about these items ("- 3446-flood.text_nb: ...")."""
+_ENTRY_NO = re.compile(r"^entry #(\d+)")
+
+
+def _feedback_for(feedback: str | None, ids: set[str], all_ids: set[str], offset: int, size: int) -> str | None:
+    """The validator lines for this chunk: lines about its items ("- 3446-flood.text_nb: ..."), lines about entry
+    numbers that fall in it (renumbered to the chunk), and lines about no item at all (structural, sent to every chunk)."""
     if not feedback:
         return None
-    keep = [l for l in feedback.splitlines() if l.lstrip("- ").split(":", 1)[0].split(".", 1)[0] in ids]
+    keep = []
+    for line in feedback.splitlines():
+        body = line.lstrip("- ")
+        head = body.split(":", 1)[0].split(".", 1)[0]
+        m = _ENTRY_NO.match(body)
+        if head in ids:
+            keep.append(line)
+        elif m:
+            n = int(m.group(1))
+            if offset <= n < offset + size:
+                keep.append("- " + _ENTRY_NO.sub(f"entry #{n - offset}", body, count=1))
+        elif head not in all_ids:
+            keep.append(line)
     return "\n".join(keep) or None
 
 
-def draft_claude(items: list[Item], feedback: str | None = None, budget: float | None = None) -> dict:
+def draft_claude(items: list[Item], feedback: str | None = None, budget: float | None = None,
+                 deadline: float | None = None) -> dict:
     """Large windows go in chunks of config.MAX_ITEMS_PER_CALL items (F16); the budget is shared, and what a chunk
-    does not spend carries over to the next."""
+    does not spend carries over to the next. A call without a usable cost report is counted at its full grant.
+    deadline is a time.monotonic() value for the whole drafting stage."""
     budget = config.MAX_BUDGET_USD if budget is None else budget
-    parts = [items[k:k + config.MAX_ITEMS_PER_CALL] for k in range(0, len(items), config.MAX_ITEMS_PER_CALL)] or [[]]
-    entries, spent = [], 0.0
+    size = config.MAX_ITEMS_PER_CALL
+    parts = [items[k:k + size] for k in range(0, len(items), size)] or [[]]
+    all_ids = {i.id for i in items}
+    entries, known, assumed, calls = [], 0.0, 0.0, []
     for n, part in enumerate(parts):
-        share = round((budget - spent) / (len(parts) - n), 4)
+        where = f"chunk {n + 1}/{len(parts)}"
+        share = round((budget - known - assumed) / (len(parts) - n), 4)
         if share < config.MIN_ATTEMPT_BUDGET_USD:
-            raise DraftError(f"chunk {n + 1}/{len(parts)}: budget left per chunk (${share}) is below the minimum", spent)
+            raise DraftError(f"{where}: budget left per chunk (${share}) is below the minimum", known, assumed, calls)
+        left = None if deadline is None else deadline - time.monotonic()
+        if left is not None and left < 5:
+            raise DraftError(f"{where}: drafting deadline reached", known, assumed, calls)
         try:
-            got, cost = _call_claude(part, _feedback_for(feedback, {i.id for i in part}), share)
+            got, rec = _call_claude(part, _feedback_for(feedback, {i.id for i in part}, all_ids, n * size, size),
+                                    share, min(config.CALL_TIMEOUT_S, left) if left is not None else config.CALL_TIMEOUT_S)
         except DraftError as e:
-            raise DraftError(f"chunk {n + 1}/{len(parts)}: {e}", None if e.cost_usd is None else spent + e.cost_usd) from e
+            for r in e.calls:
+                r["chunk"] = n + 1
+            calls += e.calls
+            cost = e.calls[-1].get("cost_usd") if e.calls else None
+            if cost is None:
+                assumed += share
+            else:
+                known += cost
+            raise DraftError(f"{where}: {e}", known, round(assumed, 4), calls) from e
+        rec["chunk"] = n + 1
+        calls.append(rec)
+        got_ids = [g.get("id") for g in got if isinstance(g, dict)]
+        rec["ids_returned"] = got_ids
+        if rec["cost_usd"] is None:
+            assumed += share  # reported nothing usable: never treated as free
+        else:
+            known += rec["cost_usd"]
         entries += got
-        spent += cost
-    return {"entries": entries, "backend": "claude", "cost_usd": round(spent, 6), "calls": len(parts),
-            "billing": claude_env()[1], "model": config.env_value("HAZARD_CLAUDE_MODEL") or "cli default"}
+    return {"entries": entries, "backend": "claude", "cost_usd": round(known, 6), "cost_assumed_usd": round(assumed, 4),
+            "calls": len(parts), "call_log": calls, "billing": claude_env()[1],
+            "model": config.env_value("HAZARD_CLAUDE_MODEL") or "cli default"}
 
 
 BACKENDS = {"template": draft_template, "claude": draft_claude}

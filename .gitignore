@@ -9,3 +9,4 @@ report/*.aux
 report/*.log
 report/*.out
 app/feed/
+.claude/worktrees/

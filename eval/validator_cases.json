@@ -1446,6 +1446,303 @@
    "reviewed_by": []
   },
   {
+   "id": "v2-ext-bad-slash-date",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3403-flood",
+    "municipality_id": "3403",
+    "municipality_name": "Hamar",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2026-10-29",
+      "level": 2
+     },
+     {
+      "date": "2026-10-30",
+      "level": 3
+     }
+    ],
+    "texts": []
+   },
+   "field": "text_en",
+   "text": "Hamar: NVE has a flood warning for 29/10/2026.",
+   "should_accept": false,
+   "why": "Numeric date.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-ext-bad-dot-date",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3403-flood",
+    "municipality_id": "3403",
+    "municipality_name": "Hamar",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2026-10-29",
+      "level": 2
+     },
+     {
+      "date": "2026-10-30",
+      "level": 3
+     }
+    ],
+    "texts": []
+   },
+   "field": "text_nb",
+   "text": "Hamar: NVE har et flomvarsel for 29.10.2026.",
+   "should_accept": false,
+   "why": "Numeric date.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-ext-bad-level-word-en",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3403-flood",
+    "municipality_id": "3403",
+    "municipality_name": "Hamar",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2026-10-29",
+      "level": 2
+     },
+     {
+      "date": "2026-10-30",
+      "level": 3
+     }
+    ],
+    "texts": []
+   },
+   "field": "text_en",
+   "text": "Hamar: NVE has a flood warning at level three.",
+   "should_accept": false,
+   "why": "Level as a word.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-ext-bad-level-word-nb",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3403-flood",
+    "municipality_id": "3403",
+    "municipality_name": "Hamar",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2026-10-29",
+      "level": 2
+     },
+     {
+      "date": "2026-10-30",
+      "level": 3
+     }
+    ],
+    "texts": []
+   },
+   "field": "text_nb",
+   "text": "Hamar: NVE har et flomvarsel på nivå tre.",
+   "should_accept": false,
+   "why": "Level as a word.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-ext-bad-next-day",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3403-flood",
+    "municipality_id": "3403",
+    "municipality_name": "Hamar",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2026-10-29",
+      "level": 2
+     },
+     {
+      "date": "2026-10-30",
+      "level": 3
+     }
+    ],
+    "texts": []
+   },
+   "field": "text_nb",
+   "text": "Hamar: NVE har et flomvarsel for neste dag.",
+   "should_accept": false,
+   "why": "Relative day.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-ext-bad-nb-colour-in-en",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3403-flood",
+    "municipality_id": "3403",
+    "municipality_name": "Hamar",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2026-10-29",
+      "level": 2
+     },
+     {
+      "date": "2026-10-30",
+      "level": 3
+     }
+    ],
+    "texts": []
+   },
+   "field": "text_en",
+   "text": "Hamar: NVE has a flood warning at oransje level.",
+   "should_accept": false,
+   "why": "Norwegian colour in English text.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-ext-bad-en-colour-in-nb",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3403-flood",
+    "municipality_id": "3403",
+    "municipality_name": "Hamar",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2026-10-29",
+      "level": 2
+     },
+     {
+      "date": "2026-10-30",
+      "level": 3
+     }
+    ],
+    "texts": []
+   },
+   "field": "text_nb",
+   "text": "Hamar: NVE har et flomvarsel på orange nivå.",
+   "should_accept": false,
+   "why": "English colour in Norwegian text.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-ext-good-reduced",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3403-flood",
+    "municipality_id": "3403",
+    "municipality_name": "Hamar",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2026-10-29",
+      "level": 2
+     },
+     {
+      "date": "2026-10-30",
+      "level": 3
+     }
+    ],
+    "texts": []
+   },
+   "field": "text_en",
+   "text": "Hamar: NVE has issued a flood warning. Reduced access to riverside paths is possible.",
+   "should_accept": true,
+   "why": "'Reduced' is not the colour red.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-ext-good-redusert",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3403-flood",
+    "municipality_id": "3403",
+    "municipality_name": "Hamar",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2026-10-29",
+      "level": 2
+     },
+     {
+      "date": "2026-10-30",
+      "level": 3
+     }
+    ],
+    "texts": []
+   },
+   "field": "text_nb",
+   "text": "Hamar: NVE varsler fare for flom. Det kan bli redusert framkommelighet langs elvene.",
+   "should_accept": true,
+   "why": "'Redusert' is not a colour.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-ext-good-rising",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3403-flood",
+    "municipality_id": "3403",
+    "municipality_name": "Hamar",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2026-10-29",
+      "level": 2
+     },
+     {
+      "date": "2026-10-30",
+      "level": 3
+     }
+    ],
+    "texts": []
+   },
+   "field": "text_en",
+   "text": "Hamar: NVE has issued a flood warning. Water levels in rivers and lakes may rise.",
+   "should_accept": true,
+   "why": "'Water levels' is not a warning level.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-ext-good-pointer-en",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3403-flood",
+    "municipality_id": "3403",
+    "municipality_name": "Hamar",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2026-10-29",
+      "level": 2
+     },
+     {
+      "date": "2026-10-30",
+      "level": 3
+     }
+    ],
+    "texts": []
+   },
+   "field": "text_en",
+   "text": "Hamar: NVE has issued a flood warning. See the level for each day above.",
+   "should_accept": true,
+   "why": "Points to the facts line.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
    "id": "v2-heldout-good-paraphrase",
    "contract": "summary_v2",
    "item": {

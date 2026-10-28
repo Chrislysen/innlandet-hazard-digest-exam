@@ -36,6 +36,16 @@ _WHEN = re.compile(r"\b(mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag|mon
                    r"friday|saturday|sunday|i dag|i morgen|i overmorgen|i kveld|i natt|today|tomorrow|tonight|"
                    r"this (?:morning|evening|weekend))\b", re.I)
 _LEVEL_NO = re.compile(r"\b(?:nivå|level|farenivå|aktsomhetsnivå)\s*\(?\s*[1-4]\b|\([1-4]\)", re.I)
+# numeric dates: 29.10.2026, 29.10., 29/10/2026, 29/10, 10/29
+_NUM_DATE = re.compile(r"\b\d{1,2}\.\d{1,2}\.(?:\d{2,4})?(?!\d)|\b\d{1,2}/\d{1,2}(?:/\d{2,4})?\b")
+_NUM_WORD = r"(?:one|two|three|four|en|ett|to|tre|fire)"
+_LEVEL_WORD = re.compile(rf"\b(?:nivå|level|farenivå|aktsomhetsnivå)\s+{_NUM_WORD}\b|"
+                         r"\b(?:first|second|third|fourth|første|tredje|fjerde)\s+(?:nivå|level)\b", re.I)
+_RELATIVE = re.compile(r"\b(?:neste|kommende|nærmeste|følgende)\s+(?:dag|dager|dagene|døgn|døgnet|døgnene|uke|helg)\b|"
+                       r"\b(?:the\s+)?(?:next|coming|following)\s+(?:day|days|night|week|weekend|\w+\s+days)\b|"
+                       r"\bi helgen\b|\b(?:this|later this) week\b|\bdenne uken\b|\bovernight\b", re.I)
+# colour words of the other language too: "oransje" in English text, "orange" in Norwegian text
+_COLOR_ANY = re.compile(r"\b(?:gul|gult|gule|oransje|rød|rødt|røde|grønn|grønt|grønne|yellow|orange|red|green)\b", re.I)
 _REQUIRED = ("id", "municipality_id", "hazard", "max_level", "text_nb", "text_en")
 CONTRACT = "summary_v2"  # the summary states no days or levels (F15); see eval/validator_cases.json
 
@@ -90,12 +100,15 @@ _LIST_DM = re.compile(rf"((?:\b\d{{1,2}}\.?\s*(?:,|og|and)\s*)+)\d{{1,2}}\.?\s+(
 
 
 def stated_facts(text: str, norwegian: bool) -> list[str]:
-    """Days, dates, colours and level numbers in free text. These belong in the facts line, never in the summary."""
+    """Days, dates, colours and level numbers in free text. These belong in the facts line, never in the summary.
+    A lexical screen: it recognises the listed forms in both languages, not every way of expressing time or level."""
     table = _COLOR_NB if norwegian else _COLOR_EN
-    out = [f"colour {w!r}" for w in _color_words(text, table, norwegian)]
-    out += [f"date {m.group(0)!r}" for rx in (_ISO, _DAY_MONTH, _MONTH_DAY, _LIST_DM) for m in rx.finditer(text)]
-    out += [f"day {m.group(0)!r}" for m in _WHEN.finditer(text)]
-    out += [f"level {m.group(0)!r}" for m in _LEVEL_NO.finditer(text)]
+    colours = _color_words(text, table, norwegian)
+    colours += [w for w in (m.group(0).lower() for m in _COLOR_ANY.finditer(text)) if w not in colours]
+    out = [f"colour {w!r}" for w in colours]
+    out += [f"date {m.group(0)!r}" for rx in (_ISO, _DAY_MONTH, _MONTH_DAY, _LIST_DM, _NUM_DATE) for m in rx.finditer(text)]
+    out += [f"day {m.group(0)!r}" for rx in (_WHEN, _RELATIVE) for m in rx.finditer(text)]
+    out += [f"level {m.group(0)!r}" for rx in (_LEVEL_NO, _LEVEL_WORD) for m in rx.finditer(text)]
     return out
 
 

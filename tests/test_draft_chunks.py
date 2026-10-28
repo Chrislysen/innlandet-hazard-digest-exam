@@ -76,12 +76,13 @@ class ChunkedDraftTests(unittest.TestCase):
         self.assertIn("chunk 2/2", str(cm.exception))
         self.assertIn("error_max_budget_usd", str(cm.exception))
 
-    def test_failure_without_cost_report_stays_unknown(self):
+    def test_failure_without_cost_report_counts_the_grant(self):
         fake = FakeCLI(fail_on_call=1)
         with mock.patch.object(draft.subprocess, "run", fake):
             with self.assertRaises(draft.DraftError) as cm:
                 draft.draft_claude(items(3), budget=0.2)
-        self.assertIsNone(cm.exception.cost_usd)
+        self.assertEqual(cm.exception.cost_usd, 0.0)  # nothing known
+        self.assertAlmostEqual(cm.exception.assumed_usd, 0.2)  # the whole grant counted as spent
 
     def test_pipeline_logs_measured_cost_and_falls_back(self):
         tmp = tempfile.TemporaryDirectory()

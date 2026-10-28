@@ -2,6 +2,7 @@
 import hashlib
 import html
 import json
+import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -258,27 +259,37 @@ def run(backend: str = "template", source_dir: Path | None = None, today: date |
         else:
             draft, result = None, None
             feedback, measured, assumed = None, 0.0, 0.0
+            deadline = time.monotonic() + config.DRAFT_DEADLINE_S
             for attempt in range(1, config.MAX_DRAFT_ATTEMPTS + 1):                      # stage 3 + 4 with one repair
                 remaining = round(config.MAX_BUDGET_USD - measured - assumed, 4)
                 if backend != "template" and remaining < config.MIN_ATTEMPT_BUDGET_USD:
                     log["attempts"].append({"n": attempt, "backend": backend, "skipped": "run budget exhausted"})
                     break
                 try:
-                    cand = draft_mod.BACKENDS[backend](items, feedback, remaining)
+                    cand = draft_mod.BACKENDS[backend](items, feedback, remaining, deadline=deadline)
                 except Exception as e:  # agent/CLI failure
-                    reported = getattr(e, "cost_usd", None)
+                    if isinstance(e, draft_mod.DraftError):
+                        known, unknown, calls = e.cost_usd or 0.0, e.assumed_usd, e.calls
+                    else:  # not even a typed error: treat everything we granted as spent
+                        known, unknown, calls = 0.0, remaining, []
+                    measured += known
+                    assumed += unknown
                     log["attempts"].append({"n": attempt, "backend": backend, "error": str(e)[:300],
-                                            "cost_usd": reported})
-                    if reported is None:
-                        assumed += remaining  # no cost report: treat what we granted as spent
-                    else:
-                        measured += reported
+                                            "cost_usd": round(known, 6), "cost_assumed_usd": round(unknown, 4),
+                                            "calls": len(calls)})
+                    _save_attempt(run_dir, attempt, {"backend": backend, "error": str(e), "feedback": feedback,
+                                                     "granted_usd": remaining, "call_log": calls})
                     break
                 measured += cand.get("cost_usd", 0.0)
+                assumed += cand.get("cost_assumed_usd", 0.0)
                 res = validate_mod.validate(items, cand)
                 log["attempts"].append({"n": attempt, "backend": backend, "ok": res.ok,
                                         "problems": res.problems, "cost_usd": cand.get("cost_usd", 0),
-                                        **{k: cand[k] for k in ("billing", "model", "calls") if k in cand}})
+                                        **{k: cand[k] for k in ("cost_assumed_usd", "billing", "model", "calls")
+                                           if k in cand}})
+                _save_attempt(run_dir, attempt, {"backend": backend, "feedback": feedback, "granted_usd": remaining,
+                                                 "entries": cand.get("entries"), "ok": res.ok, "problems": res.problems,
+                                                 "call_log": cand.get("call_log", [])})
                 if res.ok:
                     draft, result = cand, res
                     break
@@ -325,6 +336,13 @@ def run(backend: str = "template", source_dir: Path | None = None, today: date |
         raise
     finally:
         (run_dir / "log.json").write_text(json.dumps(log, ensure_ascii=False, indent=1), "utf-8")
+
+
+def _save_attempt(run_dir: Path, n: int, record: dict):
+    """Every candidate draft, validator result and agent call (prompt, CLI envelope, error) survives the run."""
+    d = run_dir / "attempts"
+    d.mkdir(exist_ok=True)
+    (d / f"attempt_{n}.json").write_text(json.dumps(record, ensure_ascii=False, indent=1, default=str), "utf-8")
 
 
 def _rel(path: Path) -> str:

@@ -596,7 +596,7 @@ class RunBudgetAndContextTests(unittest.TestCase):
     def test_budget_is_shared_across_attempts(self):
         calls = []
 
-        def expensive_bad(items, feedback=None, budget=None):
+        def expensive_bad(items, feedback=None, budget=None, **kw):
             calls.append(budget)
             d = draft.draft_template(items)
             d["entries"][0]["max_level"] = 4  # always rejected

@@ -22,6 +22,8 @@ def main(argv=None) -> int:
     ev.add_argument("--split", choices=["dev", "heldout", "stress", "all"], default="dev")
     ev.add_argument("--case", action="append", help="run only these case ids")
     ev.add_argument("--max-total-usd", type=float, default=3.0, help="stop starting new cases above this total cost")
+    vf = sub.add_parser("eval-verify", help="check a stored evaluation against its manifest.json")
+    vf.add_argument("result_dir", type=Path)
     ap = sub.add_parser("app", help="phone/map view: run the scenarios, export approved runs, or serve app/")
     ap.add_argument("action", choices=["run", "export", "serve"])
     ap.add_argument("--backend", choices=["template", "claude"], default="template")
@@ -44,6 +46,11 @@ def main(argv=None) -> int:
             out = evaluate.evaluate(args.backend, args.split, args.case, args.max_total_usd)
             print((out / "summary.md").read_text(encoding="utf-8").split("## Cases")[0])
             print(f"WROTE {out}")
+        elif args.cmd == "eval-verify":
+            from . import evaluate
+            problems = evaluate.verify_manifest(args.result_dir)
+            print("\n".join(problems) or f"OK  every file in {args.result_dir} matches manifest.json")
+            return 1 if problems else 0
         elif args.cmd == "app":
             from . import app
             if args.action == "run":

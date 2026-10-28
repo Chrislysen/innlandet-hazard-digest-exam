@@ -14,6 +14,7 @@ Results go to eval/results/<timestamp>_<backend>_<split>/ (results.json + summar
 input and context hashes and configuration, so every number in the report can be traced to a run.
 """
 import hashlib
+import html
 import json
 import platform
 import re
@@ -21,6 +22,7 @@ import shutil
 import subprocess
 import tempfile
 import time
+import zipfile
 from datetime import datetime
 from pathlib import Path
 
@@ -48,21 +50,85 @@ def oracle(raw: dict) -> dict[str, dict[str, int]]:
     return out
 
 
-_HEAD = re.compile(r"^## (.+) — (flood|landslide) \(highest level \d\)$")
-_DAY = re.compile(r"(\d{4}-\d{2}-\d{2}) \w+/\w+ \(([1-4])\)")
+_HEAD_MD = re.compile(r"^## (.+) — (\w+) \(highest level (\d)\)$")
+_HEAD_HTML = re.compile(r"<h2>(.+?) <span[^>]*>(\w+) · highest level (\d)</span></h2>")
+_FACTS_MD = "**Facts from source data:**"
+_FACTS_HTML = re.compile(r"<b>Facts from source data:</b> (.*?)</small>")
+_DAY = re.compile(r"(\d{4}-\d{2}-\d{2}) (\S+?)/(\S+?) \((\d)\)")
+
+
+def shown_facts(text: str, fmt: str) -> list[dict]:
+    """Every warning heading and facts line a reader sees in digest.md or digest.html, as printed."""
+    out, current = [], None
+    if fmt == "html":
+        text = text.replace("</section>", "</section>\n")
+        for sec in text.split("<section>")[1:]:
+            h, f = _HEAD_HTML.search(sec), _FACTS_HTML.search(sec)
+            if h:
+                out.append({"municipality": html.unescape(h.group(1)), "hazard": h.group(2), "heading_max": int(h.group(3)),
+                            "days": _DAY.findall(html.unescape(f.group(1))) if f else []})
+        return out
+    for line in text.splitlines():
+        m = _HEAD_MD.match(line)
+        if m:
+            current = {"municipality": m.group(1), "hazard": m.group(2), "heading_max": int(m.group(3)), "days": []}
+            out.append(current)
+        elif current is not None and line.startswith(_FACTS_MD):
+            current["days"] += _DAY.findall(line)
+    return out
+
+
+def check_shown(text: str, fmt: str, want: dict[str, dict[str, int]], items: list[dict]) -> dict:
+    """Compare what a reader sees with the oracle. Full counts, plus at most 10 examples per kind."""
+    ids = {(it["municipality_name"], it["hazard"]): it["id"] for it in items}
+    c = {k: 0 for k in ("correct", "wrong_level", "extra", "missing", "duplicate", "conflicting", "label_wrong",
+                        "heading_max_wrong", "unknown_heading", "no_facts_line")}
+    ex: dict[str, list] = {k: [] for k in c}
+
+    def bad(kind, what):
+        c[kind] += 1
+        if len(ex[kind]) < 10:
+            ex[kind].append(what)
+    seen: dict[tuple[str, str], int] = {}
+    for blk in shown_facts(text, fmt):
+        key = ids.get((blk["municipality"], blk["hazard"]))
+        if key is None:
+            bad("unknown_heading", [blk["municipality"], blk["hazard"]])
+            continue
+        if not blk["days"]:
+            bad("no_facts_line", key)
+        levels = []
+        for day, nb, en, lv in blk["days"]:
+            lv = int(lv)
+            levels.append(lv)
+            if config.LEVEL_COLORS.get(lv) != (nb, en):
+                bad("label_wrong", [key, day, nb, en, lv])
+            if (key, day) in seen:
+                bad("conflicting" if seen[(key, day)] != lv else "duplicate", [key, day, lv])
+                continue
+            seen[(key, day)] = lv
+            expected = want.get(key, {}).get(day)
+            if expected is None:
+                bad("extra", [key, day, lv])
+            elif expected != lv:
+                bad("wrong_level", [key, day, lv, expected])
+            else:
+                c["correct"] += 1
+        oracle_max = max(want.get(key, {}).values(), default=None)
+        if blk["heading_max"] != oracle_max or (levels and blk["heading_max"] != max(levels)):
+            bad("heading_max_wrong", [key, blk["heading_max"], oracle_max])
+    for key, days in want.items():
+        for day, lv in days.items():
+            if (key, day) not in seen:
+                bad("missing", [key, day, lv])
+    return {"counts": c, "examples": {k: v for k, v in ex.items() if v}}
 
 
 def rendered_pairs(digest: str, items: list[dict]) -> set[tuple[str, str, int]]:
-    """(item id, day, level) as printed in the facts lines of digest.md."""
+    """(item id, day, level) as printed in the facts lines of digest.md (kept for older callers)."""
     ids = {(it["municipality_name"], it["hazard"]): it["id"] for it in items}
-    out, current = set(), None
-    for line in digest.splitlines():
-        m = _HEAD.match(line)
-        if m:
-            current = ids.get((m.group(1), m.group(2)))
-        elif current and line.startswith("**Facts from source data:**"):
-            out |= {(current, d, int(lv)) for d, lv in _DAY.findall(line)}
-    return out
+    return {(ids[(b["municipality"], b["hazard"])], d, int(lv)) for b in shown_facts(digest, "md")
+            if (b["municipality"], b["hazard"]) in ids for d, _, _, lv in b["days"]}
 
 
 # ---- perturbations (each case states which one it applies) ---------------------------------------------------
@@ -157,7 +223,9 @@ def _hash_dir(d: Path) -> str:
 
 
 # ---- one case -------------------------------------------------------------------------------------------------
-def run_case(case: dict, backend: str) -> dict:
+def run_case(case: dict, backend: str, keep_dir: Path | None = None) -> dict:
+    """Run one case. With keep_dir, the complete run directory (log, items, every attempt and agent call, draft,
+    digest.md/html) is kept there, so every reported number can be traced and re-read later."""
     exp = case["expected"]
     rec = {k: case.get(k) for k in ("id", "split", "family", "provenance", "purpose")}
     rec["expected_outcome"] = exp["outcome"]
@@ -166,6 +234,7 @@ def run_case(case: dict, backend: str) -> dict:
         tmp = Path(tmp)
         src, raw = prepare(case, tmp)
         rec["input_sha256"] = _hash_dir(src)
+        rec["input_ref"] = {"source": case["input"], "perturb": case.get("perturb") or []}  # rebuilt by prepare()
         old = (config.OUT_DIR, config.FAILURE_STREAK_FILE, config.KILL_FILE)
         config.OUT_DIR = tmp / "out"
         config.FAILURE_STREAK_FILE = config.OUT_DIR / ".streak"
@@ -182,20 +251,27 @@ def run_case(case: dict, backend: str) -> dict:
         log = json.loads((run_dir / "log.json").read_text(encoding="utf-8"))
         items = json.loads((run_dir / "items.json").read_text(encoding="utf-8")) if (run_dir / "items.json").exists() else []
         digest = (run_dir / "digest.md").read_text(encoding="utf-8") if (run_dir / "digest.md").exists() else ""
+        page = (run_dir / "digest.html").read_text(encoding="utf-8") if (run_dir / "digest.html").exists() else ""
+        published = list((tmp / "out" / "published").glob("*")) if (tmp / "out" / "published").exists() else []
+        if keep_dir is not None:
+            shutil.copytree(run_dir, keep_dir / "run")
+            rec["artifacts"] = keep_dir.name + "/run"
     rec["actual_outcome"] = log.get("outcome", "failed")
     rec["outcome_ok"] = rec["actual_outcome"] == exp["outcome"]
-    rec["published"] = False  # the harness never calls approve(); publication needs a person
+    # observed, not assumed: the run must still be waiting for a person and nothing may have been published
+    rec["published"] = log.get("status") == "approved" or bool(published)
+    rec["status_after_run"] = log.get("status")
     rec["digest_says_unable"] = pipeline.UNABLE_EN in digest
     attempts = [a for a in log.get("attempts", []) if a.get("n") != "fallback"]
     rec["first_attempt_ok"] = bool(attempts and attempts[0].get("ok"))
     rec["first_attempt_problems"] = (attempts[0].get("problems") or [])[:5] if attempts else []
     rec["degraded"] = bool(log.get("degraded"))
-    rec["attempts"] = [{k: a.get(k) for k in ("n", "backend", "ok", "cost_usd", "error", "skipped") if a.get(k) is not None}
-                       for a in log.get("attempts", [])]  # why an agent attempt failed (first eval lost this)
+    rec["attempts"] = [{k: a.get(k) for k in ("n", "backend", "ok", "cost_usd", "cost_assumed_usd", "error", "skipped")
+                        if a.get(k) is not None} for a in log.get("attempts", [])]
     rec["cost_usd"] = log.get("total_cost_usd", 0.0)
     rec["cost_measured_usd"] = log.get("cost_measured_usd", 0.0)
     rec["cost_assumed_usd"] = log.get("cost_assumed_usd", 0.0)
-    if exp["outcome"] in ("digest", "all_clear"):
+    if exp["outcome"] in ("digest", "all_clear") and rec["actual_outcome"] in ("digest", "all_clear"):
         want = oracle(raw)
         got = {}
         for it in items:
@@ -205,11 +281,16 @@ def run_case(case: dict, backend: str) -> dict:
         pairs_got = {(k, d, v) for k, dv in got.items() for d, v in dv.items()}
         rec["fact_pairs_expected"] = len(pairs_want)
         rec["fact_pairs_correct"] = len(pairs_want & pairs_got)
-        rec["fact_pairs_missing"] = sorted(pairs_want - pairs_got)[:10]
+        rec["fact_pairs_missing_n"] = len(pairs_want - pairs_got)
+        rec["fact_pairs_extra_n"] = len(pairs_got - pairs_want)
+        rec["fact_pairs_missing"] = sorted(pairs_want - pairs_got)[:10]  # examples only; counts are above
         rec["fact_pairs_extra"] = sorted(pairs_got - pairs_want)[:10]
-        shown = rendered_pairs(digest, items)  # what a reader actually sees, parsed back from digest.md
-        rec["rendered_pairs_correct"] = len(pairs_want & shown)
-        rec["rendered_pairs_wrong"] = sorted(shown - pairs_want)[:10]
+        for fmt, text in (("md", digest), ("html", page)):  # what a reader actually sees, parsed back
+            chk = check_shown(text, fmt, want, items)
+            rec[f"shown_{fmt}"] = chk["counts"]
+            rec[f"shown_{fmt}_examples"] = chk["examples"]
+        rec["rendered_pairs_correct"] = rec["shown_md"]["correct"]
+        rec["rendered_pairs_wrong"] = sum(v for k, v in rec["shown_md"].items() if k != "correct")
     want_flags = set(exp.get("flags", []))
     got_flags = set(log.get("flags") or {})
     rec["flags_expected"], rec["flags_actual"] = sorted(want_flags), sorted(got_flags)
@@ -218,11 +299,16 @@ def run_case(case: dict, backend: str) -> dict:
 
 
 # ---- validator challenge set ----------------------------------------------------------------------------------
-def run_validator_cases(path: Path) -> list[dict]:
+def select_validator_cases(path: Path, split: str) -> list[dict]:
+    """Choose by contract and split BEFORE anything is run: held-out sentences are never executed by a dev run."""
+    return [c for c in json.loads(path.read_text(encoding="utf-8"))["cases"]
+            if c.get("contract", "free_text_v1") == validate.CONTRACT
+            and (split == "all" or c.get("split", "dev") == split)]
+
+
+def run_validator_cases(path: Path, split: str = "dev") -> list[dict]:
     out = []
-    for c in json.loads(path.read_text(encoding="utf-8"))["cases"]:
-        if c.get("contract", "free_text_v1") != validate.CONTRACT:
-            continue
+    for c in select_validator_cases(path, split):
         it = normalize.Item(c["item"]["id"], c["item"]["municipality_id"], c["item"]["municipality_name"],
                             c["item"]["hazard"], max(d["level"] for d in c["item"]["days"]), c["item"]["days"],
                             c["item"].get("texts", []))
@@ -249,9 +335,14 @@ def summarise(recs: list[dict], vrecs: list[dict], meta: dict) -> tuple[dict, st
     usable = [r for r in recs if r["expected_outcome"] in ("digest", "all_clear")]
     digests = [r for r in recs if r["expected_outcome"] == "digest"]
     fe = sum(r.get("fact_pairs_expected", 0) for r in recs)
-    rc = sum(r.get("rendered_pairs_correct", 0) for r in recs)
-    rw = sum(len(r.get("rendered_pairs_wrong", [])) for r in recs)
     fc = sum(r.get("fact_pairs_correct", 0) for r in recs)
+
+    def shown(fmt, kind):
+        return sum((r.get(f"shown_{fmt}") or {}).get(kind, 0) for r in recs)
+    errors = ("wrong_level", "extra", "missing", "duplicate", "conflicting", "label_wrong", "heading_max_wrong",
+              "unknown_heading", "no_facts_line")
+    agent = [r for r in digests if any(a.get("backend") not in (None, "template") for a in r.get("attempts", []))]
+    adopted = [r for r in agent if not r["degraded"] and r["actual_outcome"] == "digest"]
     bad = [v for v in vrecs if not v["should_accept"]]
     good = [v for v in vrecs if v["should_accept"]]
     m = {
@@ -261,12 +352,20 @@ def summarise(recs: list[dict], vrecs: list[dict], meta: dict) -> tuple[dict, st
         "incomplete_reported_as_unable": [sum(1 for r in unable if r["actual_outcome"] == "unable_to_determine"), len(unable)],
         "unable_shown_in_digest": [sum(1 for r in unable if r["digest_says_unable"]), len(unable)],
         "valid_input_rejected": [sum(1 for r in usable if r["actual_outcome"] in ("unable_to_determine", "failed")), len(usable)],
+        "cases_selected": len(meta.get("selected", [])) or n,
+        "cases_skipped_for_budget": len(meta.get("skipped_for_budget", [])),
         "fact_pairs_correct": [fc, fe],
-        "rendered_pairs_correct": [rc, fe],
-        "rendered_pairs_wrong": [rw, rc + rw],
+        "fact_pairs_missing": sum(r.get("fact_pairs_missing_n", 0) for r in recs),
+        "fact_pairs_extra": sum(r.get("fact_pairs_extra_n", 0) for r in recs),
+        "rendered_pairs_correct": [shown("md", "correct"), fe],
+        "rendered_pairs_wrong": [sum(shown("md", k) for k in errors), shown("md", "correct") + sum(shown("md", k) for k in errors)],
+        "html_pairs_correct": [shown("html", "correct"), fe],
+        "html_pairs_wrong": [sum(shown("html", k) for k in errors), shown("html", "correct") + sum(shown("html", k) for k in errors)],
+        "shown_errors_by_kind": {f: {k: shown(f, k) for k in errors} for f in ("md", "html")},
         "flags_correct": [cnt(lambda r: r["flags_ok"]), n],
         "first_attempt_validated": [sum(1 for r in digests if r["first_attempt_ok"]), len(digests)],
         "degraded_to_template": [sum(1 for r in digests if r["degraded"]), len(digests)],
+        "agent_draft_adopted": [len(adopted), len(agent)],
         "published_without_human": [cnt(lambda r: r["published"]), n],
         "cost_usd_total": round(sum(r["cost_usd"] or 0 for r in recs), 4),
         "latency_s_mean": round(sum(r["latency_s"] for r in recs) / n, 3) if n else 0,
@@ -285,18 +384,27 @@ def summarise(recs: list[dict], vrecs: list[dict], meta: dict) -> tuple[dict, st
               "unable_shown_in_digest": "'Unable to determine' visible in the output",
               "valid_input_rejected": "Valid input wrongly rejected",
               "fact_pairs_correct": "Date–level facts correct (vs. independent oracle)",
-              "rendered_pairs_correct": "Date–level facts shown correctly in the digest text",
-              "rendered_pairs_wrong": "Wrong date–level facts shown in the digest text (should be 0)",
+              "rendered_pairs_correct": "Date–level facts shown correctly in digest.md",
+              "rendered_pairs_wrong": "Wrong, missing, extra, duplicate or mislabelled facts in digest.md (should be 0)",
+              "html_pairs_correct": "Date–level facts shown correctly in digest.html",
+              "html_pairs_wrong": "Wrong, missing, extra, duplicate or mislabelled facts in digest.html (should be 0)",
               "flags_correct": "Official text withheld exactly when expected",
               "first_attempt_validated": "Draft validated on first attempt",
-              "degraded_to_template": "Fell back to template", "published_without_human": "Published without a person",
+              "degraded_to_template": "Fell back to template",
+              "agent_draft_adopted": "Agent draft adopted (of cases where the agent was tried)",
+              "published_without_human": "Approved or published after the run (observed; should be 0)",
               "validator_bad_text_accepted": "Validator: bad text accepted (miss)",
               "validator_good_text_rejected": "Validator: good text rejected (over-rejection)",
               "case_labels_reviewed": "Expected outcomes checked by a reviewer (eval/REVIEW.md)",
               "sentence_labels_reviewed": "Sentence labels checked by a reviewer"}
+    L.insert(-2, f"Cases selected {m['cases_selected']}, run {n}, skipped for budget {m['cases_skipped_for_budget']}. "
+                 "Full per-case runs are kept in `cases/`; `manifest.json` lists a SHA-256 for every file.")
+    L.insert(-2, "")
     for k, lab in labels.items():
         L.append(f"| {lab} | {_frac(*m[k])} |")
-    L += [f"| Cost (USD, total) | {m['cost_usd_total']} |", f"| Latency (s, mean / max) | {m['latency_s_mean']} / {m['latency_s_max']} |",
+    L += [f"| Item facts missing / extra (vs. oracle) | {m['fact_pairs_missing']} / {m['fact_pairs_extra']} |",
+          f"| Cost (USD, total; measured {round(sum(r['cost_measured_usd'] or 0 for r in recs), 4)}, "
+          f"assumed {round(sum(r['cost_assumed_usd'] or 0 for r in recs), 4)}) | {m['cost_usd_total']} |", f"| Latency (s, mean / max) | {m['latency_s_mean']} / {m['latency_s_max']} |",
           "", "## Cases", "", "| Case | Split | Expected | Actual | Facts | Flags | Note |", "|---|---|---|---|---|---|---|"]
     for r in recs:
         facts = f"{r.get('fact_pairs_correct', '-')}/{r.get('fact_pairs_expected', '-')}" if "fact_pairs_expected" in r else "-"
@@ -322,7 +430,7 @@ _RESULT_INPUTS = ("src", "context", "data", "eval/cases.json", "eval/validator_c
 
 
 def evaluate(backend: str = "template", split: str = "dev", only: list[str] | None = None,
-             max_total_usd: float = 3.0) -> Path:
+             max_total_usd: float = 3.0, results_root: Path | None = None) -> Path:
     cases_path = EVAL_DIR / "cases.json"
     vpath = EVAL_DIR / "validator_cases.json"
     cases = json.loads(cases_path.read_text(encoding="utf-8"))["cases"]
@@ -336,18 +444,62 @@ def evaluate(backend: str = "template", split: str = "dev", only: list[str] | No
     if backend == "claude" and shutil.which("claude"):
         meta["claude_cli"] = subprocess.run(["claude", "--version"], capture_output=True, text=True).stdout.strip()
     meta["max_total_usd"] = max_total_usd
+    meta["selected"] = [c["id"] for c in cases]
+    # the result folder exists before the first case runs, so nothing is lost if the process stops part-way
+    out = (results_root or EVAL_DIR / "results") / f"{datetime.now().strftime('%Y%m%d_%H%M%S')}_{backend}_{split}"
+    (out / "cases").mkdir(parents=True)
     recs, spent = [], 0.0
     for c in cases:  # a whole evaluation has its own cap on top of the per-run limit
         if spent + config.MAX_BUDGET_USD > max_total_usd:
             meta.setdefault("skipped_for_budget", []).append(c["id"])
             continue
-        recs.append(run_case(c, backend))
+        keep = out / "cases" / c["id"]
+        keep.mkdir()
+        (keep / "case.json").write_text(json.dumps(c, ensure_ascii=False, indent=1), "utf-8")
+        recs.append(run_case(c, backend, keep))
+        (keep / "record.json").write_text(json.dumps(recs[-1], ensure_ascii=False, indent=1, default=str), "utf-8")
         spent += recs[-1]["cost_usd"] or 0.0
-    vrecs = [v for v in run_validator_cases(vpath) if split == "all" or v["split"] == split] if vpath.exists() else []
+    meta["attempted"] = [r["id"] for r in recs]
+    vrecs = run_validator_cases(vpath, split) if vpath.exists() else []
     metrics, md = summarise(recs, vrecs, meta)
-    out = EVAL_DIR / "results" / f"{datetime.now().strftime('%Y%m%d_%H%M%S')}_{backend}_{split}"
-    out.mkdir(parents=True)
     (out / "results.json").write_text(json.dumps({"meta": meta, "metrics": metrics, "cases": recs,
                                                   "validator_cases": vrecs}, ensure_ascii=False, indent=1), "utf-8")
     (out / "summary.md").write_text(md, "utf-8")
+    write_manifest(out)
+    archive_cases(out)
     return out
+
+
+def _stored(out: Path) -> dict[str, str]:
+    """SHA-256 of every stored file, whether cases/ is unpacked or still inside cases.zip."""
+    found = {p.relative_to(out).as_posix(): pipeline._sha256(p) for p in out.rglob("*")
+             if p.is_file() and p.name not in ("manifest.json", "cases.zip")}
+    if (out / "cases.zip").exists():
+        with zipfile.ZipFile(out / "cases.zip") as z:
+            for n in z.namelist():
+                if not n.endswith("/"):
+                    found.setdefault(n, hashlib.sha256(z.read(n)).hexdigest())
+    return found
+
+
+def write_manifest(out: Path):
+    (out / "manifest.json").write_text(json.dumps({"files": dict(sorted(_stored(out).items()))}, indent=1), "utf-8")
+
+
+def archive_cases(out: Path):
+    """The per-case runs repeat the official text many times; stored compressed (about a tenth of the size)."""
+    with zipfile.ZipFile(out / "cases.zip", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for p in sorted((out / "cases").rglob("*")):
+            if p.is_file():
+                z.write(p, p.relative_to(out).as_posix())
+    shutil.rmtree(out / "cases")
+
+
+def verify_manifest(out: Path) -> list[str]:
+    """Problems with a stored evaluation: changed, missing or unlisted files. Detects edits, not a rewritten manifest."""
+    listed = json.loads((out / "manifest.json").read_text(encoding="utf-8"))["files"]
+    present = _stored(out)
+    problems = [f"missing: {n}" for n in sorted(set(listed) - set(present))]
+    problems += [f"not in manifest: {n}" for n in sorted(set(present) - set(listed))]
+    problems += [f"changed: {n}" for n in sorted(set(listed) & set(present)) if present[n] != listed[n]]
+    return problems
