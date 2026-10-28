@@ -14,7 +14,11 @@ from .normalize import Item
 
 _COLOR_NB = {"gul": 2, "oransje": 3, "rød": 4, "grøn": 1}
 _COLOR_EN = {"yellow": 2, "orange": 3, "red": 4, "green": 1}
-_HAZ_WORDS = {"flood": {"nb": r"\bflom", "en": r"\bflood"}, "landslide": {"nb": r"\bjordskred", "en": r"\blandslide"}}
+# NVE's landslide warnings cover jord-, flom- and sørpeskred, so "jord- og flomskred" and "flomskred" name the
+# landslide hazard and are not a flood mention (F22: correct agent text was rejected for writing them).
+_SKRED_NB = r"\b(?:jord|flom|sørpe)skred|\bjord-(?:\s*,\s*\w+-)*\s*(?:og|eller)\s+\w*skred"
+_HAZ_WORDS = {"flood": {"nb": r"\bflom(?!skred)(?!-\s*(?:og|eller)\s+\w*skred)", "en": r"\bflood(?![- ]?(?:type[- ])?(?:land)?slides?\b)"},
+              "landslide": {"nb": _SKRED_NB, "en": r"\blandslide|\bdebris flow|\bflood[- ]?slide|\bslush (?:flow|slide)"}}
 
 _TLDS = "com|no|org|net|io|ru|cn|info|xyz|biz|se|dk|eu|uk|de|me|co|app|dev|ly|gl|tk|ml|site|online|top"
 _URLISH = re.compile(rf"(?:https?://|www\.)[^\s)<>\]\"']+|\b(?:[a-z0-9-]+\.)+(?:{_TLDS})\b", re.I)

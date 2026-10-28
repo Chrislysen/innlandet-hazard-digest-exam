@@ -1857,6 +1857,196 @@
    "review_stale_by": []
   },
   {
+   "id": "v2-f22-good-jord-og-flomskred",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3432-landslide",
+    "municipality_id": "3432",
+    "municipality_name": "Lesja",
+    "hazard": "landslide",
+    "days": [
+     {
+      "date": "2025-10-10",
+      "level": 3
+     },
+     {
+      "date": "2025-10-11",
+      "level": 3
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for jordskred i bratt terreng."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Fare for jord- og flomskred i Lesja. Det er fare for jordskred i bratt terreng.",
+   "should_accept": true,
+   "why": "'Jord- og flomskred' names the landslide hazard.",
+   "split": "dev",
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
+  },
+  {
+   "id": "v2-f22-good-flomskred-only",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3432-landslide",
+    "municipality_id": "3432",
+    "municipality_name": "Lesja",
+    "hazard": "landslide",
+    "days": [
+     {
+      "date": "2025-10-10",
+      "level": 3
+     },
+     {
+      "date": "2025-10-11",
+      "level": 3
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for jordskred i bratt terreng."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Lesja: NVE varsler fare for jord- og flomskred i bratt terreng.",
+   "should_accept": true,
+   "why": "Compound form without the word 'jordskred'.",
+   "split": "dev",
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
+  },
+  {
+   "id": "v2-f22-good-flood-type-en",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3432-landslide",
+    "municipality_id": "3432",
+    "municipality_name": "Lesja",
+    "hazard": "landslide",
+    "days": [
+     {
+      "date": "2025-10-10",
+      "level": 3
+     },
+     {
+      "date": "2025-10-11",
+      "level": 3
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for jordskred i bratt terreng."
+    ]
+   },
+   "field": "text_en",
+   "text": "There is a warning of earth and flood-type landslides in Lesja, in steep terrain.",
+   "should_accept": true,
+   "why": "'Flood-type landslides' is a landslide type, not a flood.",
+   "split": "dev",
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
+  },
+  {
+   "id": "v2-f22-good-flood-slides-en",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3432-landslide",
+    "municipality_id": "3432",
+    "municipality_name": "Lesja",
+    "hazard": "landslide",
+    "days": [
+     {
+      "date": "2025-10-10",
+      "level": 3
+     },
+     {
+      "date": "2025-10-11",
+      "level": 3
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for jordskred i bratt terreng."
+    ]
+   },
+   "field": "text_en",
+   "text": "Lesja: danger of landslides and flood slides in steep terrain.",
+   "should_accept": true,
+   "why": "'Flood slides' is a landslide type.",
+   "split": "dev",
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
+  },
+  {
+   "id": "v2-f22-bad-flood-not-named",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Økende vannføring i elver og bekker i Gran. Hold avstand til elver og bekker.",
+   "should_accept": false,
+   "why": "A flood summary that never says flom.",
+   "split": "dev",
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
+  },
+  {
+   "id": "v2-f22-bad-landslide-says-river-flood",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3432-landslide",
+    "municipality_id": "3432",
+    "municipality_name": "Lesja",
+    "hazard": "landslide",
+    "days": [
+     {
+      "date": "2025-10-10",
+      "level": 3
+     },
+     {
+      "date": "2025-10-11",
+      "level": 3
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for jordskred i bratt terreng."
+    ]
+   },
+   "field": "text_en",
+   "text": "Lesja: risk of landslides, and rivers may flood.",
+   "should_accept": false,
+   "why": "Adds a flood that is not in this landslide warning.",
+   "split": "dev",
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
+  },
+  {
    "id": "v2-heldout-good-paraphrase",
    "contract": "summary_v2",
    "item": {

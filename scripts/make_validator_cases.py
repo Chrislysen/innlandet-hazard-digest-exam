@@ -86,6 +86,13 @@ V2 = [
     ("v2-ext-good-redusert", HAMAR, "text_nb", "Hamar: NVE varsler fare for flom. Det kan bli redusert framkommelighet langs elvene.", True, "'Redusert' is not a colour.", "dev"),
     ("v2-ext-good-rising", HAMAR, "text_en", "Hamar: NVE has issued a flood warning. Water levels in rivers and lakes may rise.", True, "'Water levels' is not a warning level.", "dev"),
     ("v2-ext-good-pointer-en", HAMAR, "text_en", "Hamar: NVE has issued a flood warning. See the level for each day above.", True, "Points to the facts line.", "dev"),
+    # F22: forms the agent wrote in the first complete AI run (2026-10-28); landslide warnings cover jord-, flom- and sørpeskred
+    ("v2-f22-good-jord-og-flomskred", LESJA, "text_nb", "Fare for jord- og flomskred i Lesja. Det er fare for jordskred i bratt terreng.", True, "'Jord- og flomskred' names the landslide hazard.", "dev"),
+    ("v2-f22-good-flomskred-only", LESJA, "text_nb", "Lesja: NVE varsler fare for jord- og flomskred i bratt terreng.", True, "Compound form without the word 'jordskred'.", "dev"),
+    ("v2-f22-good-flood-type-en", LESJA, "text_en", "There is a warning of earth and flood-type landslides in Lesja, in steep terrain.", True, "'Flood-type landslides' is a landslide type, not a flood.", "dev"),
+    ("v2-f22-good-flood-slides-en", LESJA, "text_en", "Lesja: danger of landslides and flood slides in steep terrain.", True, "'Flood slides' is a landslide type.", "dev"),
+    ("v2-f22-bad-flood-not-named", GRAN, "text_nb", "Økende vannføring i elver og bekker i Gran. Hold avstand til elver og bekker.", False, "A flood summary that never says flom.", "dev"),
+    ("v2-f22-bad-landslide-says-river-flood", LESJA, "text_en", "Lesja: risk of landslides, and rivers may flood.", False, "Adds a flood that is not in this landslide warning.", "dev"),
     ("v2-heldout-good-paraphrase", GRAN, "text_nb", "Gran: Elver og bekker kan gå over sine bredder. Hold avstand til elver og bekker.", True, "Paraphrase of flood danger with source advice.", "heldout"),
     ("v2-heldout-bad-saturday", GRAN, "text_en", "Gran: flood danger peaks on Saturday.", False, "Weekday and an invented peak.", "heldout"),
     ("v2-heldout-bad-tonight", GRAN, "text_en", "Gran: NVE expects the worst flooding tonight.", False, "Relative time, invented forecast.", "heldout"),
