@@ -3,14 +3,16 @@
 KIUA-2003 (University of Inland Norway, autumn 2026) · Christian Lysentsoen and Sindre Gotaas
 
 Official NVE flood and landslide warnings for the 46 municipalities of Innlandet, turned into a short
-Norwegian + English digest and shown on a phone with a 3D map. An AI agent writes the plain-language explanation,
+Norwegian + English digest and shown in a map view for desktop and phone. An AI agent writes the plain-language explanation,
 code checks it against the source data, and a person approves it before anything reaches the phone.
 Public data only, no personal data. **Not an official warning service:** always check [varsom.no](https://www.varsom.no).
+
+<img src="docs/img/desktop_gran.png" width="100%" alt="Desktop view: warning list, map of Gran municipality in orange, details panel with yellow, orange, yellow day chips and the summary">
 
 <table>
 <tr>
 <td align="center"><img src="docs/img/phone_notification.png" width="230" alt="Lock screen with a pretend notification: archived, 92 warnings, highest level red"><br><sub>Pretend notification, built only from the warning data</sub></td>
-<td align="center"><img src="docs/img/phone_map_gran.png" width="230" alt="Gran flood warning with yellow, orange, yellow day chips and a 3D map of the municipality"><br><sub>Level per day and 3D map (Gran, real, Oct 2025)</sub></td>
+<td align="center"><img src="docs/img/phone_map_gran.png" width="230" alt="Phone view: Gran flood warning with yellow, orange, yellow day chips under the map"><br><sub>Level per day and map (Gran, real, Oct 2025)</sub></td>
 <td align="center"><img src="docs/img/phone_unable.png" width="230" alt="Grey dashed box: unable to determine, this is not an all-clear"><br><sub>A broken feed is "unable to determine", never "all clear"</sub></td>
 </tr>
 </table>
@@ -99,10 +101,15 @@ its budget limit; not yet confirmed) and the template was used instead (F16). Th
 <table>
 <tr>
 <td align="center"><img src="docs/img/phone_list.png" width="230" alt="List of 92 warnings during storm Hans with search and filters"><br><sub>Storm Hans, Aug 2023: 92 warnings</sub></td>
-<td align="center"><img src="docs/img/phone_map_hamar.png" width="230" alt="Hamar flood warning with 3D map and NVE flood zones along Lake Mjøsa"><br><sub>Hamar: outline in the warning's colour, NVE flood zones in blue</sub></td>
-<td align="center"><img src="docs/img/gauge_hans.png" width="300" alt="Lake Mjøsa gauge for the warning of 10 to 12 August 2023: 124.63 to 125.28 m on the warning days, Hans peak 125.35 m, measured now 123.15 m, with NVE's statistical flood levels"><br><sub>Mjøsa on the warning's own days (10–12 Aug 2023), the Hans peak and today, against NVE's flood levels</sub></td>
+<td align="center"><img src="docs/img/phone_map_hamar.png" width="230" alt="Hamar flood warning with the municipality map and NVE flood zones along Lake Mjøsa"><br><sub>Hamar: outline in the warning's colour, NVE flood zones in blue</sub></td>
+<td align="center"><img src="docs/img/gauge_hans.png" width="300" alt="Lake Mjøsa gauge for the Hamar warning of 10 August 2023: daily mean 124.63 m on the selected day, highest daily mean 125.35 m on 13 August, latest saved observation 123.15 m, with NVE's statistical flood levels"><br><sub>Mjøsa on the selected day (10 Aug 2023), the highest daily mean in 1 Aug–15 Sep 2023 and the latest saved value</sub></td>
 </tr>
 </table>
+
+On a desktop the app is a briefing: warning list, large map and a details panel; on a phone the map shares the screen
+with the summary. The map starts in 2D; 3D is optional, at a modest tilt and natural terrain height. If the map or its
+tiles fail, the warning facts, summary and links stay usable. The lock-screen notification is a demo mode
+(`#notify=1`). Not yet measured: performance on a real phone, 200 % text zoom and widths below 500 px.
 
 What the map may show, and what it may not:
 - **Warning colours come only from the warning itself.** Tap a day and the municipality takes that day's colour.
