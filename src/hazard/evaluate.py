@@ -379,6 +379,8 @@ def summarise(recs: list[dict], vrecs: list[dict], meta: dict) -> tuple[dict, st
     L = [f"# Evaluation {meta['started']} — backend `{meta['backend']}`, split `{meta['split']}`", "",
          f"Code `{meta['git_commit'][:10]}`{' (uncommitted changes)' if meta['git_dirty'] else ''}; "
          f"context `{meta['context_sha256'][:10]}`; cases file `{meta['cases_sha256'][:10]}`.", "",
+         *(["**Warning:** files that can change a result were edited while this evaluation ran; the code and sentence "
+            "set used are the ones at the start.", ""] if meta.get("inputs_changed_during_run") else []),
          "| Measure | Result |", "|---|---|"]
     labels = {"outcome_correct": "Outcome as expected", "false_all_clear": "False all-clear (should be 0)",
               "incomplete_reported_as_unable": "Incomplete/invalid input reported as 'unable to determine'",
@@ -445,11 +447,15 @@ def evaluate(backend: str = "template", split: str = "dev", only: list[str] | No
             "git_commit": _git("rev-parse", "HEAD"), "git_dirty": bool(_git("status", "--porcelain", "--", *_RESULT_INPUTS)),
             "python": platform.python_version(), "platform": platform.platform(), "context_sha256": ctx,
             "cases_sha256": hashlib.sha256(cases_path.read_bytes()).hexdigest(),
+            "validator_cases_sha256": hashlib.sha256(vpath.read_bytes()).hexdigest() if vpath.exists() else None,
             "config": {k: getattr(config, k) for k in ("MAX_BUDGET_USD", "MAX_DRAFT_ATTEMPTS", "MIN_LEVEL", "DAYS_AHEAD")}}
     if backend == "claude" and shutil.which("claude"):
         meta["claude_cli"] = subprocess.run(["claude", "--version"], capture_output=True, text=True).stdout.strip()
     meta["max_total_usd"] = max_total_usd
     meta["selected"] = [c["id"] for c in cases]
+    # sentences run now, with the same code the cases run with (a paid run can take an hour; F24)
+    vrecs = run_validator_cases(vpath, split) if vpath.exists() else []
+    inputs_at_start = _git("status", "--porcelain", "--", *_RESULT_INPUTS)
     # the result folder exists before the first case runs, so nothing is lost if the process stops part-way
     out = (results_root or EVAL_DIR / "results") / f"{datetime.now().strftime('%Y%m%d_%H%M%S')}_{backend}_{split}"
     (out / "cases").mkdir(parents=True)
@@ -465,7 +471,8 @@ def evaluate(backend: str = "template", split: str = "dev", only: list[str] | No
         (keep / "record.json").write_text(json.dumps(recs[-1], ensure_ascii=False, indent=1, default=str), "utf-8")
         spent += recs[-1]["cost_usd"] or 0.0
     meta["attempted"] = [r["id"] for r in recs]
-    vrecs = run_validator_cases(vpath, split) if vpath.exists() else []
+    if _git("status", "--porcelain", "--", *_RESULT_INPUTS) != inputs_at_start:
+        meta["inputs_changed_during_run"] = True
     metrics, md = summarise(recs, vrecs, meta)
     (out / "results.json").write_text(json.dumps({"meta": meta, "metrics": metrics, "cases": recs,
                                                   "validator_cases": vrecs}, ensure_ascii=False, indent=1), "utf-8")

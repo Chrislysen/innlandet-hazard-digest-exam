@@ -175,8 +175,9 @@ def validate(items: list[Item], draft: dict) -> Result:
             if not re.search(_HAZ_WORDS[it.hazard][lang], t, re.I):
                 r.problems.append(f"{eid}.{key}: does not mention the hazard ({it.hazard})")
             other = [h for h in _HAZ_WORDS if h != it.hazard][0]
+            # NVE writes in Norwegian, so an English mention is backed by the Norwegian word ("flomsituasjonen")
             if re.search(_HAZ_WORDS[other][lang], t, re.I) and not any(
-                    re.search(_HAZ_WORDS[other][lang], x, re.I) for x in it.texts):
+                    re.search(_HAZ_WORDS[other][src_lang], x, re.I) for x in it.texts for src_lang in ("nb", "en")):
                 r.problems.append(f"{eid}.{key}: mentions the wrong hazard ({other})")
             stated = stated_facts(t, lang == "nb")
             if stated:

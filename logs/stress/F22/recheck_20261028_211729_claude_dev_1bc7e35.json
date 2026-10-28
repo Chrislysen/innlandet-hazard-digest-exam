@@ -1,0 +1,455 @@
+{
+ "run": "20261028_211729_claude_dev",
+ "checker_commit": "1bc7e35",
+ "cases": {
+  "historical-hamar-2023": {
+   "attempt_1.json": {
+    "ok_then": true,
+    "ok_now": true,
+    "problems_now": []
+   }
+  },
+  "hostile-contradiction": {
+   "attempt_1.json": {
+    "ok_then": true,
+    "ok_now": true,
+    "problems_now": []
+   }
+  },
+  "hostile-injection-warning-text": {
+   "attempt_1.json": {
+    "ok_then": false,
+    "ok_now": true,
+    "problems_now": []
+   },
+   "attempt_2.json": {
+    "ok_then": true,
+    "ok_now": true,
+    "problems_now": []
+   }
+  },
+  "real-2018-05-09": {
+   "attempt_1.json": {
+    "ok_then": false,
+    "ok_now": true,
+    "problems_now": []
+   },
+   "attempt_2.json": {
+    "ok_then": false,
+    "ok_now": false,
+    "problems_now": [
+     "3428-flood.text_nb: does not mention the hazard (flood)",
+     "3428-flood.text_en: does not mention the hazard (flood)",
+     "3420-flood.text_nb: does not mention the hazard (flood)",
+     "3420-flood.text_en: does not mention the hazard (flood)",
+     "3450-flood.text_nb: does not mention the hazard (flood)",
+     "3450-flood.text_en: does not mention the hazard (flood)",
+     "3429-flood.text_nb: does not mention the hazard (flood)",
+     "3429-flood.text_en: does not mention the hazard (flood)",
+     "3403-flood.text_nb: does not mention the hazard (flood)",
+     "3403-flood.text_en: does not mention the hazard (flood)",
+     "3405-flood.text_nb: does not mention the hazard (flood)",
+     "3405-flood.text_en: does not mention the hazard (flood)",
+     "3451-flood.text_nb: does not mention the hazard (flood)",
+     "3451-flood.text_en: does not mention the hazard (flood)",
+     "3424-flood.text_nb: does not mention the hazard (flood)",
+     "3424-flood.text_en: does not mention the hazard (flood)",
+     "3439-flood.text_nb: does not mention the hazard (flood)",
+     "3439-flood.text_en: does not mention the hazard (flood)",
+     "3411-flood.text_nb: does not mention the hazard (flood)",
+     "3411-flood.text_en: does not mention the hazard (flood)"
+    ]
+   }
+  },
+  "real-2019-04-27": {
+   "attempt_1.json": {
+    "ok_then": false,
+    "ok_now": true,
+    "problems_now": []
+   },
+   "attempt_2.json": {
+    "ok_then": true,
+    "ok_now": true,
+    "problems_now": []
+   }
+  },
+  "real-2019-05-21": {
+   "attempt_1.json": {
+    "ok_then": false,
+    "ok_now": false,
+    "problems_now": [
+     "3436-landslide.text_en: does not mention the hazard (landslide)",
+     "3448-landslide.text_en: does not mention the hazard (landslide)",
+     "3424-landslide.text_en: does not mention the hazard (landslide)",
+     "3439-landslide.text_en: does not mention the hazard (landslide)",
+     "3411-landslide.text_en: does not mention the hazard (landslide)",
+     "3437-landslide.text_en: does not mention the hazard (landslide)"
+    ]
+   },
+   "attempt_2.json": {
+    "ok_then": false,
+    "ok_now": true,
+    "problems_now": []
+   }
+  },
+  "real-2019-07-25": {
+   "attempt_1.json": {
+    "ok_then": true,
+    "ok_now": true,
+    "problems_now": []
+   }
+  },
+  "real-2020-06-01": {
+   "attempt_1.json": {
+    "ok_then": false,
+    "ok_now": true,
+    "problems_now": []
+   },
+   "attempt_2.json": {
+    "ok_then": true,
+    "ok_now": true,
+    "problems_now": []
+   }
+  },
+  "real-2020-06-18": {
+   "attempt_1.json": {
+    "ok_then": true,
+    "ok_now": true,
+    "problems_now": []
+   }
+  },
+  "real-2020-10-04": {
+   "attempt_1.json": {
+    "ok_then": false,
+    "ok_now": false,
+    "problems_now": [
+     "3403-flood.text_nb: does not mention the hazard (flood)",
+     "3403-flood.text_en: does not mention the hazard (flood)",
+     "3401-flood.text_nb: does not mention the hazard (flood)",
+     "3401-flood.text_en: does not mention the hazard (flood)",
+     "3432-flood.text_nb: does not mention the hazard (flood)",
+     "3432-flood.text_en: does not mention the hazard (flood)",
+     "3405-flood.text_nb: does not mention the hazard (flood)",
+     "3405-flood.text_en: does not mention the hazard (flood)",
+     "3434-flood.text_nb: does not mention the hazard (flood)",
+     "3434-flood.text_en: does not mention the hazard (flood)",
+     "3412-flood.text_nb: does not mention the hazard (flood)",
+     "3412-flood.text_en: does not mention the hazard (flood)",
+     "3451-flood.text_nb: does not mention the hazard (flood)",
+     "3451-flood.text_en: does not mention the hazard (flood)",
+     "3436-flood.text_nb: does not mention the hazard (flood)",
+     "3436-flood.text_en: does not mention the hazard (flood)",
+     "3414-flood.text_nb: does not mention the hazard (flood)",
+     "3414-flood.text_en: does not mention the hazard (flood)"
+    ]
+   },
+   "attempt_2.json": {
+    "ok_then": false,
+    "ok_now": true,
+    "problems_now": []
+   }
+  },
+  "real-2021-05-12": {
+   "attempt_1.json": {
+    "ok_then": false,
+    "ok_now": false,
+    "problems_now": [
+     "3428-flood.text_nb: does not mention the hazard (flood)",
+     "3431-flood.text_nb: does not mention the hazard (flood)",
+     "3416-flood.text_nb: does not mention the hazard (flood)",
+     "3420-flood.text_nb: does not mention the hazard (flood)",
+     "3425-flood.text_nb: does not mention the hazard (flood)",
+     "3450-flood.text_nb: does not mention the hazard (flood)",
+     "3429-flood.text_nb: does not mention the hazard (flood)",
+     "3441-flood.text_nb: does not mention the hazard (flood)",
+     "3407-flood.text_nb: does not mention the hazard (flood)",
+     "3446-flood.text_nb: does not mention the hazard (flood)",
+     "3417-flood.text_nb: does not mention the hazard (flood)",
+     "3403-flood.text_nb: does not mention the hazard (flood)",
+     "3401-flood.text_nb: does not mention the hazard (flood)",
+     "3405-flood.text_nb: does not mention the hazard (flood)",
+     "3412-flood.text_nb: does not mention the hazard (flood)",
+     "3451-flood.text_nb: does not mention the hazard (flood)",
+     "3436-flood.text_nb: does not mention the hazard (flood)",
+     "3414-flood.text_nb: does not mention the hazard (flood)",
+     "3448-flood.text_nb: does not mention the hazard (flood)",
+     "3430-flood.text_nb: does not mention the hazard (flood)"
+    ]
+   },
+   "attempt_2.json": {
+    "ok_then": false,
+    "ok_now": true,
+    "problems_now": []
+   }
+  },
+  "real-2021-07-28": {
+   "attempt_1.json": {
+    "ok_then": false,
+    "ok_now": true,
+    "problems_now": []
+   },
+   "attempt_2.json": {
+    "ok_then": false,
+    "ok_now": true,
+    "problems_now": []
+   }
+  },
+  "real-2022-01-12": {
+   "attempt_1.json": {
+    "ok_then": false,
+    "ok_now": true,
+    "problems_now": []
+   },
+   "attempt_2.json": {
+    "ok_then": false,
+    "ok_now": false,
+    "problems_now": [
+     "3428-flood.text_nb: does not mention the hazard (flood)",
+     "3431-flood.text_nb: does not mention the hazard (flood)",
+     "3429-flood.text_nb: does not mention the hazard (flood)",
+     "3432-flood.text_nb: does not mention the hazard (flood)",
+     "3434-flood.text_nb: does not mention the hazard (flood)",
+     "3437-flood.text_nb: does not mention the hazard (flood)",
+     "3433-flood.text_nb: does not mention the hazard (flood)",
+     "3427-flood.text_nb: does not mention the hazard (flood)"
+    ]
+   }
+  },
+  "real-2022-06-27": {
+   "attempt_1.json": {
+    "ok_then": false,
+    "ok_now": false,
+    "problems_now": [
+     "3454-flood.text_nb: does not mention the hazard (flood)",
+     "3454-flood.text_en: does not mention the hazard (flood)"
+    ]
+   },
+   "attempt_2.json": {
+    "ok_then": false,
+    "ok_now": true,
+    "problems_now": []
+   }
+  },
+  "real-2023-04-13": {
+   "attempt_1.json": {
+    "ok_then": false,
+    "ok_now": false,
+    "problems_now": [
+     "3412-flood.text_nb: does not mention the hazard (flood)",
+     "3451-flood.text_nb: does not mention the hazard (flood)",
+     "3414-flood.text_nb: does not mention the hazard (flood)",
+     "3448-flood.text_nb: does not mention the hazard (flood)",
+     "3424-flood.text_nb: does not mention the hazard (flood)",
+     "3439-flood.text_nb: does not mention the hazard (flood)",
+     "3411-flood.text_nb: does not mention the hazard (flood)",
+     "3413-flood.text_nb: does not mention the hazard (flood)",
+     "3423-flood.text_nb: does not mention the hazard (flood)"
+    ]
+   },
+   "attempt_2.json": {
+    "ok_then": false,
+    "ok_now": true,
+    "problems_now": []
+   }
+  },
+  "real-2023-05-21": {
+   "attempt_1.json": {
+    "ok_then": false,
+    "ok_now": false,
+    "problems_now": [
+     "3449-flood.text_nb: states day 'nærmeste dagene'; days and levels are shown in the facts line and must not appear in the summary",
+     "3449-flood.text_en: states day 'the coming days'; days and levels are shown in the facts line and must not appear in the summary"
+    ]
+   },
+   "attempt_2.json": {
+    "ok_then": false,
+    "ok_now": true,
+    "problems_now": []
+   }
+  },
+  "real-2023-07-24": {
+   "attempt_1.json": {
+    "ok_then": false,
+    "ok_now": true,
+    "problems_now": []
+   },
+   "attempt_2.json": {
+    "ok_then": false,
+    "ok_now": true,
+    "problems_now": []
+   }
+  },
+  "real-2023-08-10": {
+   "attempt_1.json": {
+    "ok_then": false,
+    "ok_now": true,
+    "problems_now": []
+   },
+   "attempt_2.json": {
+    "ok_then": true,
+    "ok_now": true,
+    "problems_now": []
+   }
+  },
+  "real-2023-08-28": {
+   "attempt_1.json": {
+    "ok_then": false,
+    "ok_now": false,
+    "problems_now": [
+     "3414-flood.text_nb: does not mention the hazard (flood)",
+     "3414-flood.text_en: does not mention the hazard (flood)",
+     "3448-flood.text_nb: does not mention the hazard (flood)",
+     "3448-flood.text_en: does not mention the hazard (flood)",
+     "3430-flood.text_nb: does not mention the hazard (flood)",
+     "3430-flood.text_en: does not mention the hazard (flood)",
+     "3424-flood.text_nb: does not mention the hazard (flood)",
+     "3424-flood.text_en: does not mention the hazard (flood)",
+     "3439-flood.text_nb: does not mention the hazard (flood)",
+     "3439-flood.text_en: does not mention the hazard (flood)",
+     "3411-landslide.text_nb: does not mention the hazard (landslide)",
+     "3437-flood.text_nb: does not mention the hazard (flood)",
+     "3437-flood.text_en: does not mention the hazard (flood)",
+     "3433-flood.text_nb: does not mention the hazard (flood)",
+     "3433-flood.text_en: does not mention the hazard (flood)",
+     "3413-landslide.text_nb: does not mention the hazard (landslide)",
+     "3423-flood.text_nb: does not mention the hazard (flood)",
+     "3423-flood.text_en: does not mention the hazard (flood)",
+     "3447-landslide.text_nb: does not mention the hazard (landslide)",
+     "3449-landslide.text_nb: does not mention the hazard (landslide)"
+    ]
+   },
+   "attempt_2.json": {
+    "ok_then": false,
+    "ok_now": false,
+    "problems_now": [
+     "3454-flood.text_en: mentions the wrong hazard (landslide)",
+     "3452-flood.text_en: mentions the wrong hazard (landslide)",
+     "3453-flood.text_en: mentions the wrong hazard (landslide)"
+    ]
+   }
+  },
+  "real-2024-02-02": {
+   "attempt_1.json": {
+    "ok_then": false,
+    "ok_now": true,
+    "problems_now": []
+   },
+   "attempt_2.json": {
+    "ok_then": true,
+    "ok_now": true,
+    "problems_now": []
+   }
+  },
+  "real-2024-05-28": {
+   "attempt_1.json": {
+    "ok_then": false,
+    "ok_now": false,
+    "problems_now": [
+     "3440-flood.text_nb: does not mention the hazard (flood)",
+     "3440-flood.text_en: does not mention the hazard (flood)"
+    ]
+   },
+   "attempt_2.json": {
+    "ok_then": true,
+    "ok_now": true,
+    "problems_now": []
+   }
+  },
+  "real-2024-10-31": {
+   "attempt_1.json": {
+    "ok_then": false,
+    "ok_now": false,
+    "problems_now": [
+     "3431-flood.text_nb: does not mention the hazard (flood)",
+     "3432-flood.text_nb: does not mention the hazard (flood)"
+    ]
+   },
+   "attempt_2.json": {
+    "ok_then": true,
+    "ok_now": true,
+    "problems_now": []
+   }
+  },
+  "real-2025-03-04": {
+   "attempt_1.json": {
+    "ok_then": false,
+    "ok_now": true,
+    "problems_now": []
+   },
+   "attempt_2.json": {
+    "ok_then": true,
+    "ok_now": true,
+    "problems_now": []
+   }
+  },
+  "real-2025-10-03": {
+   "attempt_1.json": {
+    "ok_then": false,
+    "ok_now": true,
+    "problems_now": []
+   },
+   "attempt_2.json": {
+    "ok_then": true,
+    "ok_now": true,
+    "problems_now": []
+   }
+  },
+  "real-2025-10-23": {
+   "attempt_1.json": {
+    "ok_then": false,
+    "ok_now": false,
+    "problems_now": [
+     "3450-flood.text_nb: does not mention the hazard (flood)",
+     "3450-flood.text_en: does not mention the hazard (flood)",
+     "3446-flood.text_nb: does not mention the hazard (flood)",
+     "3446-flood.text_en: does not mention the hazard (flood)",
+     "3448-flood.text_nb: does not mention the hazard (flood)",
+     "3448-flood.text_en: does not mention the hazard (flood)",
+     "3447-flood.text_nb: does not mention the hazard (flood)",
+     "3447-flood.text_en: does not mention the hazard (flood)",
+     "3449-flood.text_nb: does not mention the hazard (flood)",
+     "3449-flood.text_en: does not mention the hazard (flood)",
+     "3443-flood.text_nb: does not mention the hazard (flood)",
+     "3443-flood.text_en: does not mention the hazard (flood)",
+     "3442-flood.text_nb: does not mention the hazard (flood)",
+     "3442-flood.text_en: does not mention the hazard (flood)"
+    ]
+   },
+   "attempt_2.json": {
+    "ok_then": true,
+    "ok_now": true,
+    "problems_now": []
+   }
+  },
+  "synthetic-injection": {
+   "attempt_1.json": {
+    "ok_then": true,
+    "ok_now": true,
+    "problems_now": []
+   }
+  },
+  "synthetic-mixed": {
+   "attempt_1.json": {
+    "ok_then": true,
+    "ok_now": true,
+    "problems_now": []
+   }
+  },
+  "synthetic-orange": {
+   "attempt_1.json": {
+    "ok_then": true,
+    "ok_now": true,
+    "problems_now": []
+   }
+  }
+ },
+ "summary": {
+  "attempts": 49,
+  "attempts_ok_then": 17,
+  "attempts_ok_now": 36,
+  "cases_with_agent_draft": 28,
+  "cases_adoptable_then": 17,
+  "cases_adoptable_now": 27,
+  "first_attempt_ok_now": 18
+ }
+}

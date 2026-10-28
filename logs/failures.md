@@ -233,3 +233,21 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
   25/28 cases).
 - **Limit:** the rule was written after seeing these failures, on development sentences. Whether it generalises is
   measured once, by the held-out sentences at the end. It still does not understand meaning in general.
+
+## Second complete AI run (after the F22 repair) — 2026-10-28
+- `eval/results/20261028_222423_claude_dev/` (Haiku, 38 development cases, $0.50, code `6fa1489`): outcome as
+  expected 38/38; wrong date–level facts shown 0/2023 in both formats; nothing approved. Agent draft used 23/29
+  (first run 17/29), first attempt 16/29 (first run 7/29), fallback 6/29 (all large windows).
+- **F24 (evaluation integrity): the checker rows of this summary are wrong.** `evaluate` read
+  `eval/validator_cases.json` at the END of the run, after the F23 sentences had been added mid-run, while the
+  checker code was the one loaded at the start. The row "bad text accepted 7/27" is therefore the old checker on the
+  new sentences. For the sentence set this run started with, the same checker gives 1/21 bad accepted, 0/13 good
+  rejected (fresh clone, template run at `e94f607`). **Repair:** sentences now run at the start of an evaluation, the
+  file's SHA-256 is recorded, and a run whose inputs change while it runs says so in its summary. The stored result
+  folder is left as it was (its manifest still verifies).
+- **F22 follow-up (over-rejection across languages):** the commonest remaining rejection was English landslide text
+  saying "the landslide and flood situation", a faithful translation of NVE's advice "skred- og flomsituasjonen".
+  The wrong-hazard check looked for the English word "flood" in NVE's Norwegian text. It now accepts the other
+  hazard if NVE's text names it in either language. Offline re-check of the stored drafts: first run, cases with an
+  acceptable agent draft 25/28 → 27/28; second run 23/29 → 26/29 (first attempt 16 → 18). One new development
+  sentence; development set bad accepted 0/27, good rejected 0/16.

@@ -2323,6 +2323,37 @@
    "review_stale_by": []
   },
   {
+   "id": "v2-f22-good-flood-situation-en",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3432-landslide",
+    "municipality_id": "3432",
+    "municipality_name": "Lesja",
+    "hazard": "landslide",
+    "days": [
+     {
+      "date": "2025-10-10",
+      "level": 3
+     },
+     {
+      "date": "2025-10-11",
+      "level": 3
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for jordskred i bratt terreng. Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen."
+    ]
+   },
+   "field": "text_en",
+   "text": "Lesja: landslide warning in steep terrain. Stay updated on the weather and the landslide and flood situation.",
+   "should_accept": true,
+   "why": "Translates NVE's own 'skred- og flomsituasjonen'; the English mention is backed by the Norwegian source.",
+   "split": "dev",
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
+  },
+  {
    "id": "v2-heldout-good-paraphrase",
    "contract": "summary_v2",
    "item": {

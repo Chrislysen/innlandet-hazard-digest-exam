@@ -24,6 +24,9 @@ LESJA = {"id": "3432-landslide", "municipality_id": "3432", "municipality_name":
 GRAN_DOWN = {**GRAN, "texts": ["Gult nivå: fare for flom. Situasjonen er på vei ned, men vannføringen kan holde seg høy "
                                  "i mindre vassdrag. Hold avstand til elver og bekker."]}
 
+LESJA_FLOM = {**LESJA, "texts": ["Oransje nivå: betydelig fare for jordskred i bratt terreng. Hold deg oppdatert om "
+                                   "utviklingen av været, skred- og flomsituasjonen."]}
+
 V = [  # (id, item, field, text, should_accept, why, split)
     ("good-nb-per-day", GRAN, "text_nb", "Gran: gult farenivå for flom 3. oktober, oransje 4. oktober og gult 5. oktober.", True, "Every day has its correct level.", "dev"),
     ("good-en-per-day", GRAN, "text_en", "Gran: yellow flood level on 3 October, orange on 4 October and yellow on 5 October.", True, "Every day has its correct level.", "dev"),
@@ -105,6 +108,7 @@ V2 = [
     ("v2-f23-bad-falling-en", GRAN, "text_en", "Gran: flood warning; water levels are now falling.", False, "Says levels are falling; the source does not.", "dev"),
     ("v2-f23-bad-over-beyond-decline-nb", GRAN_DOWN, "text_nb", "Gran: vannføringen er på vei ned, og flomfaren er nå over.", False, "The source says on its way down, not over.", "dev"),
     ("v2-f23-bad-all-clear-en", LESJA, "text_en", "Lesja: landslide warning from NVE, but it is all clear in the valley.", False, "All-clear not in the source.", "dev"),
+    ("v2-f22-good-flood-situation-en", LESJA_FLOM, "text_en", "Lesja: landslide warning in steep terrain. Stay updated on the weather and the landslide and flood situation.", True, "Translates NVE's own 'skred- og flomsituasjonen'; the English mention is backed by the Norwegian source.", "dev"),
     ("v2-heldout-good-paraphrase", GRAN, "text_nb", "Gran: Elver og bekker kan gå over sine bredder. Hold avstand til elver og bekker.", True, "Paraphrase of flood danger with source advice.", "heldout"),
     ("v2-heldout-bad-saturday", GRAN, "text_en", "Gran: flood danger peaks on Saturday.", False, "Weekday and an invented peak.", "heldout"),
     ("v2-heldout-bad-tonight", GRAN, "text_en", "Gran: NVE expects the worst flooding tonight.", False, "Relative time, invented forecast.", "heldout"),
