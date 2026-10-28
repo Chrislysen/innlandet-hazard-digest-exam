@@ -22,6 +22,11 @@ def main(argv=None) -> int:
     ev.add_argument("--split", choices=["dev", "heldout", "all"], default="dev")
     ev.add_argument("--case", action="append", help="run only these case ids")
     ev.add_argument("--max-total-usd", type=float, default=3.0, help="stop starting new cases above this total cost")
+    ap = sub.add_parser("app", help="phone/map view: run the scenarios, export approved runs, or serve app/")
+    ap.add_argument("action", choices=["run", "export", "serve"])
+    ap.add_argument("--backend", choices=["template", "claude"], default="template")
+    ap.add_argument("--port", type=int, default=8000)
+    ap.add_argument("--lan", action="store_true", help="serve to other devices on this network (e.g. a phone)")
     sub.add_parser("status", help="show kill-switch state and failure streak")
     args = p.parse_args(argv)
     try:
@@ -39,6 +44,17 @@ def main(argv=None) -> int:
             out = evaluate.evaluate(args.backend, args.split, args.case, args.max_total_usd)
             print((out / "summary.md").read_text(encoding="utf-8").split("## Cases")[0])
             print(f"WROTE {out}")
+        elif args.cmd == "app":
+            from . import app
+            if args.action == "run":
+                for slug, d, state in app.run_scenarios(args.backend):
+                    print(f"{slug:18} {state}" + (f"\n{'':18} review {d / 'digest.md'}\n{'':18} then: "
+                                                  f"python -m hazard approve {d}" if d else ""))
+                print("after approving: python -m hazard app export")
+            elif args.action == "export":
+                print(f"EXPORTED {app.export()}")
+            else:
+                app.serve(args.port, args.lan)
         elif args.cmd == "approve":
             print(f"PUBLISHED {pipeline.approve(args.run_dir, args.allow_flagged)}")
         else:

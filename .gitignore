@@ -8,3 +8,4 @@ __pycache__/
 report/*.aux
 report/*.log
 report/*.out
+app/feed/

@@ -20,6 +20,22 @@ $env:PYTHONPATH = "src"; python -m hazard demo
 ```
 Builds and opens `out/demo.html`: every stage on three scenarios, plus a panel where the validator catches six kinds of tampered drafts.
 
+## Phone and map view
+```powershell
+$env:PYTHONPATH = "src"
+python -m hazard app run        # runs the demo scenarios (real archived windows + fixtures) to the human gate
+python -m hazard approve out/run_...   # a person approves each digest they have read
+python -m hazard app export     # writes app/feed/ (git-ignored): approved text, waiting status, or "unable to determine"
+python -m hazard app serve      # http://127.0.0.1:8000 ; add --lan to open it on a phone on the same network
+```
+The app shows a pretend notification, the level per day, a 3D map of the municipality with NVE flood zones
+(labelled by return period, never in warning colours), the Mjøsa level against NVE's statistical flood levels and the
+2023 peak, the summary, the complete official text, and where it all came from. A run still waiting for approval exports
+no text at all; a broken feed is shown as "unable to determine", never as all-clear. Every exported file is hash-checked
+against the version that passed validation. Static map data in `app/data/` comes from `scripts/fetch_map_data.py`
+(Kartverket outlines, NVE flood zones and HydAPI; credits in `app/data/sources.json`). Base map and terrain tiles are
+loaded online; offline the app still shows the outline and flood zones.
+
 ## Reproduce a run (PowerShell, from repo root)
 ```powershell
 $env:PYTHONPATH = "src"
@@ -42,7 +58,7 @@ python -m unittest discover -s tests -v
 # 6. Also verify the agent really has no tools (costs a few cents)
 $env:RUN_LIVE_TESTS = "1"; python -m unittest discover -s tests -v
 ```
-Each run writes `out/run_*/{items.json, digest.md, digest.html, log.json}` (open `digest.html` in a browser) (log has attempts, validator problems, cost, degradation).
+Each run writes `out/run_*/{items.json, draft.json, digest.md, digest.html, log.json}` (open `digest.html` in a browser) (log has attempts, validator problems, cost, degradation).
 Today's real data may be all-green (a valid "all clear" run); `data/fixtures/synthetic_*` contain **synthetic** warnings
 injected by `scripts/make_fixtures.py` for testing — they are not real warnings.
 
@@ -62,7 +78,7 @@ Data: "Varsler fra Flomvarslingen i Norge og www.varsom.no" / "Varsler fra Jords
 - **Kill switch:** `KILL` file halts all runs; auto-engaged after 3 consecutive failed runs (`python -m hazard status`).
 
 ## Layout
-`src/hazard/` code · `context/` agent context · `data/fixtures/` offline inputs · `tests/` · `logs/` failures, prompts, meeting reports · `PLAN.md` plan vs. assignment checklist
+`src/hazard/` code · `app/` phone and map view · `context/` agent context · `data/fixtures/` offline inputs · `tests/` · `logs/` failures, prompts, meeting reports · `PLAN.md` plan vs. assignment checklist
 
 ## Data and licence notes
 Source: NVE Varsom API (https://api01.nve.no/hydrology/forecast/), open data under NLOD. Digest text links back to varsom.no and is advisory only.

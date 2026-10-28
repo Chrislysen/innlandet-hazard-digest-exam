@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Innlandet hazard digest</title>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="stage">
+  <aside class="controls" aria-label="Demo controls">
+    <h1>Innlandet hazard digest</h1>
+    <p class="sub">Phone view of the digest pipeline. Student project (KIUA-2003), not an official warning service.</p>
+    <h2>Scenario</h2>
+    <ol id="scenarios" class="scenarios"></ol>
+    <h2>Presenter</h2>
+    <div class="row">
+      <button id="btn-notify" type="button">Show notification</button>
+      <button id="btn-lock" type="button" class="ghost">Lock screen</button>
+    </div>
+    <div class="row">
+      <button id="btn-device" type="button" class="ghost">Notify this device</button>
+    </div>
+    <p id="device-note" class="note" hidden></p>
+    <p class="note">Only digests a person has approved (<code>python -m hazard approve</code>) carry text here.
+      Runs still at the human gate show as "waiting for approval".</p>
+  </aside>
+  <section class="phone" aria-label="Phone">
+    <div class="screen" id="screen"></div>
+  </section>
+</main>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

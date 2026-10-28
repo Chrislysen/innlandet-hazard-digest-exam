@@ -237,7 +237,8 @@ def run(backend: str = "template", source_dir: Path | None = None, today: date |
     run_dir = config.OUT_DIR / f"run_{datetime.now().strftime('%Y%m%d_%H%M%S_%f')}"
     run_dir.mkdir(parents=True, exist_ok=True)
     log = {"started": datetime.now().isoformat(timespec="seconds"), "backend_requested": backend,
-           "mode": "live" if live else "replay", "attempts": [], "total_cost_usd": 0.0}
+           "mode": "live" if live else "replay", "attempts": [], "total_cost_usd": 0.0,
+           "source": "live" if live else _rel(source_dir), "label": fixture_label(source_dir)}
     stage = "input"  # failures before drafting mean the data cannot be trusted: "unable to determine"
     try:
         raw = fetch.fetch_all(today) if live else fetch.load_dir(source_dir)             # stage 1
@@ -295,7 +296,11 @@ def run(backend: str = "template", source_dir: Path | None = None, today: date |
             raise RuntimeError("final output failed the output gate: " + "; ".join(final_problems[:3]))
         (run_dir / "digest.md").write_text(md, "utf-8")
         (run_dir / "digest.html").write_text(page, "utf-8")
+        (run_dir / "draft.json").write_text(json.dumps({"backend": draft.get("backend"), "entries": draft["entries"]},
+                                                       ensure_ascii=False, indent=1), "utf-8")
         log["digest_sha256"] = {n: _sha256(run_dir / n) for n in ("digest.md", "digest.html")}
+        log["data_sha256"] = {n: _sha256(run_dir / n) for n in ("items.json", "draft.json")}  # what the app reads
+        log["replay"] = _is_replay(items, today)
         log.update(ok=result.ok, validated_entries=result.checked, status="pending_approval",
                    outcome="digest" if items else "all_clear")
         _set_streak(0)
@@ -314,6 +319,13 @@ def run(backend: str = "template", source_dir: Path | None = None, today: date |
         raise
     finally:
         (run_dir / "log.json").write_text(json.dumps(log, ensure_ascii=False, indent=1), "utf-8")
+
+
+def _rel(path: Path) -> str:
+    try:
+        return Path(path).resolve().relative_to(config.ROOT).as_posix()
+    except ValueError:
+        return str(path)
 
 
 def _sha256(path: Path) -> str:

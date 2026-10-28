@@ -60,11 +60,17 @@ source facts and detecting incomplete warning data?
 - Flood-zone layers labelled by return period ("area under water in a 200-year flood"), never by warning colour.
 - The warning's colours only from the warning itself.
 
+## Phone and map view: status (28 Oct 2026)
+- Built: `app/` (`python -m hazard app run|export|serve`), 8 scenarios incl. Storm Hans (real), Gran level change (real),
+  injection and broken feed. Tests: `tests/test_app.py`.
+- Still to do: Christian/Sindre approve the scenario runs; try it on a real phone (`--lan`); decide whether the Mjøsa
+  gauge also shows the level on the scenario's own dates (today it shows the latest measurement and the 2023 peak).
+
 ## Open questions
 1. ~~Height datum~~ resolved: NN1954 + 0.21 m.
 2. ~~Warning levels vs. return period~~ resolved (see above); the link is via flow, not via map layers.
 3. Whether this repository is made public at the end or examiners are given access.
-4. F15 (open): the validator cannot reliably judge which colour a free sentence assigns to which day; see failures.md.
+4. ~~F15~~ repaired by contract v2: days and levels only in the code-rendered facts line; see failures.md.
 
 ## Rules
 - Never fabricate measurements, participants, meeting reports or evidence of a repair.

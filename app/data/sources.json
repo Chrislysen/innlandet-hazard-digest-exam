@@ -1,0 +1,73 @@
+{
+ "retrieved": "2026-10-28T18:20:57+00:00",
+ "municipality_outlines": {
+  "source": "Kartverket kommuneinfo API",
+  "url": "https://ws.geonorge.no/kommuneinfo/v1/kommuner/{id}/omrade",
+  "credit": "© Kartverket"
+ },
+ "flood_zones": {
+  "source": "NVE Flomsoner2",
+  "url": "https://kart.nve.no/enterprise/rest/services/Flomsoner2/MapServer/{14,17,19}/query",
+  "credit": "Kilde: NVE",
+  "licence": "NLOD",
+  "municipalities": {
+   "3401": 1844,
+   "3403": 126,
+   "3405": 56,
+   "3407": 174,
+   "3411": 419,
+   "3412": 107,
+   "3413": 158,
+   "3414": 41,
+   "3415": 1200,
+   "3416": 10,
+   "3417": 1411,
+   "3418": 750,
+   "3419": 364,
+   "3420": 330,
+   "3421": 172,
+   "3422": 449,
+   "3423": 782,
+   "3424": 706,
+   "3426": 186,
+   "3427": 195,
+   "3428": 153,
+   "3430": 149,
+   "3433": 11,
+   "3434": 11,
+   "3435": 99,
+   "3436": 223,
+   "3437": 186,
+   "3438": 278,
+   "3439": 92,
+   "3440": 18,
+   "3441": 11,
+   "3442": 67,
+   "3443": 6,
+   "3446": 59,
+   "3447": 107,
+   "3448": 107,
+   "3449": 3,
+   "3451": 173,
+   "3452": 66
+  }
+ },
+ "water_level": {
+  "source": "NVE HydAPI",
+  "station": "2.101.0",
+  "credit": "Kilde: NVE (HydAPI)",
+  "licence": "NLOD",
+  "available": true
+ },
+ "flood_levels": {
+  "source": "NVE report 3/2025, Flomsonekart for Mjøsa, Table 1-1"
+ },
+ "basemap": {
+  "source": "Kartverket topo (online tiles, not bundled)",
+  "credit": "© Kartverket"
+ },
+ "terrain": {
+  "source": "Terrarium elevation tiles (AWS Open Data, Tilezen/Joerd)",
+  "credit": "Terrain: Tilezen Joerd / AWS Open Data; includes data from Kartverket"
+ }
+}

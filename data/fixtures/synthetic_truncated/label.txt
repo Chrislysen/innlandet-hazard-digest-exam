@@ -1,0 +1,1 @@
+SYNTHETIC TEST DATA: landslide payload truncated on purpose. Not a real warning.
