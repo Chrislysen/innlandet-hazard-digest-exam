@@ -312,6 +312,10 @@ def _git(*args) -> str:
         return ""
 
 
+# files that can change a result; earlier result folders and docs do not
+_RESULT_INPUTS = ("src", "context", "data", "eval/cases.json", "eval/validator_cases.json")
+
+
 def evaluate(backend: str = "template", split: str = "dev", only: list[str] | None = None,
              max_total_usd: float = 3.0) -> Path:
     cases_path = EVAL_DIR / "cases.json"
@@ -320,7 +324,7 @@ def evaluate(backend: str = "template", split: str = "dev", only: list[str] | No
     cases = [c for c in cases if (split == "all" or c["split"] == split) and (not only or c["id"] in only)]
     ctx = hashlib.sha256(draft_mod.load_context().encode("utf-8")).hexdigest()
     meta = {"started": datetime.now().isoformat(timespec="seconds"), "backend": backend, "split": split,
-            "git_commit": _git("rev-parse", "HEAD"), "git_dirty": bool(_git("status", "--porcelain")),
+            "git_commit": _git("rev-parse", "HEAD"), "git_dirty": bool(_git("status", "--porcelain", "--", *_RESULT_INPUTS)),
             "python": platform.python_version(), "platform": platform.platform(), "context_sha256": ctx,
             "cases_sha256": hashlib.sha256(cases_path.read_bytes()).hexdigest(),
             "config": {k: getattr(config, k) for k in ("MAX_BUDGET_USD", "MAX_DRAFT_ATTEMPTS", "MIN_LEVEL", "DAYS_AHEAD")}}
