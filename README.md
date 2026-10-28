@@ -100,10 +100,15 @@ What the map may show, and what it may not:
 - **Warning colours come only from the warning itself.** Tap a day and the municipality takes that day's colour.
 - **Flood zones** (NVE, 20-, 200- and 1000-year) are labelled by return period, in blue, with a note that they are
   modelled areas and not a forecast. Warning levels are set from river flow per area, so a yellow or orange warning
-  does not correspond to a flood zone.
+  does not correspond to a flood zone. A zone is stored for a municipality only if its geometry intersects the
+  municipality polygon (tested with shapely at build time; zones are stored whole, not clipped).
+  `app/data/floodzones/index.json` records per municipality and return period whether zones are *available*,
+  *verified-empty* (NVE answered, none intersect) or *unavailable* (the request failed), with the retrieval time.
+  "Verified-empty" means no zone in this dataset and area, not that NVE has never mapped the place.
 - **Mjøsa at Hamar** (HydAPI station 2.101.0, converted NN1954 → NN2000 with +0.21 m) is shown against NVE's statistical
   flood levels (NVE report 3/2025): the daily mean on the warning's own days when NVE has them, the 13 Aug 2023 peak and
-  the latest measurement, labelled as a comparison and not the warning.
+  the latest measurement saved when the data was fetched (not a live value; `mjosa.json` records the observation and
+  retrieval times and how many requested days have a value), labelled as a comparison and not the warning.
 
 ```powershell
 $env:PYTHONPATH = "src"
@@ -114,7 +119,7 @@ python -m hazard app serve            # http://127.0.0.1:8000   (--lan: open it 
 ```
 Deep links for the demo: `#s=gran-2025-10-03&w=3446-flood&lang=en`, `#s=hans-2023-08-07&notify=1`.
 Base map and terrain load online; offline the app still shows the outline and flood zones from `app/data/`
-(made by `scripts/fetch_map_data.py`).
+(made by `scripts/fetch_map_data.py`; needs `pip install -r requirements-build.txt`, build time only).
 
 ## Run it
 Python 3.11+, standard library only. Optional: [Claude Code CLI](https://claude.com/claude-code) for `--backend claude`.
