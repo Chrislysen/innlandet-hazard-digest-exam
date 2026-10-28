@@ -3,34 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Innlandet hazard digest</title>
+<title>Farevarsel Innlandet</title>
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="stage">
-  <aside class="controls" aria-label="Demo controls">
-    <h1>Innlandet hazard digest</h1>
-    <p class="sub">Phone view of the digest pipeline. Student project (KIUA-2003), not an official warning service.</p>
-    <h2>Scenario</h2>
-    <ol id="scenarios" class="scenarios"></ol>
-    <h2>Presenter</h2>
-    <div class="row">
-      <button id="btn-notify" type="button">Show notification</button>
-      <button id="btn-lock" type="button" class="ghost">Lock screen</button>
+<a class="skip" id="skip" href="#details">Hopp til detaljer</a>
+<header class="topbar">
+  <button id="btn-list" class="tool" type="button" aria-controls="list-panel" hidden>☰</button>
+  <div class="brand"><b id="app-name">Farevarsel Innlandet</b><span id="scenario-title" class="scen"></span></div>
+  <div id="state-badge" class="state"></div>
+  <div class="top-actions"><div id="lang-slot"></div><button id="btn-drawer" class="tool" type="button" aria-haspopup="dialog">Scenarier</button></div>
+</header>
+<div id="notice" class="notice" role="status" hidden></div>
+<div id="banner" class="banner" hidden></div>
+<main class="shell" id="shell">
+  <aside id="list-panel" class="panel list-panel" aria-labelledby="list-h">
+    <h2 id="list-h" class="sr-only">Varsler</h2>
+    <div id="list-controls" class="list-controls">
+      <div class="search-wrap"><input id="q" class="search" type="search" autocomplete="off" data-key="q">
+        <button id="q-clear" class="q-clear" type="button" hidden>×</button></div>
+      <div id="filters" class="chips" role="group"></div>
+      <div id="list-days" class="chips days-filter" role="group"></div>
+      <p id="count" class="count" aria-live="polite"></p>
     </div>
-    <div class="row">
-      <button id="btn-device" type="button" class="ghost">Notify this device</button>
-    </div>
-    <p id="device-note" class="note" hidden></p>
-    <p class="note">Only digests a person has approved (<code>python -m hazard approve</code>) carry text here.
-      Runs still at the human gate show as "waiting for approval".</p>
+    <div id="list-items" class="list-items"></div>
   </aside>
-  <section class="phone" aria-label="Phone">
-    <div class="screen" id="screen"></div>
+  <section id="map-panel" class="map-panel" aria-label="Kart">
+    <div id="map-host" class="map-host"></div>
+    <div id="map-label" class="map-label"></div>
+    <div id="map-tools" class="map-tools" role="group">
+      <button id="btn-2d" class="tool" type="button" aria-pressed="true">2D</button>
+      <button id="btn-3d" class="tool" type="button" aria-pressed="false">3D</button>
+      <button id="btn-reset" class="tool" type="button">Reset</button>
+    </div>
+    <p id="terrain-note" class="terrain-note" hidden></p>
+    <div id="map-key" class="map-key" hidden></div>
+    <div id="map-issues" class="map-issues" role="status" hidden></div>
   </section>
+  <aside id="details" class="panel details-panel" tabindex="-1" aria-labelledby="det-h"></aside>
 </main>
+
+<dialog id="drawer" class="drawer" aria-labelledby="drawer-h">
+  <div class="drawer-head"><h2 id="drawer-h">Scenarier og forskning</h2><button id="drawer-close" class="tool" type="button">Lukk</button></div>
+  <p id="drawer-disclaimer" class="small muted"></p>
+  <ol id="scenarios" class="scenarios"></ol>
+  <h3>Presenter</h3>
+  <div class="row"><button id="btn-demo" class="tool" type="button">Telefonvarsel (demo)</button>
+    <button id="btn-device" class="tool ghost" type="button">Varsle denne enheten</button></div>
+  <p id="device-note" class="small muted" hidden></p>
+  <h3>Research</h3>
+  <p class="small">Only digests a person has approved (<code>python -m hazard approve</code>) carry text here; runs at the
+    human gate show as "pending" with no text. Evaluation results, stress tests and the failure log are in the
+    repository: <code>eval/</code>, <code>logs/stress/</code>, <code>logs/failures.md</code>.</p>
+</dialog>
+
+<dialog id="demo" class="demo" aria-label="Phone lock screen (demo)">
+  <div class="phone"><div id="demo-screen" class="lock"></div></div>
+  <button id="demo-close" class="tool light" type="button" aria-label="Close">×</button>
+</dialog>
+
+<div id="live" class="sr-only" aria-live="polite"></div>
 <script src="vendor/maplibre-gl.js"></script>
-<script src="app.js"></script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
