@@ -19,7 +19,7 @@ def main(argv=None) -> int:
     dm.add_argument("--no-open", action="store_true")
     ev = sub.add_parser("eval", help="run the evaluation cases and write eval/results/<run>/summary.md")
     ev.add_argument("--backend", choices=["template", "claude"], default="template")
-    ev.add_argument("--split", choices=["dev", "heldout", "all"], default="dev")
+    ev.add_argument("--split", choices=["dev", "heldout", "stress", "all"], default="dev")
     ev.add_argument("--case", action="append", help="run only these case ids")
     ev.add_argument("--max-total-usd", type=float, default=3.0, help="stop starting new cases above this total cost")
     ap = sub.add_parser("app", help="phone/map view: run the scenarios, export approved runs, or serve app/")
