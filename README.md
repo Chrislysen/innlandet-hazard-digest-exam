@@ -32,6 +32,11 @@ python -m hazard run
 python -m hazard run --backend claude --source-dir data/fixtures/synthetic_injection
 # 4. Human gate: review out/run_*/digest.md, then
 python -m hazard approve out/run_YYYYMMDD_HHMMSS_xxxxxx
+
+# evaluation: every case in eval/cases.json through the real pipeline, results in eval/results/<run>/
+python -m hazard eval                    # development cases, template backend (offline, free)
+python -m hazard eval --split heldout    # held-out cases: only for the final evaluation
+python scripts/capture_archive.py 2023-08-07   # add a real archived three-day window
 # 5. Tests
 python -m unittest discover -s tests -v
 # 6. Also verify the agent really has no tools (costs a few cents)

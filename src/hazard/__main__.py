@@ -17,6 +17,10 @@ def main(argv=None) -> int:
     dm = sub.add_parser("demo", help="build out/demo.html (all stages, all fixtures) and open it")
     dm.add_argument("--backend", choices=["template", "claude"], default="template")
     dm.add_argument("--no-open", action="store_true")
+    ev = sub.add_parser("eval", help="run the evaluation cases and write eval/results/<run>/summary.md")
+    ev.add_argument("--backend", choices=["template", "claude"], default="template")
+    ev.add_argument("--split", choices=["dev", "heldout", "all"], default="dev")
+    ev.add_argument("--case", action="append", help="run only these case ids")
     sub.add_parser("status", help="show kill-switch state and failure streak")
     args = p.parse_args(argv)
     try:
@@ -29,6 +33,11 @@ def main(argv=None) -> int:
             print(f"BUILT {path}")
             if not args.no_open:
                 demo.open_in_browser(path)
+        elif args.cmd == "eval":
+            from . import evaluate
+            out = evaluate.evaluate(args.backend, args.split, args.case)
+            print((out / "summary.md").read_text(encoding="utf-8").split("## Cases")[0])
+            print(f"WROTE {out}")
         elif args.cmd == "approve":
             print(f"PUBLISHED {pipeline.approve(args.run_dir, args.allow_flagged)}")
         else:

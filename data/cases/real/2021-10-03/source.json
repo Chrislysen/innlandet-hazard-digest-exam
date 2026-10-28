@@ -1,0 +1,20 @@
+{
+ "retrieved_at": "2026-10-28T17:50:29+00:00",
+ "window": [
+  "2021-10-03",
+  "2021-10-05"
+ ],
+ "trimmed_to_county": "34",
+ "responses": {
+  "flood": {
+   "url": "https://api01.nve.no/hydrology/forecast/flood/v1.0.10/api/CountySummary/1/2021-10-03/2021-10-05",
+   "bytes": 1724364,
+   "sha256_full_response": "4b6fa406c5bb654e435857577f5bdbbdb49b7ab5e3778fb9ec389d4702339a93"
+  },
+  "landslide": {
+   "url": "https://api01.nve.no/hydrology/forecast/landslide/v1.0.10/api/CountySummary/1/2021-10-03/2021-10-05",
+   "bytes": 2362017,
+   "sha256_full_response": "1bec8728829124c4fa1b736ceb2614b63a418dbb26fea6adaf3569ab17593338"
+  }
+ }
+}

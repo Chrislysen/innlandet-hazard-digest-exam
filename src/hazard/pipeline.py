@@ -37,7 +37,7 @@ def baseline_days(stats: dict, expected: dict) -> list[str]:
     return sorted(d for d, n in count.items() if n >= need)
 
 
-def check_data_quality(stats: dict, today: date | None = None) -> list[str]:
+def check_data_quality(stats: dict, today: date | None = None, window: list[str] | None = None) -> list[str]:
     """Incomplete, unassessed or stale warning data must never be reported as 'all clear'.
 
     Requires, for EVERY hazard, every expected Innlandet municipality id and an assessed warning level (1-4) for each
@@ -45,11 +45,17 @@ def check_data_quality(stats: dict, today: date | None = None) -> list[str]:
     snapshot. Returns the covered days so the digest can state exactly what it covers.
     """
     expected = config.expected_municipalities()
+    problems = []
     if today is not None:
         days = [(today + timedelta(days=k)).isoformat() for k in range(config.DAYS_AHEAD + 1)]
+    elif window is not None:  # replay of a capture that recorded its requested window
+        first = date.fromisoformat(window[0])
+        days = [(first + timedelta(days=k)).isoformat() for k in range((date.fromisoformat(window[1]) - first).days + 1)]
     else:
         days = baseline_days(stats, expected)
-    problems = []
+        runs = draft_mod.date_runs(days)
+        if len(runs) > 1:  # a day missing in the middle must not silently drop out of the digest
+            problems.append(f"forecast days are not consecutive: {_span(days)}")
     if not days:
         problems.append("no forecast day is covered for all municipalities")
     for hazard, cov in stats["coverage"].items():
@@ -83,6 +89,14 @@ def _set_streak(n: int):
 def check_kill_switch():
     if config.KILL_FILE.exists():
         raise Halted(f"kill switch engaged ({config.KILL_FILE.name} exists). Fix the cause, then delete it.")
+
+
+def source_window(source_dir: Path | None) -> list[str] | None:
+    """Requested date window recorded by scripts/capture_archive.py, if the replay input has one."""
+    f = Path(source_dir) / "source.json" if source_dir else None
+    if f is None or not f.exists():
+        return None
+    return json.loads(f.read_text(encoding="utf-8")).get("window")
 
 
 def fixture_label(source_dir: Path | None) -> str | None:
@@ -190,6 +204,32 @@ p[lang=en]{{color:#444}}footer{{color:#666;font-size:.85em}}</style>
 <p>Backend: {esc(str(draft.get("backend")))}. Status: pending human approval.</p></footer></html>"""
 
 
+UNABLE_NB = ("KAN IKKE AVGJØRES. Varseldata fra NVE er ufullstendige eller ugyldige, så det er ikke mulig å si om det "
+             "finnes varsler. Dette er IKKE en melding om at alt er normalt. Sjekk varsom.no.")
+UNABLE_EN = ("UNABLE TO DETERMINE. The NVE warning data is incomplete or invalid, so it is not possible to say whether "
+             "warnings exist. This is NOT an all-clear. Check varsom.no.")
+
+
+def render_unable(reason: str, today: date, label: str | None = None) -> tuple[str, str]:
+    """Shown instead of a digest when the input cannot be trusted. Visibly different from an all-clear."""
+    md = "\n".join([f"# Innlandet hazard digest — {today.isoformat()}", ""] + ([f"> **{label}**", ""] if label else [])
+                   + [f"**{UNABLE_NB}**", "", f"**{UNABLE_EN}**", "", f"Reason: {reason}", "", "---",
+                      FOOTER_NB.format(src=config.SOURCE_URL), FOOTER_EN.format(src=config.SOURCE_URL),
+                      "Status: NOT PUBLISHABLE (unable to determine)."]) + "\n"
+    esc = html.escape
+    page = (f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
+            f"<title>Innlandet hazard digest {today.isoformat()}</title>"
+            f"<style>body{{font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem}}"
+            f".unable{{background:#e8e8e8;border:2px dashed #555;padding:.6rem 1rem;border-radius:8px}}</style>"
+            f"<h1>Innlandet hazard digest — {today.isoformat()}</h1>"
+            + (f"<p><b>{esc(label)}</b></p>" if label else "")
+            + f'<div class="unable"><p lang="nb"><b>{esc(UNABLE_NB)}</b></p><p lang="en"><b>{esc(UNABLE_EN)}</b></p></div>'
+            f"<p><small>Reason: {esc(reason)}</small></p><footer><p>{esc(FOOTER_NB.format(src=config.SOURCE_URL))}<br>"
+            f"{esc(FOOTER_EN.format(src=config.SOURCE_URL))}</p><p>Status: not publishable (unable to determine).</p>"
+            f"</footer></html>")
+    return md, page
+
+
 def run(backend: str = "template", source_dir: Path | None = None, today: date | None = None) -> Path:
     check_kill_switch()
     live = source_dir is None
@@ -198,12 +238,15 @@ def run(backend: str = "template", source_dir: Path | None = None, today: date |
     run_dir.mkdir(parents=True, exist_ok=True)
     log = {"started": datetime.now().isoformat(timespec="seconds"), "backend_requested": backend,
            "mode": "live" if live else "replay", "attempts": [], "total_cost_usd": 0.0}
+    stage = "input"  # failures before drafting mean the data cannot be trusted: "unable to determine"
     try:
         raw = fetch.fetch_all(today) if live else fetch.load_dir(source_dir)             # stage 1
         items, stats = normalize.normalize(raw)                                          # stage 2
         log["stats"] = stats
-        days = check_data_quality(stats, today if live else None)
+        window = source_window(source_dir)
+        days = check_data_quality(stats, today if live else None, window)
         log["covered_days"] = days
+        stage = "draft"
         flags = {i.id: f for i in items if (f := validate_mod.official_flags(i))}
         log["flags"] = flags
         (run_dir / "items.json").write_text(
@@ -253,11 +296,17 @@ def run(backend: str = "template", source_dir: Path | None = None, today: date |
         (run_dir / "digest.md").write_text(md, "utf-8")
         (run_dir / "digest.html").write_text(page, "utf-8")
         log["digest_sha256"] = {n: _sha256(run_dir / n) for n in ("digest.md", "digest.html")}
-        log.update(ok=result.ok, validated_entries=result.checked, status="pending_approval")
+        log.update(ok=result.ok, validated_entries=result.checked, status="pending_approval",
+                   outcome="digest" if items else "all_clear")
         _set_streak(0)
         return run_dir
     except Exception as e:
-        log.update(ok=False, error=str(e)[:500], status="failed")
+        if stage == "input":
+            md, page = render_unable(str(e)[:500], today, fixture_label(source_dir))
+            (run_dir / "digest.md").write_text(md, "utf-8")
+            (run_dir / "digest.html").write_text(page, "utf-8")
+        log.update(ok=False, error=str(e)[:500], status="failed",
+                   outcome="unable_to_determine" if stage == "input" else "failed")
         n = _streak() + 1
         _set_streak(n)
         if n >= config.MAX_CONSECUTIVE_FAILURES:

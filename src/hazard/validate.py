@@ -71,7 +71,8 @@ def _blob(it: Item) -> str:
 
 
 def _allowed_numbers(it: Item) -> set[str]:
-    return set(re.findall(r"\d+", _blob(it)))
+    nums = set(re.findall(r"\d+", _blob(it)))
+    return nums | {str(int(n)) for n in nums if len(n) <= 2}  # "04" in a date may be written "4. oktober"
 
 
 def _allowed_dates(it: Item) -> tuple[set[str], set[tuple[int, int]]]:

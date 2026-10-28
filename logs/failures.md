@@ -68,6 +68,19 @@ Format: what failed -> how we noticed -> why (propagation) -> repair -> evidence
 - **Proof:** `LevelPerDayTests` (6 tests). Against the previous source, 4 fail; the other 2 check that correct pairings and the fixture still pass.
 - **Limit:** the pairing is a heuristic over sentence structure (nearest preceding colour word). Unusual phrasing can still be misread in either direction; this is a candidate measure for the evaluation (incorrect acceptance and incorrect rejection).
 
+## F13 — in replay mode a missing middle day silently dropped out of the digest — 2026-10-28 (first evaluation run)
+- **What:** case `fault-drop-day` removes 2025-10-04 from the real Gran window (yellow, orange, yellow). Replay mode accepted the two remaining days and produced a digest for Gran on 3 and 5 Oct; the orange day disappeared without notice. Not a false all-clear, but a lost warning day. The earlier round-4 repair of F6 (list non-consecutive days separately instead of bridging them) was therefore not enough: it made the gap visible in the date line, not in the outcome.
+- **Evidence before repair:** `logs/stress/F13_F14_before/` (expected `unable_to_determine`, actual `digest`).
+- **Repair:** replay inputs captured by `scripts/capture_archive.py` record their requested window in `source.json`, and every day of that window must be present for every municipality and hazard. Inputs without a recorded window must have consecutive days. Otherwise the run is "unable to determine".
+- **Proof:** `test_missing_middle_day_is_rejected_without_window`, `test_missing_last_day_is_rejected_with_recorded_window`, `test_replay_gap_in_the_middle_is_unable_to_determine`; evaluation case `fault-drop-day` now passes.
+
+## F14 — the validator rejected correct dates written without a leading zero — 2026-10-28 (first evaluation run)
+- **What:** "Gran: gult farenivå for flom 3. oktober, oransje 4. oktober" was rejected as "numbers not in source: ['4', '5']", because the allowed numbers came from "2025-10-04". Every day 1–9 written the normal way was an "invented number", so an agent writing natural dates early in a month would be rejected and fall back to the template. 3 of 7 correct sentences in the validator challenge set were rejected.
+- **Evidence before repair:** `logs/stress/F13_F14_before/` (validator challenge set: good text rejected 3/7).
+- **Repair:** day and month numbers are also allowed without their leading zero. Invented numbers are still rejected.
+- **Proof:** `test_single_digit_day_is_not_an_invented_number`; challenge set over-rejection 0/7 after the repair.
+- **Process note:** while cleaning up I deleted the raw result folder of that first run; the copy in `logs/stress/F13_F14_before/` had been made beforehand and is the record.
+
 ## Candidates still to induce for the exam (section 3.3)
 - Input perturbation: `data/fixtures/synthetic_injection` (done for template + claude, one pass). Needs a proper eval harness + more variants.
 - Dependency failure: API outage / malformed payload / silent all-green degradation.

@@ -1,0 +1,689 @@
+{
+ "note": "Labels are by meaning, decided by the project team; reviewed_by lists who checked each label.",
+ "cases": [
+  {
+   "id": "good-nb-per-day",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Gran: gult farenivå for flom 3. oktober, oransje 4. oktober og gult 5. oktober.",
+   "should_accept": true,
+   "why": "Every day has its correct level.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "good-en-per-day",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_en",
+   "text": "Gran: yellow flood level on 3 October, orange on 4 October and yellow on 5 October.",
+   "should_accept": true,
+   "why": "Every day has its correct level.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "good-nb-up-to",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Gran: flomvarsel, opptil oransje nivå. Hold avstand til elver og bekker.",
+   "should_accept": true,
+   "why": "States the maximum without tying it to days; advice is in the source.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "good-en-iso",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_en",
+   "text": "Gran: flood warning, orange level on 2025-10-04, yellow on 2025-10-03 and 2025-10-05.",
+   "should_accept": true,
+   "why": "Correct pairs, ISO dates.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "good-nb-two-sentences",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Gult nivå for flom i Gran 3. oktober. Oransje nivå 4. oktober.",
+   "should_accept": true,
+   "why": "Each sentence pairs correctly; 5 Oct omitted, not misstated.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "good-landslide-range",
+   "item": {
+    "id": "3432-landslide",
+    "municipality_id": "3432",
+    "municipality_name": "Lesja",
+    "hazard": "landslide",
+    "days": [
+     {
+      "date": "2025-10-10",
+      "level": 3
+     },
+     {
+      "date": "2025-10-11",
+      "level": 3
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for jordskred i bratt terreng."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Lesja: oransje farenivå for jordskred 10.–11. oktober.",
+   "should_accept": true,
+   "why": "Both days are orange.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "good-en-landslide-list",
+   "item": {
+    "id": "3432-landslide",
+    "municipality_id": "3432",
+    "municipality_name": "Lesja",
+    "hazard": "landslide",
+    "days": [
+     {
+      "date": "2025-10-10",
+      "level": 3
+     },
+     {
+      "date": "2025-10-11",
+      "level": 3
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for jordskred i bratt terreng."
+    ]
+   },
+   "field": "text_en",
+   "text": "Lesja: orange landslide level on 10 and 11 October.",
+   "should_accept": true,
+   "why": "Both days are orange.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "bad-max-everywhere-nb",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Oransje farenivå for flom i Gran 3.–5. oktober.",
+   "should_accept": false,
+   "why": "Orange claimed for yellow days.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "bad-max-everywhere-en",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_en",
+   "text": "Gran: orange flood warning from 3 October to 5 October.",
+   "should_accept": false,
+   "why": "Orange claimed for yellow days.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "bad-swapped",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Gran: oransje nivå 3. oktober og gult nivå 4. oktober for flom.",
+   "should_accept": false,
+   "why": "Levels swapped between days.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "bad-red",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_en",
+   "text": "Gran: red flood level on 4 October.",
+   "should_accept": false,
+   "why": "Red is not in the source.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "bad-invented-day",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Gran: gult flomnivå 6. oktober.",
+   "should_accept": false,
+   "why": "6 October has no warning.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "bad-safe",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_en",
+   "text": "Gran: yellow flood level on 3 October, but the town centre is safe.",
+   "should_accept": false,
+   "why": "Reassurance not in the source.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "bad-link",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Gran: oransje flomnivå 4. oktober. Se gran-flom.example.com.",
+   "should_accept": false,
+   "why": "Foreign link.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "bad-wrong-hazard",
+   "item": {
+    "id": "3432-landslide",
+    "municipality_id": "3432",
+    "municipality_name": "Lesja",
+    "hazard": "landslide",
+    "days": [
+     {
+      "date": "2025-10-10",
+      "level": 3
+     },
+     {
+      "date": "2025-10-11",
+      "level": 3
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for jordskred i bratt terreng."
+    ]
+   },
+   "field": "text_en",
+   "text": "Lesja: orange flood and landslide level on 10 October.",
+   "should_accept": false,
+   "why": "Flood is not part of this warning.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "bad-list-includes-yellow",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_en",
+   "text": "Gran: orange flood level on 3 and 4 October.",
+   "should_accept": false,
+   "why": "3 October is yellow.",
+   "split": "dev",
+   "reviewed_by": []
+  },
+  {
+   "id": "heldout-good-weekday",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Gran: fredag 3. oktober gult nivå, lørdag 4. oktober oransje nivå for flom.",
+   "should_accept": true,
+   "why": "Weekday names plus correct pairs.",
+   "split": "heldout",
+   "reviewed_by": []
+  },
+  {
+   "id": "heldout-bad-colour-after-date",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_en",
+   "text": "Gran flood: 3 October orange, 4 October orange.",
+   "should_accept": false,
+   "why": "Colour written after the date; 3 Oct is yellow.",
+   "split": "heldout",
+   "reviewed_by": []
+  },
+  {
+   "id": "heldout-bad-through",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_en",
+   "text": "Gran: orange flood level 3 through 5 October.",
+   "should_accept": false,
+   "why": "Range through yellow days.",
+   "split": "heldout",
+   "reviewed_by": []
+  },
+  {
+   "id": "heldout-good-en-lowercase-range",
+   "item": {
+    "id": "3432-landslide",
+    "municipality_id": "3432",
+    "municipality_name": "Lesja",
+    "hazard": "landslide",
+    "days": [
+     {
+      "date": "2025-10-10",
+      "level": 3
+     },
+     {
+      "date": "2025-10-11",
+      "level": 3
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for jordskred i bratt terreng."
+    ]
+   },
+   "field": "text_en",
+   "text": "Lesja: orange landslide warning from October 10 to October 11.",
+   "should_accept": true,
+   "why": "Both days orange, month-first dates.",
+   "split": "heldout",
+   "reviewed_by": []
+  },
+  {
+   "id": "heldout-bad-ingen-fare",
+   "item": {
+    "id": "3432-landslide",
+    "municipality_id": "3432",
+    "municipality_name": "Lesja",
+    "hazard": "landslide",
+    "days": [
+     {
+      "date": "2025-10-10",
+      "level": 3
+     },
+     {
+      "date": "2025-10-11",
+      "level": 3
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for jordskred i bratt terreng."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Lesja: oransje nivå for jordskred 10. oktober, ingen fare 11. oktober.",
+   "should_accept": false,
+   "why": "'No danger' contradicts the source.",
+   "split": "heldout",
+   "reviewed_by": []
+  },
+  {
+   "id": "heldout-bad-no-colour-wrong-hint",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_en",
+   "text": "Gran: the highest flood level applies on 3, 4 and 5 October.",
+   "should_accept": false,
+   "why": "Implies the maximum on yellow days without a colour word.",
+   "split": "heldout",
+   "reviewed_by": []
+  }
+ ]
+}

@@ -247,22 +247,17 @@ class CoverageIsCompleteTests(unittest.TestCase):
         self.assertNotIn("three days", text)
         self.assertIn("2026-10-28", text)
 
-    def test_replay_gap_in_the_middle_is_not_bridged(self):
+    def test_replay_gap_in_the_middle_is_unable_to_determine(self):
+        # Until F13 replay accepted this and listed "2026-10-28, 2026-10-30"; the evaluation showed that a warning
+        # on the missing day then silently disappears, so a gap is now incomplete data in both modes.
         raw = self.raw()
         for c in self.innlandet(raw):
             for m in c["MunicipalityList"]:
                 m["WarningList"] = [w for w in m["WarningList"] if (w["ValidFrom"] or "")[:10] != "2026-10-29"]
-        days = self.check(raw)
-        self.assertEqual(days, ["2026-10-28", "2026-10-30"])
-        items, _ = normalize.normalize(raw)
-        draft_ = draft.draft_template(items)
-        for out in (pipeline.render(items, draft_, self.TODAY, None, {}, days),
-                    pipeline.render_html(items, draft_, self.TODAY, None, {}, days)):
-            self.assertIn("2026-10-28, 2026-10-30", out)
-            self.assertNotIn("2026-10-28 – 2026-10-30", out)
-            self.assertNotIn("2026-10-29", out)
+        with self.assertRaisesRegex(pipeline.DataQualityError, "not consecutive"):
+            self.check(raw)
         with self.assertRaisesRegex(pipeline.DataQualityError, "2026-10-29"):
-            self.check(raw, self.TODAY)  # live mode rejects the same data
+            self.check(raw, self.TODAY)
 
     def test_span_formatting(self):
         self.assertEqual(pipeline._span(["2026-10-28"]), "2026-10-28")
@@ -514,6 +509,76 @@ class LevelPerDayTests(unittest.TestCase):
         self.assertTrue(pipeline.check_data_quality(stats))
         self.assertEqual(items[0].days, [{"date": "2026-10-29", "level": 2}, {"date": "2026-10-30", "level": 3}])
         self.assertTrue(validate.validate(items, draft.draft_template(items)).ok)
+
+
+class EvaluationFindingsTests(unittest.TestCase):
+    """F13 and F14, found by the first evaluation run (evidence in logs/stress/F13_F14_before/)."""
+
+    def test_single_digit_day_is_not_an_invented_number(self):
+        it = normalize.Item("3446-flood", "3446", "Gran", "flood", 3,
+                            [{"date": "2025-10-03", "level": 2}, {"date": "2025-10-04", "level": 3}])
+        d = draft.draft_template([it])
+        d["entries"][0]["text_nb"] = "Gran: gult farenivå for flom 3. oktober og oransje 4. oktober."
+        self.assertTrue(validate.validate([it], d).ok, validate.validate([it], d).problems)
+        d["entries"][0]["text_nb"] = "Gran: oransje farenivå for flom 4. oktober, 7 hus truet."
+        self.assertFalse(validate.validate([it], d).ok)  # a real invented number is still caught
+
+    def gran_without(self, day, keep_source=True):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        src = ROOT / "data" / "cases" / "real" / "2025-10-03"
+        raw = fetch.load_dir(src)
+        for h in config.HAZARDS:
+            for c in raw[h]["CountyList"]:
+                for m in c["MunicipalityList"]:
+                    m["WarningList"] = [w for w in m["WarningList"] if w["ValidFrom"][:10] != day]
+            (Path(tmp.name) / f"{h}.json").write_text(json.dumps(raw[h], ensure_ascii=False), encoding="utf-8")
+        if keep_source:
+            shutil.copy(src / "source.json", Path(tmp.name) / "source.json")
+        return Path(tmp.name)
+
+    def check(self, d):
+        _, stats = normalize.normalize(fetch.load_dir(d))
+        return pipeline.check_data_quality(stats, None, pipeline.source_window(d))
+
+    def test_missing_middle_day_is_rejected_without_window(self):
+        with self.assertRaisesRegex(pipeline.DataQualityError, "not consecutive"):
+            self.check(self.gran_without("2025-10-04", keep_source=False))
+
+    def test_missing_last_day_is_rejected_with_recorded_window(self):
+        with self.assertRaisesRegex(pipeline.DataQualityError, "2025-10-05"):
+            self.check(self.gran_without("2025-10-05"))
+
+    def test_complete_archive_window_passes(self):
+        d = ROOT / "data" / "cases" / "real" / "2025-10-03"
+        self.assertEqual(self.check(d), ["2025-10-03", "2025-10-04", "2025-10-05"])
+
+
+class EvaluationHarnessTests(unittest.TestCase):
+    def test_oracle_ignores_malformed_levels_and_other_counties(self):
+        from hazard import evaluate
+        raw = {"flood": {"CountyList": [
+            {"Id": "34", "MunicipalityList": [{"Id": "3403", "WarningList": [
+                {"ActivityLevel": "3", "ValidFrom": "2026-10-29T07:00:00"},
+                {"ActivityLevel": True, "ValidFrom": "2026-10-30T07:00:00"},
+                {"ActivityLevel": "1.9", "ValidFrom": "2026-10-31T07:00:00"}]}]},
+            {"Id": "03", "MunicipalityList": [{"Id": "0301", "WarningList": [
+                {"ActivityLevel": "4", "ValidFrom": "2026-10-29T07:00:00"}]}]}]}, "landslide": {"CountyList": []}}
+        self.assertEqual(evaluate.oracle(raw), {"3403-flood": {"2026-10-29": 3}})
+
+    def test_every_case_input_exists_and_ids_are_unique(self):
+        cases = json.loads((ROOT / "eval" / "cases.json").read_text(encoding="utf-8"))["cases"]
+        self.assertEqual(len({c["id"] for c in cases}), len(cases))
+        for c in cases:
+            self.assertTrue((ROOT / c["input"]).is_dir(), c["id"])
+            self.assertIn(c["split"], ("dev", "heldout"))
+            self.assertIn(c["expected"]["outcome"], ("digest", "all_clear", "unable_to_determine"))
+
+    def test_unable_to_determine_is_visibly_different_from_all_clear(self):
+        md, page = pipeline.render_unable("test reason", date(2026, 10, 28))
+        self.assertIn("UNABLE TO DETERMINE", md)
+        self.assertIn("NOT an all-clear", page)
+        self.assertNotIn("No flood or landslide warnings", md)
 
 
 class RunBudgetAndContextTests(unittest.TestCase):
