@@ -188,3 +188,17 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
   template with correct facts (0 wrong of 476 shown). Estimated need: about $0.004 per item with Sonnet, so $0.37
   for the 92-item storm Hans window. **Decision (Christian, 2026-10-28):** run cap raised to $0.60; the full
   development comparison runs on Haiku within a $2 total cap (Sonnet for all 38 cases was estimated at $3.70).
+
+## F22 — the checker rejected correct Norwegian landslide terms in real agent text — 2026-10-28 (paid run)
+- **Found by:** first complete AI run, `eval/results/20261028_211729_claude_dev//` (Haiku, 38 development cases, $0.51). Safety held: outcome as
+  expected 38/38, wrong date–level facts shown 0/2023 in both formats, nothing approved. The agent's draft was used in
+  17/29 digest cases (7 on the first attempt, 10 after one repair); 12 fell back to the template.
+- **Rejections (all attempts, 1,602 drafted entries):** 278 "does not mention the hazard (landslide)", 271 "mentions
+  the wrong hazard (flood)", 139 "does not mention the hazard (flood)", 15 missing entries, 2 stated days.
+- **Over-strict (checker wrong):** about 252 of the landslide rejections were texts that say "jord- og flomskred" or
+  "skred" instead of the exact word "jordskred", and about 194 "wrong hazard (flood)" rejections came only from
+  "flomskred" / "flood slides", which are landslide types that NVE's landslide warnings cover. Example:
+  "Fare for jord- og flomskred i Alvdal. ... Hold deg unna disse områdene ..." (rejected twice).
+- **Correct rejections:** 139 flood summaries never said flom/flood (e.g. "Kraftig snøsmelting og regn fører til økende
+  vannføring i elver og bekker i Alvdal ..."), 15 entries missing, 2 stated a day.
+- **Counts are heuristic** (pattern search over the stored texts), not hand-labelled.
