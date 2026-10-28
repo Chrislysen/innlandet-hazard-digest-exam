@@ -1,0 +1,610 @@
+// Geographic briefing of the hazard digest. Every warning fact comes from the exported feed (feed/…, written by
+// `python -m hazard app export`) or app/data (scripts/fetch_map_data.py). Nothing is computed from free text.
+import { T } from "./i18n.js";
+import { h, getJSON, HttpError, fmtDay, fmtDayLong, fmtTime, fmtShort, fmtDate, LEVEL_HEX, LEVEL_LINE, ZONE_HEX, ZONE_PERIODS } from "./util.js";
+import { loadIndex, scenarioLoader } from "./feed.js";
+import { createMapView } from "./mapview.js";
+import { gauge } from "./gauge.js";
+
+const S = {
+  lang: "nb", feedInfo: null, bootError: null, slug: null, feed: null, loading: null, loadError: null,
+  warningId: null, day: null, filter: "all", listDay: "all", query: "", expanded: false, listOpen: false,
+  sources: null, mjosa: null, zonesIndex: undefined, zoneCache: {}, zoneOff: new Set(), mapIssues: new Set(),
+};
+const $ = id => document.getElementById(id);
+const t = key => T[S.lang][key];
+const hz = k => t(k);
+const colour = d => (S.lang === "nb" ? d.nb : d.en);
+const isPhone = () => window.matchMedia("(max-width: 759px)").matches;
+let load = null, view = null, zoneReq = 0;
+
+// ---- derived state --------------------------------------------------------------------------------------------
+const warnings = () => (S.feed && S.feed.status === "approved" && S.feed.warnings) || [];
+const selected = () => warnings().find(w => w.id === S.warningId) || null;
+const maxDay = w => w.days.find(d => d.level === w.max_level).date;
+const levelOn = (w, day) => (w.days.find(d => d.date === day) || {}).level || 0;
+function feedKind(f) {
+  if (!f) return null;
+  if (/SYNTHETIC/i.test(f.label || "")) return "synthetic";
+  if (f.replay) return "archived";
+  return null;
+}
+function filtered() {
+  const q = S.query.trim().toLowerCase();
+  return warnings().filter(w => (S.filter === "all" || w.hazard === S.filter)
+    && (S.listDay === "all" || levelOn(w, S.listDay) >= 2)
+    && (!q || w.municipality.toLowerCase().includes(q)));
+}
+function feedDays() {
+  const f = S.feed;
+  const ds = new Set(f && f.covered_days || []);
+  for (const w of warnings()) for (const d of w.days) ds.add(d.date);
+  return [...ds].sort();
+}
+function announce(msg) { const el = $("live"); el.textContent = ""; setTimeout(() => { el.textContent = msg; }, 30); }
+
+// ---- boot -----------------------------------------------------------------------------------------------------
+async function boot() {
+  const q = new URLSearchParams(location.hash.slice(1));
+  if (q.get("lang") in T) S.lang = q.get("lang");
+  view = createMapView($("map-host"), kind => { S.mapIssues.add(kind); renderMapOverlay(); if (kind === "mapFailed") document.body.classList.add("no-map"); });
+  bindStatic();
+  const side = [["sources", "data/sources.json"], ["mjosa", "data/mjosa.json"]].map(async ([k, f]) => {
+    try { S[k] = await getJSON(f); } catch (e) { S[k] = null; }
+  });
+  const zi = (async () => {
+    try { S.zonesIndex = await getJSON("data/floodzones/index.json"); }
+    catch (e) { S.zonesIndex = e instanceof HttpError && e.status === 404 ? null : { error: String(e) }; }
+  })();
+  await startFeed();
+  await Promise.all([...side, zi]);
+  const scen = (S.feedInfo && S.feedInfo.index.scenarios) || [];
+  const first = scen.find(s => s.slug === q.get("s")) || scen[0];
+  if (!first) { render(); view.frame(null, false); return; }
+  await choose(first.slug, { warning: q.get("w"), day: q.get("day") });
+  if (q.get("notify") === "1") openDemo(true);
+}
+
+async function startFeed() {
+  try {
+    S.feedInfo = await loadIndex();
+    S.bootError = null;
+    load = scenarioLoader(S.feedInfo.base);
+  } catch (e) {
+    S.feedInfo = null; S.bootError = String(e.message || e);
+  }
+}
+
+async function choose(slug, want = {}) {
+  const sc = S.feedInfo.index.scenarios.find(s => s.slug === slug);
+  S.loading = sc ? sc.title : slug; S.loadError = null;
+  renderNotice(); renderDrawer(); announce(t("loading")(S.loading));
+  await load(slug, (s, feed) => {  // committed together, and only if this is still the latest request
+    Object.assign(S, { slug: s, feed, loading: null, loadError: null, warningId: null, day: null, filter: "all",
+      listDay: "all", query: "", expanded: false, listOpen: false });
+    $("q").value = "";
+    const w = want.warning && warnings().find(x => x.id === want.warning);
+    if (w) { S.warningId = w.id; S.day = w.days.some(d => d.date === want.day) ? want.day : maxDay(w); }
+    render();
+    syncMap(false);
+    announce(`${t("scenario")}: ${sc ? sc.title : s}`);
+  }, (s, e) => {
+    S.loading = null; S.loadError = { slug: s, title: sc ? sc.title : s, msg: String(e.message || e) };
+    renderNotice(); renderDrawer(); announce(t("loadFailed")(S.loadError.title));
+  });
+}
+
+function selectWarning(id, opts = {}) {
+  const w = warnings().find(x => x.id === id);
+  if (!w) return;
+  S.warningId = id; S.expanded = false; S.listOpen = false;
+  S.day = S.listDay !== "all" && w.days.some(d => d.date === S.listDay) ? S.listDay : maxDay(w);
+  render();
+  syncMap(true);
+  announce(`${t("selected")(w.municipality, hz(w.hazard))}. ${dayFactText(w, S.day)}`);
+  if (isPhone() || opts.focusDetails) $("det-h") && $("det-h").focus();
+}
+
+function deselect() {
+  const id = S.warningId;
+  if (!id) return;
+  S.warningId = null; S.day = null; S.expanded = false;
+  render();
+  syncMap(true);
+  announce(t("overview"));
+  const btn = document.querySelector(`[data-key="w:${CSS.escape(id)}"]`);
+  if (btn) btn.focus();
+}
+
+function setDay(day) {
+  S.day = day;
+  render();
+  syncMap(false);
+  const w = selected();
+  if (w) announce(dayFactText(w, day));
+}
+
+const dayFactText = (w, day) => {
+  const d = w.days.find(x => x.date === day);
+  return d ? t("dayFact")(fmtDayLong(day, S.lang), hz(w.hazard), colour(d), d.level) : t("noDayFact")(fmtDayLong(day, S.lang));
+};
+
+// ---- static bindings ------------------------------------------------------------------------------------------
+function bindStatic() {
+  $("q").addEventListener("input", e => { S.query = e.target.value; renderList(); syncMap(false); updateHash(); });
+  $("btn-drawer").addEventListener("click", () => { renderDrawer(); $("drawer").showModal(); });
+  $("btn-list").addEventListener("click", () => { S.listOpen = !S.listOpen; renderShell(); if (S.listOpen) $("q").focus(); });
+  $("btn-2d").addEventListener("click", () => { view.setMode("2d"); renderMapOverlay(); });
+  $("btn-3d").addEventListener("click", () => { view.setMode("3d"); renderMapOverlay(); });
+  $("btn-reset").addEventListener("click", () => view.frame(S.warningId ? selected().municipality_id : null, true));
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape" || e.defaultPrevented) return;
+    if ($("drawer").open || $("demo").open) return;  // dialogs close themselves
+    if (S.listOpen) { S.listOpen = false; renderShell(); return; }
+    if (S.warningId) deselect();
+  });
+  window.matchMedia("(max-width: 759px)").addEventListener("change", () => render());
+}
+
+// ---- rendering ------------------------------------------------------------------------------------------------
+function render() {
+  const key = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.key;
+  document.documentElement.lang = S.lang;
+  document.title = `${t("appName")} — ${S.lang === "nb" ? "geografisk oversikt" : "geographic briefing"}`;
+  renderTop(); renderNotice(); renderBanner(); renderList(); renderDetails(); renderMapOverlay(); renderDrawer(); renderShell();
+  if (key) {
+    const el = document.querySelector(`[data-key="${CSS.escape(key)}"]`);
+    if (el) el.focus({ preventScroll: true });
+  }
+  updateHash();
+}
+
+function renderShell() {
+  const sh = $("shell");
+  sh.classList.toggle("has-sel", !!selected());
+  sh.classList.toggle("list-open", S.listOpen);
+  sh.classList.toggle("expanded", S.expanded);
+  $("btn-list").hidden = !selected();
+  $("btn-list").setAttribute("aria-expanded", String(S.listOpen));
+  $("btn-list").textContent = `☰ ${t("list")}`;
+}
+
+function updateHash() {
+  const q = new URLSearchParams();
+  if (S.slug) q.set("s", S.slug);
+  if (S.warningId) { q.set("w", S.warningId); if (S.day) q.set("day", S.day); }
+  q.set("lang", S.lang);
+  if ($("demo").open) q.set("notify", "1");
+  history.replaceState(null, "", "#" + q.toString());
+}
+
+function langToggle() {
+  return h("div", { class: "lang", role: "group", "aria-label": t("language") },
+    ...["nb", "en"].map(l => h("button", { type: "button", "data-key": `lang:${l}`, lang: l, "aria-pressed": String(S.lang === l),
+      "aria-label": l === "nb" ? "Norsk" : "English", onclick: () => { S.lang = l; render(); } }, l === "nb" ? "NO" : "EN")));
+}
+
+function stateBadge(f) {
+  if (!f) return null;
+  const st = f.status === "approved" ? (f.outcome === "all_clear" ? "clear" : "approved") : f.status;
+  const label = { approved: t("st_approved"), clear: t("st_approved"), pending: t("st_pending"), unable: t("st_unable"),
+    failed: t("st_failed") }[st] || f.status;
+  return h("span", { class: `badge ${st}` }, label);
+}
+
+function renderTop() {
+  $("app-name").textContent = t("appName");
+  const sc = S.feedInfo && S.feedInfo.index.scenarios.find(s => s.slug === S.slug);
+  $("scenario-title").textContent = sc ? sc.title : "";
+  $("state-badge").replaceChildren(...[stateBadge(S.feed)].filter(Boolean));
+  $("lang-slot").replaceChildren(langToggle());
+  $("btn-drawer").textContent = isPhone() ? t("scenario") : t("scenarios");
+  $("btn-drawer").setAttribute("aria-label", t("scenarios"));
+  $("q").placeholder = t("search");
+  $("q").setAttribute("aria-label", t("search"));
+  $("list-h").textContent = t("list");
+  $("map-panel").setAttribute("aria-label", t("map"));
+  $("skip").textContent = S.lang === "nb" ? "Hopp til detaljer" : "Skip to details";
+}
+
+function renderNotice() {
+  const el = $("notice");
+  if (S.loading) {
+    el.hidden = false; el.className = "notice loading";
+    el.replaceChildren(h("span", { class: "spinner", "aria-hidden": "true" }), t("loading")(S.loading));
+  } else if (S.loadError) {
+    el.hidden = false; el.className = "notice error";
+    el.replaceChildren(h("span", null, t("loadFailed")(S.loadError.title)),
+      h("button", { type: "button", class: "small-btn", onclick: () => choose(S.loadError.slug) }, t("retry")));
+  } else if (S.bootError) {
+    el.hidden = false; el.className = "notice error";
+    el.replaceChildren(h("span", null, `${t("feedError")} (${S.bootError})`),
+      h("button", { type: "button", class: "small-btn", onclick: async () => { await startFeed(); const s = S.feedInfo && S.feedInfo.index.scenarios[0]; if (s) choose(s.slug); else render(); } }, t("retry")));
+  } else { el.hidden = true; el.replaceChildren(); }
+}
+
+function renderBanner() {
+  const f = S.feed, el = $("banner");
+  const kind = feedKind(f);
+  if (!f || (!kind && !f.label)) { el.hidden = true; el.replaceChildren(); return; }
+  el.hidden = false;
+  el.className = `banner ${kind || "info"}`;
+  const wd = [...new Set(warnings().flatMap(w => w.days.map(d => d.date)))].sort();
+  const days = wd.length ? wd : (f.covered_days || []);
+  const span = days.length ? ` · ${days.length > 1 ? `${fmtShort(days[0], S.lang)}–` : ""}${fmtDate(days[days.length - 1], S.lang)}` : "";
+  el.replaceChildren(...[
+    kind ? h("b", null, (kind === "synthetic" ? t("synthetic") : t("archived")) + (kind === "archived" ? span : "")) : null,
+    kind ? h("span", null, " ", kind === "synthetic" ? t("syntheticText") : t("archivedText")) : null,
+    f.label ? h("details", null, h("summary", null, kind ? t("moreAbout") : t("sourceNote")), h("p", { lang: "en" }, f.label)) : null,
+  ].filter(Boolean));
+}
+
+function statusBox(f) {
+  if (!S.feedInfo) return h("div", { class: "card" }, h("p", null, t("feedError")));
+  if (!f) return h("div", { class: "card" }, h("p", null, S.feedInfo.index.scenarios.length ? "…" : t("noFeed")));
+  if (f.status === "unable") {
+    return h("div", { class: "unable-box", role: "status" },
+      h("h3", null, t("unableTitle")),
+      h("p", { lang: "nb" }, h("b", null, f.text_nb)), h("p", { lang: "en" }, f.text_en),
+      h("details", { class: "small" }, h("summary", null, t("reason")), h("p", null, h("code", null, f.reason || "—"))));
+  }
+  if (f.status === "pending") return h("div", { class: "card status pending" }, h("h3", null, t("pendingTitle")), h("p", null, t("pending")));
+  if (f.status !== "approved" || (!f.warnings.length && f.outcome !== "all_clear")) {
+    return h("div", { class: "card status failed" }, h("h3", null, t("failedTitle")), h("p", null, t("failed")));
+  }
+  if (!f.warnings.length) {
+    const span = (f.covered_days || []).map(d => fmtDay(d, S.lang)).join(", ").replace(/\.$/, "");
+    return h("div", { class: "clear-box" }, h("h3", null, t("clearTitle")), h("p", null, t("clearText")(span || "—")));
+  }
+  return null;
+}
+
+function levelChip(d, extra = {}) {
+  return h(extra.button ? "button" : "span", {
+    class: `day l${d.level}`, type: extra.button ? "button" : null, "data-key": extra.key, "aria-pressed": extra.pressed,
+    onclick: extra.onclick },
+  h("span", { class: "dname" }, extra.compact ? fmtShort(d.date, S.lang) : fmtDay(d.date, S.lang)), " ",
+  h("span", { class: "lv" }, `${colour(d)} (${d.level})`));
+}
+
+function renderList() {
+  const f = S.feed;
+  const box = statusBox(f);
+  const head = $("list-controls");
+  $("list-items").replaceChildren();
+  if (box) {
+    head.hidden = true;
+    $("list-items").append(box);
+    return;
+  }
+  head.hidden = false;
+  $("filters").replaceChildren(...["all", "flood", "landslide"].map(k => h("button", { type: "button", "data-key": `f:${k}`,
+    "aria-pressed": String(S.filter === k), onclick: () => { S.filter = k; render(); syncMap(false); } }, t(k))));
+  $("filters").setAttribute("aria-label", S.lang === "nb" ? "Faretype" : "Hazard");
+  $("list-days").setAttribute("aria-label", S.lang === "nb" ? "Dag" : "Day");
+  $("list-days").replaceChildren(...["all", ...feedDays().filter(day => warnings().some(x => levelOn(x, day) >= 2))].map(d => h("button", { type: "button", "data-key": `ld:${d}`,
+    "aria-pressed": String(S.listDay === d), onclick: () => { S.listDay = d; render(); syncMap(false); } },
+    d === "all" ? t("allDays") : fmtDay(d, S.lang))));
+  $("q-clear").hidden = !S.query;
+  $("q-clear").textContent = "×";
+  $("q-clear").setAttribute("aria-label", t("clearSearch"));
+  $("q-clear").onclick = () => { S.query = ""; $("q").value = ""; renderList(); syncMap(false); $("q").focus(); };
+  const ws = filtered();
+  $("count").textContent = t("shown")(ws.length, warnings().length);
+  if (!ws.length) {
+    $("list-items").append(h("div", { class: "empty" }, h("p", null, t("noMatch")(S.query.trim())),
+      h("button", { type: "button", class: "small-btn ghost", onclick: () => { Object.assign(S, { query: "", filter: "all", listDay: "all" }); $("q").value = ""; render(); syncMap(false); } },
+        S.lang === "nb" ? "Nullstill filtre" : "Reset filters")));
+    return;
+  }
+  $("list-items").append(h("ul", { class: "warn-list" }, ...ws.map(w => h("li", null,
+    h("button", { type: "button", class: `warn-item l${w.max_level}`, "data-key": `w:${w.id}`,
+      "aria-current": w.id === S.warningId ? "true" : null, onclick: () => selectWarning(w.id) },
+    h("span", { class: "top" }, h("b", null, w.municipality), h("span", { class: "muted small" }, hz(w.hazard))),
+    h("span", { class: "days" }, ...w.days.map(d => levelChip(d, { compact: true }))))))));
+  $("list-items").append(h("p", { class: "small muted" }, t("emergency")));
+}
+
+function renderDetails() {
+  const el = $("details"), f = S.feed, w = selected();
+  if (!w) {
+    el.replaceChildren(...[h("h2", { id: "det-h", tabindex: "-1" }, t("details")),
+      f && f.status === "approved" && f.warnings.length ? overviewCard(f) : null,
+      f ? provenance(f) : null].filter(Boolean));
+    return;
+  }
+  const d = w.days.find(x => x.date === S.day) || w.days[0];
+  const zs = zoneState(w);
+  const showGauge = S.mjosa && w.hazard === "flood" && (S.mjosa.municipalities || []).includes(w.municipality_id);
+  const wide = !isPhone();
+  el.replaceChildren(...[
+    h("div", { class: "det-head" },
+      h("button", { type: "button", class: "back", "data-key": "back", "aria-label": t("back"), onclick: deselect }, "‹"),
+      h("h2", { id: "det-h", tabindex: "-1" }, `${w.municipality} · ${hz(w.hazard)}`)),
+    h("div", { class: "card fact" },
+      h("div", { class: "days", role: "group", "aria-label": t("byDay") }, ...w.days.map(x => levelChip(x, {
+        button: true, key: `d:${x.date}`, pressed: String(x.date === S.day), onclick: () => setDay(x.date) }))),
+      h("p", { class: `fact-line l${d.level}`, "aria-live": "off" },
+        h("span", { class: "sw", style: `background:${LEVEL_HEX[d.level]};border-color:${LEVEL_LINE[d.level]}` }),
+        dayFactText(w, d.date))),
+    h("section", { class: "card summary", "aria-labelledby": "sum-h" }, h("h3", { id: "sum-h" }, t("summary")),
+      h("p", { lang: S.lang }, S.lang === "nb" ? w.text_nb : w.text_en),
+      S.lang === "en" ? h("p", { class: "small muted", lang: "en" }, w.unofficial_en) : null,
+      h("p", { class: "small muted" }, t("reviewNote")),
+      h("p", null, h("a", { href: f.source_url, target: "_blank", rel: "noopener" }, t("officialLink"), " ↗"))),
+    isPhone() ? h("button", { type: "button", class: "expand-btn", "data-key": "expand", "aria-expanded": String(S.expanded),
+      onclick: () => { S.expanded = !S.expanded; renderDetails(); renderShell(); $("details").querySelector("[data-key=expand]").focus(); } },
+    S.expanded ? t("lessDetails") : t("moreDetails")) : null,
+    h("div", { class: "more" },
+      w.withheld ? h("div", { class: "card withheld", role: "note" }, h("b", null, f.withheld_text)) : officialText(f, w),
+      w.hazard === "flood" ? h("details", { class: "card", open: wide }, h("summary", null, t("layers")), zoneInfo(w, zs)) : null,
+      showGauge ? gauge(S.mjosa, w, d.date, S.lang, t, wide) : null,
+      provenance(f, w))].filter(Boolean));
+}
+
+function overviewCard(f) {
+  const ws = f.warnings, munis = new Set(ws.map(w => w.municipality_id));
+  const top = Math.max(...ws.map(w => w.max_level));
+  const d = ws.find(w => w.max_level === top).days.find(x => x.level === top);
+  const byLevel = [4, 3, 2].map(lv => [lv, ws.filter(w => w.max_level === lv).length]).filter(([, n]) => n);
+  const days = feedDays().filter(day => ws.some(w => levelOn(w, day) >= 2));
+  return h("section", { class: "card overview" },
+    h("h3", null, t("overview")),
+    h("p", null, S.lang === "nb" ? `${t("warnings")(ws.length)} i ${munis.size} kommune${munis.size === 1 ? "" : "r"}.`
+      : `${t("warnings")(ws.length)} in ${munis.size} municipalit${munis.size === 1 ? "y" : "ies"}.`),
+    h("p", { class: "fact-line" }, h("span", { class: "sw", style: `background:${LEVEL_HEX[top]};border-color:${LEVEL_LINE[top]}` }),
+      `${t("highest")[0].toUpperCase() + t("highest").slice(1)}: ${colour(d)} (${top})`),
+    h("ul", { class: "small plain" }, ...byLevel.map(([lv, n]) => h("li", null,
+      h("span", { class: `day l${lv}` }, h("span", { class: "lv" }, `${S.lang === "nb" ? ["", "", "gult", "oransje", "rødt"][lv] : ["", "", "yellow", "orange", "red"][lv]} (${lv})`)),
+      ` ${S.lang === "nb" ? "som høyeste nivå" : "as highest level"}: ${n}`))),
+    days.length ? h("p", { class: "small muted" }, `${S.lang === "nb" ? "Dager med varsel" : "Days with warnings"}: ${days.map(x => fmtDay(x, S.lang)).join(", ")}`) : null,
+    h("p", { class: "muted small" }, t("noSelection")),
+    h("p", null, h("a", { href: f.source_url, target: "_blank", rel: "noopener" }, t("officialLink"), " ↗")));
+}
+
+function officialText(f, w) {
+  if (!w.official.length) return null;
+  return h("details", { class: "card official" }, h("summary", null, t("official")),
+    ...w.official.map(o => h("div", { class: "og" }, h("h4", null, o.dates.map(x => fmtDay(x, S.lang)).join(", ")),
+      h("dl", null, ...Object.entries(f.official_labels).filter(([k]) => o[k]).flatMap(([k, lbl]) =>
+        [h("dt", { lang: "en" }, lbl), h("dd", { lang: "nb" }, o[k])])))));
+}
+
+function provenance(f, w) {
+  const src = S.sources, fi = S.feedInfo;
+  const backend = f.backend === "template" ? t("templ") : f.backend === "claude" ? t("claude") : f.backend;
+  const rows = [
+    [t("source"), f.label || (f.mode === "live" ? "NVE Varsom API (live)" : f.source)],
+    [t("run"), f.run],
+    f.backend ? [t("backend"), backend] : null,
+    f.status === "approved" ? [t("approved"), fmtTime(f.approved_at, S.lang)] : ["Status", t("st_" + f.status) || f.status],
+    fi ? [t("feedGen"), `${fi.generation || (S.lang === "nb" ? "eldre format" : "older layout")} · ${fmtTime(fi.exported, S.lang)}`] : null,
+    w ? ["", w.attribution] : null,
+    src ? [t("retrieved"), fmtTime(src.retrieved, S.lang)] : null,
+    S.mjosa && w && w.hazard === "flood" ? [t("gaugeRetrieved"), S.mjosa.retrieved ? fmtTime(S.mjosa.retrieved, S.lang) : "—"] : null,
+    src ? ["", [src.flood_zones.credit, src.water_level.credit, src.basemap.credit, src.terrain.credit].join(" · ")] : null,
+  ].filter(Boolean);
+  return h("details", { class: "card prov" }, h("summary", null, t("prov")),
+    h("dl", null, ...rows.flatMap(([k, v]) => [h("dt", null, k), h("dd", null, v || "—")])));
+}
+
+// ---- flood zones: what the stored data can and cannot say -----------------------------------------------------
+function zoneState(w) {
+  if (w.hazard !== "flood") return null;
+  const id = w.municipality_id;
+  if (S.zonesIndex && !S.zonesIndex.error) {
+    const e = (S.zonesIndex.municipalities || {})[id];
+    if (!e) return { status: "unavailable" };
+    return { ...e, verified: true };
+  }
+  if (S.zonesIndex && S.zonesIndex.error) return { status: "unavailable" };
+  const n = ((S.sources && S.sources.flood_zones.municipalities) || {})[id];
+  return n ? { status: "available", verified: false, features: n } : { status: "not-stored" };
+}
+
+const HAS_ZONES = new Set(["available", "partial"]);
+
+function zonePeriods(w) {
+  const z = S.zoneCache[w.municipality_id];
+  if (!z || z.error) return [];
+  const present = ZONE_PERIODS.filter(y => z.geo.features.some(f => f.properties.return_period === y));
+  const st = zoneState(w);
+  return st && st.periods ? present.filter(y => st.periods[String(y)] === "available") : present;
+}
+
+function zoneInfo(w, zs) {
+  const z = S.zoneCache[w.municipality_id];
+  const retrieved = zs && zs.retrieved ? fmtTime(zs.retrieved, S.lang) : "—";
+  if (!zs || zs.status === "unavailable" || (z && z.error)) return h("p", { class: "small zone-info" }, t("zonesUnavailable"));
+  if (zs.status === "verified-empty") return h("p", { class: "small zone-info" }, t("zonesEmpty")(retrieved));
+  if (zs.status === "not-stored") return h("p", { class: "small zone-info" }, t("zonesNotStored"));
+  const periods = zonePeriods(w);
+  const others = zs.periods ? ZONE_PERIODS.filter(y => !periods.includes(y)).map(y => {
+    const st = zs.periods[String(y)];
+    return h("li", null, `${t("zone")(y)}: `, st === "verified-empty" ? t("zEmptyShort") : t("zUnavailShort"));
+  }) : [];
+  return h("div", { class: "zone-info" },
+    !z ? h("p", { class: "small muted" }, "…") : h("div", { class: "zone-toggles", role: "group", "aria-label": t("zones") },
+      h("b", { class: "small" }, t("zones")),
+      ...periods.map(y => h("label", null, h("input", { type: "checkbox", "data-key": `z:${y}`, checked: !S.zoneOff.has(y),
+        onchange: e => { e.target.checked ? S.zoneOff.delete(y) : S.zoneOff.add(y); applyZones(w); renderMapOverlay(); } }),
+      h("span", { class: "sw", style: `background:${ZONE_HEX[y]}` }), t("zoneLong")(y)))),
+    others.length ? h("ul", { class: "small zone-other" }, ...others) : null,
+    h("p", { class: "small muted" }, t("zonesPeriods")),
+    zs.verified && zs.retrieved ? h("p", { class: "small muted" }, `${t("retrieved")}: ${retrieved}`) : null,
+    !zs.verified ? h("p", { class: "small warn-note" }, t("zonesUnverified")) : null,
+    h("p", { class: "small muted" }, t("zoneNote")));
+}
+
+async function ensureZones(w) {
+  const id = w.municipality_id, zs = zoneState(w);
+  if (!zs || !HAS_ZONES.has(zs.status) || S.zoneCache[id]) return;  // only files the index says exist are fetched
+  try { S.zoneCache[id] = { geo: await getJSON(`data/floodzones/${id}.geojson`) }; }
+  catch (e) { S.zoneCache[id] = { error: String(e) }; }
+}
+
+function applyZones(w) {
+  const z = w && S.zoneCache[w.municipality_id];
+  if (!w || !z || z.error) return view.setZones(null, []);
+  return view.setZones(z.geo, zonePeriods(w).filter(y => !S.zoneOff.has(y)));
+}
+
+// ---- map ------------------------------------------------------------------------------------------------------
+async function syncMap(animate) {
+  const w = selected();
+  if (w) {
+    const req = ++zoneReq;
+    await view.setLevels({ [w.municipality_id]: levelOn(w, S.day) }, w.municipality_id);
+    view.setZones(null, []);
+    if (animate || !view.framedId || view.framedId !== w.municipality_id) { view.frame(w.municipality_id, animate); view.framedId = w.municipality_id; }
+    await ensureZones(w);
+    if (req !== zoneReq || selected() !== w) return;  // the selection changed while zones were loading
+    applyZones(w);
+    renderDetailsZones(w);
+  } else {
+    zoneReq++;
+    const lv = {};
+    for (const x of filtered()) {
+      const l = S.listDay === "all" ? x.max_level : levelOn(x, S.listDay);
+      lv[x.municipality_id] = Math.max(lv[x.municipality_id] || 0, l);
+    }
+    await view.setLevels(lv, null);
+    view.setZones(null, []);
+    if (animate || view.framedId !== "all") { view.frame(null, animate); view.framedId = "all"; }
+  }
+  renderMapOverlay();
+}
+
+function renderDetailsZones(w) {  // fill in the layer section once the zone file has arrived, without a full re-render
+  const sec = $("details").querySelector(".zone-info");
+  if (sec) sec.replaceWith(zoneInfo(w, zoneState(w)));
+  renderMapOverlay();
+}
+
+function renderMapOverlay() {
+  const w = selected();
+  const label = $("map-label");
+  if (w) {
+    const d = w.days.find(x => x.date === S.day) || w.days[0];
+    label.replaceChildren(h("b", null, `${w.municipality} · ${hz(w.hazard)}`),
+      h("span", null, `${fmtDay(d.date, S.lang)}: ${colour(d)} (${d.level})`));
+  } else if (warnings().length) {
+    label.replaceChildren(h("b", null, "Innlandet"),
+      h("span", null, S.listDay === "all" ? `${t("allDays")}: ${t("highest")}` : fmtDay(S.listDay, S.lang)));
+  } else {
+    label.replaceChildren(h("b", null, "Innlandet"), S.feed ? h("span", null, t("st_" + S.feed.status) || "") : "");
+  }
+  const key = $("map-key");
+  const items = [];
+  if (w) {
+    const d = w.days.find(x => x.date === S.day) || w.days[0];
+    items.push(h("span", null, h("span", { class: "sw", style: `background:${LEVEL_HEX[d.level]};border-color:${LEVEL_LINE[d.level]}` }),
+      `${w.municipality}: ${colour(d)} (${d.level})`));
+    const z = S.zoneCache[w.municipality_id];
+    if (w.hazard === "flood" && z && !z.error) {
+      for (const y of zonePeriods(w).filter(y => !S.zoneOff.has(y))) {
+        items.push(h("span", null, h("span", { class: "sw", style: `background:${ZONE_HEX[y]}` }), t("zone")(y)));
+      }
+    }
+  } else if (warnings().length) {
+    for (const lv of [2, 3, 4]) items.push(h("span", null, h("span", { class: "sw", style: `background:${LEVEL_HEX[lv]};border-color:${LEVEL_LINE[lv]}` }),
+      `${T[S.lang] === T.nb ? ["", "", "gult", "oransje", "rødt"][lv] : ["", "", "yellow", "orange", "red"][lv]} (${lv})`));
+  }
+  key.replaceChildren(...items);
+  key.hidden = !items.length || S.mapIssues.has("mapFailed");
+  const issues = [...S.mapIssues].filter(k => k !== "outlinesDown").map(k => h("p", null, t(k)));
+  $("map-issues").replaceChildren(...issues);
+  $("map-issues").hidden = !issues.length;
+  const failed = S.mapIssues.has("mapFailed");
+  $("map-tools").hidden = failed;
+  $("btn-2d").setAttribute("aria-pressed", String(view.mode === "2d"));
+  $("btn-3d").setAttribute("aria-pressed", String(view.mode === "3d"));
+  $("btn-3d").disabled = S.mapIssues.has("terrainDown");
+  $("btn-3d").title = view.mode === "3d" ? t("terrainNote") : "";
+  $("btn-reset").textContent = t("reset");
+  $("btn-reset").setAttribute("aria-label", w ? t("resetLabel") : t("overviewLabel"));
+  $("map-tools").setAttribute("aria-label", t("map"));
+  $("terrain-note").hidden = view.mode !== "3d";
+  $("terrain-note").textContent = t("terrainNote");
+}
+
+// ---- drawer and phone demo ------------------------------------------------------------------------------------
+function renderDrawer() {
+  const fi = S.feedInfo;
+  $("drawer-h").textContent = t("scenarios");
+  $("drawer-close").textContent = t("close");
+  $("drawer-disclaimer").textContent = t("disclaimer");
+  const ol = $("scenarios");
+  const scen = fi ? fi.index.scenarios : [];
+  ol.replaceChildren(...scen.map(s => h("li", null, h("button", { type: "button", "aria-current": s.slug === S.slug ? "true" : null,
+    onclick: () => { $("drawer").close(); choose(s.slug); } },
+  h("span", { class: "st" }, h("b", null, s.title), " ", h("span", { class: `pill ${s.status}` }, t("st_" + s.status) || s.status),
+    S.loading === s.title ? h("span", { class: "small muted" }, " …") : null), h("small", null, s.note)))));
+  if (!scen.length) ol.append(h("li", { class: "note" },
+    "No exported runs. Run: python -m hazard app run, approve, then python -m hazard app export."));
+  $("btn-demo").textContent = t("demo");
+  $("btn-device").textContent = t("notifyDevice");
+}
+
+function notification() {
+  const f = S.feed;
+  if (!f) return null;
+  if (f.status === "unable") return { cls: "unable", title: t("unableTitle"), body: t("unableNotif") };
+  if (f.status !== "approved" || !f.warnings.length) return null;  // nothing is pushed for pending, failed or all-clear
+  const top = Math.max(...f.warnings.map(w => w.max_level));
+  const topW = f.warnings.filter(w => w.max_level === top);
+  const d = topW[0].days.find(x => x.level === top);
+  const names = [...new Set(topW.map(w => w.municipality))];
+  const hzs = [...new Set(f.warnings.map(w => hz(w.hazard).toLowerCase()))].join(S.lang === "nb" ? " og " : " and ");
+  const more = names.length > 2 ? (S.lang === "nb" ? ` og ${names.length - 2} til` : ` and ${names.length - 2} more`) : "";
+  const days = f.covered_days || [];
+  const span = days.length ? ` (${fmtDay(days[0], S.lang)}–${fmtDay(days[days.length - 1], S.lang)})` : "";
+  const title = `${f.replay ? `${t("archived")} · ` : ""}${t("warnings")(f.warnings.length)}: ${hzs}${span}`;
+  const body = `${t("highest")} ${colour(d)} (${top}): ${names.slice(0, 2).join(", ")}${more}. ${t("tap")}.`;
+  return { cls: "", title, body: body[0].toUpperCase() + body.slice(1) };
+}
+
+function openDemo(notified) {
+  const dlg = $("demo"), now = new Date(), n = notified ? notification() : null;
+  const goApp = () => { dlg.close(); if (S.warningId) deselect(); $("q").focus(); };
+  $("demo-screen").replaceChildren(
+    h("div", { class: "clock" }, now.toLocaleTimeString("nb-NO", { hour: "2-digit", minute: "2-digit" })),
+    h("div", { class: "date" }, now.toLocaleDateString(S.lang === "nb" ? "nb-NO" : "en-GB", { weekday: "long", day: "numeric", month: "long" })),
+    n ? h("button", { class: `notif ${n.cls}`, type: "button", onclick: goApp },
+      h("span", { class: "app" }, h("span", null, t("appName")), h("span", null, t("now"))), h("b", null, n.title), h("span", null, n.body))
+      : h("p", { class: "quiet" }, S.feed && S.feed.status === "pending" ? t("pendingTitle") : t("noNew")),
+    h("button", { type: "button", class: "ghost light", onclick: goApp }, t("openApp")),
+    h("p", { class: "hint" }, n ? t("demoHint") : ""));
+  if (!dlg.open) dlg.showModal();
+  updateHash();
+}
+
+async function notifyDevice() {
+  const note = $("device-note");
+  note.hidden = false;
+  const n = notification();
+  if (!n) { note.textContent = "Nothing to notify for this scenario."; return; }
+  if (!("Notification" in window) || !window.isSecureContext) {
+    note.textContent = "This browser only allows real notifications on https or localhost. The on-screen notification is used instead.";
+    return;
+  }
+  const p = await Notification.requestPermission();
+  if (p !== "granted") { note.textContent = "Notification permission was not given."; return; }
+  new Notification(n.title, { body: n.body });
+  note.textContent = "Sent.";
+}
+
+$("btn-demo").addEventListener("click", () => { $("drawer").close(); openDemo(true); });
+$("btn-device").addEventListener("click", notifyDevice);
+$("drawer-close").addEventListener("click", () => $("drawer").close());
+$("demo").addEventListener("close", updateHash);
+$("demo-close").addEventListener("click", () => $("demo").close());
+
+// for automated checks (rapid scenario switching); read-only view of the committed state
+window.hazardApp = { choose: slug => choose(slug), state: () => ({ slug: S.slug, run: S.feed && S.feed.run, loading: S.loading,
+  title: $("scenario-title").textContent, warning: S.warningId, day: S.day, mapOk: view && view.ok,
+  camera: view && view.map ? { zoom: +view.map.getZoom().toFixed(2), pitch: Math.round(view.map.getPitch()),
+    center: view.map.getCenter().toArray().map(v => +v.toFixed(3)) } : null,
+  canvases: document.querySelectorAll("#map-host canvas").length }) };
+
+boot();

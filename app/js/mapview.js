@@ -1,0 +1,131 @@
+// One persistent MapLibre map. Selection, day and layer changes update sources, paint and feature state; the map is
+// never rebuilt for a language or day change. If WebGL is unavailable the app works without it.
+import { LEVEL_HEX, LEVEL_LINE, ZONE_HEX, ZONE_PERIODS, getJSON, prefersReducedMotion } from "./util.js";
+
+const TOPO = "https://cache.kartverket.no/v1/wmts/1.0.0/topo/default/webmercator/{z}/{y}/{x}.png";
+const DEM = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
+const INNLANDET = [[8.0, 59.8], [12.9, 62.7]];
+const EMPTY = { type: "FeatureCollection", features: [] };
+const levelColour = ["match", ["coalesce", ["feature-state", "level"], 0],
+  2, LEVEL_HEX[2], 3, LEVEL_HEX[3], 4, LEVEL_HEX[4], "rgba(0,0,0,0)"];
+const levelLine = ["match", ["coalesce", ["feature-state", "level"], 0],
+  2, LEVEL_LINE[2], 3, LEVEL_LINE[3], 4, LEVEL_LINE[4], "#1b2230"];
+
+export function createMapView(host, onIssue) {
+  const view = { ok: false, mode: "2d", munis: null, issues: new Set() };
+  const issue = kind => {  // reported asynchronously, so the caller always has the returned view first
+    if (!view.issues.has(kind)) { view.issues.add(kind); queueMicrotask(() => onIssue(kind)); }
+  };
+  if (!window.maplibregl) { issue("mapFailed"); return stub(view); }
+  let map;
+  try {
+    // test switch for the failure path: #nomap=1 behaves as if WebGL could not start
+    if (new URLSearchParams(location.hash.slice(1)).get("nomap") === "1") throw new Error("map disabled by #nomap=1");
+    map = new maplibregl.Map({
+      container: host, bounds: INNLANDET, fitBoundsOptions: { padding: 24 }, attributionControl: false,
+      maxPitch: 60, pixelRatio: Math.min(window.devicePixelRatio || 1, 2), dragRotate: true,
+      style: {
+        version: 8,
+        sources: {
+          topo: { type: "raster", tiles: [TOPO], tileSize: 256, maxzoom: 18, attribution: "© Kartverket" },
+          dem: { type: "raster-dem", tiles: [DEM], tileSize: 256, maxzoom: 14, encoding: "terrarium",
+            attribution: "Terrain: Tilezen Joerd / AWS Open Data" },
+          dem2: { type: "raster-dem", tiles: [DEM], tileSize: 256, maxzoom: 14, encoding: "terrarium" },  // hillshade has its own source
+          muni: { type: "geojson", data: EMPTY, promoteId: "id", attribution: "Kommunegrenser: © Kartverket" },
+          zones: { type: "geojson", data: EMPTY, attribution: "Flomsoner: Kilde: NVE" },
+        },
+        layers: [
+          { id: "bg", type: "background", paint: { "background-color": "#e9ece6" } },
+          { id: "topo", type: "raster", source: "topo", paint: { "raster-saturation": -0.35, "raster-opacity": 0.9 } },
+          { id: "shade", type: "hillshade", source: "dem2", paint: { "hillshade-exaggeration": 0.25 } },
+          { id: "muni-fill", type: "fill", source: "muni", paint: { "fill-color": levelColour,
+            "fill-opacity": ["case", ["boolean", ["feature-state", "selected"], false], 0.18, 0.24] } },
+          ...[1000, 200, 20].map(y => ({ id: `z${y}`, type: "fill", source: "zones",
+            filter: ["==", ["get", "return_period"], y], paint: { "fill-color": ZONE_HEX[y], "fill-opacity": y === 20 ? 0.8 : 0.6 } })),
+          { id: "muni-line", type: "line", source: "muni", paint: { "line-color": "#5b6474", "line-width": 0.6, "line-opacity": 0.7 } },
+          { id: "muni-sel", type: "line", source: "muni", paint: { "line-color": levelLine,
+            "line-width": ["case", ["boolean", ["feature-state", "selected"], false], 3, 0],
+            "line-opacity": ["case", ["boolean", ["feature-state", "selected"], false], 1, 0] } },
+        ],
+      },
+    });
+  } catch (e) {
+    issue("mapFailed");
+    return stub(view);
+  }
+  view.ok = true;
+  view.map = map;
+  map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
+  map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
+  map.on("error", e => {
+    const src = e && (e.sourceId || (e.source && e.source.id));
+    if (src === "topo") issue("basemapDown");
+    else if (src === "dem" || src === "dem2") { issue("terrainDown"); if (view.mode === "3d") view.setMode("2d"); }
+  });
+  map.on("webglcontextlost", () => issue("mapFailed"));
+  map.once("idle", () => {
+    const ab = host.querySelector(".maplibregl-ctrl-attrib");
+    if (ab) ab.classList.remove("maplibregl-compact-show");
+  });
+  new ResizeObserver(() => map.resize()).observe(host);
+  // the inline style is ready long before tiles finish ("load" waits for tiles), so wait only for the style
+  const loaded = new Promise(res => (map.style && map.style._loaded ? res() : map.once("style.load", res)));
+
+  let munisP = null, outlinesP = null;
+  view.loadMunicipalities = () => munisP || (munisP = (async () => {  // fetched and parsed once
+    try { view.munis = await getJSON("data/municipalities.geojson"); } catch (e) { view.munis = EMPTY; issue("outlinesDown"); }
+    return view.munis;
+  })());
+  const outlines = () => outlinesP || (outlinesP = (async () => {
+    await view.loadMunicipalities();
+    await loaded;
+    map.getSource("muni").setData(view.munis);
+  })());
+  const bboxOf = id => {
+    const f = (view.munis || EMPTY).features.find(x => x.properties.id === id);
+    return f ? [[f.properties.bbox[0], f.properties.bbox[1]], [f.properties.bbox[2], f.properties.bbox[3]]] : null;
+  };
+
+  view.setLevels = async (levels, selectedId) => {  // levels: {municipality id: level}
+    await outlines();
+    map.removeFeatureState({ source: "muni" });
+    for (const [id, lv] of Object.entries(levels)) map.setFeatureState({ source: "muni", id }, { level: lv });
+    if (selectedId) map.setFeatureState({ source: "muni", id: selectedId }, { selected: true, level: levels[selectedId] || 0 });
+  };
+
+  view.setZones = async (geojson, periods) => {
+    await loaded;
+    map.getSource("zones").setData(geojson || EMPTY);
+    for (const y of ZONE_PERIODS) map.setLayoutProperty(`z${y}`, "visibility", periods.includes(y) ? "visible" : "none");
+  };
+
+  view.frame = async (id, animate) => {
+    await view.loadMunicipalities();
+    const b = (id && bboxOf(id)) || INNLANDET;
+    const narrow = host.clientWidth < 520;
+    const pitch = view.mode === "3d" ? (narrow ? 30 : 40) : 0;
+    const cam = map.cameraForBounds(b, { padding: narrow ? 24 : 48, bearing: 0 });
+    if (!cam) return;
+    const target = { center: cam.center, zoom: cam.zoom - (pitch ? 0.3 : 0), pitch, bearing: 0 };
+    map.stop();  // a new selection interrupts an earlier flight
+    if (!animate || prefersReducedMotion()) map.jumpTo(target);
+    else map.easeTo({ ...target, duration: 800, essential: false });
+  };
+
+  view.setMode = mode => {
+    if (mode === "3d" && view.issues.has("terrainDown")) mode = "2d";
+    view.mode = mode;
+    map.setTerrain(mode === "3d" ? { source: "dem", exaggeration: 1.0 } : null);
+    const narrow = host.clientWidth < 520;
+    const pitch = mode === "3d" ? (narrow ? 30 : 40) : 0;
+    map.stop();
+    if (prefersReducedMotion()) map.jumpTo({ pitch });
+    else map.easeTo({ pitch, duration: 600, essential: false });
+  };
+  return view;
+}
+
+function stub(view) {
+  return Object.assign(view, { loadMunicipalities: async () => null, setLevels: async () => {}, setZones: async () => {},
+    frame: async () => {}, setMode: () => {} });
+}
