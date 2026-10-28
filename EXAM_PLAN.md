@@ -7,9 +7,16 @@ Working repository for the exam. Compulsory 2 is frozen in the public repository
 repository tagged `exam`; at least 8 meeting reports.
 
 ## Research question
-Can a bilingual digest help a front-desk or tourism employee in Innlandet understand official flood and landslide
-warnings faster and more correctly, while preserving every date–level fact and never turning missing data into an
-all-clear?
+How effectively can a staged AI workflow produce understandable Norwegian–English hazard digests while preserving
+source facts and detecting incomplete warning data?
+
+| Sub-question | Evidence |
+|---|---|
+| Does the AI improve usefulness over the deterministic template? | Same cases, both backends, one human-review rubric (and the small reader test). The template is the baseline the AI must beat. |
+| Does it preserve the source meaning? | Structured facts and date–level pairs checked automatically; advice, uncertainty and NO/EN consistency reviewed by us. |
+| Do the safeguards prevent misleading output without refusing everything? | Injected incomplete data, malformed responses and hostile text, before and after repairs; count bad outputs accepted AND valid inputs rejected. |
+
+"Easier to understand" is a hypothesis until measured. A finding that the template is as good or better is a valid result.
 
 ## Phases
 
