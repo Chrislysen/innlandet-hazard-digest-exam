@@ -72,17 +72,41 @@ source facts and detecting incomplete warning data?
   matches the committed one; the only differences are the six sentences added for F22.
 
 ## Evaluation status (28 Oct 2026)
-- Template, development set: `eval/results/20261028_210433_template_dev`.
+- Template, development set: `eval/results/20261028_233502_template_dev` (commit `371f2cb`): checker bad accepted
+  0/27, good rejected 0/16.
 - First complete AI run (Haiku, 38 development cases, $0.51): `eval/results/20261028_211729_claude_dev`; outcome as
   expected 38/38, wrong facts shown 0/2023, agent draft used 17/29. Found F22 (checker too strict); repaired.
-- Second AI run after the F22 repair: `eval/results/20261028_222423_claude_dev` (agent draft used 23/29). Next: blind AI-vs-template rating sheet (`scripts/make_comparison_sheet.py`),
-  rated by Christian and Sindre.
+- Second AI run after the F22 repair ($0.50): `eval/results/20261028_222423_claude_dev`; agent draft used 23/29,
+  first attempt 16/29. Its checker rows are wrong (F24, see failures.md).
+- API spend so far about $1.13 of $5 (including a $0.12 Sonnet test).
 - Held-out set: not run. Run once, at the end.
+
+## Where to continue (paused 28 Oct 2026)
+Missing, in priority order. **Hard requirements** are marked; the rest is points.
+
+**People (only Christian and Sindre can do these):**
+1. **Hard requirement: at least 8 meeting reports.** 1 so far. Write them as meetings happen; never reconstruct.
+2. Agree `eval/compare/PROTOCOL.md` (thresholds are a proposal). Then generate the blind sheet:
+   `python scripts/make_comparison_sheet.py eval/results/20261028_222423_claude_dev`, rate separately, score with
+   `python scripts/score_comparison.py eval/compare/20261028_222423_claude_dev`.
+3. Reader test with about 12 real people in weeks 46–47 (`eval/reader_test/PROTOCOL.md`).
+4. Sindre: label review in `eval/REVIEW.md` (`scripts/record_review.py`), so his work is visible in the repo.
+5. Decide: F17 (reassuring official text); whether held-out window 2025-10-10 stays held out (it was exposed).
+6. Collect prompt-log examples where agent output was corrected, challenged or rejected (appendix requirement).
+
+**Demo (weeks 46–47, mandatory):** rehearse `docs/DEMO.md`; approve the scenario runs; test on a real phone
+(`python -m hazard app serve --lan`). Feedback from the demo must be addressed in the white paper.
+
+**White paper (due 3 Dec 2026, 11:59, Wiseflow):** LaTeX, NeurIPS preprint, 7–8 pages, written by us (agent output is
+not acceptable as report text). Appendices: prompt logs, raw output of one full evaluation run, meeting reports.
+
+**At the end:** run the held-out set once (cases and sentences); tag `exam`; make the repository public (the course
+requires a publicly accessible repository).
 
 ## Open questions
 1. ~~Height datum~~ resolved: NN1954 + 0.21 m.
 2. ~~Warning levels vs. return period~~ resolved (see above); the link is via flow, not via map layers.
-3. Whether this repository is made public at the end or examiners are given access.
+3. ~~Public or access~~ resolved: the course text requires a publicly accessible repository; make it public at the end.
 4. ~~F15~~ repaired by contract v2: days and levels only in the code-rendered facts line; see failures.md.
 
 ## Rules
