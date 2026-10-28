@@ -4,6 +4,7 @@ template : deterministic, offline, free. Baseline + fallback.
 claude   : headless Claude Code CLI, NO tools, hard budget cap, structured JSON output.
 """
 import json
+import os
 import subprocess
 from datetime import date
 
@@ -40,11 +41,27 @@ LOCKDOWN_FLAGS = ["--tools", "", "--strict-mcp-config", "--setting-sources", "",
                   "--disable-slash-commands", "--no-session-persistence"]
 
 
+def claude_env() -> tuple[dict, str]:
+    """Environment for the CLI. With ANTHROPIC_API_KEY in .env the calls are billed to that API account;
+    otherwise to the logged-in Claude account. HAZARD_CLAUDE_MODEL optionally picks the model."""
+    env = dict(os.environ)
+    key = config.env_value("ANTHROPIC_API_KEY")
+    if key:
+        env["ANTHROPIC_API_KEY"] = key
+    return env, "api_key" if key else "claude_login"
+
+
+def model_flags() -> list[str]:
+    model = config.env_value("HAZARD_CLAUDE_MODEL")
+    return ["--model", model] if model else []
+
+
 def verify_lockdown() -> dict:
     """Ask the CLI what the agent can actually use. Must report no tools, MCP servers or skills."""
     cmd = ["claude", "-p", "--output-format", "stream-json", "--verbose", *LOCKDOWN_FLAGS,
-           "--max-budget-usd", "0.05", "--system-prompt", "Reply with one word."]
-    proc = subprocess.run(cmd, input="hi", capture_output=True, text=True, encoding="utf-8", timeout=120)
+           "--max-budget-usd", "0.05", *model_flags(), "--system-prompt", "Reply with one word."]
+    proc = subprocess.run(cmd, input="hi", capture_output=True, text=True, encoding="utf-8", timeout=120,
+                          env=claude_env()[0])
     for line in proc.stdout.splitlines():
         try:
             ev = json.loads(line)
@@ -117,9 +134,10 @@ def draft_claude(items: list[Item], feedback: str | None = None, budget: float |
     cmd = [
         "claude", "-p", "--output-format", "json", *LOCKDOWN_FLAGS,
         "--max-budget-usd", str(round(budget if budget is not None else config.MAX_BUDGET_USD, 4)),  # cost control
-        "--system-prompt", system, "--json-schema", json.dumps(SCHEMA),
+        *model_flags(), "--system-prompt", system, "--json-schema", json.dumps(SCHEMA),
     ]
-    proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8", timeout=300)
+    cli_env, billing = claude_env()
+    proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8", timeout=300, env=cli_env)
     out = proc.stdout.strip()
     if proc.returncode != 0 or not out:
         raise RuntimeError(f"claude CLI failed ({proc.returncode}): {(proc.stderr or out).strip()[:500]}")
@@ -131,7 +149,8 @@ def draft_claude(items: list[Item], feedback: str | None = None, budget: float |
     data = env.get("structured_output")
     if data is None:
         data = json.loads(env["result"])
-    return {"entries": data["entries"], "backend": "claude", "cost_usd": float(env.get("total_cost_usd", 0.0))}
+    return {"entries": data["entries"], "backend": "claude", "cost_usd": float(env.get("total_cost_usd", 0.0)),
+            "billing": billing, "model": config.env_value("HAZARD_CLAUDE_MODEL") or "cli default"}
 
 
 BACKENDS = {"template": draft_template, "claude": draft_claude}

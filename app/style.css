@@ -86,7 +86,7 @@ button.day { cursor: pointer; }
 .map .offline { position: absolute; inset: auto 8px 8px auto; background: #fff; border-radius: 8px; padding: .3rem .5rem;
   font-size: .72rem; z-index: 2; max-width: 45%; }
 
-.gauge svg { width: 100%; height: auto; display: block; }
+.gauge svg { width: 100%; max-width: 380px; height: auto; display: block; }
 .summary p { margin: .2rem 0 .5rem; }
 details.official summary { cursor: pointer; font-weight: 600; }
 details.official dt { font-weight: 600; margin-top: .4rem; font-size: .85rem; }

@@ -1,4 +1,5 @@
 """Central settings. Everything safety-relevant lives here so it is easy to audit."""
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -39,3 +40,16 @@ def expected_municipalities() -> dict[str, str]:
     """The municipality ids the feed must contain for every hazard (id -> name)."""
     import json
     return json.loads(REFERENCE_FILE.read_text(encoding="utf-8"))
+
+
+def env_value(name: str) -> str | None:
+    """A setting from the environment or the git-ignored .env file. Secrets read here are never logged."""
+    if os.environ.get(name):
+        return os.environ[name]
+    f = ROOT / ".env"
+    if f.exists():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            k, sep, v = line.strip().partition("=")
+            if sep and k == name and not k.startswith("#"):
+                return v.strip() or None
+    return None

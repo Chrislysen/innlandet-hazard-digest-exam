@@ -272,7 +272,8 @@ def run(backend: str = "template", source_dir: Path | None = None, today: date |
                 measured += cand.get("cost_usd", 0.0)
                 res = validate_mod.validate(items, cand)
                 log["attempts"].append({"n": attempt, "backend": backend, "ok": res.ok,
-                                        "problems": res.problems, "cost_usd": cand.get("cost_usd", 0)})
+                                        "problems": res.problems, "cost_usd": cand.get("cost_usd", 0),
+                                        **{k: cand[k] for k in ("billing", "model") if k in cand}})
                 if res.ok:
                     draft, result = cand, res
                     break
