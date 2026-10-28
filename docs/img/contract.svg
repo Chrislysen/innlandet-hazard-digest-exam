@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 330" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13">
+  <title>Who writes what in a digest entry</title>
+  <rect width="920" height="330" fill="#ffffff"/>
+  <text x="20" y="28" font-size="16" font-weight="600" fill="#1b2230">Who writes what (since F15): code states the facts, the AI explains them</text>
+
+  <!-- facts line -->
+  <rect x="20" y="48" width="430" height="150" rx="12" fill="#eef2f9" stroke="#9aa6b8"/>
+  <text x="36" y="74" font-weight="600" fill="#1b2230">Facts line, written by code</text>
+  <text x="36" y="93" font-size="11.5" fill="#5b6474">from the NVE data, one level per day, never merged across a change</text>
+  <rect x="36" y="108" width="122" height="30" rx="7" fill="#f2c94c"/>
+  <text x="97" y="128" text-anchor="middle" font-size="12">Fri 3 Oct · yellow (2)</text>
+  <rect x="166" y="108" width="128" height="30" rx="7" fill="#f2994a"/>
+  <text x="230" y="128" text-anchor="middle" font-size="12">Sat 4 Oct · orange (3)</text>
+  <rect x="302" y="108" width="122" height="30" rx="7" fill="#f2c94c"/>
+  <text x="363" y="128" text-anchor="middle" font-size="12">Sun 5 Oct · yellow (2)</text>
+  <text x="36" y="166" font-size="11.5" fill="#5b6474">Real example: Gran, flood, October 2025.</text>
+  <text x="36" y="182" font-size="11.5" fill="#5b6474">Evaluation reads these back from the digest: 0 wrong of 2023.</text>
+
+  <!-- summary -->
+  <rect x="470" y="48" width="430" height="150" rx="12" fill="#e9e3f7" stroke="#8a77c2"/>
+  <text x="486" y="74" font-weight="600" fill="#1b2230">Summary, written by the AI agent</text>
+  <text x="486" y="93" font-size="11.5" fill="#5b6474">Norwegian and English, from the official text only</text>
+  <text x="486" y="122" font-size="12.5" fill="#1b2230">Example: "Gran: NVE has issued a flood warning.</text>
+  <text x="486" y="140" font-size="12.5" fill="#1b2230">Stay away from rivers and streams with high flow."</text>
+  <text x="486" y="166" font-size="11.5" fill="#5b6474">No colours, dates, weekdays or levels allowed here.</text>
+  <text x="486" y="182" font-size="11.5" fill="#5b6474">A person still reads it: code cannot judge meaning.</text>
+
+  <!-- checker examples -->
+  <text x="20" y="232" font-weight="600" fill="#1b2230">The checker on the summary</text>
+  <g font-size="12.5">
+    <circle cx="30" cy="256" r="8" fill="#b3261e"/><text x="30" y="260" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">✕</text>
+    <text x="46" y="260" fill="#1b2230">"Gran has an orange flood warning on 3 and 4 October."</text>
+    <text x="470" y="260" fill="#b3261e">rejected: colour and dates belong in the facts line</text>
+    <circle cx="30" cy="282" r="8" fill="#b3261e"/><text x="30" y="286" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">✕</text>
+    <text x="46" y="286" fill="#1b2230">"Evacuate low-lying areas."</text>
+    <text x="470" y="286" fill="#b3261e">rejected: advice that is not in the official text</text>
+    <circle cx="30" cy="308" r="8" fill="#127a3a"/><text x="30" y="312" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">✓</text>
+    <text x="46" y="312" fill="#1b2230">"Stay away from rivers and streams with high flow."</text>
+    <text x="470" y="312" fill="#127a3a">accepted: NVE's own advice, translated</text>
+  </g>
+</svg>

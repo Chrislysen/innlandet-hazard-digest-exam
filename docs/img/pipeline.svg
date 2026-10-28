@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13">
+  <title>Pipeline: from NVE warning to phone</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5b6474"/>
+    </marker>
+  </defs>
+  <rect width="920" height="360" fill="#ffffff"/>
+  <text x="20" y="28" font-size="16" font-weight="600" fill="#1b2230">From official warning to phone: four automatic stages, one person</text>
+
+  <!-- top row -->
+  <g fill="#eef2f9" stroke="#9aa6b8">
+    <rect x="20" y="70" width="130" height="86" rx="10"/>
+    <rect x="170" y="70" width="130" height="86" rx="10"/>
+    <rect x="320" y="70" width="130" height="86" rx="10"/>
+    <rect x="470" y="70" width="130" height="86" rx="10" fill="#e9e3f7" stroke="#8a77c2"/>
+    <rect x="620" y="70" width="130" height="86" rx="10"/>
+    <rect x="770" y="70" width="130" height="86" rx="10" fill="#fff1d6" stroke="#c99a2e"/>
+  </g>
+  <g fill="#1b2230" text-anchor="middle">
+    <text x="85" y="98" font-weight="600">NVE Varsom</text>
+    <text x="85" y="118" font-size="11.5" fill="#5b6474">flood + landslide</text>
+    <text x="85" y="134" font-size="11.5" fill="#5b6474">warnings, 3 days</text>
+    <text x="235" y="98" font-weight="600">1 Fetch</text>
+    <text x="235" y="118" font-size="11.5" fill="#5b6474">live API, or a saved</text>
+    <text x="235" y="134" font-size="11.5" fill="#5b6474">real archive window</text>
+    <text x="385" y="98" font-weight="600">2 Normalize</text>
+    <text x="385" y="118" font-size="11.5" fill="#5b6474">Innlandet, level ≥ 2,</text>
+    <text x="385" y="134" font-size="11.5" fill="#5b6474">data-quality guard</text>
+    <text x="535" y="98" font-weight="600">3 Draft</text>
+    <text x="535" y="118" font-size="11.5" fill="#5b6474">AI agent (no tools,</text>
+    <text x="535" y="134" font-size="11.5" fill="#5b6474">budget cap) or template</text>
+    <text x="685" y="98" font-weight="600">4 Validate</text>
+    <text x="685" y="118" font-size="11.5" fill="#5b6474">code checks facts,</text>
+    <text x="685" y="134" font-size="11.5" fill="#5b6474">numbers, links, wording</text>
+    <text x="835" y="98" font-weight="600">5 Human gate</text>
+    <text x="835" y="118" font-size="11.5" fill="#5b6474">a person reads</text>
+    <text x="835" y="134" font-size="11.5" fill="#5b6474">and approves</text>
+  </g>
+  <g stroke="#5b6474" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <line x1="150" y1="113" x2="168" y2="113"/>
+    <line x1="300" y1="113" x2="318" y2="113"/>
+    <line x1="450" y1="113" x2="468" y2="113"/>
+    <line x1="600" y1="113" x2="618" y2="113"/>
+    <line x1="750" y1="113" x2="768" y2="113"/>
+    <!-- repair loop -->
+    <path d="M685 70 C685 50 535 50 535 68"/>
+    <!-- down arrows -->
+    <line x1="385" y1="156" x2="385" y2="226"/>
+    <line x1="685" y1="156" x2="685" y2="226"/>
+    <line x1="835" y1="156" x2="835" y2="226"/>
+  </g>
+  <text x="610" y="40" text-anchor="middle" font-size="11.5" fill="#5b6474">rejected: one repair with the problems listed</text>
+  <text x="392" y="196" font-size="11.5" fill="#5b6474">incomplete or</text>
+  <text x="392" y="211" font-size="11.5" fill="#5b6474">invalid data</text>
+  <text x="692" y="196" font-size="11.5" fill="#5b6474">AI fails twice</text>
+  <text x="842" y="196" font-size="11.5" fill="#5b6474">approved</text>
+  <text x="842" y="211" font-size="11.5" fill="#5b6474">only</text>
+
+  <!-- bottom row -->
+  <rect x="300" y="228" width="170" height="74" rx="10" fill="#e6e6e6" stroke="#444" stroke-dasharray="6 4" stroke-width="1.6"/>
+  <text x="385" y="256" text-anchor="middle" font-weight="600" fill="#1b2230">Unable to determine</text>
+  <text x="385" y="276" text-anchor="middle" font-size="11.5" fill="#5b6474">never shown as all-clear</text>
+  <rect x="600" y="228" width="170" height="74" rx="10" fill="#eef2f9" stroke="#9aa6b8"/>
+  <text x="685" y="256" text-anchor="middle" font-weight="600" fill="#1b2230">Template fallback</text>
+  <text x="685" y="276" text-anchor="middle" font-size="11.5" fill="#5b6474">validated the same way</text>
+  <rect x="780" y="228" width="120" height="74" rx="14" fill="#1b2230"/>
+  <text x="840" y="256" text-anchor="middle" font-weight="600" fill="#ffffff">Phone app</text>
+  <text x="840" y="276" text-anchor="middle" font-size="11.5" fill="#c9d2e0">map, levels, text</text>
+
+  <text x="20" y="336" font-size="11.5" fill="#5b6474">Days and levels are printed by code. The AI writes only the explanation, and code rejects any colour, date or level in it.</text>
+</svg>

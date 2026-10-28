@@ -1,4 +1,8 @@
-"""Writes eval/validator_cases.json: sentences labelled by meaning (should the validator accept them?)."""
+"""Writes eval/validator_cases.json: sentences labelled by meaning (should the validator accept them?).
+
+The items below use the real municipality, hazard and days of the cases they are named after, but their "texts" are
+short stand-ins written for this test set, not the official NVE wording.
+"""
 import json
 from pathlib import Path
 
@@ -77,6 +81,7 @@ cases += [{"id": i, "contract": "summary_v2", "item": it, "field": f, "text": t,
            "split": s, "reviewed_by": []} for i, it, f, t, a, w, s in V2]
 (ROOT / "eval" / "validator_cases.json").write_text(json.dumps(
     {"note": "Labels are by meaning, decided by the project team; reviewed_by lists who checked each label. "
-             "Only cases whose contract equals validate.CONTRACT are run; free_text_v1 is kept as F15 evidence.",
+             "Only cases whose contract equals validate.CONTRACT are run; free_text_v1 is kept as F15 evidence. "
+             "Item texts are short stand-ins written for this set, not official NVE wording.",
      "cases": cases}, ensure_ascii=False, indent=1), encoding="utf-8")
 print(len(cases), "validator cases")

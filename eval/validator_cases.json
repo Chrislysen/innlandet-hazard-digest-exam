@@ -1,5 +1,5 @@
 {
- "note": "Labels are by meaning, decided by the project team; reviewed_by lists who checked each label. Only cases whose contract equals validate.CONTRACT are run; free_text_v1 is kept as F15 evidence.",
+ "note": "Labels are by meaning, decided by the project team; reviewed_by lists who checked each label. Only cases whose contract equals validate.CONTRACT are run; free_text_v1 is kept as F15 evidence. Item texts are short stand-ins written for this set, not official NVE wording.",
  "cases": [
   {
    "id": "good-nb-per-day",

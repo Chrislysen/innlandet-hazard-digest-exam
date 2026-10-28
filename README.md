@@ -1,84 +1,174 @@
-# Innlandet Hazard Digest
+# Innlandet Hazard Digest: exam version
 
-Agentic workflow (KIUA-2003, autumn 2026): turns official NVE/Varsom **flood and landslide warnings** for the 46
-municipalities of Innlandet into a **plain-language Norwegian + English digest**, with the structured facts (levels, dates, municipalities, numbers, links) verified by code
-before a human approves it. Public data only; no personal data.
+KIUA-2003 (University of Inland Norway, autumn 2026) · Christian Lysentsoen and Sindre Gotaas
 
-## Pipeline
-`fetch` (NVE API) -> `normalize` (county 34, level >= 2) -> `draft` (LLM agent, no tools, budget-capped; or deterministic template)
--> `validate` (code: exact-match fields, completeness, no unsupported numbers/dates/colours/links/advice words, injection scan, final-output gate) -> **human `approve`**.
-Code cannot judge the meaning of free sentences, so a person reads the summary before publishing.
-If nothing is at yellow level or above, the LLM is skipped and a deterministic all-clear is produced. The run fails instead of producing an all-clear unless every one of the 46 expected municipalities (`data/reference/`) has an assessed level for every expected day, for both hazards. An all-clear names the dates it covers.
+Official NVE flood and landslide warnings for the 46 municipalities of Innlandet, turned into a short
+Norwegian + English digest and shown on a phone with a 3D map. An AI agent writes the plain-language explanation,
+code checks it against the source data, and a person approves it before anything reaches the phone.
+Public data only, no personal data. **Not an official warning service:** always check [varsom.no](https://www.varsom.no).
 
-## Requirements
-- Python 3.11+ (standard library only)
-- Optional: [Claude Code CLI](https://claude.com/claude-code) logged in, for `--backend claude`
+<table>
+<tr>
+<td align="center"><img src="docs/img/phone_notification.png" width="230" alt="Lock screen with a pretend notification: archived, 92 warnings, highest level red"><br><sub>Pretend notification, built only from the warning data</sub></td>
+<td align="center"><img src="docs/img/phone_map_gran.png" width="230" alt="Gran flood warning with yellow, orange, yellow day chips and a 3D map of the municipality"><br><sub>Level per day and 3D map (Gran, real, Oct 2025)</sub></td>
+<td align="center"><img src="docs/img/phone_unable.png" width="230" alt="Grey dashed box: unable to determine, this is not an all-clear"><br><sub>A broken feed is "unable to determine", never "all clear"</sub></td>
+</tr>
+</table>
 
-## See it (browser)
-```powershell
-$env:PYTHONPATH = "src"; python -m hazard demo
-```
-Builds and opens `out/demo.html`: every stage on three scenarios, plus a panel where the validator catches six kinds of tampered drafts.
+<sub>Screenshots from a local test build with archived and synthetic data.</sub>
+
+## Research question
+*How effectively can a staged AI workflow produce understandable Norwegian–English hazard digests while preserving
+source facts and detecting incomplete warning data?* The deterministic template is the baseline the AI has to beat.
+The project measures three things separately: are the facts right, is incomplete data caught, and is the text better
+for a reader.
+
+## How it works
+<img src="docs/img/pipeline.svg" alt="Pipeline: NVE Varsom, fetch, normalize with data-quality guard, draft by AI agent or template, validate by code, human gate, phone app. Bad data goes to unable to determine; an AI that fails twice falls back to the template." width="100%">
+
+| Stage | What it does | Where |
+|---|---|---|
+| 1 Fetch | NVE Varsom API (3 days), or a saved real archive window | `src/hazard/fetch.py` |
+| 2 Normalize | Innlandet (county 34), level ≥ 2; every expected municipality must have a level for every day, otherwise **unable to determine** | `normalize.py`, `pipeline.check_data_quality` |
+| 3 Draft | AI agent through the Claude Code CLI with **no tools**, budget cap, JSON schema; or the template | `draft.py`, `context/` |
+| 4 Validate | Exact ids, hazards and levels; nothing missing; no colour, date or level in the summary; no invented numbers, links or advice; injection scan; final output gate | `validate.py` |
+| 5 Human gate | `approve` refuses failed runs and any file changed after validation (SHA-256) | `pipeline.approve` |
+| Phone | Shows only approved text; a waiting run shows "waiting for approval" and no text | `app/`, `src/hazard/app.py` |
+
+### Who writes what
+<img src="docs/img/contract.svg" alt="Facts line written by code with one level per day; summary written by the AI with no colours or dates; checker examples" width="100%">
+
+Days and levels are rendered by code in a fixed facts line. The AI explains the situation and the official advice
+and may not state any colour, date, weekday or level. Before this change the checker had to work out which colour a
+free sentence gave to which day, and it could not do that reliably (finding F15).
+
+## What changed since Compulsory 2
+Compulsory 2 is frozen in the public repo at tag
+[`compulsory-2`](https://github.com/Chrislysen/innlandet-hazard-digest/tree/compulsory-2). Since then:
+
+- **Evaluation harness** (`python -m hazard eval`): 48 cases (31 real archived NVE windows 2018–2025, 12 real windows
+  with a fault added on purpose, 5 fixtures), 10 kept back as a held-out set. An **independent oracle** reads the raw
+  NVE data without the pipeline's own code. A separate set of 52 labelled sentences tests the checker.
+- **Unable to determine:** missing days, municipalities or files and truncated or malformed payloads give a visibly
+  different notice instead of a digest or an all-clear.
+- **Findings and repairs** (details in [`logs/failures.md`](logs/failures.md)):
+
+| | Finding | Status |
+|---|---|---|
+| F12 | One level stated for days that had different levels | repaired |
+| F13 | In replay, a missing middle day silently dropped an orange day | repaired |
+| F14 | The checker rejected a correct single-digit day ("4. oktober") as an invented number | repaired |
+| F15 | The checker could not reliably tell which colour a free sentence gave to which day | repaired by the contract above |
+| F16 | The AI agent ran out of budget on most real windows | open |
+
+- **Phone and map view:** see below.
+
+## Results so far
+Development set, template backend, commit `084c292`
+([`eval/results/20261028_195730_template_dev`](eval/results/20261028_195730_template_dev/summary.md)):
+
+| Measure | Result |
+|---|---|
+| Outcome as expected | 38/38 |
+| False all-clear (should be 0) | 0/36 |
+| Incomplete or invalid input reported as "unable to determine" | 7/7 |
+| Wrong date–level facts shown in the digest (should be 0) | 0/2023 |
+| Valid input wrongly rejected | 0/31 |
+| Published without a person | 0/38 |
+| Checker: bad sentence accepted | 1/12 |
+| Checker: good sentence rejected | 0/5 |
+
+The one bad sentence the checker accepts says the danger is over ("Flomfaren er nå over"). Code cannot judge meaning,
+which is why a person approves every digest.
+
+**First AI run** (development set, AI backend,
+[`eval/results/20261028_193421_claude_dev`](eval/results/20261028_193421_claude_dev/summary.md)): the $3 total cap
+stopped it after 13 of 38 cases. Safety held (outcome as expected 13/13, wrong facts shown 0/1227, published without a
+person 0/13), but the agent's draft was used in only 3 of 13 cases; in the other 10 the call failed without a cost report (most likely
+its budget limit; not yet confirmed) and the template was used instead (F16). The AI-versus-template comparison is therefore **not done yet**.
 
 ## Phone and map view
+<table>
+<tr>
+<td align="center"><img src="docs/img/phone_list.png" width="230" alt="List of 92 warnings during storm Hans with search and filters"><br><sub>Storm Hans, Aug 2023: 92 warnings</sub></td>
+<td align="center"><img src="docs/img/phone_map_hamar.png" width="230" alt="Hamar flood warning with 3D map and NVE flood zones along Lake Mjøsa"><br><sub>Hamar: outline in the warning's colour, NVE flood zones in blue</sub></td>
+<td align="center"><img src="docs/img/gauge_and_withheld.png" width="300" alt="Lake Mjøsa gauge: measured 123.15 m, Hans peak 125.35 m, statistical flood levels; official text withheld notice"><br><sub>Mjøsa level against NVE's flood levels; official text withheld when it contains instructions</sub></td>
+</tr>
+</table>
+
+What the map may show, and what it may not:
+- **Warning colours come only from the warning itself.** Tap a day and the municipality takes that day's colour.
+- **Flood zones** (NVE, 20-, 200- and 1000-year) are labelled by return period, in blue, with a note that they are
+  modelled areas and not a forecast. Warning levels are set from river flow per area, so a yellow or orange warning
+  does not correspond to a flood zone.
+- **Mjøsa at Hamar** (HydAPI station 2.101.0, converted NN1954 → NN2000 with +0.21 m) is shown against NVE's statistical
+  flood levels (NVE report 3/2025) and the 13 Aug 2023 peak, labelled as a comparison and not the warning.
+
 ```powershell
 $env:PYTHONPATH = "src"
-python -m hazard app run        # runs the demo scenarios (real archived windows + fixtures) to the human gate
-python -m hazard approve out/run_...   # a person approves each digest they have read
-python -m hazard app export     # writes app/feed/ (git-ignored): approved text, waiting status, or "unable to determine"
-python -m hazard app serve      # http://127.0.0.1:8000 ; add --lan to open it on a phone on the same network
+python -m hazard app run              # demo scenarios (real archived windows + fixtures) up to the human gate
+python -m hazard approve out/run_...  # a person approves each digest after reading it
+python -m hazard app export           # app/feed/ (git-ignored): approved text, waiting status, or unable to determine
+python -m hazard app serve            # http://127.0.0.1:8000   (--lan: open it on a phone on the same network)
 ```
-The app shows a pretend notification, the level per day, a 3D map of the municipality with NVE flood zones
-(labelled by return period, never in warning colours), the Mjøsa level against NVE's statistical flood levels and the
-2023 peak, the summary, the complete official text, and where it all came from. A run still waiting for approval exports
-no text at all; a broken feed is shown as "unable to determine", never as all-clear. Every exported file is hash-checked
-against the version that passed validation. Static map data in `app/data/` comes from `scripts/fetch_map_data.py`
-(Kartverket outlines, NVE flood zones and HydAPI; credits in `app/data/sources.json`). Base map and terrain tiles are
-loaded online; offline the app still shows the outline and flood zones.
+Deep links for the demo: `#s=gran-2025-10-03&w=3446-flood&lang=en`, `#s=hans-2023-08-07&notify=1`.
+Base map and terrain load online; offline the app still shows the outline and flood zones from `app/data/`
+(made by `scripts/fetch_map_data.py`).
 
-## Reproduce a run (PowerShell, from repo root)
+## Run it
+Python 3.11+, standard library only. Optional: [Claude Code CLI](https://claude.com/claude-code) for `--backend claude`.
 ```powershell
 $env:PYTHONPATH = "src"
-
-# 1. Offline, deterministic (no network, no API cost)
-python -m hazard run --source-dir data/fixtures/synthetic_orange
-# 2. Live data from NVE
-python -m hazard run
-# 3. With the LLM agent (cost capped at $0.25/run, typically ~$0.02)
+python -m hazard run --source-dir data/fixtures/synthetic_orange   # offline, free
+python -m hazard run                                               # live NVE data
 python -m hazard run --backend claude --source-dir data/fixtures/synthetic_injection
-# 4. Human gate: review out/run_*/digest.md, then
-python -m hazard approve out/run_YYYYMMDD_HHMMSS_xxxxxx
+python -m hazard approve out/run_YYYYMMDD_HHMMSS_xxxxxx            # human gate
+python -m hazard demo                                              # every stage on one page (out/demo.html)
 
-# evaluation: every case in eval/cases.json through the real pipeline, results in eval/results/<run>/
-python -m hazard eval                    # development cases, template backend (offline, free)
-python -m hazard eval --split heldout    # held-out cases: only for the final evaluation
-python scripts/capture_archive.py 2023-08-07   # add a real archived three-day window
-# 5. Tests
-python -m unittest discover -s tests -v
-# 6. Also verify the agent really has no tools (costs a few cents)
-$env:RUN_LIVE_TESTS = "1"; python -m unittest discover -s tests -v
+python -m hazard eval                           # development set, template, free
+python -m hazard eval --backend claude --max-total-usd 2
+python -m hazard eval --split heldout           # held-out set: final evaluation only
+python -m unittest discover -s tests -v         # 80 tests
 ```
-Each run writes `out/run_*/{items.json, draft.json, digest.md, digest.html, log.json}` (open `digest.html` in a browser) (log has attempts, validator problems, cost, degradation).
-Today's real data may be all-green (a valid "all clear" run); `data/fixtures/synthetic_*` contain **synthetic** warnings
-injected by `scripts/make_fixtures.py` for testing — they are not real warnings.
+Each run writes `out/run_*/` with `items.json`, `draft.json`, `digest.md`, `digest.html` and `log.json` (attempts,
+checker problems, measured and assumed cost, fallback). Optional settings in the git-ignored `.env` (see
+`.env.example`): `ANTHROPIC_API_KEY` bills the AI backend to an API account instead of the Claude login;
+`HAZARD_CLAUDE_MODEL` picks the model; `NVE_HYDAPI_KEY` is only needed by `scripts/fetch_map_data.py`.
 
-## Official content and attribution
-The agent writes only a short summary. The complete official Norwegian warning text is appended unaltered to every entry; English is an unofficial summary and labelled so (NVE's own English can differ). Timestamps are kept as published.
-`data/fixtures/historical_hamar_2023` inserts a **genuine archived** NVE warning (Hamar, orange flood, valid 2023-08-10; evidence and hashes in `data/evidence/`) into the 2026-10-28 all-green background; output is marked "ARCHIVED REPLAY". Every fixture has a `label.txt` shown in the output (real snapshot / historical replay / synthetic test data). Official text that contains a link or instruction-like text is withheld and flagged; publishing such a run needs `approve --allow-flagged`.
-Data: "Varsler fra Flomvarslingen i Norge og www.varsom.no" / "Varsler fra Jordskredvarslingen i Norge og www.varsom.no". No NVE endorsement is implied.
+## Safe operation
+- **No tools for the agent:** `--tools "" --strict-mcp-config --setting-sources ""`; only the harness reads files and
+  the network. Warning text is passed as untrusted data, and official text containing links or instructions is
+  withheld (`approve --allow-flagged` is then required).
+- **Cost:** one $0.25 cap per run shared by at most two attempts; a total cap per evaluation (`--max-total-usd`).
+  A failed call without a cost report counts as the whole remainder spent.
+- **Human gate and hashes:** nothing is published or exported to the phone without `approve`, and nothing that changed
+  after validation.
+- **Kill switch:** a `KILL` file stops all runs; it is set automatically after 3 failed runs in a row
+  (`python -m hazard status`).
+- **Secrets:** none in the repository; `.env` is git-ignored.
 
-## Context files used by the agent
-`context/system_prompt.md` (rules, untrusted-data handling, output contract), `context/style_guide.md`, `context/glossary.md`.
+## Data sources and credits
+| Data | Source | Credit / licence |
+|---|---|---|
+| Warnings | NVE Varsom API | "Varsler fra Flomvarslingen i Norge og www.varsom.no" / "Varsler fra Jordskredvarslingen i Norge og www.varsom.no"; NLOD |
+| Flood zones | NVE Flomsoner2 map service | Kilde: NVE; NLOD |
+| Lake level | NVE HydAPI, station 2.101.0 | Kilde: NVE; NLOD |
+| Flood levels for Mjøsa | NVE report 3/2025, Table 1-1 | NVE |
+| Municipality outlines, base map | Kartverket | © Kartverket (base map tiles loaded online, not bundled) |
+| Terrain | Terrarium elevation tiles (AWS Open Data) | Tilezen Joerd; includes data from Kartverket |
+| Map library | MapLibre GL JS 4.7.1 (`app/vendor/`) | BSD-3-Clause |
 
-## Safe operation (summary; details in white paper)
-- **Permission scoping:** agent runs with `--tools "" --strict-mcp-config --setting-sources ""` (no tools/MCP/skills); only the harness touches files and network.
-- **Secrets:** none in repo; the CLI uses the user's own login/env. `.env` is git-ignored.
-- **Cost control:** one USD 0.25 limit per run: each attempt is passed only the remainder as the CLI's own budget limit (max 2 attempts). `log.json` records `cost_measured_usd` (reported by the CLI) separately from `cost_assumed_usd` (the granted remainder is assumed spent if a call fails without a report).
-- **Human gate:** nothing is published until `approve`; `approve` refuses runs that failed validation and digests changed after validation (SHA-256 recorded in `log.json`).
-- **Kill switch:** `KILL` file halts all runs; auto-engaged after 3 consecutive failed runs (`python -m hazard status`).
+The complete official Norwegian text is shown unaltered; the English text is an unofficial summary and labelled so.
+No NVE or Kartverket endorsement is implied. The licence terms for the map layers come from an external review and
+still have to be checked against the providers' own pages before the final release.
+
+## Limits and what is next
+- The AI-versus-template comparison waits on F16 (budget per run) and on a reader test with real people.
+- Expected outcomes and sentence labels were written by the team and still need a second review (`reviewed_by`).
+- The checker cannot judge meaning (1 of 12 bad sentences gets through); the human gate is the safeguard.
+- Meeting reports: 1 of at least 8 so far (`logs/meetings/`). White paper and tag `exam` by 3 Dec.
 
 ## Layout
-`src/hazard/` code · `app/` phone and map view · `context/` agent context · `data/fixtures/` offline inputs · `tests/` · `logs/` failures, prompts, meeting reports · `PLAN.md` plan vs. assignment checklist
-
-## Data and licence notes
-Source: NVE Varsom API (https://api01.nve.no/hydrology/forecast/), open data under NLOD. Digest text links back to varsom.no and is advisory only.
+`src/hazard/` pipeline · `app/` phone and map view · `context/` agent instructions · `data/` reference, fixtures and real
+archive windows · `eval/` cases and results · `tests/` · `logs/` failures, successes, prompts, meetings, stress evidence ·
+`docs/img/` figures · `EXAM_PLAN.md` plan and verified sources
