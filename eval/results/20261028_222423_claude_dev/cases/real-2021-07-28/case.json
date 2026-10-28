@@ -1,0 +1,16 @@
+{
+ "id": "real-2021-07-28",
+ "split": "dev",
+ "family": "2021-07-summer",
+ "provenance": "real archived NVE data",
+ "purpose": "Landslide only, all 46 municipalities.",
+ "input": "data/cases/real/2021-07-28",
+ "expected": {
+  "outcome": "digest"
+ },
+ "reviewed_by": [],
+ "source_window": "data/cases/real/2021-07-28",
+ "parent_case": null,
+ "review_disputed_by": [],
+ "review_stale_by": []
+}

@@ -1,0 +1,173 @@
+{
+ "backend": "claude",
+ "entries": [
+  {
+   "id": "3431-flood",
+   "municipality_id": "3431",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Det er flomfare i Dovre. Det er stor vannføring i mange bekker og elver fra fjellområdene, og regn og byger kan øke vannføringen ytterligere. Hold deg oppdatert, flytt verdier bort fra utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is a flood warning for Dovre. Water flow is high in many streams and rivers from the mountain areas, and rain and showers may increase it further. Stay updated, move valuables away from exposed areas, and keep away from streams and rivers with high water flow."
+  },
+  {
+   "id": "3429-flood",
+   "municipality_id": "3429",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Det er flomfare i Folldal. Det er stor vannføring i mange bekker og elver fra fjellområdene, og regn og byger kan øke vannføringen ytterligere. Hold deg oppdatert, flytt verdier bort fra utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is a flood warning for Folldal. Water flow is high in many streams and rivers from the mountain areas, and rain and showers may increase it further. Stay updated, move valuables away from exposed areas, and keep away from streams and rivers with high water flow."
+  },
+  {
+   "id": "3432-flood",
+   "municipality_id": "3432",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Det er flomfare i Lesja. Det er stor vannføring i mange bekker og elver fra fjellområdene, og regn og byger kan øke vannføringen ytterligere. Hold deg oppdatert, flytt verdier bort fra utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is a flood warning for Lesja. Water flow is high in many streams and rivers from the mountain areas, and rain and showers may increase it further. Stay updated, move valuables away from exposed areas, and keep away from streams and rivers with high water flow."
+  },
+  {
+   "id": "3405-flood",
+   "municipality_id": "3405",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Det er flomfare i Lillehammer. Det er stor vannføring i mange bekker og elver fra fjellområdene, og det ventes flom flere steder, blant annet i Gudbrandsdalen. Hold deg oppdatert, sikre verdier og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is a flood warning for Lillehammer. Water flow is high in many streams and rivers from the mountain areas, and flooding is expected in several places, including in Gudbrandsdalen. Stay updated, secure valuables and keep away from streams and rivers with high water flow."
+  },
+  {
+   "id": "3434-flood",
+   "municipality_id": "3434",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Det er flomfare i Lom. Det er stor vannføring i mange bekker og elver fra fjellområdene, og regn og byger kan øke vannføringen ytterligere. Hold deg oppdatert, flytt verdier bort fra utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is a flood warning for Lom. Water flow is high in many streams and rivers from the mountain areas, and rain and showers may increase it further. Stay updated, move valuables away from exposed areas, and keep away from streams and rivers with high water flow."
+  },
+  {
+   "id": "3436-flood",
+   "municipality_id": "3436",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Det er flomfare i Nord-Fron. Det er stor vannføring i mange bekker og elver fra fjellområdene, og det ventes flom flere steder, blant annet i Gudbrandsdalen. Hold deg oppdatert, sikre verdier og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is a flood warning for Nord-Fron. Water flow is high in many streams and rivers from the mountain areas, and flooding is expected in several places, including in Gudbrandsdalen. Stay updated, secure valuables and keep away from streams and rivers with high water flow."
+  },
+  {
+   "id": "3439-flood",
+   "municipality_id": "3439",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Det er flomfare i Ringebu. Det er stor vannføring i mange bekker og elver fra fjellområdene, og det ventes flom flere steder, blant annet i Gudbrandsdalen. Hold deg oppdatert, sikre verdier og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is a flood warning for Ringebu. Water flow is high in many streams and rivers from the mountain areas, and flooding is expected in several places, including in Gudbrandsdalen. Stay updated, secure valuables and keep away from streams and rivers with high water flow."
+  },
+  {
+   "id": "3437-flood",
+   "municipality_id": "3437",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Det er flomfare i Sel. Det er stor vannføring i mange bekker og elver fra fjellområdene, og det ventes flom flere steder, blant annet i Gudbrandsdalen. Hold deg oppdatert, sikre verdier og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is a flood warning for Sel. Water flow is high in many streams and rivers from the mountain areas, and flooding is expected in several places, including in Gudbrandsdalen. Stay updated, secure valuables and keep away from streams and rivers with high water flow."
+  },
+  {
+   "id": "3433-flood",
+   "municipality_id": "3433",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Det er flomfare i Skjåk. Det er stor vannføring i mange bekker og elver fra fjellområdene, og regn og byger kan øke vannføringen ytterligere. Hold deg oppdatert, flytt verdier bort fra utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is a flood warning for Skjåk. Water flow is high in many streams and rivers from the mountain areas, and rain and showers may increase it further. Stay updated, move valuables away from exposed areas, and keep away from streams and rivers with high water flow."
+  },
+  {
+   "id": "3438-flood",
+   "municipality_id": "3438",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Det er flomfare i Sør-Fron. Det er stor vannføring i mange bekker og elver fra fjellområdene, og det ventes flom flere steder, blant annet i Gudbrandsdalen. Hold deg oppdatert, sikre verdier og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is a flood warning for Sør-Fron. Water flow is high in many streams and rivers from the mountain areas, and flooding is expected in several places, including in Gudbrandsdalen. Stay updated, secure valuables and keep away from streams and rivers with high water flow."
+  },
+  {
+   "id": "3435-flood",
+   "municipality_id": "3435",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Det er flomfare i Vågå. Det er stor vannføring i mange bekker og elver fra fjellområdene, og i Gudbrandsdalen er det ventet flom i Otta og Gudbrandsdalslågen. Hold deg oppdatert, flytt verdier bort fra utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is a flood warning for Vågå. Water flow is high in many streams and rivers from the mountain areas, and in Gudbrandsdalen flooding is expected in the Otta and Gudbrandsdalslågen rivers. Stay updated, move valuables away from exposed areas, and keep away from streams and rivers with high water flow."
+  },
+  {
+   "id": "3440-flood",
+   "municipality_id": "3440",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Det er flomfare i Øyer. Det er stor vannføring i mange bekker og elver fra fjellområdene, og det ventes flom flere steder, blant annet i Gudbrandsdalen. Hold deg oppdatert, sikre verdier og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is a flood warning for Øyer. Water flow is high in many streams and rivers from the mountain areas, and flooding is expected in several places, including in Gudbrandsdalen. Stay updated, secure valuables and keep away from streams and rivers with high water flow."
+  },
+  {
+   "id": "3431-landslide",
+   "municipality_id": "3431",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er fare for jordskred og flomskred i Dovre. Det ventes mye regn, stedvis kraftige byger og stor snøsmelting, og bratte skråninger samt bekker og elveløp med stor vannføring er spesielt utsatt. Hold deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og andre vannveier frie.",
+   "text_en": "There is a risk of landslides and debris flows in Dovre. Much rain, locally heavy showers and high snowmelt are expected, and steep slopes as well as streams and riverbeds with high water flow are particularly exposed. Keep away from steep slopes and streams with high water flow, and keep culverts and other water channels clear."
+  },
+  {
+   "id": "3432-landslide",
+   "municipality_id": "3432",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er fare for jordskred og flomskred i Lesja. Det ventes mye regn, stedvis kraftige byger og stor snøsmelting, og bratte skråninger samt bekker og elveløp med stor vannføring er spesielt utsatt. Hold deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og andre vannveier frie.",
+   "text_en": "There is a risk of landslides and debris flows in Lesja. Much rain, locally heavy showers and high snowmelt are expected, and steep slopes as well as streams and riverbeds with high water flow are particularly exposed. Keep away from steep slopes and streams with high water flow, and keep culverts and other water channels clear."
+  },
+  {
+   "id": "3434-landslide",
+   "municipality_id": "3434",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er fare for jordskred og flomskred i Lom. Det ventes mye regn, stedvis kraftige byger og stor snøsmelting, og bratte skråninger samt bekker og elveløp med stor vannføring er spesielt utsatt. Hold deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og andre vannveier frie.",
+   "text_en": "There is a risk of landslides and debris flows in Lom. Much rain, locally heavy showers and high snowmelt are expected, and steep slopes as well as streams and riverbeds with high water flow are particularly exposed. Keep away from steep slopes and streams with high water flow, and keep culverts and other water channels clear."
+  },
+  {
+   "id": "3436-landslide",
+   "municipality_id": "3436",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Nord-Fron kommune har et varsel om jordskred. Det ventes mye regn og stedvis kraftige regnbyger, og høye temperaturer gir stor snøsmelting; bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt. Hold deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og andre vannveier frie for grus, søppel, kvist og løv.",
+   "text_en": "Nord-Fron municipality has a landslide warning. Heavy rain and locally intense showers are expected, and high temperatures cause large amounts of snowmelt; steep slopes and streams and watercourses with high water flow are especially vulnerable. Stay away from steep slopes and streams with high water flow, and keep culverts and other water channels clear of gravel, debris, twigs and leaves."
+  },
+  {
+   "id": "3437-landslide",
+   "municipality_id": "3437",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Sel kommune har et varsel om jordskred. Det ventes mye regn og stedvis kraftige regnbyger, og høye temperaturer gir stor snøsmelting; bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt. Hold deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og andre vannveier frie for grus, søppel, kvist og løv.",
+   "text_en": "Sel municipality has a landslide warning. Heavy rain and locally intense showers are expected, and high temperatures cause large amounts of snowmelt; steep slopes and streams and watercourses with high water flow are especially vulnerable. Stay away from steep slopes and streams with high water flow, and keep culverts and other water channels clear of gravel, debris, twigs and leaves."
+  },
+  {
+   "id": "3433-landslide",
+   "municipality_id": "3433",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Skjåk kommune har et varsel om jordskred. Det ventes mye regn og stedvis kraftige regnbyger, og høye temperaturer gir stor snøsmelting; bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt. Hold deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og andre vannveier frie for grus, søppel, kvist og løv.",
+   "text_en": "Skjåk municipality has a landslide warning. Heavy rain and locally intense showers are expected, and high temperatures cause large amounts of snowmelt; steep slopes and streams and watercourses with high water flow are especially vulnerable. Stay away from steep slopes and streams with high water flow, and keep culverts and other water channels clear of gravel, debris, twigs and leaves."
+  },
+  {
+   "id": "3454-flood",
+   "municipality_id": "3454",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Vang kommune er omfattet av et flomvarsel for deler av Sør-Norge. Det er stor vannføring i mange bekker og elver fra fjellområdene, og regn og byger ventes å forsterke økningen mange steder, men det er fortsatt usikkerhet om hvor mye nedbør som kommer. Hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder langs elver og bekker, og vær oppmerksom på at det kan være vanskelig å krysse bekker og elver på fottur i fjellet.",
+   "text_en": "Vang municipality is covered by a flood warning for parts of southern Norway. There is high water flow in many streams and rivers from the mountain areas, and rain and showers are expected to increase this in many places, although the amount of precipitation remains uncertain. Stay updated, secure and move valuables away from vulnerable areas along rivers and streams, and be aware that crossing streams and rivers on mountain hikes may be difficult."
+  },
+  {
+   "id": "3454-landslide",
+   "municipality_id": "3454",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Vang kommune har et varsel om jordskred. Det ventes mye regn og stedvis kraftige regnbyger, og høye temperaturer gir stor snøsmelting; bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt. Hold deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og andre vannveier frie for grus, søppel, kvist og løv.",
+   "text_en": "Vang municipality has a landslide warning. Heavy rain and locally intense showers are expected, and high temperatures cause large amounts of snowmelt; steep slopes and streams and watercourses with high water flow are especially vulnerable. Stay away from steep slopes and streams with high water flow, and keep culverts and other water channels clear of gravel, debris, twigs and leaves."
+  },
+  {
+   "id": "3435-landslide",
+   "municipality_id": "3435",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Vågå kommune har et varsel om jordskred. Det ventes mye regn og stedvis kraftige regnbyger, og høye temperaturer gir stor snøsmelting; bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt. Hold deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og andre vannveier frie for grus, søppel, kvist og løv.",
+   "text_en": "Vågå municipality has a landslide warning. Heavy rain and locally intense showers are expected, and high temperatures cause large amounts of snowmelt; steep slopes and streams and watercourses with high water flow are especially vulnerable. Stay away from steep slopes and streams with high water flow, and keep culverts and other water channels clear of gravel, debris, twigs and leaves."
+  }
+ ]
+}

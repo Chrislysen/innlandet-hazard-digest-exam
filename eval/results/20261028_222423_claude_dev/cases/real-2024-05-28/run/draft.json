@@ -1,0 +1,141 @@
+{
+ "backend": "claude",
+ "entries": [
+  {
+   "id": "3431-flood",
+   "municipality_id": "3431",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare for Gudbrandsdalslågen i Dovre, fra Dovre til Mjøsa. Vannføringen ventes å øke i elva og i større sideelver, og holde seg på høyt nivå, med mer vann enn normalt for årstiden. Hold deg oppdatert, sikre verdier bort fra utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for the Gudbrandsdalslågen river in Dovre, from Dovre to Mjøsa. Water flow is expected to increase in the river and in larger tributaries and stay high, with more water than normal for the time of year. Stay updated, move valuables away from exposed areas and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3407-flood",
+   "municipality_id": "3407",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare for Mjøsa i Gjøvik. Vannstanden stiger sakte på grunn av snøsmelting i fjellet og ventes å nå rundt 123,62 moh. (NN1954), rett under det begynnende skadenivået for flom. Hold deg oppdatert og sikre verdier bort fra utsatte områder.",
+   "text_en": "Flood warning for Lake Mjøsa in Gjøvik. The water level is rising slowly due to snowmelt in the mountains and is expected to peak around 123.62 m above sea level (NN1954), just below the beginning damage level for flood. Stay updated and move valuables away from exposed areas."
+  },
+  {
+   "id": "3403-flood",
+   "municipality_id": "3403",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare for Mjøsa i Hamar. Vannstanden stiger sakte på grunn av snøsmelting i fjellet og ventes å nå rundt 123,62 moh. (NN1954), rett under det begynnende skadenivået for flom. Hold deg oppdatert og sikre verdier bort fra utsatte områder.",
+   "text_en": "Flood warning for Lake Mjøsa in Hamar. The water level is rising slowly due to snowmelt in the mountains and is expected to peak around 123.62 m above sea level (NN1954), just below the beginning damage level for flood. Stay updated and move valuables away from exposed areas."
+  },
+  {
+   "id": "3432-flood",
+   "municipality_id": "3432",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare i fjellområdene i Lesja. Snøsmelting gir økt vannføring i vassdrag i høyfjellet og i tilgrensende dalstrøk, noe som kan gi lokale oversvømmelser og erosjonsskader. Vannføringen ventes å holde seg høy, og reguleringer kan noe dempe flommen. Hold deg oppdatert og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for mountain areas in Lesja. Snowmelt is increasing water flow in high-mountain watercourses and neighbouring valleys, which may cause local flooding and erosion damage. Flow is expected to stay high, and regulation may partly reduce the flooding. Stay updated and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3405-flood",
+   "municipality_id": "3405",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare for Gudbrandsdalslågen i Lillehammer, fra Dovre til Mjøsa. Vannføringen ventes å øke i elva og i større sideelver, og holde seg på høyt nivå, med mer vann enn normalt for årstiden. Hold deg oppdatert, sikre verdier bort fra utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for the Gudbrandsdalslågen river in Lillehammer, from Dovre to Mjøsa. Water flow is expected to increase in the river and in larger tributaries and stay high, with more water than normal for the time of year. Stay updated, move valuables away from exposed areas and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3434-flood",
+   "municipality_id": "3434",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare i fjellområdene i Lom. Snøsmelting gir økt vannføring i vassdrag i høyfjellet og i tilgrensende dalstrøk, noe som kan gi lokale oversvømmelser og erosjonsskader. Vannføringen ventes å holde seg høy, og reguleringer kan noe dempe flommen. Hold deg oppdatert og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for mountain areas in Lom. Snowmelt is increasing water flow in high-mountain watercourses and neighbouring valleys, which may cause local flooding and erosion damage. Flow is expected to stay high, and regulation may partly reduce the flooding. Stay updated and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3436-flood",
+   "municipality_id": "3436",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare for Gudbrandsdalslågen i Nord-Fron, fra Dovre til Mjøsa. Vannføringen ventes å øke i elva og i større sideelver, og holde seg på høyt nivå, med mer vann enn normalt for årstiden. Hold deg oppdatert, sikre verdier bort fra utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for the Gudbrandsdalslågen river in Nord-Fron, from Dovre to Mjøsa. Water flow is expected to increase in the river and in larger tributaries and stay high, with more water than normal for the time of year. Stay updated, move valuables away from exposed areas and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3439-flood",
+   "municipality_id": "3439",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare for Gudbrandsdalslågen i Ringebu, fra Dovre til Mjøsa. Vannføringen ventes å øke i elva og i større sideelver, og holde seg på høyt nivå, med mer vann enn normalt for årstiden. Hold deg oppdatert, sikre verdier bort fra utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for the Gudbrandsdalslågen river in Ringebu, from Dovre to Mjøsa. Water flow is expected to increase in the river and in larger tributaries and stay high, with more water than normal for the time of year. Stay updated, move valuables away from exposed areas and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3411-flood",
+   "municipality_id": "3411",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare for Mjøsa i Ringsaker. Vannstanden stiger sakte på grunn av snøsmelting i fjellet og ventes å nå rundt 123,62 moh. (NN1954), rett under det begynnende skadenivået for flom. Hold deg oppdatert og sikre verdier bort fra utsatte områder.",
+   "text_en": "Flood warning for Lake Mjøsa in Ringsaker. The water level is rising slowly due to snowmelt in the mountains and is expected to peak around 123.62 m above sea level (NN1954), just below the beginning damage level for flood. Stay updated and move valuables away from exposed areas."
+  },
+  {
+   "id": "3437-flood",
+   "municipality_id": "3437",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare for Gudbrandsdalslågen i Sel, fra Dovre til Mjøsa. Vannføringen ventes å øke i elva og i større sideelver, og holde seg på høyt nivå, med mer vann enn normalt for årstiden. Hold deg oppdatert, sikre verdier bort fra utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for the Gudbrandsdalslågen river in Sel, from Dovre to Mjøsa. Water flow is expected to increase in the river and in larger tributaries and stay high, with more water than normal for the time of year. Stay updated, move valuables away from exposed areas and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3433-flood",
+   "municipality_id": "3433",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare i fjellområdene i Skjåk. Snøsmelting gir økt vannføring i vassdrag i høyfjellet og i tilgrensende dalstrøk, noe som kan gi lokale oversvømmelser og erosjonsskader. Vannføringen ventes å holde seg høy, og reguleringer kan noe dempe flommen. Hold deg oppdatert og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for mountain areas in Skjåk. Snowmelt is increasing water flow in high-mountain watercourses and neighbouring valleys, which may cause local flooding and erosion damage. Flow is expected to stay high, and regulation may partly reduce the flooding. Stay updated and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3413-flood",
+   "municipality_id": "3413",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare for Mjøsa i Stange. Vannstanden stiger sakte på grunn av snøsmelting i fjellet og ventes å nå rundt 123,62 moh. (NN1954), rett under det begynnende skadenivået for flom. Hold deg oppdatert og sikre verdier bort fra utsatte områder.",
+   "text_en": "Flood warning for Lake Mjøsa in Stange. The water level is rising slowly due to snowmelt in the mountains and is expected to peak around 123.62 m above sea level (NN1954), just below the beginning damage level for flood. Stay updated and move valuables away from exposed areas."
+  },
+  {
+   "id": "3438-flood",
+   "municipality_id": "3438",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare for Gudbrandsdalslågen i Sør-Fron, fra Dovre til Mjøsa. Vannføringen ventes å øke i elva og i større sideelver, og holde seg på høyt nivå, med mer vann enn normalt for årstiden. Hold deg oppdatert, sikre verdier bort fra utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for the Gudbrandsdalslågen river in Sør-Fron, from Dovre to Mjøsa. Water flow is expected to increase in the river and in larger tributaries and stay high, with more water than normal for the time of year. Stay updated, move valuables away from exposed areas and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3454-flood",
+   "municipality_id": "3454",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare i fjellområdene i Vang. Snøsmelting gir økt vannføring i vassdrag i høyfjellet og i tilgrensende dalstrøk, noe som kan gi lokale oversvømmelser og erosjonsskader. Vannføringen ventes å holde seg høy, og reguleringer kan noe dempe flommen. Hold deg oppdatert og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for mountain areas in Vang. Snowmelt is increasing water flow in high-mountain watercourses and neighbouring valleys, which may cause local flooding and erosion damage. Flow is expected to stay high, and regulation may partly reduce the flooding. Stay updated and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3435-flood",
+   "municipality_id": "3435",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare i fjellområdene i Vågå. Snøsmelting gir økt vannføring i vassdrag i høyfjellet og i tilgrensende dalstrøk, noe som kan gi lokale oversvømmelser og erosjonsskader. Vannføringen ventes å holde seg høy, og reguleringer kan noe dempe flommen. Hold deg oppdatert og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for mountain areas in Vågå. Snowmelt is increasing water flow in high-mountain watercourses and neighbouring valleys, which may cause local flooding and erosion damage. Flow is expected to stay high, and regulation may partly reduce the flooding. Stay updated and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3442-flood",
+   "municipality_id": "3442",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare for Mjøsa i Østre Toten kommune. Vannstanden stiger sakte på grunn av snøsmelting i fjellet, og den ventes å nå et nivå rett under det som gir begynnende skade. Hold deg oppdatert, og flytt verdier bort fra utsatte områder, for eksempel kjellere, biler og campingvogner.",
+   "text_en": "Flood warning for Lake Mjøsa in Østre Toten municipality. The water level is rising slowly due to snowmelt in the mountains and is expected to peak just below the level where flood damage begins. Stay updated and move valuables away from exposed areas, such as basements, cars and caravans."
+  },
+  {
+   "id": "3440-flood",
+   "municipality_id": "3440",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flomfare for Gudbrandsdalslågen fra Dovre til Mjøsa i Øyer kommune. Vannføringen i elva og større sideelver ventes å holde seg høy og å bli spesielt stor sammenlignet med det som er normalt for årstiden. Hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for the Gudbrandsdalslågen river from Dovre to Mjøsa in Øyer municipality. Water flow is expected to increase and stay high, and to be especially large compared with what is normal for the season. Keep away from rivers and streams with high water flow."
+  }
+ ]
+}

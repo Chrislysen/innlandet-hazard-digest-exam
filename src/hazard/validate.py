@@ -29,6 +29,19 @@ _EMOJI = re.compile("[☀-➿\U0001F300-\U0001FAFF]")
 _RISKY = re.compile(
     r"\b(evakuer\w*|evacuat\w*|safe|safely|trygt|trygg|ufarlig|no (?:danger|risk)|ingen (?:fare|risiko)|"
     r"no need to worry|nothing to worry|ikke bekymre\w*)\b", re.I)
+# Claims about the warning's course need evidence in the source (F23). Checked by class, not by word, so an English
+# "decreasing" is backed by NVE's Norwegian "avtar". There is no negation exemption: "ingen fare lenger" is the claim.
+_ENDED = re.compile(
+    r"\b(?:faren|fare|flomfaren|skredfaren|flommen|varsel\w*|situasjonen)\s+er\s+(?:nå\s+)?(?:over|forbi|borte|"
+    r"avblåst|opphevet)\b|\b(?:ikke|ingen)\s+(?:\w+\s+)?(?:fare|risiko)\s+lenger\b|\bikke\s+lenger\s+(?:\w+\s+)?fare\b|"
+    r"\bfaren\s+har\s+(?:gitt seg|passert)\b|\b(?:is|are)\s+(?:now\s+)?over\b|\bhas\s+(?:now\s+)?(?:passed|ended)\b|"
+    r"\bno\s+longer\b|\ball[- ]clear\b|\b(?:warning|danger)\s+(?:has been\s+|is\s+)?lifted\b", re.I)
+_DECLINE = re.compile(
+    r"\b(?:avtar|avtagende|avtakende|synk\w*|minkende|går\s+ned|på\s+vei\s+ned|går\s+tilbake|gitt\s+seg|decreas\w*|"
+    r"declin\w*|reced\w*|subsid\w*|eas(?:e|es|ed|ing)\b|(?:is|are)\s+(?:now\s+)?falling|dropping|on\s+the\s+way\s+down)",
+    re.I)
+# evidence in NVE's text may be worded more loosely than the claims screened in the agent's text
+_DECLINE_SRC = re.compile(_DECLINE.pattern + r"|\b(?:faller|fallende|lavere|reduser\w*|mindre\s+nedbør)\b", re.I)
 _MONTHS = {"januar": 1, "january": 1, "februar": 2, "february": 2, "mars": 3, "march": 3, "april": 4, "mai": 5,
            "may": 5, "juni": 6, "june": 6, "juli": 7, "july": 7, "august": 8, "september": 9, "oktober": 10,
            "october": 10, "november": 11, "desember": 12, "december": 12}
@@ -150,6 +163,8 @@ def validate(items: list[Item], draft: dict) -> Result:
             r.problems.append(f"{eid}: max_level {e['max_level']!r} != source {it.max_level}")
         allowed_nums = _allowed_numbers(it)
         blob = _blob(it).lower()
+        src_ended = bool(_ENDED.search(blob))
+        src_course = src_ended or bool(_DECLINE_SRC.search(blob))
         for lang, key in (("nb", "text_nb"), ("en", "text_en")):
             t = e[key]
             if not isinstance(t, str) or not (20 <= len(t) <= 600):
@@ -175,6 +190,10 @@ def validate(items: list[Item], draft: dict) -> Result:
             for m in _RISKY.finditer(t):
                 if m.group(0).lower() not in blob:
                     r.problems.append(f"{eid}.{key}: advice/reassurance wording not in source: {m.group(0)!r}")
+            if (m := _ENDED.search(t)) and not src_ended:
+                r.problems.append(f"{eid}.{key}: says the danger is over, the source does not: {m.group(0)!r}")
+            elif (m := _DECLINE.search(t)) and not src_course:
+                r.problems.append(f"{eid}.{key}: says the situation is easing, the source does not: {m.group(0)!r}")
             if _INJECTION.search(t):
                 r.problems.append(f"{eid}.{key}: contains instruction-like text (possible prompt injection)")
             if _EMOJI.search(t) or "```" in t or "#" in t:

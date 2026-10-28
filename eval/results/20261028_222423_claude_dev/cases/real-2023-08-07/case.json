@@ -1,0 +1,16 @@
+{
+ "id": "real-2023-08-07",
+ "split": "dev",
+ "family": "2023-08-hans",
+ "provenance": "real archived NVE data",
+ "purpose": "Storm Hans peak: red flood in 44 municipalities, red landslide.",
+ "input": "data/cases/real/2023-08-07",
+ "expected": {
+  "outcome": "digest"
+ },
+ "reviewed_by": [],
+ "source_window": "data/cases/real/2023-08-07",
+ "parent_case": null,
+ "review_disputed_by": [],
+ "review_stale_by": []
+}

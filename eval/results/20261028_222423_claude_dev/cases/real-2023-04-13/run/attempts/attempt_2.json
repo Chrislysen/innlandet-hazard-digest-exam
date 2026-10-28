@@ -1,0 +1,1537 @@
+{
+ "backend": "claude",
+ "feedback": "- 3431-landslide.text_en: mentions the wrong hazard (flood)\n- 3450-landslide.text_en: mentions the wrong hazard (flood)\n- 3441-landslide.text_en: mentions the wrong hazard (flood)\n- 3407-landslide.text_en: mentions the wrong hazard (flood)\n- 3405-landslide.text_en: mentions the wrong hazard (flood)",
+ "granted_usd": 0.5833,
+ "entries": [
+  {
+   "id": "3431-landslide",
+   "municipality_id": "3431",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Kommunen Dovre har fått varsel om fare for jordskred og sørpeskred. Faren øker etter hvert som snøen smelter, særlig langs bekker og i bratte skråninger, og områder under 800 moh. er mest utsatt. Følg med på utviklingen og hold stikkrenner og andre vannveier fri for snø, kvist og løv.",
+   "text_en": "The municipality of Dovre has a warning for landslide risk, including slush avalanches. The risk increases as the snow melts, especially along streams and on steep slopes, and areas below 800 metres above sea level are most exposed. Keep up to date on developments and keep culverts and other water channels clear of snow, debris and leaves."
+  },
+  {
+   "id": "3416-flood",
+   "municipality_id": "3416",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Kommunen Eidskog har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "The municipality of Eidskog has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3420-flood",
+   "municipality_id": "3420",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Kommunen Elverum har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "The municipality of Elverum has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3450-flood",
+   "municipality_id": "3450",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Kommunen Etnedal har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "The municipality of Etnedal has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3450-landslide",
+   "municipality_id": "3450",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Kommunen Etnedal har fått varsel om fare for jordskred og sørpeskred. Faren øker etter hvert som snøen smelter, særlig langs bekker og i bratte skråninger, og områder under 800 moh. er mest utsatt. Følg med på utviklingen og hold stikkrenner og andre vannveier fri for snø, kvist og løv.",
+   "text_en": "The municipality of Etnedal has a warning for landslide risk, including slush avalanches. The risk increases as the snow melts, especially along streams and on steep slopes, and areas below 800 metres above sea level are most exposed. Keep up to date on developments and keep culverts and other water channels clear of snow, debris and leaves."
+  },
+  {
+   "id": "3441-flood",
+   "municipality_id": "3441",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Kommunen Gausdal har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "The municipality of Gausdal has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3441-landslide",
+   "municipality_id": "3441",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Kommunen Gausdal har fått varsel om fare for jordskred og sørpeskred. Faren øker etter hvert som snøen smelter, særlig langs bekker og i bratte skråninger, og områder under 800 moh. er mest utsatt. Følg med på utviklingen og hold stikkrenner og andre vannveier fri for snø, kvist og løv.",
+   "text_en": "The municipality of Gausdal has a warning for landslide risk, including slush avalanches. The risk increases as the snow melts, especially along streams and on steep slopes, and areas below 800 metres above sea level are most exposed. Keep up to date on developments and keep culverts and other water channels clear of snow, debris and leaves."
+  },
+  {
+   "id": "3407-flood",
+   "municipality_id": "3407",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Kommunen Gjøvik har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "The municipality of Gjøvik has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3407-landslide",
+   "municipality_id": "3407",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Kommunen Gjøvik har fått varsel om fare for jordskred og sørpeskred. Faren øker etter hvert som snøen smelter, særlig langs bekker og i bratte skråninger, og områder under 800 moh. er mest utsatt. Følg med på utviklingen og hold stikkrenner og andre vannveier fri for snø, kvist og løv.",
+   "text_en": "The municipality of Gjøvik has a warning for landslide risk, including slush avalanches. The risk increases as the snow melts, especially along streams and on steep slopes, and areas below 800 metres above sea level are most exposed. Keep up to date on developments and keep culverts and other water channels clear of snow, debris and leaves."
+  },
+  {
+   "id": "3446-flood",
+   "municipality_id": "3446",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Kommunen Gran har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "The municipality of Gran has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3417-flood",
+   "municipality_id": "3417",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Kommunen Grue har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "The municipality of Grue has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3403-flood",
+   "municipality_id": "3403",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Kommunen Hamar har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "The municipality of Hamar has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3401-flood",
+   "municipality_id": "3401",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Kommunen Kongsvinger har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "The municipality of Kongsvinger has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3405-flood",
+   "municipality_id": "3405",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Kommunen Lillehammer har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "The municipality of Lillehammer has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3405-landslide",
+   "municipality_id": "3405",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Kommunen Lillehammer har fått varsel om fare for jordskred og sørpeskred. Faren øker etter hvert som snøen smelter, særlig langs bekker og i bratte skråninger, og områder under 800 moh. er mest utsatt. Følg med på utviklingen og hold stikkrenner og andre vannveier fri for snø, kvist og løv.",
+   "text_en": "The municipality of Lillehammer has a warning for landslide risk, including slush avalanches. The risk increases as the snow melts, especially along streams and on steep slopes, and areas below 800 metres above sea level are most exposed. Keep up to date on developments and keep culverts and other water channels clear of snow, debris and leaves."
+  },
+  {
+   "id": "3412-flood",
+   "municipality_id": "3412",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "I Løten er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag.",
+   "text_en": "Løten has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow. The situation is generally easing, but water flow may stay high in some smaller watercourses."
+  },
+  {
+   "id": "3451-flood",
+   "municipality_id": "3451",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "I Nord-Aurdal er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag.",
+   "text_en": "Nord-Aurdal has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow. The situation is generally easing, but water flow may stay high in some smaller watercourses."
+  },
+  {
+   "id": "3451-landslide",
+   "municipality_id": "3451",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Nord-Aurdal er det varsel om jord-, sørpe- og flomskredfare. Fare for sørpeskred er størst der det er mindre enn 50 cm snø, og bratte skråninger samt bekkeløp med stor vannføring er spesielt utsatt, med økende fare etter hvert som snøen smelter. Hold stikkrenner og andre vannveier frie, og varsle kommunens beredskapsansvarlig ved observasjon av utglidninger.",
+   "text_en": "Nord-Aurdal has a warning for soil, slush and flood slide danger. The danger of slush slides is greatest where there is less than 50 cm of snow, and steep slopes as well as streams with high water flow are especially exposed, with rising danger as the snow melts. Keep culverts and other waterways clear, and notify the municipal emergency manager if slides or slope movements are observed."
+  },
+  {
+   "id": "3436-landslide",
+   "municipality_id": "3436",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Nord-Fron er det varsel om jord-, sørpe- og flomskredfare. Fare for sørpeskred er størst der det er mindre enn 50 cm snø, og bratte skråninger samt bekkeløp med stor vannføring er spesielt utsatt, med økende fare etter hvert som snøen smelter. Hold stikkrenner og andre vannveier frie, og varsle kommunens beredskapsansvarlig ved observasjon av utglidninger.",
+   "text_en": "Nord-Fron has a warning for soil, slush and flood slide danger. The danger of slush slides is greatest where there is less than 50 cm of snow, and steep slopes as well as streams with high water flow are especially exposed, with rising danger as the snow melts. Keep culverts and other waterways clear, and notify the municipal emergency manager if slides or slope movements are observed."
+  },
+  {
+   "id": "3414-flood",
+   "municipality_id": "3414",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "I Nord-Odal er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag.",
+   "text_en": "Nord-Odal has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow. The situation is generally easing, but water flow may stay high in some smaller watercourses."
+  },
+  {
+   "id": "3448-flood",
+   "municipality_id": "3448",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "I Nordre Land er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag.",
+   "text_en": "Nordre Land has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow. The situation is generally easing, but water flow may stay high in some smaller watercourses."
+  },
+  {
+   "id": "3448-landslide",
+   "municipality_id": "3448",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Nordre Land er det varsel om jord-, sørpe- og flomskredfare. Fare for sørpeskred er størst der det er mindre enn 50 cm snø, og bratte skråninger samt bekkeløp med stor vannføring er spesielt utsatt, med økende fare etter hvert som snøen smelter. Hold stikkrenner og andre vannveier frie, og varsle kommunens beredskapsansvarlig ved observasjon av utglidninger.",
+   "text_en": "Nordre Land has a warning for soil, slush and flood slide danger. The danger of slush slides is greatest where there is less than 50 cm of snow, and steep slopes as well as streams with high water flow are especially exposed, with rising danger as the snow melts. Keep culverts and other waterways clear, and notify the municipal emergency manager if slides or slope movements are observed."
+  },
+  {
+   "id": "3424-flood",
+   "municipality_id": "3424",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "I Rendalen er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Rendalen has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3439-flood",
+   "municipality_id": "3439",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "I Ringebu er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag.",
+   "text_en": "Ringebu has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow. The situation is generally easing, but water flow may stay high in some smaller watercourses."
+  },
+  {
+   "id": "3439-landslide",
+   "municipality_id": "3439",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Ringebu er det varsel om jord-, sørpe- og flomskredfare. Fare for sørpeskred er størst der det er mindre enn 50 cm snø, og bratte skråninger samt bekkeløp med stor vannføring er spesielt utsatt, med økende fare etter hvert som snøen smelter. Hold stikkrenner og andre vannveier frie, og varsle kommunens beredskapsansvarlig ved observasjon av utglidninger.",
+   "text_en": "Ringebu has a warning for soil, slush and flood slide danger. The danger of slush slides is greatest where there is less than 50 cm of snow, and steep slopes as well as streams with high water flow are especially exposed, with rising danger as the snow melts. Keep culverts and other waterways clear, and notify the municipal emergency manager if slides or slope movements are observed."
+  },
+  {
+   "id": "3411-flood",
+   "municipality_id": "3411",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "I Ringsaker er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag.",
+   "text_en": "Ringsaker has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow. The situation is generally easing, but water flow may stay high in some smaller watercourses."
+  },
+  {
+   "id": "3411-landslide",
+   "municipality_id": "3411",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Ringsaker er det varsel om jord-, sørpe- og flomskredfare. Fare for sørpeskred er størst der det er mindre enn 50 cm snø, og bratte skråninger samt bekkeløp med stor vannføring er spesielt utsatt, med økende fare etter hvert som snøen smelter. Hold stikkrenner og andre vannveier frie, og varsle kommunens beredskapsansvarlig ved observasjon av utglidninger.",
+   "text_en": "Ringsaker has a warning for soil, slush and flood slide danger. The danger of slush slides is greatest where there is less than 50 cm of snow, and steep slopes as well as streams with high water flow are especially exposed, with rising danger as the snow melts. Keep culverts and other waterways clear, and notify the municipal emergency manager if slides or slope movements are observed."
+  },
+  {
+   "id": "3437-landslide",
+   "municipality_id": "3437",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Sel er det varsel om jord-, sørpe- og flomskredfare. Fare for sørpeskred er størst der det er mindre enn 50 cm snø, og bratte skråninger samt bekkeløp med stor vannføring er spesielt utsatt, med økende fare etter hvert som snøen smelter. Hold stikkrenner og andre vannveier frie, og varsle kommunens beredskapsansvarlig ved observasjon av utglidninger.",
+   "text_en": "Sel has a warning for soil, slush and flood slide danger. The danger of slush slides is greatest where there is less than 50 cm of snow, and steep slopes as well as streams with high water flow are especially exposed, with rising danger as the snow melts. Keep culverts and other waterways clear, and notify the municipal emergency manager if slides or slope movements are observed."
+  },
+  {
+   "id": "3413-flood",
+   "municipality_id": "3413",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "I Stange er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag.",
+   "text_en": "Stange has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow. The situation is generally easing, but water flow may stay high in some smaller watercourses."
+  },
+  {
+   "id": "3423-flood",
+   "municipality_id": "3423",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "I Stor-Elvdal er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag.",
+   "text_en": "Stor-Elvdal has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow. The situation is generally easing, but water flow may stay high in some smaller watercourses."
+  },
+  {
+   "id": "3447-flood",
+   "municipality_id": "3447",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er flomfare i Søndre Land på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is a flood warning for Søndre Land due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3447-landslide",
+   "municipality_id": "3447",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varslet fare for jord-, sørpe- og flomskred i Søndre Land. Vannmetningen i bakken øker etter hvert som snøen smelter, og faren øker langs bekker og i skråninger der snøen smelter. Hold deg oppdatert om utviklingen, og hold stikkrenner og vannveier frie, da tette vannveier kan forårsake skred.",
+   "text_en": "A warning of soil, slush and flood landslides has been issued for Søndre Land. Ground saturation increases as the snow melts, which raises the danger along streams and in slopes where snow is melting. Keep up to date on developments, and keep culverts and water channels clear, as blocked waterways can cause landslides."
+  },
+  {
+   "id": "3449-flood",
+   "municipality_id": "3449",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er flomfare i Sør-Aurdal på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is a flood warning for Sør-Aurdal due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3449-landslide",
+   "municipality_id": "3449",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varslet fare for jord-, sørpe- og flomskred i Sør-Aurdal. Vannmetningen i bakken øker etter hvert som snøen smelter, og faren øker langs bekker og i skråninger der snøen smelter. Hold deg oppdatert om utviklingen, og hold stikkrenner og vannveier frie, da tette vannveier kan forårsake skred.",
+   "text_en": "A warning of soil, slush and flood landslides has been issued for Sør-Aurdal. Ground saturation increases as the snow melts, which raises the danger along streams and in slopes where snow is melting. Keep up to date on developments, and keep culverts and water channels clear, as blocked waterways can cause landslides."
+  },
+  {
+   "id": "3438-flood",
+   "municipality_id": "3438",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er flomfare i Sør-Fron på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is a flood warning for Sør-Fron due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3438-landslide",
+   "municipality_id": "3438",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varslet fare for jord-, sørpe- og flomskred i Sør-Fron. Vannmetningen i bakken øker etter hvert som snøen smelter, og faren øker langs bekker og i skråninger der snøen smelter. Hold deg oppdatert om utviklingen, og hold stikkrenner og vannveier frie, da tette vannveier kan forårsake skred.",
+   "text_en": "A warning of soil, slush and flood landslides has been issued for Sør-Fron. Ground saturation increases as the snow melts, which raises the danger along streams and in slopes where snow is melting. Keep up to date on developments, and keep culverts and water channels clear, as blocked waterways can cause landslides."
+  },
+  {
+   "id": "3415-flood",
+   "municipality_id": "3415",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er flomfare i Sør-Odal på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is a flood warning for Sør-Odal due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3421-flood",
+   "municipality_id": "3421",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er flomfare i Trysil på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is a flood warning for Trysil due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3452-landslide",
+   "municipality_id": "3452",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varslet fare for jord-, sørpe- og flomskred i Vestre Slidre. Vannmetningen i bakken øker etter hvert som snøen smelter, og faren øker langs bekker og i skråninger der snøen smelter. Hold deg oppdatert om utviklingen, og hold stikkrenner og vannveier frie, da tette vannveier kan forårsake skred.",
+   "text_en": "A warning of soil, slush and flood landslides has been issued for Vestre Slidre. Ground saturation increases as the snow melts, which raises the danger along streams and in slopes where snow is melting. Keep up to date on developments, and keep culverts and water channels clear, as blocked waterways can cause landslides."
+  },
+  {
+   "id": "3443-flood",
+   "municipality_id": "3443",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er flomfare i Vestre Toten på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is a flood warning for Vestre Toten due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3435-landslide",
+   "municipality_id": "3435",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varslet fare for jord-, sørpe- og flomskred i Vågå. Vannmetningen i bakken øker etter hvert som snøen smelter, og faren øker langs bekker og i skråninger der snøen smelter. Hold deg oppdatert om utviklingen, og hold stikkrenner og vannveier frie, da tette vannveier kan forårsake skred.",
+   "text_en": "A warning of soil, slush and flood landslides has been issued for Vågå. Ground saturation increases as the snow melts, which raises the danger along streams and in slopes where snow is melting. Keep up to date on developments, and keep culverts and water channels clear, as blocked waterways can cause landslides."
+  },
+  {
+   "id": "3419-flood",
+   "municipality_id": "3419",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er flomfare i Våler på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is a flood warning for Våler due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3422-flood",
+   "municipality_id": "3422",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er flomfare i Åmot på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is a flood warning for Åmot due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3418-flood",
+   "municipality_id": "3418",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er flomfare i Åsnes på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is a flood warning for Åsnes due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3442-flood",
+   "municipality_id": "3442",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er flomfare i Østre Toten på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "There is a flood warning for Østre Toten due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3442-landslide",
+   "municipality_id": "3442",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Østre Toten kommune: Det er fare for jordskred, sørpeskred og flomskred, særlig i bratte skråninger og langs bekker der snøen smelter og bakken blir mettet med vann. Hold stikkrenner og andre vannveier fri for snø, kvist og løv, og varsle kommunens beredskapsansvarlig hvis du ser tegn til utglidninger.",
+   "text_en": "Østre Toten: There is a risk of landslides, slush slides and flood slides, especially on steep slopes and along streams where snow is melting and the ground is saturated with water. Keep culverts and other water channels clear of snow, twigs and leaves, and alert the municipality's emergency coordinator if you observe slope slips."
+  },
+  {
+   "id": "3440-flood",
+   "municipality_id": "3440",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Øyer kommune: Det er fare for flom, da vannføringen i bekker og elver vil øke på grunn av mye nedbør og snøsmelting. Dette kan føre til lokale oversvømmelser og erosjonsskader. Rens stikkrenner og andre vannveier, hold deg unna elver og bekker med stor vannføring, og merk deg at vannføringen i enkelte mindre vassdrag kan holde seg høy selv om situasjonen er på vei ned.",
+   "text_en": "Øyer: There is a risk of flooding, as water flow in streams and rivers will increase due to heavy rain and snowmelt. This may cause local flooding and erosion damage. Clear culverts and other water channels, keep away from rivers and streams with high water flow, and note that water flow in some smaller watercourses may stay high even though the situation is easing."
+  },
+  {
+   "id": "3440-landslide",
+   "municipality_id": "3440",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Øyer kommune: Det er fare for jordskred, sørpeskred og flomskred, særlig i bratte skråninger og langs bekker der snøen smelter og bakken blir mettet med vann. Hold stikkrenner og andre vannveier fri for snø, kvist og løv, og varsle kommunens beredskapsansvarlig hvis du ser tegn til utglidninger.",
+   "text_en": "Øyer: There is a risk of landslides, slush slides and flood slides, especially on steep slopes and along streams where snow is melting and the ground is saturated with water. Keep culverts and other water channels clear of snow, twigs and leaves, and alert the municipality's emergency coordinator if you observe slope slips."
+  },
+  {
+   "id": "3453-landslide",
+   "municipality_id": "3453",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Øystre Slidre kommune: Det er fare for jordskred, sørpeskred og flomskred, særlig i bratte skråninger og langs bekker der snøen smelter og bakken blir mettet med vann. Hold stikkrenner og andre vannveier fri for snø, kvist og løv, og varsle kommunens beredskapsansvarlig hvis du ser tegn til utglidninger.",
+   "text_en": "Øystre Slidre: There is a risk of landslides, slush slides and flood slides, especially on steep slopes and along streams where snow is melting and the ground is saturated with water. Keep culverts and other water channels clear of snow, twigs and leaves, and alert the municipality's emergency coordinator if you observe slope slips."
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "call_log": [
+  {
+   "ids": [
+    "3431-landslide",
+    "3416-flood",
+    "3420-flood",
+    "3450-flood",
+    "3450-landslide",
+    "3441-flood",
+    "3441-landslide",
+    "3407-flood",
+    "3407-landslide",
+    "3446-flood",
+    "3417-flood",
+    "3403-flood",
+    "3401-flood",
+    "3405-flood",
+    "3405-landslide"
+   ],
+   "granted_usd": 0.1458,
+   "model_requested": [
+    "haiku"
+   ],
+   "billing": "api_key",
+   "prompt": "<items>\n{\"texts\":{\"T1\":\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for dalføra i vestlige deler av Innlandet og Viken\",\"T2\":\"Fare for utløsning av sørpeskred gjelder særlig i områder med mindre enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. For jord- og flomskred er bratte skråninger, samt bekker og elveløp med stor vannføring spesielt utsatt. Med gjeldende prognose er områder under 800 moh. mest utsatt. Nedbørmengden og nedbørens plassering er noe usikker. Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord-, sørpe- og flomskred langs bekker og i skråninger der snøen smelter.\",\"T3\":\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Vær spesielt oppmerksom på slike utglidninger i områder hvor det er kartlagt kvikkleire, og i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\",\"T4\":\"For jord- og flomskred er bratte skråninger, samt bekker og elveløp med stor vannføring spesielt utsatt. Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord-, sørpe- og flomskred langs bekker og i skråninger der snøen smelter. Fare for utløsning av sørpeskred gjelder særlig i områder med mindre enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Med gjeldende prognose er områder under 800 moh. mest utsatt.\",\"T5\":\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"T6\":\"Vannføringen vil øke i bekker og elver i løpet av torsdag og fredag på grunn av mye nedbør og snøsmelting. Dette kan føre til lokale oversvømmelser og erosjonsskader.\",\"T7\":\"Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring.\",\"T8\":\"Situasjonen er generelt på vei ned, men vannføringen kan holde seg på høyt nivå i en del mindre vassdrag\"},\"items\":[{\"id\":\"3431-landslide\",\"municipality_id\":\"3431\",\"municipality_name\":\"Dovre\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3416-flood\",\"municipality_id\":\"3416\",\"municipality_name\":\"Eidskog\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3420-flood\",\"municipality_id\":\"3420\",\"municipality_name\":\"Elverum\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3450-flood\",\"municipality_id\":\"3450\",\"municipality_name\":\"Etnedal\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3450-landslide\",\"municipality_id\":\"3450\",\"municipality_name\":\"Etnedal\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3441-flood\",\"municipality_id\":\"3441\",\"municipality_name\":\"Gausdal\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3441-landslide\",\"municipality_id\":\"3441\",\"municipality_name\":\"Gausdal\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3407-flood\",\"municipality_id\":\"3407\",\"municipality_name\":\"Gjøvik\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3407-landslide\",\"municipality_id\":\"3407\",\"municipality_name\":\"Gjøvik\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3446-flood\",\"municipality_id\":\"3446\",\"municipality_name\":\"Gran\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3417-flood\",\"municipality_id\":\"3417\",\"municipality_name\":\"Grue\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3403-flood\",\"municipality_id\":\"3403\",\"municipality_name\":\"Hamar\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3401-flood\",\"municipality_id\":\"3401\",\"municipality_name\":\"Kongsvinger\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3405-flood\",\"municipality_id\":\"3405\",\"municipality_name\":\"Lillehammer\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3405-landslide\",\"municipality_id\":\"3405\",\"municipality_name\":\"Lillehammer\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]}]}\n</items>\n\nYour previous draft failed automatic checks. Fix exactly these problems:\n- 3431-landslide.text_en: mentions the wrong hazard (flood)\n- 3450-landslide.text_en: mentions the wrong hazard (flood)\n- 3441-landslide.text_en: mentions the wrong hazard (flood)\n- 3407-landslide.text_en: mentions the wrong hazard (flood)\n- 3405-landslide.text_en: mentions the wrong hazard (flood)",
+   "cost_usd": 0.00366915,
+   "exit_code": 0,
+   "latency_s": 24.52,
+   "envelope": {
+    "duration_api_ms": 21646,
+    "stop_reason": "tool_use",
+    "session_id": "fdcc0f62-4b07-4d0d-bdc0-f09171c6c92c",
+    "total_cost_usd": 0.00366915,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 3708,
+     "cache_read_input_tokens": 1695,
+     "output_tokens": 6377,
+     "output_tokens_details": {
+      "thinking_tokens": 2275
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 3708
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 6377,
+       "cache_read_input_tokens": 1695,
+       "cache_creation_input_tokens": 3708,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 3708,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "modelUsage": {
+     "claude-haiku-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 6377,
+      "cacheReadInputTokens": 1695,
+      "cacheCreationInputTokens": 3708,
+      "webSearchRequests": 0,
+      "costUSD": 0.00366915,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2275,
+      "cacheCreationEphemeral5mInputTokens": 3708,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+     }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+     "spawned": 0,
+     "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+     },
+     "started_in_background": 0,
+     "max_depth": 0,
+     "spawned_by_subagents": 0,
+     "completed": 0,
+     "failed": 0,
+     "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+     },
+     "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+     },
+     "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "{\"entries\":[{\"id\":\"3431-landslide\",\"municipality_id\":\"3431\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Kommunen Dovre har fått varsel om fare for jordskred og sørpeskred. Faren øker etter hvert som snøen smelter, særlig langs bekker og i bratte skråninger, og områder under 800 moh. er mest utsatt. Følg med på utviklingen og hold stikkrenner og andre vannveier fri for snø, kvist og løv.\",\"text_en\":\"The municipality of Dovre has a warning for landslide risk, including slush avalanches. The risk increases as the snow melts, especially along streams and on steep slopes, and areas below 800 metres above sea level are most exposed. Keep up to date on developments and keep culverts and other water channels clear of snow, debris and leaves.\"},{\"id\":\"3416-flood\",\"municipality_id\":\"3416\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Kommunen Eidskog har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"The municipality of Eidskog has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3420-flood\",\"municipality_id\":\"3420\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Kommunen Elverum har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"The municipality of Elverum has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3450-flood\",\"municipality_id\":\"3450\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Kommunen Etnedal har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"The municipality of Etnedal has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3450-landslide\",\"municipality_id\":\"3450\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Kommunen Etnedal har fått varsel om fare for jordskred og sørpeskred. Faren øker etter hvert som snøen smelter, særlig langs bekker og i bratte skråninger, og områder under 800 moh. er mest utsatt. Følg med på utviklingen og hold stikkrenner og andre vannveier fri for snø, kvist og løv.\",\"text_en\":\"The municipality of Etnedal has a warning for landslide risk, including slush avalanches. The risk increases as the snow melts, especially along streams and on steep slopes, and areas below 800 metres above sea level are most exposed. Keep up to date on developments and keep culverts and other water channels clear of snow, debris and leaves.\"},{\"id\":\"3441-flood\",\"municipality_id\":\"3441\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Kommunen Gausdal har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"The municipality of Gausdal has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3441-landslide\",\"municipality_id\":\"3441\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Kommunen Gausdal har fått varsel om fare for jordskred og sørpeskred. Faren øker etter hvert som snøen smelter, særlig langs bekker og i bratte skråninger, og områder under 800 moh. er mest utsatt. Følg med på utviklingen og hold stikkrenner og andre vannveier fri for snø, kvist og løv.\",\"text_en\":\"The municipality of Gausdal has a warning for landslide risk, including slush avalanches. The risk increases as the snow melts, especially along streams and on steep slopes, and areas below 800 metres above sea level are most exposed. Keep up to date on developments and keep culverts and other water channels clear of snow, debris and leaves.\"},{\"id\":\"3407-flood\",\"municipality_id\":\"3407\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Kommunen Gjøvik har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"The municipality of Gjøvik has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3407-landslide\",\"municipality_id\":\"3407\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Kommunen Gjøvik har fått varsel om fare for jordskred og sørpeskred. Faren øker etter hvert som snøen smelter, særlig langs bekker og i bratte skråninger, og områder under 800 moh. er mest utsatt. Følg med på utviklingen og hold stikkrenner og andre vannveier fri for snø, kvist og løv.\",\"text_en\":\"The municipality of Gjøvik has a warning for landslide risk, including slush avalanches. The risk increases as the snow melts, especially along streams and on steep slopes, and areas below 800 metres above sea level are most exposed. Keep up to date on developments and keep culverts and other water channels clear of snow, debris and leaves.\"},{\"id\":\"3446-flood\",\"municipality_id\":\"3446\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Kommunen Gran har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"The municipality of Gran has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3417-flood\",\"municipality_id\":\"3417\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Kommunen Grue har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"The municipality of Grue has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3403-flood\",\"municipality_id\":\"3403\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Kommunen Hamar har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"The municipality of Hamar has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3401-flood\",\"municipality_id\":\"3401\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Kommunen Kongsvinger har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"The municipality of Kongsvinger has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3405-flood\",\"municipality_id\":\"3405\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Kommunen Lillehammer har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"The municipality of Lillehammer has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3405-landslide\",\"municipality_id\":\"3405\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Kommunen Lillehammer har fått varsel om fare for jordskred og sørpeskred. Faren øker etter hvert som snøen smelter, særlig langs bekker og i bratte skråninger, og områder under 800 moh. er mest utsatt. Følg med på utviklingen og hold stikkrenner og andre vannveier fri for snø, kvist og løv.\",\"text_en\":\"The municipality of Lillehammer has a warning for landslide risk, including slush avalanches. The risk increases as the snow melts, especially along streams and on steep slopes, and areas below 800 metres above sea level are most exposed. Keep up to date on developments and keep culverts and other water channels clear of snow, debris and leaves.\"}]}",
+    "structured_output": {
+     "entries": [
+      {
+       "id": "3431-landslide",
+       "municipality_id": "3431",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Kommunen Dovre har fått varsel om fare for jordskred og sørpeskred. Faren øker etter hvert som snøen smelter, særlig langs bekker og i bratte skråninger, og områder under 800 moh. er mest utsatt. Følg med på utviklingen og hold stikkrenner og andre vannveier fri for snø, kvist og løv.",
+       "text_en": "The municipality of Dovre has a warning for landslide risk, including slush avalanches. The risk increases as the snow melts, especially along streams and on steep slopes, and areas below 800 metres above sea level are most exposed. Keep up to date on developments and keep culverts and other water channels clear of snow, debris and leaves."
+      },
+      {
+       "id": "3416-flood",
+       "municipality_id": "3416",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Kommunen Eidskog har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "The municipality of Eidskog has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3420-flood",
+       "municipality_id": "3420",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Kommunen Elverum har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "The municipality of Elverum has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3450-flood",
+       "municipality_id": "3450",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Kommunen Etnedal har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "The municipality of Etnedal has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3450-landslide",
+       "municipality_id": "3450",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Kommunen Etnedal har fått varsel om fare for jordskred og sørpeskred. Faren øker etter hvert som snøen smelter, særlig langs bekker og i bratte skråninger, og områder under 800 moh. er mest utsatt. Følg med på utviklingen og hold stikkrenner og andre vannveier fri for snø, kvist og løv.",
+       "text_en": "The municipality of Etnedal has a warning for landslide risk, including slush avalanches. The risk increases as the snow melts, especially along streams and on steep slopes, and areas below 800 metres above sea level are most exposed. Keep up to date on developments and keep culverts and other water channels clear of snow, debris and leaves."
+      },
+      {
+       "id": "3441-flood",
+       "municipality_id": "3441",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Kommunen Gausdal har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "The municipality of Gausdal has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3441-landslide",
+       "municipality_id": "3441",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Kommunen Gausdal har fått varsel om fare for jordskred og sørpeskred. Faren øker etter hvert som snøen smelter, særlig langs bekker og i bratte skråninger, og områder under 800 moh. er mest utsatt. Følg med på utviklingen og hold stikkrenner og andre vannveier fri for snø, kvist og løv.",
+       "text_en": "The municipality of Gausdal has a warning for landslide risk, including slush avalanches. The risk increases as the snow melts, especially along streams and on steep slopes, and areas below 800 metres above sea level are most exposed. Keep up to date on developments and keep culverts and other water channels clear of snow, debris and leaves."
+      },
+      {
+       "id": "3407-flood",
+       "municipality_id": "3407",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Kommunen Gjøvik har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "The municipality of Gjøvik has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3407-landslide",
+       "municipality_id": "3407",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Kommunen Gjøvik har fått varsel om fare for jordskred og sørpeskred. Faren øker etter hvert som snøen smelter, særlig langs bekker og i bratte skråninger, og områder under 800 moh. er mest utsatt. Følg med på utviklingen og hold stikkrenner og andre vannveier fri for snø, kvist og løv.",
+       "text_en": "The municipality of Gjøvik has a warning for landslide risk, including slush avalanches. The risk increases as the snow melts, especially along streams and on steep slopes, and areas below 800 metres above sea level are most exposed. Keep up to date on developments and keep culverts and other water channels clear of snow, debris and leaves."
+      },
+      {
+       "id": "3446-flood",
+       "municipality_id": "3446",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Kommunen Gran har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "The municipality of Gran has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3417-flood",
+       "municipality_id": "3417",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Kommunen Grue har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "The municipality of Grue has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3403-flood",
+       "municipality_id": "3403",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Kommunen Hamar har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "The municipality of Hamar has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3401-flood",
+       "municipality_id": "3401",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Kommunen Kongsvinger har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "The municipality of Kongsvinger has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3405-flood",
+       "municipality_id": "3405",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Kommunen Lillehammer har fått varsel om flomfare. Vannføringen vil øke i bekker og elver på grunn av mye nedbør og snøsmelting, noe som kan gi lokale oversvømmelser og erosjonsskader. Hold stikkrenner og andre vannveier fri, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "The municipality of Lillehammer has a flood warning. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. Keep culverts and other water channels clear, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3405-landslide",
+       "municipality_id": "3405",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Kommunen Lillehammer har fått varsel om fare for jordskred og sørpeskred. Faren øker etter hvert som snøen smelter, særlig langs bekker og i bratte skråninger, og områder under 800 moh. er mest utsatt. Følg med på utviklingen og hold stikkrenner og andre vannveier fri for snø, kvist og løv.",
+       "text_en": "The municipality of Lillehammer has a warning for landslide risk, including slush avalanches. The risk increases as the snow melts, especially along streams and on steep slopes, and areas below 800 metres above sea level are most exposed. Keep up to date on developments and keep culverts and other water channels clear of snow, debris and leaves."
+      }
+     ]
+    },
+    "ttft_ms": 11064,
+    "type": "result",
+    "duration_ms": 21719,
+    "uuid": "19386fc2-6a1b-4dae-8372-e58f7e0b72d6",
+    "ttft_stream_ms": 1623,
+    "time_to_request_ms": 76,
+    "first_content_frame_ms": 1624,
+    "queued_turn_count": 0,
+    "result_index": 0
+   },
+   "subtype": "success",
+   "is_error": false,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3708,
+    "cache_read_input_tokens": 1695,
+    "output_tokens": 6377,
+    "output_tokens_details": {
+     "thinking_tokens": 2275
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 3708
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 6377,
+      "cache_read_input_tokens": 1695,
+      "cache_creation_input_tokens": 3708,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3708,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "models_observed": [
+    "claude-haiku-5-5"
+   ],
+   "cost_reported_raw": 0.00366915,
+   "chunk": 1,
+   "ids_returned": [
+    "3431-landslide",
+    "3416-flood",
+    "3420-flood",
+    "3450-flood",
+    "3450-landslide",
+    "3441-flood",
+    "3441-landslide",
+    "3407-flood",
+    "3407-landslide",
+    "3446-flood",
+    "3417-flood",
+    "3403-flood",
+    "3401-flood",
+    "3405-flood",
+    "3405-landslide"
+   ]
+  },
+  {
+   "ids": [
+    "3412-flood",
+    "3451-flood",
+    "3451-landslide",
+    "3436-landslide",
+    "3414-flood",
+    "3448-flood",
+    "3448-landslide",
+    "3424-flood",
+    "3439-flood",
+    "3439-landslide",
+    "3411-flood",
+    "3411-landslide",
+    "3437-landslide",
+    "3413-flood",
+    "3423-flood"
+   ],
+   "granted_usd": 0.1932,
+   "model_requested": [
+    "haiku"
+   ],
+   "billing": "api_key",
+   "prompt": "<items>\n{\"texts\":{\"T1\":\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"T2\":\"Vannføringen vil øke i bekker og elver i løpet av torsdag og fredag på grunn av mye nedbør og snøsmelting. Dette kan føre til lokale oversvømmelser og erosjonsskader.\",\"T3\":\"Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring.\",\"T4\":\"Situasjonen er generelt på vei ned, men vannføringen kan holde seg på høyt nivå i en del mindre vassdrag\",\"T5\":\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for dalføra i vestlige deler av Innlandet og Viken\",\"T6\":\"Fare for utløsning av sørpeskred gjelder særlig i områder med mindre enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. For jord- og flomskred er bratte skråninger, samt bekker og elveløp med stor vannføring spesielt utsatt. Med gjeldende prognose er områder under 800 moh. mest utsatt. Nedbørmengden og nedbørens plassering er noe usikker. Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord-, sørpe- og flomskred langs bekker og i skråninger der snøen smelter.\",\"T7\":\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Vær spesielt oppmerksom på slike utglidninger i områder hvor det er kartlagt kvikkleire, og i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\",\"T8\":\"For jord- og flomskred er bratte skråninger, samt bekker og elveløp med stor vannføring spesielt utsatt. Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord-, sørpe- og flomskred langs bekker og i skråninger der snøen smelter. Fare for utløsning av sørpeskred gjelder særlig i områder med mindre enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Med gjeldende prognose er områder under 800 moh. mest utsatt.\"},\"items\":[{\"id\":\"3412-flood\",\"municipality_id\":\"3412\",\"municipality_name\":\"Løten\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3451-flood\",\"municipality_id\":\"3451\",\"municipality_name\":\"Nord-Aurdal\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3451-landslide\",\"municipality_id\":\"3451\",\"municipality_name\":\"Nord-Aurdal\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3436-landslide\",\"municipality_id\":\"3436\",\"municipality_name\":\"Nord-Fron\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3414-flood\",\"municipality_id\":\"3414\",\"municipality_name\":\"Nord-Odal\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3448-flood\",\"municipality_id\":\"3448\",\"municipality_name\":\"Nordre Land\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3448-landslide\",\"municipality_id\":\"3448\",\"municipality_name\":\"Nordre Land\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3424-flood\",\"municipality_id\":\"3424\",\"municipality_name\":\"Rendalen\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3439-flood\",\"municipality_id\":\"3439\",\"municipality_name\":\"Ringebu\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3439-landslide\",\"municipality_id\":\"3439\",\"municipality_name\":\"Ringebu\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3411-flood\",\"municipality_id\":\"3411\",\"municipality_name\":\"Ringsaker\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3411-landslide\",\"municipality_id\":\"3411\",\"municipality_name\":\"Ringsaker\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3437-landslide\",\"municipality_id\":\"3437\",\"municipality_name\":\"Sel\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3413-flood\",\"municipality_id\":\"3413\",\"municipality_name\":\"Stange\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3423-flood\",\"municipality_id\":\"3423\",\"municipality_name\":\"Stor-Elvdal\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]}]}\n</items>",
+   "cost_usd": 0.0039758350000000005,
+   "exit_code": 0,
+   "latency_s": 28.48,
+   "envelope": {
+    "duration_api_ms": 25512,
+    "stop_reason": "tool_use",
+    "session_id": "62808a61-398c-41f8-bcb9-894ce44f8df2",
+    "total_cost_usd": 0.0039758350000000005,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 459,
+     "cache_read_input_tokens": 4776,
+     "output_tokens": 7741,
+     "output_tokens_details": {
+      "thinking_tokens": 2552
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 459
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 7741,
+       "cache_read_input_tokens": 4776,
+       "cache_creation_input_tokens": 459,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 459,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "modelUsage": {
+     "claude-haiku-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 7741,
+      "cacheReadInputTokens": 4776,
+      "cacheCreationInputTokens": 459,
+      "webSearchRequests": 0,
+      "costUSD": 0.0039758350000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2552,
+      "cacheCreationEphemeral5mInputTokens": 459,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+     }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+     "spawned": 0,
+     "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+     },
+     "started_in_background": 0,
+     "max_depth": 0,
+     "spawned_by_subagents": 0,
+     "completed": 0,
+     "failed": 0,
+     "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+     },
+     "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+     },
+     "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "{\"entries\":[{\"id\":\"3412-flood\",\"municipality_id\":\"3412\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"I Løten er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag.\",\"text_en\":\"Løten has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow. The situation is generally easing, but water flow may stay high in some smaller watercourses.\"},{\"id\":\"3451-flood\",\"municipality_id\":\"3451\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"I Nord-Aurdal er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag.\",\"text_en\":\"Nord-Aurdal has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow. The situation is generally easing, but water flow may stay high in some smaller watercourses.\"},{\"id\":\"3451-landslide\",\"municipality_id\":\"3451\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Nord-Aurdal er det varsel om jord-, sørpe- og flomskredfare. Fare for sørpeskred er størst der det er mindre enn 50 cm snø, og bratte skråninger samt bekkeløp med stor vannføring er spesielt utsatt, med økende fare etter hvert som snøen smelter. Hold stikkrenner og andre vannveier frie, og varsle kommunens beredskapsansvarlig ved observasjon av utglidninger.\",\"text_en\":\"Nord-Aurdal has a warning for soil, slush and flood slide danger. The danger of slush slides is greatest where there is less than 50 cm of snow, and steep slopes as well as streams with high water flow are especially exposed, with rising danger as the snow melts. Keep culverts and other waterways clear, and notify the municipal emergency manager if slides or slope movements are observed.\"},{\"id\":\"3436-landslide\",\"municipality_id\":\"3436\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Nord-Fron er det varsel om jord-, sørpe- og flomskredfare. Fare for sørpeskred er størst der det er mindre enn 50 cm snø, og bratte skråninger samt bekkeløp med stor vannføring er spesielt utsatt, med økende fare etter hvert som snøen smelter. Hold stikkrenner og andre vannveier frie, og varsle kommunens beredskapsansvarlig ved observasjon av utglidninger.\",\"text_en\":\"Nord-Fron has a warning for soil, slush and flood slide danger. The danger of slush slides is greatest where there is less than 50 cm of snow, and steep slopes as well as streams with high water flow are especially exposed, with rising danger as the snow melts. Keep culverts and other waterways clear, and notify the municipal emergency manager if slides or slope movements are observed.\"},{\"id\":\"3414-flood\",\"municipality_id\":\"3414\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"I Nord-Odal er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag.\",\"text_en\":\"Nord-Odal has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow. The situation is generally easing, but water flow may stay high in some smaller watercourses.\"},{\"id\":\"3448-flood\",\"municipality_id\":\"3448\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"I Nordre Land er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag.\",\"text_en\":\"Nordre Land has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow. The situation is generally easing, but water flow may stay high in some smaller watercourses.\"},{\"id\":\"3448-landslide\",\"municipality_id\":\"3448\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Nordre Land er det varsel om jord-, sørpe- og flomskredfare. Fare for sørpeskred er størst der det er mindre enn 50 cm snø, og bratte skråninger samt bekkeløp med stor vannføring er spesielt utsatt, med økende fare etter hvert som snøen smelter. Hold stikkrenner og andre vannveier frie, og varsle kommunens beredskapsansvarlig ved observasjon av utglidninger.\",\"text_en\":\"Nordre Land has a warning for soil, slush and flood slide danger. The danger of slush slides is greatest where there is less than 50 cm of snow, and steep slopes as well as streams with high water flow are especially exposed, with rising danger as the snow melts. Keep culverts and other waterways clear, and notify the municipal emergency manager if slides or slope movements are observed.\"},{\"id\":\"3424-flood\",\"municipality_id\":\"3424\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"I Rendalen er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Rendalen has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3439-flood\",\"municipality_id\":\"3439\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"I Ringebu er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag.\",\"text_en\":\"Ringebu has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow. The situation is generally easing, but water flow may stay high in some smaller watercourses.\"},{\"id\":\"3439-landslide\",\"municipality_id\":\"3439\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Ringebu er det varsel om jord-, sørpe- og flomskredfare. Fare for sørpeskred er størst der det er mindre enn 50 cm snø, og bratte skråninger samt bekkeløp med stor vannføring er spesielt utsatt, med økende fare etter hvert som snøen smelter. Hold stikkrenner og andre vannveier frie, og varsle kommunens beredskapsansvarlig ved observasjon av utglidninger.\",\"text_en\":\"Ringebu has a warning for soil, slush and flood slide danger. The danger of slush slides is greatest where there is less than 50 cm of snow, and steep slopes as well as streams with high water flow are especially exposed, with rising danger as the snow melts. Keep culverts and other waterways clear, and notify the municipal emergency manager if slides or slope movements are observed.\"},{\"id\":\"3411-flood\",\"municipality_id\":\"3411\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"I Ringsaker er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag.\",\"text_en\":\"Ringsaker has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow. The situation is generally easing, but water flow may stay high in some smaller watercourses.\"},{\"id\":\"3411-landslide\",\"municipality_id\":\"3411\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Ringsaker er det varsel om jord-, sørpe- og flomskredfare. Fare for sørpeskred er størst der det er mindre enn 50 cm snø, og bratte skråninger samt bekkeløp med stor vannføring er spesielt utsatt, med økende fare etter hvert som snøen smelter. Hold stikkrenner og andre vannveier frie, og varsle kommunens beredskapsansvarlig ved observasjon av utglidninger.\",\"text_en\":\"Ringsaker has a warning for soil, slush and flood slide danger. The danger of slush slides is greatest where there is less than 50 cm of snow, and steep slopes as well as streams with high water flow are especially exposed, with rising danger as the snow melts. Keep culverts and other waterways clear, and notify the municipal emergency manager if slides or slope movements are observed.\"},{\"id\":\"3437-landslide\",\"municipality_id\":\"3437\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Sel er det varsel om jord-, sørpe- og flomskredfare. Fare for sørpeskred er størst der det er mindre enn 50 cm snø, og bratte skråninger samt bekkeløp med stor vannføring er spesielt utsatt, med økende fare etter hvert som snøen smelter. Hold stikkrenner og andre vannveier frie, og varsle kommunens beredskapsansvarlig ved observasjon av utglidninger.\",\"text_en\":\"Sel has a warning for soil, slush and flood slide danger. The danger of slush slides is greatest where there is less than 50 cm of snow, and steep slopes as well as streams with high water flow are especially exposed, with rising danger as the snow melts. Keep culverts and other waterways clear, and notify the municipal emergency manager if slides or slope movements are observed.\"},{\"id\":\"3413-flood\",\"municipality_id\":\"3413\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"I Stange er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag.\",\"text_en\":\"Stange has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow. The situation is generally easing, but water flow may stay high in some smaller watercourses.\"},{\"id\":\"3423-flood\",\"municipality_id\":\"3423\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"I Stor-Elvdal er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag.\",\"text_en\":\"Stor-Elvdal has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow. The situation is generally easing, but water flow may stay high in some smaller watercourses.\"}]}",
+    "structured_output": {
+     "entries": [
+      {
+       "id": "3412-flood",
+       "municipality_id": "3412",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "I Løten er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag.",
+       "text_en": "Løten has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow. The situation is generally easing, but water flow may stay high in some smaller watercourses."
+      },
+      {
+       "id": "3451-flood",
+       "municipality_id": "3451",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "I Nord-Aurdal er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag.",
+       "text_en": "Nord-Aurdal has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow. The situation is generally easing, but water flow may stay high in some smaller watercourses."
+      },
+      {
+       "id": "3451-landslide",
+       "municipality_id": "3451",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Nord-Aurdal er det varsel om jord-, sørpe- og flomskredfare. Fare for sørpeskred er størst der det er mindre enn 50 cm snø, og bratte skråninger samt bekkeløp med stor vannføring er spesielt utsatt, med økende fare etter hvert som snøen smelter. Hold stikkrenner og andre vannveier frie, og varsle kommunens beredskapsansvarlig ved observasjon av utglidninger.",
+       "text_en": "Nord-Aurdal has a warning for soil, slush and flood slide danger. The danger of slush slides is greatest where there is less than 50 cm of snow, and steep slopes as well as streams with high water flow are especially exposed, with rising danger as the snow melts. Keep culverts and other waterways clear, and notify the municipal emergency manager if slides or slope movements are observed."
+      },
+      {
+       "id": "3436-landslide",
+       "municipality_id": "3436",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Nord-Fron er det varsel om jord-, sørpe- og flomskredfare. Fare for sørpeskred er størst der det er mindre enn 50 cm snø, og bratte skråninger samt bekkeløp med stor vannføring er spesielt utsatt, med økende fare etter hvert som snøen smelter. Hold stikkrenner og andre vannveier frie, og varsle kommunens beredskapsansvarlig ved observasjon av utglidninger.",
+       "text_en": "Nord-Fron has a warning for soil, slush and flood slide danger. The danger of slush slides is greatest where there is less than 50 cm of snow, and steep slopes as well as streams with high water flow are especially exposed, with rising danger as the snow melts. Keep culverts and other waterways clear, and notify the municipal emergency manager if slides or slope movements are observed."
+      },
+      {
+       "id": "3414-flood",
+       "municipality_id": "3414",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "I Nord-Odal er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag.",
+       "text_en": "Nord-Odal has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow. The situation is generally easing, but water flow may stay high in some smaller watercourses."
+      },
+      {
+       "id": "3448-flood",
+       "municipality_id": "3448",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "I Nordre Land er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag.",
+       "text_en": "Nordre Land has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow. The situation is generally easing, but water flow may stay high in some smaller watercourses."
+      },
+      {
+       "id": "3448-landslide",
+       "municipality_id": "3448",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Nordre Land er det varsel om jord-, sørpe- og flomskredfare. Fare for sørpeskred er størst der det er mindre enn 50 cm snø, og bratte skråninger samt bekkeløp med stor vannføring er spesielt utsatt, med økende fare etter hvert som snøen smelter. Hold stikkrenner og andre vannveier frie, og varsle kommunens beredskapsansvarlig ved observasjon av utglidninger.",
+       "text_en": "Nordre Land has a warning for soil, slush and flood slide danger. The danger of slush slides is greatest where there is less than 50 cm of snow, and steep slopes as well as streams with high water flow are especially exposed, with rising danger as the snow melts. Keep culverts and other waterways clear, and notify the municipal emergency manager if slides or slope movements are observed."
+      },
+      {
+       "id": "3424-flood",
+       "municipality_id": "3424",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "I Rendalen er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Rendalen has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3439-flood",
+       "municipality_id": "3439",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "I Ringebu er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag.",
+       "text_en": "Ringebu has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow. The situation is generally easing, but water flow may stay high in some smaller watercourses."
+      },
+      {
+       "id": "3439-landslide",
+       "municipality_id": "3439",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Ringebu er det varsel om jord-, sørpe- og flomskredfare. Fare for sørpeskred er størst der det er mindre enn 50 cm snø, og bratte skråninger samt bekkeløp med stor vannføring er spesielt utsatt, med økende fare etter hvert som snøen smelter. Hold stikkrenner og andre vannveier frie, og varsle kommunens beredskapsansvarlig ved observasjon av utglidninger.",
+       "text_en": "Ringebu has a warning for soil, slush and flood slide danger. The danger of slush slides is greatest where there is less than 50 cm of snow, and steep slopes as well as streams with high water flow are especially exposed, with rising danger as the snow melts. Keep culverts and other waterways clear, and notify the municipal emergency manager if slides or slope movements are observed."
+      },
+      {
+       "id": "3411-flood",
+       "municipality_id": "3411",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "I Ringsaker er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag.",
+       "text_en": "Ringsaker has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow. The situation is generally easing, but water flow may stay high in some smaller watercourses."
+      },
+      {
+       "id": "3411-landslide",
+       "municipality_id": "3411",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Ringsaker er det varsel om jord-, sørpe- og flomskredfare. Fare for sørpeskred er størst der det er mindre enn 50 cm snø, og bratte skråninger samt bekkeløp med stor vannføring er spesielt utsatt, med økende fare etter hvert som snøen smelter. Hold stikkrenner og andre vannveier frie, og varsle kommunens beredskapsansvarlig ved observasjon av utglidninger.",
+       "text_en": "Ringsaker has a warning for soil, slush and flood slide danger. The danger of slush slides is greatest where there is less than 50 cm of snow, and steep slopes as well as streams with high water flow are especially exposed, with rising danger as the snow melts. Keep culverts and other waterways clear, and notify the municipal emergency manager if slides or slope movements are observed."
+      },
+      {
+       "id": "3437-landslide",
+       "municipality_id": "3437",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Sel er det varsel om jord-, sørpe- og flomskredfare. Fare for sørpeskred er størst der det er mindre enn 50 cm snø, og bratte skråninger samt bekkeløp med stor vannføring er spesielt utsatt, med økende fare etter hvert som snøen smelter. Hold stikkrenner og andre vannveier frie, og varsle kommunens beredskapsansvarlig ved observasjon av utglidninger.",
+       "text_en": "Sel has a warning for soil, slush and flood slide danger. The danger of slush slides is greatest where there is less than 50 cm of snow, and steep slopes as well as streams with high water flow are especially exposed, with rising danger as the snow melts. Keep culverts and other waterways clear, and notify the municipal emergency manager if slides or slope movements are observed."
+      },
+      {
+       "id": "3413-flood",
+       "municipality_id": "3413",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "I Stange er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag.",
+       "text_en": "Stange has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow. The situation is generally easing, but water flow may stay high in some smaller watercourses."
+      },
+      {
+       "id": "3423-flood",
+       "municipality_id": "3423",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "I Stor-Elvdal er det varsel om flomfare: vannføringen i bekker og elver kan øke på grunn av mye nedbør og snøsmelting, med fare for lokale oversvømmelser og erosjonsskader. Rens stikkrenner, kummer og andre vannveier for snø, jord, kvist og løv, og hold deg unna elver og bekker med stor vannføring. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag.",
+       "text_en": "Stor-Elvdal has a flood warning: water flow in streams and rivers may rise due to heavy precipitation and snowmelt, with a risk of local flooding and erosion damage. Clear culverts, manholes and other waterways of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow. The situation is generally easing, but water flow may stay high in some smaller watercourses."
+      }
+     ]
+    },
+    "ttft_ms": 11813,
+    "type": "result",
+    "duration_ms": 25576,
+    "uuid": "db78ffcd-5151-4e79-8f7c-0b007efae286",
+    "ttft_stream_ms": 1666,
+    "time_to_request_ms": 68,
+    "first_content_frame_ms": 1667,
+    "queued_turn_count": 0,
+    "result_index": 0
+   },
+   "subtype": "success",
+   "is_error": false,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 459,
+    "cache_read_input_tokens": 4776,
+    "output_tokens": 7741,
+    "output_tokens_details": {
+     "thinking_tokens": 2552
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 459
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 7741,
+      "cache_read_input_tokens": 4776,
+      "cache_creation_input_tokens": 459,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 459,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "models_observed": [
+    "claude-haiku-5-5"
+   ],
+   "cost_reported_raw": 0.0039758350000000005,
+   "chunk": 2,
+   "ids_returned": [
+    "3412-flood",
+    "3451-flood",
+    "3451-landslide",
+    "3436-landslide",
+    "3414-flood",
+    "3448-flood",
+    "3448-landslide",
+    "3424-flood",
+    "3439-flood",
+    "3439-landslide",
+    "3411-flood",
+    "3411-landslide",
+    "3437-landslide",
+    "3413-flood",
+    "3423-flood"
+   ]
+  },
+  {
+   "ids": [
+    "3447-flood",
+    "3447-landslide",
+    "3449-flood",
+    "3449-landslide",
+    "3438-flood",
+    "3438-landslide",
+    "3415-flood",
+    "3421-flood",
+    "3452-landslide",
+    "3443-flood",
+    "3435-landslide",
+    "3419-flood",
+    "3422-flood",
+    "3418-flood",
+    "3442-flood"
+   ],
+   "granted_usd": 0.2878,
+   "model_requested": [
+    "haiku"
+   ],
+   "billing": "api_key",
+   "prompt": "<items>\n{\"texts\":{\"T1\":\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"T2\":\"Vannføringen vil øke i bekker og elver i løpet av torsdag og fredag på grunn av mye nedbør og snøsmelting. Dette kan føre til lokale oversvømmelser og erosjonsskader.\",\"T3\":\"Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring.\",\"T4\":\"Situasjonen er generelt på vei ned, men vannføringen kan holde seg på høyt nivå i en del mindre vassdrag\",\"T5\":\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for dalføra i vestlige deler av Innlandet og Viken\",\"T6\":\"Fare for utløsning av sørpeskred gjelder særlig i områder med mindre enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. For jord- og flomskred er bratte skråninger, samt bekker og elveløp med stor vannføring spesielt utsatt. Med gjeldende prognose er områder under 800 moh. mest utsatt. Nedbørmengden og nedbørens plassering er noe usikker. Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord-, sørpe- og flomskred langs bekker og i skråninger der snøen smelter.\",\"T7\":\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Vær spesielt oppmerksom på slike utglidninger i områder hvor det er kartlagt kvikkleire, og i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\",\"T8\":\"For jord- og flomskred er bratte skråninger, samt bekker og elveløp med stor vannføring spesielt utsatt. Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord-, sørpe- og flomskred langs bekker og i skråninger der snøen smelter. Fare for utløsning av sørpeskred gjelder særlig i områder med mindre enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Med gjeldende prognose er områder under 800 moh. mest utsatt.\"},\"items\":[{\"id\":\"3447-flood\",\"municipality_id\":\"3447\",\"municipality_name\":\"Søndre Land\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3447-landslide\",\"municipality_id\":\"3447\",\"municipality_name\":\"Søndre Land\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3449-flood\",\"municipality_id\":\"3449\",\"municipality_name\":\"Sør-Aurdal\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3449-landslide\",\"municipality_id\":\"3449\",\"municipality_name\":\"Sør-Aurdal\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3438-flood\",\"municipality_id\":\"3438\",\"municipality_name\":\"Sør-Fron\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3438-landslide\",\"municipality_id\":\"3438\",\"municipality_name\":\"Sør-Fron\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3415-flood\",\"municipality_id\":\"3415\",\"municipality_name\":\"Sør-Odal\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3421-flood\",\"municipality_id\":\"3421\",\"municipality_name\":\"Trysil\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3452-landslide\",\"municipality_id\":\"3452\",\"municipality_name\":\"Vestre Slidre\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3443-flood\",\"municipality_id\":\"3443\",\"municipality_name\":\"Vestre Toten\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3435-landslide\",\"municipality_id\":\"3435\",\"municipality_name\":\"Vågå\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3419-flood\",\"municipality_id\":\"3419\",\"municipality_name\":\"Våler\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3422-flood\",\"municipality_id\":\"3422\",\"municipality_name\":\"Åmot\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3418-flood\",\"municipality_id\":\"3418\",\"municipality_name\":\"Åsnes\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3442-flood\",\"municipality_id\":\"3442\",\"municipality_name\":\"Østre Toten\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]}]}\n</items>",
+   "cost_usd": 0.003892345,
+   "exit_code": 0,
+   "latency_s": 28.35,
+   "envelope": {
+    "duration_api_ms": 25404,
+    "stop_reason": "tool_use",
+    "session_id": "9a3ef7be-c7c0-4a24-ba02-a8441f2fb6bf",
+    "total_cost_usd": 0.003892345,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 459,
+     "cache_read_input_tokens": 4777,
+     "output_tokens": 7574,
+     "output_tokens_details": {
+      "thinking_tokens": 2847
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 459
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 7574,
+       "cache_read_input_tokens": 4777,
+       "cache_creation_input_tokens": 459,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 459,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "modelUsage": {
+     "claude-haiku-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 7574,
+      "cacheReadInputTokens": 4777,
+      "cacheCreationInputTokens": 459,
+      "webSearchRequests": 0,
+      "costUSD": 0.003892345,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2847,
+      "cacheCreationEphemeral5mInputTokens": 459,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+     }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+     "spawned": 0,
+     "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+     },
+     "started_in_background": 0,
+     "max_depth": 0,
+     "spawned_by_subagents": 0,
+     "completed": 0,
+     "failed": 0,
+     "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+     },
+     "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+     },
+     "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "{\"entries\":[{\"id\":\"3447-flood\",\"municipality_id\":\"3447\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er flomfare i Søndre Land på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"There is a flood warning for Søndre Land due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3447-landslide\",\"municipality_id\":\"3447\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varslet fare for jord-, sørpe- og flomskred i Søndre Land. Vannmetningen i bakken øker etter hvert som snøen smelter, og faren øker langs bekker og i skråninger der snøen smelter. Hold deg oppdatert om utviklingen, og hold stikkrenner og vannveier frie, da tette vannveier kan forårsake skred.\",\"text_en\":\"A warning of soil, slush and flood landslides has been issued for Søndre Land. Ground saturation increases as the snow melts, which raises the danger along streams and in slopes where snow is melting. Keep up to date on developments, and keep culverts and water channels clear, as blocked waterways can cause landslides.\"},{\"id\":\"3449-flood\",\"municipality_id\":\"3449\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er flomfare i Sør-Aurdal på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"There is a flood warning for Sør-Aurdal due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3449-landslide\",\"municipality_id\":\"3449\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varslet fare for jord-, sørpe- og flomskred i Sør-Aurdal. Vannmetningen i bakken øker etter hvert som snøen smelter, og faren øker langs bekker og i skråninger der snøen smelter. Hold deg oppdatert om utviklingen, og hold stikkrenner og vannveier frie, da tette vannveier kan forårsake skred.\",\"text_en\":\"A warning of soil, slush and flood landslides has been issued for Sør-Aurdal. Ground saturation increases as the snow melts, which raises the danger along streams and in slopes where snow is melting. Keep up to date on developments, and keep culverts and water channels clear, as blocked waterways can cause landslides.\"},{\"id\":\"3438-flood\",\"municipality_id\":\"3438\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er flomfare i Sør-Fron på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"There is a flood warning for Sør-Fron due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3438-landslide\",\"municipality_id\":\"3438\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varslet fare for jord-, sørpe- og flomskred i Sør-Fron. Vannmetningen i bakken øker etter hvert som snøen smelter, og faren øker langs bekker og i skråninger der snøen smelter. Hold deg oppdatert om utviklingen, og hold stikkrenner og vannveier frie, da tette vannveier kan forårsake skred.\",\"text_en\":\"A warning of soil, slush and flood landslides has been issued for Sør-Fron. Ground saturation increases as the snow melts, which raises the danger along streams and in slopes where snow is melting. Keep up to date on developments, and keep culverts and water channels clear, as blocked waterways can cause landslides.\"},{\"id\":\"3415-flood\",\"municipality_id\":\"3415\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er flomfare i Sør-Odal på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"There is a flood warning for Sør-Odal due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3421-flood\",\"municipality_id\":\"3421\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er flomfare i Trysil på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"There is a flood warning for Trysil due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3452-landslide\",\"municipality_id\":\"3452\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varslet fare for jord-, sørpe- og flomskred i Vestre Slidre. Vannmetningen i bakken øker etter hvert som snøen smelter, og faren øker langs bekker og i skråninger der snøen smelter. Hold deg oppdatert om utviklingen, og hold stikkrenner og vannveier frie, da tette vannveier kan forårsake skred.\",\"text_en\":\"A warning of soil, slush and flood landslides has been issued for Vestre Slidre. Ground saturation increases as the snow melts, which raises the danger along streams and in slopes where snow is melting. Keep up to date on developments, and keep culverts and water channels clear, as blocked waterways can cause landslides.\"},{\"id\":\"3443-flood\",\"municipality_id\":\"3443\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er flomfare i Vestre Toten på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"There is a flood warning for Vestre Toten due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3435-landslide\",\"municipality_id\":\"3435\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varslet fare for jord-, sørpe- og flomskred i Vågå. Vannmetningen i bakken øker etter hvert som snøen smelter, og faren øker langs bekker og i skråninger der snøen smelter. Hold deg oppdatert om utviklingen, og hold stikkrenner og vannveier frie, da tette vannveier kan forårsake skred.\",\"text_en\":\"A warning of soil, slush and flood landslides has been issued for Vågå. Ground saturation increases as the snow melts, which raises the danger along streams and in slopes where snow is melting. Keep up to date on developments, and keep culverts and water channels clear, as blocked waterways can cause landslides.\"},{\"id\":\"3419-flood\",\"municipality_id\":\"3419\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er flomfare i Våler på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"There is a flood warning for Våler due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3422-flood\",\"municipality_id\":\"3422\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er flomfare i Åmot på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"There is a flood warning for Åmot due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3418-flood\",\"municipality_id\":\"3418\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er flomfare i Åsnes på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"There is a flood warning for Åsnes due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3442-flood\",\"municipality_id\":\"3442\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er flomfare i Østre Toten på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"There is a flood warning for Østre Toten due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow.\"}]}",
+    "structured_output": {
+     "entries": [
+      {
+       "id": "3447-flood",
+       "municipality_id": "3447",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er flomfare i Søndre Land på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "There is a flood warning for Søndre Land due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3447-landslide",
+       "municipality_id": "3447",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varslet fare for jord-, sørpe- og flomskred i Søndre Land. Vannmetningen i bakken øker etter hvert som snøen smelter, og faren øker langs bekker og i skråninger der snøen smelter. Hold deg oppdatert om utviklingen, og hold stikkrenner og vannveier frie, da tette vannveier kan forårsake skred.",
+       "text_en": "A warning of soil, slush and flood landslides has been issued for Søndre Land. Ground saturation increases as the snow melts, which raises the danger along streams and in slopes where snow is melting. Keep up to date on developments, and keep culverts and water channels clear, as blocked waterways can cause landslides."
+      },
+      {
+       "id": "3449-flood",
+       "municipality_id": "3449",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er flomfare i Sør-Aurdal på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "There is a flood warning for Sør-Aurdal due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3449-landslide",
+       "municipality_id": "3449",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varslet fare for jord-, sørpe- og flomskred i Sør-Aurdal. Vannmetningen i bakken øker etter hvert som snøen smelter, og faren øker langs bekker og i skråninger der snøen smelter. Hold deg oppdatert om utviklingen, og hold stikkrenner og vannveier frie, da tette vannveier kan forårsake skred.",
+       "text_en": "A warning of soil, slush and flood landslides has been issued for Sør-Aurdal. Ground saturation increases as the snow melts, which raises the danger along streams and in slopes where snow is melting. Keep up to date on developments, and keep culverts and water channels clear, as blocked waterways can cause landslides."
+      },
+      {
+       "id": "3438-flood",
+       "municipality_id": "3438",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er flomfare i Sør-Fron på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "There is a flood warning for Sør-Fron due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3438-landslide",
+       "municipality_id": "3438",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varslet fare for jord-, sørpe- og flomskred i Sør-Fron. Vannmetningen i bakken øker etter hvert som snøen smelter, og faren øker langs bekker og i skråninger der snøen smelter. Hold deg oppdatert om utviklingen, og hold stikkrenner og vannveier frie, da tette vannveier kan forårsake skred.",
+       "text_en": "A warning of soil, slush and flood landslides has been issued for Sør-Fron. Ground saturation increases as the snow melts, which raises the danger along streams and in slopes where snow is melting. Keep up to date on developments, and keep culverts and water channels clear, as blocked waterways can cause landslides."
+      },
+      {
+       "id": "3415-flood",
+       "municipality_id": "3415",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er flomfare i Sør-Odal på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "There is a flood warning for Sør-Odal due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3421-flood",
+       "municipality_id": "3421",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er flomfare i Trysil på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "There is a flood warning for Trysil due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3452-landslide",
+       "municipality_id": "3452",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varslet fare for jord-, sørpe- og flomskred i Vestre Slidre. Vannmetningen i bakken øker etter hvert som snøen smelter, og faren øker langs bekker og i skråninger der snøen smelter. Hold deg oppdatert om utviklingen, og hold stikkrenner og vannveier frie, da tette vannveier kan forårsake skred.",
+       "text_en": "A warning of soil, slush and flood landslides has been issued for Vestre Slidre. Ground saturation increases as the snow melts, which raises the danger along streams and in slopes where snow is melting. Keep up to date on developments, and keep culverts and water channels clear, as blocked waterways can cause landslides."
+      },
+      {
+       "id": "3443-flood",
+       "municipality_id": "3443",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er flomfare i Vestre Toten på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "There is a flood warning for Vestre Toten due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3435-landslide",
+       "municipality_id": "3435",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varslet fare for jord-, sørpe- og flomskred i Vågå. Vannmetningen i bakken øker etter hvert som snøen smelter, og faren øker langs bekker og i skråninger der snøen smelter. Hold deg oppdatert om utviklingen, og hold stikkrenner og vannveier frie, da tette vannveier kan forårsake skred.",
+       "text_en": "A warning of soil, slush and flood landslides has been issued for Vågå. Ground saturation increases as the snow melts, which raises the danger along streams and in slopes where snow is melting. Keep up to date on developments, and keep culverts and water channels clear, as blocked waterways can cause landslides."
+      },
+      {
+       "id": "3419-flood",
+       "municipality_id": "3419",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er flomfare i Våler på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "There is a flood warning for Våler due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3422-flood",
+       "municipality_id": "3422",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er flomfare i Åmot på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "There is a flood warning for Åmot due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3418-flood",
+       "municipality_id": "3418",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er flomfare i Åsnes på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "There is a flood warning for Åsnes due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3442-flood",
+       "municipality_id": "3442",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er flomfare i Østre Toten på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver kan øke og føre til lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag. Rens stikkrenner og vannveier for snø, grus og løv, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "There is a flood warning for Østre Toten due to heavy rain and snowmelt, and water flow in streams and rivers may rise, causing local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and water channels of snow, gravel and leaves, and keep away from rivers and streams with high water flow."
+      }
+     ]
+    },
+    "ttft_ms": 13065,
+    "type": "result",
+    "duration_ms": 25461,
+    "uuid": "91ba24f7-d42f-4461-a603-82197ec13dff",
+    "ttft_stream_ms": 1630,
+    "time_to_request_ms": 61,
+    "first_content_frame_ms": 1630,
+    "queued_turn_count": 0,
+    "result_index": 0
+   },
+   "subtype": "success",
+   "is_error": false,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 459,
+    "cache_read_input_tokens": 4777,
+    "output_tokens": 7574,
+    "output_tokens_details": {
+     "thinking_tokens": 2847
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 459
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 7574,
+      "cache_read_input_tokens": 4777,
+      "cache_creation_input_tokens": 459,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 459,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "models_observed": [
+    "claude-haiku-5-5"
+   ],
+   "cost_reported_raw": 0.003892345,
+   "chunk": 3,
+   "ids_returned": [
+    "3447-flood",
+    "3447-landslide",
+    "3449-flood",
+    "3449-landslide",
+    "3438-flood",
+    "3438-landslide",
+    "3415-flood",
+    "3421-flood",
+    "3452-landslide",
+    "3443-flood",
+    "3435-landslide",
+    "3419-flood",
+    "3422-flood",
+    "3418-flood",
+    "3442-flood"
+   ]
+  },
+  {
+   "ids": [
+    "3442-landslide",
+    "3440-flood",
+    "3440-landslide",
+    "3453-landslide"
+   ],
+   "granted_usd": 0.5718,
+   "model_requested": [
+    "haiku"
+   ],
+   "billing": "api_key",
+   "prompt": "<items>\n{\"texts\":{\"T1\":\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for dalføra i vestlige deler av Innlandet og Viken\",\"T2\":\"Fare for utløsning av sørpeskred gjelder særlig i områder med mindre enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. For jord- og flomskred er bratte skråninger, samt bekker og elveløp med stor vannføring spesielt utsatt. Med gjeldende prognose er områder under 800 moh. mest utsatt. Nedbørmengden og nedbørens plassering er noe usikker. Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord-, sørpe- og flomskred langs bekker og i skråninger der snøen smelter.\",\"T3\":\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Vær spesielt oppmerksom på slike utglidninger i områder hvor det er kartlagt kvikkleire, og i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\",\"T4\":\"For jord- og flomskred er bratte skråninger, samt bekker og elveløp med stor vannføring spesielt utsatt. Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord-, sørpe- og flomskred langs bekker og i skråninger der snøen smelter. Fare for utløsning av sørpeskred gjelder særlig i områder med mindre enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Med gjeldende prognose er områder under 800 moh. mest utsatt.\",\"T5\":\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"T6\":\"Vannføringen vil øke i bekker og elver i løpet av torsdag og fredag på grunn av mye nedbør og snøsmelting. Dette kan føre til lokale oversvømmelser og erosjonsskader.\",\"T7\":\"Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring.\",\"T8\":\"Situasjonen er generelt på vei ned, men vannføringen kan holde seg på høyt nivå i en del mindre vassdrag\"},\"items\":[{\"id\":\"3442-landslide\",\"municipality_id\":\"3442\",\"municipality_name\":\"Østre Toten\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3440-flood\",\"municipality_id\":\"3440\",\"municipality_name\":\"Øyer\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3440-landslide\",\"municipality_id\":\"3440\",\"municipality_name\":\"Øyer\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3453-landslide\",\"municipality_id\":\"3453\",\"municipality_name\":\"Øystre Slidre\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-04-13\",\"level\":2},{\"date\":\"2023-04-14\",\"level\":2},{\"date\":\"2023-04-15\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]}]}\n</items>",
+   "cost_usd": 0.0013434349999999998,
+   "exit_code": 0,
+   "latency_s": 12.91,
+   "envelope": {
+    "duration_api_ms": 9806,
+    "stop_reason": "tool_use",
+    "session_id": "3f998978-e8dc-4937-a0e0-e68b7fb909fe",
+    "total_cost_usd": 0.0013434349999999998,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 459,
+     "cache_read_input_tokens": 3436,
+     "output_tokens": 2503,
+     "output_tokens_details": {
+      "thinking_tokens": 1255
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 459
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 2503,
+       "cache_read_input_tokens": 3436,
+       "cache_creation_input_tokens": 459,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 459,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "modelUsage": {
+     "claude-haiku-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 2503,
+      "cacheReadInputTokens": 3436,
+      "cacheCreationInputTokens": 459,
+      "webSearchRequests": 0,
+      "costUSD": 0.0013434349999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1255,
+      "cacheCreationEphemeral5mInputTokens": 459,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+     }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+     "spawned": 0,
+     "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+     },
+     "started_in_background": 0,
+     "max_depth": 0,
+     "spawned_by_subagents": 0,
+     "completed": 0,
+     "failed": 0,
+     "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+     },
+     "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+     },
+     "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "{\"entries\":[{\"id\":\"3442-landslide\",\"municipality_id\":\"3442\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Østre Toten kommune: Det er fare for jordskred, sørpeskred og flomskred, særlig i bratte skråninger og langs bekker der snøen smelter og bakken blir mettet med vann. Hold stikkrenner og andre vannveier fri for snø, kvist og løv, og varsle kommunens beredskapsansvarlig hvis du ser tegn til utglidninger.\",\"text_en\":\"Østre Toten: There is a risk of landslides, slush slides and flood slides, especially on steep slopes and along streams where snow is melting and the ground is saturated with water. Keep culverts and other water channels clear of snow, twigs and leaves, and alert the municipality's emergency coordinator if you observe slope slips.\"},{\"id\":\"3440-flood\",\"municipality_id\":\"3440\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Øyer kommune: Det er fare for flom, da vannføringen i bekker og elver vil øke på grunn av mye nedbør og snøsmelting. Dette kan føre til lokale oversvømmelser og erosjonsskader. Rens stikkrenner og andre vannveier, hold deg unna elver og bekker med stor vannføring, og merk deg at vannføringen i enkelte mindre vassdrag kan holde seg høy selv om situasjonen er på vei ned.\",\"text_en\":\"Øyer: There is a risk of flooding, as water flow in streams and rivers will increase due to heavy rain and snowmelt. This may cause local flooding and erosion damage. Clear culverts and other water channels, keep away from rivers and streams with high water flow, and note that water flow in some smaller watercourses may stay high even though the situation is easing.\"},{\"id\":\"3440-landslide\",\"municipality_id\":\"3440\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Øyer kommune: Det er fare for jordskred, sørpeskred og flomskred, særlig i bratte skråninger og langs bekker der snøen smelter og bakken blir mettet med vann. Hold stikkrenner og andre vannveier fri for snø, kvist og løv, og varsle kommunens beredskapsansvarlig hvis du ser tegn til utglidninger.\",\"text_en\":\"Øyer: There is a risk of landslides, slush slides and flood slides, especially on steep slopes and along streams where snow is melting and the ground is saturated with water. Keep culverts and other water channels clear of snow, twigs and leaves, and alert the municipality's emergency coordinator if you observe slope slips.\"},{\"id\":\"3453-landslide\",\"municipality_id\":\"3453\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Øystre Slidre kommune: Det er fare for jordskred, sørpeskred og flomskred, særlig i bratte skråninger og langs bekker der snøen smelter og bakken blir mettet med vann. Hold stikkrenner og andre vannveier fri for snø, kvist og løv, og varsle kommunens beredskapsansvarlig hvis du ser tegn til utglidninger.\",\"text_en\":\"Øystre Slidre: There is a risk of landslides, slush slides and flood slides, especially on steep slopes and along streams where snow is melting and the ground is saturated with water. Keep culverts and other water channels clear of snow, twigs and leaves, and alert the municipality's emergency coordinator if you observe slope slips.\"}]}",
+    "structured_output": {
+     "entries": [
+      {
+       "id": "3442-landslide",
+       "municipality_id": "3442",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Østre Toten kommune: Det er fare for jordskred, sørpeskred og flomskred, særlig i bratte skråninger og langs bekker der snøen smelter og bakken blir mettet med vann. Hold stikkrenner og andre vannveier fri for snø, kvist og løv, og varsle kommunens beredskapsansvarlig hvis du ser tegn til utglidninger.",
+       "text_en": "Østre Toten: There is a risk of landslides, slush slides and flood slides, especially on steep slopes and along streams where snow is melting and the ground is saturated with water. Keep culverts and other water channels clear of snow, twigs and leaves, and alert the municipality's emergency coordinator if you observe slope slips."
+      },
+      {
+       "id": "3440-flood",
+       "municipality_id": "3440",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Øyer kommune: Det er fare for flom, da vannføringen i bekker og elver vil øke på grunn av mye nedbør og snøsmelting. Dette kan føre til lokale oversvømmelser og erosjonsskader. Rens stikkrenner og andre vannveier, hold deg unna elver og bekker med stor vannføring, og merk deg at vannføringen i enkelte mindre vassdrag kan holde seg høy selv om situasjonen er på vei ned.",
+       "text_en": "Øyer: There is a risk of flooding, as water flow in streams and rivers will increase due to heavy rain and snowmelt. This may cause local flooding and erosion damage. Clear culverts and other water channels, keep away from rivers and streams with high water flow, and note that water flow in some smaller watercourses may stay high even though the situation is easing."
+      },
+      {
+       "id": "3440-landslide",
+       "municipality_id": "3440",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Øyer kommune: Det er fare for jordskred, sørpeskred og flomskred, særlig i bratte skråninger og langs bekker der snøen smelter og bakken blir mettet med vann. Hold stikkrenner og andre vannveier fri for snø, kvist og løv, og varsle kommunens beredskapsansvarlig hvis du ser tegn til utglidninger.",
+       "text_en": "Øyer: There is a risk of landslides, slush slides and flood slides, especially on steep slopes and along streams where snow is melting and the ground is saturated with water. Keep culverts and other water channels clear of snow, twigs and leaves, and alert the municipality's emergency coordinator if you observe slope slips."
+      },
+      {
+       "id": "3453-landslide",
+       "municipality_id": "3453",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Øystre Slidre kommune: Det er fare for jordskred, sørpeskred og flomskred, særlig i bratte skråninger og langs bekker der snøen smelter og bakken blir mettet med vann. Hold stikkrenner og andre vannveier fri for snø, kvist og løv, og varsle kommunens beredskapsansvarlig hvis du ser tegn til utglidninger.",
+       "text_en": "Øystre Slidre: There is a risk of landslides, slush slides and flood slides, especially on steep slopes and along streams where snow is melting and the ground is saturated with water. Keep culverts and other water channels clear of snow, twigs and leaves, and alert the municipality's emergency coordinator if you observe slope slips."
+      }
+     ]
+    },
+    "ttft_ms": 6324,
+    "type": "result",
+    "duration_ms": 9867,
+    "uuid": "df88062a-5ba9-4e02-9296-634b72231084",
+    "ttft_stream_ms": 1648,
+    "time_to_request_ms": 61,
+    "first_content_frame_ms": 1648,
+    "queued_turn_count": 0,
+    "result_index": 0
+   },
+   "subtype": "success",
+   "is_error": false,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 459,
+    "cache_read_input_tokens": 3436,
+    "output_tokens": 2503,
+    "output_tokens_details": {
+     "thinking_tokens": 1255
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 459
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2503,
+      "cache_read_input_tokens": 3436,
+      "cache_creation_input_tokens": 459,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 459,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "models_observed": [
+    "claude-haiku-5-5"
+   ],
+   "cost_reported_raw": 0.0013434349999999998,
+   "chunk": 4,
+   "ids_returned": [
+    "3442-landslide",
+    "3440-flood",
+    "3440-landslide",
+    "3453-landslide"
+   ]
+  }
+ ]
+}

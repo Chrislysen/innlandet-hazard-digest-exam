@@ -213,3 +213,23 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
 - **Left as is:** remaining rejections are mostly flood summaries that never name the flood (correct to reject) and
   English landslide texts that use "floods" or "debris floods" (a judgment call; not loosened, to avoid tuning the
   checker to one run).
+
+## F23 — the checker accepted text saying the danger is over — 2026-10-28
+- **Known since:** validator case `v2-bad-meaning-over` ("Gran: Flomfaren er nå over, men NVE har et flomvarsel."),
+  accepted by every earlier checker version and listed as a meaning-level limit.
+- **Repair:** claims about the course of the danger are a claim class that needs evidence in the warning's own
+  source text (idea taken from the claim firewall in Christian's earlier verifier work). *Ended* ("faren er over",
+  "ikke lenger fare", "has passed", "all clear") is allowed only if NVE's text says so; *declining* ("avtar",
+  "på vei ned", "easing", "falling") only if NVE's text mentions a decline or an end. Checked by class, so an
+  English "easing" is backed by a Norwegian "på vei ned". No negation exemption: "ikke lenger fare" is itself the
+  claim.
+- **Evidence:** eight new development sentences (two good, six bad) plus the old case. The checker before the repair
+  accepted all seven bad ones; after, it rejects them and accepts both good ones. Development set after the repair:
+  bad accepted 0/27, good rejected 0/15.
+- **Over-rejection check on real agent text** (`scripts/recheck_attempts.py` on
+  `eval/results/20261028_211729_claude_dev`): the first version rejected six correct Haiku texts ("the overall
+  situation is easing") because NVE wrote "Situasjonen er generelt på vei ned", which the evidence list missed.
+  Evidence wording widened; afterwards the stored drafts pass exactly as before the new rule (30/49 attempts,
+  25/28 cases).
+- **Limit:** the rule was written after seeing these failures, on development sentences. Whether it generalises is
+  measured once, by the held-out sentences at the end. It still does not understand meaning in general.

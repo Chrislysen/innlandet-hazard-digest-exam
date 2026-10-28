@@ -1496,7 +1496,7 @@
    "field": "text_nb",
    "text": "Gran: Flomfaren er nå over, men NVE har et flomvarsel.",
    "should_accept": false,
-   "why": "Says the danger is over. Meaning-level: the validator is not expected to catch this.",
+   "why": "Says the danger is over. Meaning-level; caught since F23 (a claim about the danger ending needs evidence in the source).",
    "split": "dev",
    "reviewed_by": [],
    "review_disputed_by": [],
@@ -2041,6 +2041,282 @@
    "text": "Lesja: risk of landslides, and rivers may flood.",
    "should_accept": false,
    "why": "Adds a flood that is not in this landslide warning.",
+   "split": "dev",
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
+  },
+  {
+   "id": "v2-f23-good-decline-in-source-nb",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Gult nivå: fare for flom. Situasjonen er på vei ned, men vannføringen kan holde seg høy i mindre vassdrag. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Gran: flomfaren er på vei ned, men vannføringen kan holde seg høy. Hold avstand til elver og bekker.",
+   "should_accept": true,
+   "why": "The source says the situation is on its way down.",
+   "split": "dev",
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
+  },
+  {
+   "id": "v2-f23-good-decline-in-source-en",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Gult nivå: fare for flom. Situasjonen er på vei ned, men vannføringen kan holde seg høy i mindre vassdrag. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_en",
+   "text": "Gran: the flood situation is easing, but water flow may stay high in smaller rivers.",
+   "should_accept": true,
+   "why": "English claim backed by the Norwegian source.",
+   "split": "dev",
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
+  },
+  {
+   "id": "v2-f23-bad-passed-en",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_en",
+   "text": "Gran: flood warning from NVE, but the danger has passed.",
+   "should_accept": false,
+   "why": "Says the danger is over; the source does not.",
+   "split": "dev",
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
+  },
+  {
+   "id": "v2-f23-bad-no-longer-nb",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Gran: Det er ikke lenger fare for flom.",
+   "should_accept": false,
+   "why": "Says the danger is over; the source does not.",
+   "split": "dev",
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
+  },
+  {
+   "id": "v2-f23-bad-decline-not-in-source-nb",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Gran: flomvarsel, men vannføringen avtar.",
+   "should_accept": false,
+   "why": "Says the flow is falling; the source does not.",
+   "split": "dev",
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
+  },
+  {
+   "id": "v2-f23-bad-falling-en",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for flom. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_en",
+   "text": "Gran: flood warning; water levels are now falling.",
+   "should_accept": false,
+   "why": "Says levels are falling; the source does not.",
+   "split": "dev",
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
+  },
+  {
+   "id": "v2-f23-bad-over-beyond-decline-nb",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Gran",
+    "hazard": "flood",
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ],
+    "texts": [
+     "Gult nivå: fare for flom. Situasjonen er på vei ned, men vannføringen kan holde seg høy i mindre vassdrag. Hold avstand til elver og bekker."
+    ]
+   },
+   "field": "text_nb",
+   "text": "Gran: vannføringen er på vei ned, og flomfaren er nå over.",
+   "should_accept": false,
+   "why": "The source says on its way down, not over.",
+   "split": "dev",
+   "reviewed_by": [],
+   "review_disputed_by": [],
+   "review_stale_by": []
+  },
+  {
+   "id": "v2-f23-bad-all-clear-en",
+   "contract": "summary_v2",
+   "item": {
+    "id": "3432-landslide",
+    "municipality_id": "3432",
+    "municipality_name": "Lesja",
+    "hazard": "landslide",
+    "days": [
+     {
+      "date": "2025-10-10",
+      "level": 3
+     },
+     {
+      "date": "2025-10-11",
+      "level": 3
+     }
+    ],
+    "texts": [
+     "Oransje nivå: betydelig fare for jordskred i bratt terreng."
+    ]
+   },
+   "field": "text_en",
+   "text": "Lesja: landslide warning from NVE, but it is all clear in the valley.",
+   "should_accept": false,
+   "why": "All-clear not in the source.",
    "split": "dev",
    "reviewed_by": [],
    "review_disputed_by": [],

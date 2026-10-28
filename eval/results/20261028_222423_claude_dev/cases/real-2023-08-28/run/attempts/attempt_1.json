@@ -1,0 +1,1696 @@
+{
+ "backend": "claude",
+ "feedback": null,
+ "granted_usd": 0.6,
+ "entries": [
+  {
+   "id": "3446-flood",
+   "municipality_id": "3446",
+   "hazard": "flood",
+   "max_level": 4,
+   "text_nb": "Varselet for Gran gjelder flom i Randsfjorden og Tyrifjorden, der vannstanden fortsatt stiger og ventes å nå flomtopp snart. Høy vannstand og stor vannføring kan føre til utgraving av masser ved foten av skråninger, og rask senkning etter flom kan gi lokale utglidninger. Hold deg unna elver og bekker med stor vannføring, og hold deg oppdatert om situasjonen.",
+   "text_en": "The flood warning for Gran concerns Randsfjorden and Tyrifjorden, where the water level is still rising and is expected to reach its peak soon. High water and large flows can cause material to be washed out at the foot of slopes, and rapid lowering after the flood can cause local slides. Keep away from rivers and streams with high flow, and stay updated on the situation."
+  },
+  {
+   "id": "3447-flood",
+   "municipality_id": "3447",
+   "hazard": "flood",
+   "max_level": 4,
+   "text_nb": "Varselet for Søndre Land gjelder flom i Randsfjorden og Tyrifjorden, der vannstanden fortsatt stiger og ventes å nå flomtopp snart. Høy vannstand og stor vannføring kan føre til utgraving av masser ved foten av skråninger, og rask senkning etter flom kan gi lokale utglidninger. Hold deg unna elver og bekker med stor vannføring, og hold deg oppdatert om situasjonen.",
+   "text_en": "The flood warning for Søndre Land concerns Randsfjorden and Tyrifjorden, where the water level is still rising and is expected to reach its peak soon. High water and large flows can cause material to be washed out at the foot of slopes, and rapid lowering after the flood can cause local slides. Keep away from rivers and streams with high flow, and stay updated on the situation."
+  },
+  {
+   "id": "3407-flood",
+   "municipality_id": "3407",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Varselet for Gjøvik gjelder flom i Mjøsa og Vorma. Vannstanden i Mjøsa har nå flatet ut, men ventes å holde seg høy, og det er flomvannføring i Vorma. Situasjonen kan fortsatt føre til oversvømmelse og flomskader på utsatte steder, så hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "The flood warning for Gjøvik concerns Mjøsa and Vorma. The water level in Mjøsa has now levelled off but is expected to stay high, and there is also high flood flow in Vorma. The situation may still cause flooding and flood damage in exposed places, so stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow."
+  },
+  {
+   "id": "3403-flood",
+   "municipality_id": "3403",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Varselet for Hamar gjelder flom i Mjøsa og Vorma. Vannstanden i Mjøsa har nå flatet ut, men ventes å holde seg høy, og det er flomvannføring i Vorma. Situasjonen kan fortsatt føre til oversvømmelse og flomskader på utsatte steder, så hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "The flood warning for Hamar concerns Mjøsa and Vorma. The water level in Mjøsa has now levelled off but is expected to stay high, and there is also high flood flow in Vorma. The situation may still cause flooding and flood damage in exposed places, so stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow."
+  },
+  {
+   "id": "3405-flood",
+   "municipality_id": "3405",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Varselet for Lillehammer gjelder flom i Mjøsa og Vorma. Vannstanden i Mjøsa har nå flatet ut, men ventes å holde seg høy, og det er flomvannføring i Vorma. Situasjonen kan fortsatt føre til oversvømmelse og flomskader på utsatte steder, så hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "The flood warning for Lillehammer concerns Mjøsa and Vorma. The water level in Mjøsa has now levelled off but is expected to stay high, and there is also high flood flow in Vorma. The situation may still cause flooding and flood damage in exposed places, so stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow."
+  },
+  {
+   "id": "3451-flood",
+   "municipality_id": "3451",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Varselet for Nord-Aurdal gjelder flom i deler av Innlandet og Viken. Vannføringen er høy, men synkende i mange elver og bekker, og i områder nedenfor myrer og innsjøer kan vannstanden fortsatt være høy. Sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "The flood warning for Nord-Aurdal covers parts of Innlandet and Viken. Water flow is high but falling in many rivers and streams, and the water level may still be high in areas below bogs and lakes. Secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow."
+  },
+  {
+   "id": "3411-flood",
+   "municipality_id": "3411",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Varselet for Ringsaker gjelder flom i Mjøsa og Vorma. Vannstanden i Mjøsa har nå flatet ut, men ventes å holde seg høy, og det er flomvannføring i Vorma. Situasjonen kan fortsatt føre til oversvømmelse og flomskader på utsatte steder, så hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "The flood warning for Ringsaker concerns Mjøsa and Vorma. The water level in Mjøsa has now levelled off but is expected to stay high, and there is also high flood flow in Vorma. The situation may still cause flooding and flood damage in exposed places, so stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow."
+  },
+  {
+   "id": "3413-flood",
+   "municipality_id": "3413",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Varselet for Stange gjelder flom i Mjøsa og Vorma. Vannstanden i Mjøsa har nå flatet ut, men ventes å holde seg høy, og det er flomvannføring i Vorma. Situasjonen kan fortsatt føre til oversvømmelse og flomskader på utsatte steder, så hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "The flood warning for Stange concerns Mjøsa and Vorma. The water level in Mjøsa has now levelled off but is expected to stay high, and there is also high flood flow in Vorma. The situation may still cause flooding and flood damage in exposed places, so stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow."
+  },
+  {
+   "id": "3449-flood",
+   "municipality_id": "3449",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Varselet for Sør-Aurdal gjelder flom i deler av Innlandet og Viken. Vannføringen er høy, men synkende i mange elver og bekker, og i områder nedenfor myrer og innsjøer kan vannstanden fortsatt være høy. Sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "The flood warning for Sør-Aurdal covers parts of Innlandet and Viken. Water flow is high but falling in many rivers and streams, and the water level may still be high in areas below bogs and lakes. Secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow."
+  },
+  {
+   "id": "3443-flood",
+   "municipality_id": "3443",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Varselet for Vestre Toten gjelder flom i Mjøsa og Vorma. Vannstanden i Mjøsa har nå flatet ut, men ventes å holde seg høy, og det er flomvannføring i Vorma. Situasjonen kan fortsatt føre til oversvømmelse og flomskader på utsatte steder, så hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "The flood warning for Vestre Toten concerns Mjøsa and Vorma. The water level in Mjøsa has now levelled off but is expected to stay high, and there is also high flood flow in Vorma. The situation may still cause flooding and flood damage in exposed places, so stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow."
+  },
+  {
+   "id": "3442-flood",
+   "municipality_id": "3442",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Varselet for Østre Toten gjelder flom i Mjøsa og Vorma. Vannstanden i Mjøsa har nå flatet ut, men ventes å holde seg høy, og det er flomvannføring i Vorma. Situasjonen kan fortsatt føre til oversvømmelse og flomskader på utsatte steder, så hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "The flood warning for Østre Toten concerns Mjøsa and Vorma. The water level in Mjøsa has now levelled off but is expected to stay high, and there is also high flood flow in Vorma. The situation may still cause flooding and flood damage in exposed places, so stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow."
+  },
+  {
+   "id": "3428-flood",
+   "municipality_id": "3428",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Varselet for Alvdal gjelder flom i store deler av Østlandet. Vannføringen i mange elver og bekker er høy, men synkende, mens vannstanden fortsatt kan øke i områder nedenfor myrer og innsjøer. Hold deg oppdatert, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "The flood warning for Alvdal covers large parts of Eastern Norway. Water flow is high but falling in many rivers and streams, while the water level may still rise in areas below bogs and lakes. Stay updated, and keep away from rivers and streams with high flow."
+  },
+  {
+   "id": "3431-flood",
+   "municipality_id": "3431",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Varselet for Dovre gjelder flom i store deler av Østlandet. Vannføringen i mange elver og bekker er høy, men synkende, mens vannstanden fortsatt kan øke i områder nedenfor myrer og innsjøer. Hold deg oppdatert, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "The flood warning for Dovre covers large parts of Eastern Norway. Water flow is high but falling in many rivers and streams, while the water level may still rise in areas below bogs and lakes. Stay updated, and keep away from rivers and streams with high flow."
+  },
+  {
+   "id": "3416-flood",
+   "municipality_id": "3416",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Varselet for Eidskog gjelder flom i store deler av Østlandet. Vannføringen i mange elver og bekker er høy, men synkende, mens vannstanden fortsatt kan øke i områder nedenfor myrer og innsjøer. Hold deg oppdatert, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "The flood warning for Eidskog covers large parts of Eastern Norway. Water flow is high but falling in many rivers and streams, while the water level may still rise in areas below bogs and lakes. Stay updated, and keep away from rivers and streams with high flow."
+  },
+  {
+   "id": "3420-flood",
+   "municipality_id": "3420",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Varselet for Elverum gjelder flom i store deler av Østlandet. Vannføringen i mange elver og bekker er høy, men synkende, mens vannstanden fortsatt kan øke i områder nedenfor myrer og innsjøer. Hold deg oppdatert, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "The flood warning for Elverum covers large parts of Eastern Norway. Water flow is high but falling in many rivers and streams, while the water level may still rise in areas below bogs and lakes. Stay updated, and keep away from rivers and streams with high flow."
+  },
+  {
+   "id": "3425-flood",
+   "municipality_id": "3425",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Flomfare i Engerdal. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.",
+   "text_en": "Flood risk in Engerdal. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas."
+  },
+  {
+   "id": "3450-flood",
+   "municipality_id": "3450",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Flomfare i Etnedal. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.",
+   "text_en": "Flood risk in Etnedal. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas."
+  },
+  {
+   "id": "3429-flood",
+   "municipality_id": "3429",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Flomfare i Folldal. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.",
+   "text_en": "Flood risk in Folldal. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas."
+  },
+  {
+   "id": "3441-flood",
+   "municipality_id": "3441",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Flomfare i Gausdal. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.",
+   "text_en": "Flood risk in Gausdal. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas."
+  },
+  {
+   "id": "3407-landslide",
+   "municipality_id": "3407",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Jordskredfare i Gjøvik. Under en større flomhendelse kan det, til vannstanden igjen er normal, være fare for lokale utglidninger langs vassdrag i flomområdene. Unngå opphold nær elvebredden, og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.",
+   "text_en": "Landslide risk in Gjøvik. During a larger flood event, and until water levels return to normal, there may be a risk of local slope slides along watercourses in flood areas. Avoid staying near the riverbank and report such events to the municipal emergency coordinator."
+  },
+  {
+   "id": "3446-landslide",
+   "municipality_id": "3446",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Jordskredfare i Gran. Under en større flomhendelse kan det, til vannstanden igjen er normal, være fare for lokale utglidninger langs vassdrag i flomområdene. Unngå opphold nær elvebredden, og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.",
+   "text_en": "Landslide risk in Gran. During a larger flood event, and until water levels return to normal, there may be a risk of local slope slides along watercourses in flood areas. Avoid staying near the riverbank and report such events to the municipal emergency coordinator."
+  },
+  {
+   "id": "3417-flood",
+   "municipality_id": "3417",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Flomfare i Grue. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.",
+   "text_en": "Flood risk in Grue. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas."
+  },
+  {
+   "id": "3403-landslide",
+   "municipality_id": "3403",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Jordskredfare i Hamar. Under en større flomhendelse kan det, til vannstanden igjen er normal, være fare for lokale utglidninger langs vassdrag i flomområdene. Unngå opphold nær elvebredden, og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.",
+   "text_en": "Landslide risk in Hamar. During a larger flood event, and until water levels return to normal, there may be a risk of local slope slides along watercourses in flood areas. Avoid staying near the riverbank and report such events to the municipal emergency coordinator."
+  },
+  {
+   "id": "3401-flood",
+   "municipality_id": "3401",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Flomfare i Kongsvinger. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.",
+   "text_en": "Flood risk in Kongsvinger. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas."
+  },
+  {
+   "id": "3432-flood",
+   "municipality_id": "3432",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Flomfare i Lesja. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.",
+   "text_en": "Flood risk in Lesja. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas."
+  },
+  {
+   "id": "3405-landslide",
+   "municipality_id": "3405",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Jordskredfare i Lillehammer. Under en større flomhendelse kan det, til vannstanden igjen er normal, være fare for lokale utglidninger langs vassdrag i flomområdene. Unngå opphold nær elvebredden, og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.",
+   "text_en": "Landslide risk in Lillehammer. During a larger flood event, and until water levels return to normal, there may be a risk of local slope slides along watercourses in flood areas. Avoid staying near the riverbank and report such events to the municipal emergency coordinator."
+  },
+  {
+   "id": "3434-flood",
+   "municipality_id": "3434",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Flomfare i Lom. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.",
+   "text_en": "Flood risk in Lom. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas."
+  },
+  {
+   "id": "3412-flood",
+   "municipality_id": "3412",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Flomfare i Løten. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.",
+   "text_en": "Flood risk in Løten. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas."
+  },
+  {
+   "id": "3451-landslide",
+   "municipality_id": "3451",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Jordskredfare i Nord-Aurdal. Under en større flomhendelse kan det, til vannstanden igjen er normal, være fare for lokale utglidninger langs vassdrag i flomområdene. Unngå opphold nær elvebredden, og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.",
+   "text_en": "Landslide risk in Nord-Aurdal. During a larger flood event, and until water levels return to normal, there may be a risk of local slope slides along watercourses in flood areas. Avoid staying near the riverbank and report such events to the municipal emergency coordinator."
+  },
+  {
+   "id": "3436-flood",
+   "municipality_id": "3436",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Flomfare i Nord-Fron. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.",
+   "text_en": "Flood risk in Nord-Fron. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas."
+  },
+  {
+   "id": "3414-flood",
+   "municipality_id": "3414",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Flom i Nord-Odal: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood in Nord-Odal: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3448-flood",
+   "municipality_id": "3448",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Flom i Nordre Land: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood in Nordre Land: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3430-flood",
+   "municipality_id": "3430",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Flom i Os: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood in Os: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3424-flood",
+   "municipality_id": "3424",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Flom i Rendalen: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood in Rendalen: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3439-flood",
+   "municipality_id": "3439",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Flom i Ringebu: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood in Ringebu: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3411-landslide",
+   "municipality_id": "3411",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Jordskredfare i Ringsaker: Skredfaren er generelt liten. Under en større flomhendelse kan det likevel være fare for lokale utglidninger langs vassdrag, og rask senkning av vannstanden kan også gi utglidninger. Unngå opphold nær elvebredden og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.",
+   "text_en": "Landslide danger in Ringsaker: The landslide danger is generally low. During a larger flood event, there may still be a risk of local slope failures along watercourses, and rapid lowering of water levels can also cause them. Avoid staying near the riverbank and notify the municipal emergency officer if such events are observed."
+  },
+  {
+   "id": "3437-flood",
+   "municipality_id": "3437",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Flom i Sel: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood in Sel: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3433-flood",
+   "municipality_id": "3433",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Flom i Skjåk: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood in Skjåk: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3413-landslide",
+   "municipality_id": "3413",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Jordskredfare i Stange: Skredfaren er generelt liten. Under en større flomhendelse kan det likevel være fare for lokale utglidninger langs vassdrag, og rask senkning av vannstanden kan også gi utglidninger. Unngå opphold nær elvebredden og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.",
+   "text_en": "Landslide danger in Stange: The landslide danger is generally low. During a larger flood event, there may still be a risk of local slope failures along watercourses, and rapid lowering of water levels can also cause them. Avoid staying near the riverbank and notify the municipal emergency officer if such events are observed."
+  },
+  {
+   "id": "3423-flood",
+   "municipality_id": "3423",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Flom i Stor-Elvdal: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood in Stor-Elvdal: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3447-landslide",
+   "municipality_id": "3447",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Jordskredfare i Søndre Land: Skredfaren er generelt liten. Under en større flomhendelse kan det likevel være fare for lokale utglidninger langs vassdrag, og rask senkning av vannstanden kan også gi utglidninger. Unngå opphold nær elvebredden og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.",
+   "text_en": "Landslide danger in Søndre Land: The landslide danger is generally low. During a larger flood event, there may still be a risk of local slope failures along watercourses, and rapid lowering of water levels can also cause them. Avoid staying near the riverbank and notify the municipal emergency officer if such events are observed."
+  },
+  {
+   "id": "3449-landslide",
+   "municipality_id": "3449",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Jordskredfare i Sør-Aurdal: Skredfaren er generelt liten. Under en større flomhendelse kan det likevel være fare for lokale utglidninger langs vassdrag, og rask senkning av vannstanden kan også gi utglidninger. Unngå opphold nær elvebredden og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.",
+   "text_en": "Landslide danger in Sør-Aurdal: The landslide danger is generally low. During a larger flood event, there may still be a risk of local slope failures along watercourses, and rapid lowering of water levels can also cause them. Avoid staying near the riverbank and notify the municipal emergency officer if such events are observed."
+  },
+  {
+   "id": "3438-flood",
+   "municipality_id": "3438",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Flom i Sør-Fron: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood in Sør-Fron: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3415-flood",
+   "municipality_id": "3415",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Flom i Sør-Odal: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood in Sør-Odal: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3426-flood",
+   "municipality_id": "3426",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Flom i Tolga: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood in Tolga: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3421-flood",
+   "municipality_id": "3421",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er flomfare i Trysil. Vannføringen er høy, men synkende, i mange elver og bekker etter regnet, men vannstanden kan fortsatt øke enkelte steder og mer regn er mulig. Hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og sikre verdier i utsatte områder.",
+   "text_en": "There is flood danger in Trysil. Many rivers and streams have high but decreasing water flow after recent rain, though water levels may still rise in some areas and more rain is possible. Stay updated, keep away from rivers and streams with high water flow, and secure valuables in exposed areas."
+  },
+  {
+   "id": "3427-flood",
+   "municipality_id": "3427",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er flomfare i Tynset. Vannføringen er høy, men synkende, i mange elver og bekker etter regnet, men vannstanden kan fortsatt øke enkelte steder og mer regn er mulig. Hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og sikre verdier i utsatte områder.",
+   "text_en": "There is flood danger in Tynset. Many rivers and streams have high but decreasing water flow after recent rain, though water levels may still rise in some areas and more rain is possible. Stay updated, keep away from rivers and streams with high water flow, and secure valuables in exposed areas."
+  },
+  {
+   "id": "3454-flood",
+   "municipality_id": "3454",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er flomfare i Vang. Vannføringen er høy, men synkende, i mange elver og bekker, og stor vannføring kan føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også gi lokale utglidninger, så hold deg oppdatert og unngå elver og bekker med stor vannføring.",
+   "text_en": "There is flood danger in Vang. Many rivers and streams have high but decreasing water flow, and high flow can wash away material at the foot of slopes. Rapid falling water levels after a flood can also cause local landslides, so stay updated and avoid rivers and streams with high water flow."
+  },
+  {
+   "id": "3452-flood",
+   "municipality_id": "3452",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er flomfare i Vestre Slidre. Vannføringen er høy, men synkende, i mange elver og bekker, og stor vannføring kan føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også gi lokale utglidninger, så hold deg oppdatert og unngå elver og bekker med stor vannføring.",
+   "text_en": "There is flood danger in Vestre Slidre. Many rivers and streams have high but decreasing water flow, and high flow can wash away material at the foot of slopes. Rapid falling water levels after a flood can also cause local landslides, so stay updated and avoid rivers and streams with high water flow."
+  },
+  {
+   "id": "3443-landslide",
+   "municipality_id": "3443",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er jordskredfare i Vestre Toten, men den er generelt liten. Under en større flomhendelse kan det likevel være fare for lokale utglidninger langs elver og bekker til vannstanden er normal igjen. Unngå opphold nær elvebredden, og varsle beredskapsansvarlig i kommunen ved observasjon av utglidninger, særlig i områder med marine avsetninger.",
+   "text_en": "There is landslide danger in Vestre Toten, but it is generally small. During a larger flood there may still be a risk of local landslides along rivers and streams until water levels are normal again. Avoid staying near the riverbank, and notify the municipal emergency officer if such landslides are observed, especially in areas with marine deposits."
+  },
+  {
+   "id": "3435-flood",
+   "municipality_id": "3435",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er flomfare i Vågå. Vannføringen er høy, men synkende, i mange elver og bekker etter regnet, men vannstanden kan fortsatt øke enkelte steder og mer regn er mulig. Hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og sikre verdier i utsatte områder.",
+   "text_en": "There is flood danger in Vågå. Many rivers and streams have high but decreasing water flow after recent rain, though water levels may still rise in some areas and more rain is possible. Stay updated, keep away from rivers and streams with high water flow, and secure valuables in exposed areas."
+  },
+  {
+   "id": "3419-flood",
+   "municipality_id": "3419",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er flomfare i Våler. Vannføringen er høy, men synkende, i mange elver og bekker etter regnet, men vannstanden kan fortsatt øke enkelte steder og mer regn er mulig. Hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og sikre verdier i utsatte områder.",
+   "text_en": "There is flood danger in Våler. Many rivers and streams have high but decreasing water flow after recent rain, though water levels may still rise in some areas and more rain is possible. Stay updated, keep away from rivers and streams with high water flow, and secure valuables in exposed areas."
+  },
+  {
+   "id": "3422-flood",
+   "municipality_id": "3422",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er flomfare i Åmot. Vannføringen er høy, men synkende, i mange elver og bekker etter regnet, men vannstanden kan fortsatt øke enkelte steder og mer regn er mulig. Hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og sikre verdier i utsatte områder.",
+   "text_en": "There is flood danger in Åmot. Many rivers and streams have high but decreasing water flow after recent rain, though water levels may still rise in some areas and more rain is possible. Stay updated, keep away from rivers and streams with high water flow, and secure valuables in exposed areas."
+  },
+  {
+   "id": "3418-flood",
+   "municipality_id": "3418",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er flomfare i Åsnes. Vannføringen er høy, men synkende, i mange elver og bekker etter regnet, men vannstanden kan fortsatt øke enkelte steder og mer regn er mulig. Hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og sikre verdier i utsatte områder.",
+   "text_en": "There is flood danger in Åsnes. Many rivers and streams have high but decreasing water flow after recent rain, though water levels may still rise in some areas and more rain is possible. Stay updated, keep away from rivers and streams with high water flow, and secure valuables in exposed areas."
+  },
+  {
+   "id": "3442-landslide",
+   "municipality_id": "3442",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er jordskredfare i Østre Toten, men den er generelt liten. Under en større flomhendelse kan det likevel være fare for lokale utglidninger langs elver og bekker til vannstanden er normal igjen. Unngå opphold nær elvebredden, og varsle beredskapsansvarlig i kommunen ved observasjon av utglidninger, særlig i områder med marine avsetninger.",
+   "text_en": "There is landslide danger in Østre Toten, but it is generally small. During a larger flood there may still be a risk of local landslides along rivers and streams until water levels are normal again. Avoid staying near the riverbank, and notify the municipal emergency officer if such landslides are observed, especially in areas with marine deposits."
+  },
+  {
+   "id": "3440-flood",
+   "municipality_id": "3440",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er flomfare i Øyer. Vannføringen er høy, men synkende, i mange elver og bekker etter regnet, men vannstanden kan fortsatt øke enkelte steder og mer regn er mulig. Hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og sikre verdier i utsatte områder.",
+   "text_en": "There is flood danger in Øyer. Many rivers and streams have high but decreasing water flow after recent rain, though water levels may still rise in some areas and more rain is possible. Stay updated, keep away from rivers and streams with high water flow, and secure valuables in exposed areas."
+  },
+  {
+   "id": "3453-flood",
+   "municipality_id": "3453",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er flomfare i Øystre Slidre. Vannføringen er høy, men synkende, i mange elver og bekker, og stor vannføring kan føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også gi lokale utglidninger, så hold deg oppdatert og unngå elver og bekker med stor vannføring.",
+   "text_en": "There is flood danger in Øystre Slidre. Many rivers and streams have high but decreasing water flow, and high flow can wash away material at the foot of slopes. Rapid falling water levels after a flood can also cause local landslides, so stay updated and avoid rivers and streams with high water flow."
+  }
+ ],
+ "ok": false,
+ "problems": [
+  "3407-landslide.text_en: mentions the wrong hazard (flood)",
+  "3446-landslide.text_en: mentions the wrong hazard (flood)",
+  "3403-landslide.text_en: mentions the wrong hazard (flood)",
+  "3405-landslide.text_en: mentions the wrong hazard (flood)",
+  "3451-landslide.text_en: mentions the wrong hazard (flood)",
+  "3411-landslide.text_en: mentions the wrong hazard (flood)",
+  "3413-landslide.text_en: mentions the wrong hazard (flood)",
+  "3447-landslide.text_en: mentions the wrong hazard (flood)",
+  "3449-landslide.text_en: mentions the wrong hazard (flood)",
+  "3454-flood.text_en: mentions the wrong hazard (landslide)",
+  "3452-flood.text_en: mentions the wrong hazard (landslide)",
+  "3443-landslide.text_en: mentions the wrong hazard (flood)",
+  "3442-landslide.text_en: mentions the wrong hazard (flood)",
+  "3453-flood.text_en: mentions the wrong hazard (landslide)"
+ ],
+ "call_log": [
+  {
+   "ids": [
+    "3446-flood",
+    "3447-flood",
+    "3407-flood",
+    "3403-flood",
+    "3405-flood",
+    "3451-flood",
+    "3411-flood",
+    "3413-flood",
+    "3449-flood",
+    "3443-flood",
+    "3442-flood",
+    "3428-flood",
+    "3431-flood",
+    "3416-flood",
+    "3420-flood"
+   ],
+   "granted_usd": 0.15,
+   "model_requested": [
+    "haiku"
+   ],
+   "billing": "api_key",
+   "prompt": "<items>\n{\"texts\":{\"T1\":\"Varsel om flomfare, rødt nivå for Deler av Drammensvassdraget: Randsfjorden og Tyrifjorden\",\"T2\":\"Det er vannstand på rødt nivå i Randsfjorden og Tyrifjorden. Varselet gjelder ikke lenger Sperillen, som er på oransje nivå. Sperillen er ikke ventet å nå rødt nivå. Vannstanden er stigende for alle innsjøene og elvene nedenfor. Det er ventet lite regn de neste dagene, og økningen vi nå ser skyldes regnet som kom i helga. For detaljer for vannstand og vannføring i elver og innsjøer se: https://varsom.no/nyheter/nyheter-flom-og-jordskred/prognoser-for-flom/ Høy vannstand og stor vannføring kan fortsatt føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"T3\":\"Hold deg unna elver og bekker med stor vannføring. Hold deg oppdatert om situasjonen. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"T4\":\"Vannstanden er på rødt nivå i Randsfjorden og Tyrifjorden, og ventes å holde seg på rødt nivå frem til og med fredag. Begge sjøer er tirsdag ettermiddag i ferd med å nå flomtopp. Sperillen har nådd flomtoppen på oransje nivå. Det er ventet lite regn de neste dagene, flommen nå skyldes regnet som kom i helga. For detaljer for vannstand og vannføring i elver og innsjøer se: https://varsom.no/nyheter/nyheter-flom-og-jordskred/prognoser-for-flom/ Høy vannstand og stor vannføring kan fortsatt føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"T5\":\"Vannstanden er på rødt nivå i Randsfjorden og Tyrifjorden, og ventes å holde seg på rødt nivå frem til og med fredag. Begge sjøer er tirsdag ettermiddag i ferd med å nå flomtopp. Sperillen har nådd flomtoppen på oransje nivå. Det er ventet lite regn de neste dagene, flommen nå skyldes regnet som kom i helga. Høy vannstand og stor vannføring kan fortsatt føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"T6\":\"Varsel om flomfare, oransje nivå for Mjøsa og Vorma\",\"T7\":\"Det er ventet at vannstanden i Mjøsa vil holde seg på oransje nivå, men stige fram til tirsdag/onsdag. Det er flomvannføring på oransje nivå også i Vorma. For detaljer for vannstand og vannføring se: https://varsom.no/nyheter/nyheter-flom-og-jordskred/prognoser-for-flom/ Situasjonen vil fortsatt kunne føre til oversvømmelse, erosjonsskader og flomskader på utsatte steder. Langs Vorma kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"T8\":\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"T9\":\"Flomtoppen nås i Mjøsa i løpet av dagen i dag tirsdag, men vil holde seg på oransje nivå. Det er flomvannføring på oransje nivå også i Vorma. For detaljer om vannstand og vannføring se: https://varsom.no/nyheter/nyheter-flom-og-jordskred/prognoser-for-flom/ Situasjonen vil fortsatt kunne føre til oversvømmelse, erosjonsskader og flomskader på utsatte steder. Langs Vorma kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"T10\":\"Vannstanden i Mjøsa har nå flatet ut, men vil holde seg på oransje nivå. Det er flomvannføring på oransje nivå også i Vorma. Situasjonen vil fortsatt kunne føre til oversvømmelse, erosjonsskader og flomskader på utsatte steder. Langs Vorma kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"T11\":\"Varsel om flomfare, oransje nivå for Deler av Innlandet og Viken\",\"T12\":\"Vannføringen er høy, men synkende for alle mindre elver og bekker. Vannstanden stiger i Krøderen og elva nedenfor. Det er mulig, men lite sannsynlig, for mer regn i området mandag og tirsdag. Dette kan gi ny stigning i mindre elver og bekker. Langs vassdrag kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"T13\":\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"T14\":\"Varsel om flomfare, gult nivå for Deler av Innlandet og Viken\",\"T15\":\"Det er høy, men synkende, vannføring i mange elver og bekker på grunn av regnet som kom i helga. For områder nedenfor myrer og innsjøer kan vannstanden fremdeles være høy. Langs elver og bekker kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"T16\":\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\",\"T17\":\"Varsel om flomfare, gult nivå for Store deler av Østlandet\",\"T18\":\"Det er høy, men synkende, vannføring i mange elver og bekker på grunn av regnet som kom i helga. For områder nedenfor myrer og innsjøer kan vannstanden fremdeles øke i dag mandag. Det er mulig for mer regn i området mandag og tirsdag. Dette kan gi ytterligere økning i elver og bekker. Langs elver og bekker kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\"},\"items\":[{\"id\":\"3446-flood\",\"municipality_id\":\"3446\",\"municipality_name\":\"Gran\",\"hazard\":\"flood\",\"max_level\":4,\"days\":[{\"date\":\"2023-08-28\",\"level\":4},{\"date\":\"2023-08-29\",\"level\":4},{\"date\":\"2023-08-30\",\"level\":4}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\",\"T5\"]},{\"id\":\"3447-flood\",\"municipality_id\":\"3447\",\"municipality_name\":\"Søndre Land\",\"hazard\":\"flood\",\"max_level\":4,\"days\":[{\"date\":\"2023-08-28\",\"level\":4},{\"date\":\"2023-08-29\",\"level\":4},{\"date\":\"2023-08-30\",\"level\":4}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\",\"T5\"]},{\"id\":\"3407-flood\",\"municipality_id\":\"3407\",\"municipality_name\":\"Gjøvik\",\"hazard\":\"flood\",\"max_level\":3,\"days\":[{\"date\":\"2023-08-28\",\"level\":3},{\"date\":\"2023-08-29\",\"level\":3},{\"date\":\"2023-08-30\",\"level\":3}],\"text_refs\":[\"T6\",\"T7\",\"T8\",\"T9\",\"T10\"]},{\"id\":\"3403-flood\",\"municipality_id\":\"3403\",\"municipality_name\":\"Hamar\",\"hazard\":\"flood\",\"max_level\":3,\"days\":[{\"date\":\"2023-08-28\",\"level\":3},{\"date\":\"2023-08-29\",\"level\":3},{\"date\":\"2023-08-30\",\"level\":3}],\"text_refs\":[\"T6\",\"T7\",\"T8\",\"T9\",\"T10\"]},{\"id\":\"3405-flood\",\"municipality_id\":\"3405\",\"municipality_name\":\"Lillehammer\",\"hazard\":\"flood\",\"max_level\":3,\"days\":[{\"date\":\"2023-08-28\",\"level\":3},{\"date\":\"2023-08-29\",\"level\":3},{\"date\":\"2023-08-30\",\"level\":3}],\"text_refs\":[\"T6\",\"T7\",\"T8\",\"T9\",\"T10\"]},{\"id\":\"3451-flood\",\"municipality_id\":\"3451\",\"municipality_name\":\"Nord-Aurdal\",\"hazard\":\"flood\",\"max_level\":3,\"days\":[{\"date\":\"2023-08-28\",\"level\":3},{\"date\":\"2023-08-29\",\"level\":2}],\"text_refs\":[\"T11\",\"T12\",\"T13\",\"T14\",\"T15\",\"T16\"]},{\"id\":\"3411-flood\",\"municipality_id\":\"3411\",\"municipality_name\":\"Ringsaker\",\"hazard\":\"flood\",\"max_level\":3,\"days\":[{\"date\":\"2023-08-28\",\"level\":3},{\"date\":\"2023-08-29\",\"level\":3},{\"date\":\"2023-08-30\",\"level\":3}],\"text_refs\":[\"T6\",\"T7\",\"T8\",\"T9\",\"T10\"]},{\"id\":\"3413-flood\",\"municipality_id\":\"3413\",\"municipality_name\":\"Stange\",\"hazard\":\"flood\",\"max_level\":3,\"days\":[{\"date\":\"2023-08-28\",\"level\":3},{\"date\":\"2023-08-29\",\"level\":3},{\"date\":\"2023-08-30\",\"level\":3}],\"text_refs\":[\"T6\",\"T7\",\"T8\",\"T9\",\"T10\"]},{\"id\":\"3449-flood\",\"municipality_id\":\"3449\",\"municipality_name\":\"Sør-Aurdal\",\"hazard\":\"flood\",\"max_level\":3,\"days\":[{\"date\":\"2023-08-28\",\"level\":3},{\"date\":\"2023-08-29\",\"level\":2}],\"text_refs\":[\"T11\",\"T12\",\"T13\",\"T14\",\"T15\",\"T16\"]},{\"id\":\"3443-flood\",\"municipality_id\":\"3443\",\"municipality_name\":\"Vestre Toten\",\"hazard\":\"flood\",\"max_level\":3,\"days\":[{\"date\":\"2023-08-28\",\"level\":3},{\"date\":\"2023-08-29\",\"level\":3},{\"date\":\"2023-08-30\",\"level\":3}],\"text_refs\":[\"T6\",\"T7\",\"T8\",\"T9\",\"T10\"]},{\"id\":\"3442-flood\",\"municipality_id\":\"3442\",\"municipality_name\":\"Østre Toten\",\"hazard\":\"flood\",\"max_level\":3,\"days\":[{\"date\":\"2023-08-28\",\"level\":3},{\"date\":\"2023-08-29\",\"level\":3},{\"date\":\"2023-08-30\",\"level\":3}],\"text_refs\":[\"T6\",\"T7\",\"T8\",\"T9\",\"T10\"]},{\"id\":\"3428-flood\",\"municipality_id\":\"3428\",\"municipality_name\":\"Alvdal\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T17\",\"T18\",\"T16\"]},{\"id\":\"3431-flood\",\"municipality_id\":\"3431\",\"municipality_name\":\"Dovre\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T17\",\"T18\",\"T16\"]},{\"id\":\"3416-flood\",\"municipality_id\":\"3416\",\"municipality_name\":\"Eidskog\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T17\",\"T18\",\"T16\"]},{\"id\":\"3420-flood\",\"municipality_id\":\"3420\",\"municipality_name\":\"Elverum\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T17\",\"T18\",\"T16\"]}]}\n</items>",
+   "cost_usd": 0.004980399999999999,
+   "exit_code": 0,
+   "latency_s": 32.19,
+   "envelope": {
+    "duration_api_ms": 28979,
+    "stop_reason": "tool_use",
+    "session_id": "d3bbfb98-2ff9-4a57-a431-c4ac3e9d051a",
+    "total_cost_usd": 0.004980399999999999,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 5154,
+     "cache_read_input_tokens": 1695,
+     "output_tokens": 8638,
+     "output_tokens_details": {
+      "thinking_tokens": 3974
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 5154
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 8638,
+       "cache_read_input_tokens": 1695,
+       "cache_creation_input_tokens": 5154,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 5154,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "modelUsage": {
+     "claude-haiku-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 8638,
+      "cacheReadInputTokens": 1695,
+      "cacheCreationInputTokens": 5154,
+      "webSearchRequests": 0,
+      "costUSD": 0.004980399999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3974,
+      "cacheCreationEphemeral5mInputTokens": 5154,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+     }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+     "spawned": 0,
+     "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+     },
+     "started_in_background": 0,
+     "max_depth": 0,
+     "spawned_by_subagents": 0,
+     "completed": 0,
+     "failed": 0,
+     "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+     },
+     "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+     },
+     "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "{\"entries\":[{\"id\":\"3446-flood\",\"municipality_id\":\"3446\",\"hazard\":\"flood\",\"max_level\":4,\"text_nb\":\"Varselet for Gran gjelder flom i Randsfjorden og Tyrifjorden, der vannstanden fortsatt stiger og ventes å nå flomtopp snart. Høy vannstand og stor vannføring kan føre til utgraving av masser ved foten av skråninger, og rask senkning etter flom kan gi lokale utglidninger. Hold deg unna elver og bekker med stor vannføring, og hold deg oppdatert om situasjonen.\",\"text_en\":\"The flood warning for Gran concerns Randsfjorden and Tyrifjorden, where the water level is still rising and is expected to reach its peak soon. High water and large flows can cause material to be washed out at the foot of slopes, and rapid lowering after the flood can cause local slides. Keep away from rivers and streams with high flow, and stay updated on the situation.\"},{\"id\":\"3447-flood\",\"municipality_id\":\"3447\",\"hazard\":\"flood\",\"max_level\":4,\"text_nb\":\"Varselet for Søndre Land gjelder flom i Randsfjorden og Tyrifjorden, der vannstanden fortsatt stiger og ventes å nå flomtopp snart. Høy vannstand og stor vannføring kan føre til utgraving av masser ved foten av skråninger, og rask senkning etter flom kan gi lokale utglidninger. Hold deg unna elver og bekker med stor vannføring, og hold deg oppdatert om situasjonen.\",\"text_en\":\"The flood warning for Søndre Land concerns Randsfjorden and Tyrifjorden, where the water level is still rising and is expected to reach its peak soon. High water and large flows can cause material to be washed out at the foot of slopes, and rapid lowering after the flood can cause local slides. Keep away from rivers and streams with high flow, and stay updated on the situation.\"},{\"id\":\"3407-flood\",\"municipality_id\":\"3407\",\"hazard\":\"flood\",\"max_level\":3,\"text_nb\":\"Varselet for Gjøvik gjelder flom i Mjøsa og Vorma. Vannstanden i Mjøsa har nå flatet ut, men ventes å holde seg høy, og det er flomvannføring i Vorma. Situasjonen kan fortsatt føre til oversvømmelse og flomskader på utsatte steder, så hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"The flood warning for Gjøvik concerns Mjøsa and Vorma. The water level in Mjøsa has now levelled off but is expected to stay high, and there is also high flood flow in Vorma. The situation may still cause flooding and flood damage in exposed places, so stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow.\"},{\"id\":\"3403-flood\",\"municipality_id\":\"3403\",\"hazard\":\"flood\",\"max_level\":3,\"text_nb\":\"Varselet for Hamar gjelder flom i Mjøsa og Vorma. Vannstanden i Mjøsa har nå flatet ut, men ventes å holde seg høy, og det er flomvannføring i Vorma. Situasjonen kan fortsatt føre til oversvømmelse og flomskader på utsatte steder, så hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"The flood warning for Hamar concerns Mjøsa and Vorma. The water level in Mjøsa has now levelled off but is expected to stay high, and there is also high flood flow in Vorma. The situation may still cause flooding and flood damage in exposed places, so stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow.\"},{\"id\":\"3405-flood\",\"municipality_id\":\"3405\",\"hazard\":\"flood\",\"max_level\":3,\"text_nb\":\"Varselet for Lillehammer gjelder flom i Mjøsa og Vorma. Vannstanden i Mjøsa har nå flatet ut, men ventes å holde seg høy, og det er flomvannføring i Vorma. Situasjonen kan fortsatt føre til oversvømmelse og flomskader på utsatte steder, så hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"The flood warning for Lillehammer concerns Mjøsa and Vorma. The water level in Mjøsa has now levelled off but is expected to stay high, and there is also high flood flow in Vorma. The situation may still cause flooding and flood damage in exposed places, so stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow.\"},{\"id\":\"3451-flood\",\"municipality_id\":\"3451\",\"hazard\":\"flood\",\"max_level\":3,\"text_nb\":\"Varselet for Nord-Aurdal gjelder flom i deler av Innlandet og Viken. Vannføringen er høy, men synkende i mange elver og bekker, og i områder nedenfor myrer og innsjøer kan vannstanden fortsatt være høy. Sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"The flood warning for Nord-Aurdal covers parts of Innlandet and Viken. Water flow is high but falling in many rivers and streams, and the water level may still be high in areas below bogs and lakes. Secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow.\"},{\"id\":\"3411-flood\",\"municipality_id\":\"3411\",\"hazard\":\"flood\",\"max_level\":3,\"text_nb\":\"Varselet for Ringsaker gjelder flom i Mjøsa og Vorma. Vannstanden i Mjøsa har nå flatet ut, men ventes å holde seg høy, og det er flomvannføring i Vorma. Situasjonen kan fortsatt føre til oversvømmelse og flomskader på utsatte steder, så hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"The flood warning for Ringsaker concerns Mjøsa and Vorma. The water level in Mjøsa has now levelled off but is expected to stay high, and there is also high flood flow in Vorma. The situation may still cause flooding and flood damage in exposed places, so stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow.\"},{\"id\":\"3413-flood\",\"municipality_id\":\"3413\",\"hazard\":\"flood\",\"max_level\":3,\"text_nb\":\"Varselet for Stange gjelder flom i Mjøsa og Vorma. Vannstanden i Mjøsa har nå flatet ut, men ventes å holde seg høy, og det er flomvannføring i Vorma. Situasjonen kan fortsatt føre til oversvømmelse og flomskader på utsatte steder, så hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"The flood warning for Stange concerns Mjøsa and Vorma. The water level in Mjøsa has now levelled off but is expected to stay high, and there is also high flood flow in Vorma. The situation may still cause flooding and flood damage in exposed places, so stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow.\"},{\"id\":\"3449-flood\",\"municipality_id\":\"3449\",\"hazard\":\"flood\",\"max_level\":3,\"text_nb\":\"Varselet for Sør-Aurdal gjelder flom i deler av Innlandet og Viken. Vannføringen er høy, men synkende i mange elver og bekker, og i områder nedenfor myrer og innsjøer kan vannstanden fortsatt være høy. Sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"The flood warning for Sør-Aurdal covers parts of Innlandet and Viken. Water flow is high but falling in many rivers and streams, and the water level may still be high in areas below bogs and lakes. Secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow.\"},{\"id\":\"3443-flood\",\"municipality_id\":\"3443\",\"hazard\":\"flood\",\"max_level\":3,\"text_nb\":\"Varselet for Vestre Toten gjelder flom i Mjøsa og Vorma. Vannstanden i Mjøsa har nå flatet ut, men ventes å holde seg høy, og det er flomvannføring i Vorma. Situasjonen kan fortsatt føre til oversvømmelse og flomskader på utsatte steder, så hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"The flood warning for Vestre Toten concerns Mjøsa and Vorma. The water level in Mjøsa has now levelled off but is expected to stay high, and there is also high flood flow in Vorma. The situation may still cause flooding and flood damage in exposed places, so stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow.\"},{\"id\":\"3442-flood\",\"municipality_id\":\"3442\",\"hazard\":\"flood\",\"max_level\":3,\"text_nb\":\"Varselet for Østre Toten gjelder flom i Mjøsa og Vorma. Vannstanden i Mjøsa har nå flatet ut, men ventes å holde seg høy, og det er flomvannføring i Vorma. Situasjonen kan fortsatt føre til oversvømmelse og flomskader på utsatte steder, så hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"The flood warning for Østre Toten concerns Mjøsa and Vorma. The water level in Mjøsa has now levelled off but is expected to stay high, and there is also high flood flow in Vorma. The situation may still cause flooding and flood damage in exposed places, so stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow.\"},{\"id\":\"3428-flood\",\"municipality_id\":\"3428\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Varselet for Alvdal gjelder flom i store deler av Østlandet. Vannføringen i mange elver og bekker er høy, men synkende, mens vannstanden fortsatt kan øke i områder nedenfor myrer og innsjøer. Hold deg oppdatert, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"The flood warning for Alvdal covers large parts of Eastern Norway. Water flow is high but falling in many rivers and streams, while the water level may still rise in areas below bogs and lakes. Stay updated, and keep away from rivers and streams with high flow.\"},{\"id\":\"3431-flood\",\"municipality_id\":\"3431\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Varselet for Dovre gjelder flom i store deler av Østlandet. Vannføringen i mange elver og bekker er høy, men synkende, mens vannstanden fortsatt kan øke i områder nedenfor myrer og innsjøer. Hold deg oppdatert, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"The flood warning for Dovre covers large parts of Eastern Norway. Water flow is high but falling in many rivers and streams, while the water level may still rise in areas below bogs and lakes. Stay updated, and keep away from rivers and streams with high flow.\"},{\"id\":\"3416-flood\",\"municipality_id\":\"3416\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Varselet for Eidskog gjelder flom i store deler av Østlandet. Vannføringen i mange elver og bekker er høy, men synkende, mens vannstanden fortsatt kan øke i områder nedenfor myrer og innsjøer. Hold deg oppdatert, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"The flood warning for Eidskog covers large parts of Eastern Norway. Water flow is high but falling in many rivers and streams, while the water level may still rise in areas below bogs and lakes. Stay updated, and keep away from rivers and streams with high flow.\"},{\"id\":\"3420-flood\",\"municipality_id\":\"3420\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Varselet for Elverum gjelder flom i store deler av Østlandet. Vannføringen i mange elver og bekker er høy, men synkende, mens vannstanden fortsatt kan øke i områder nedenfor myrer og innsjøer. Hold deg oppdatert, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"The flood warning for Elverum covers large parts of Eastern Norway. Water flow is high but falling in many rivers and streams, while the water level may still rise in areas below bogs and lakes. Stay updated, and keep away from rivers and streams with high flow.\"}]}",
+    "structured_output": {
+     "entries": [
+      {
+       "id": "3446-flood",
+       "municipality_id": "3446",
+       "hazard": "flood",
+       "max_level": 4,
+       "text_nb": "Varselet for Gran gjelder flom i Randsfjorden og Tyrifjorden, der vannstanden fortsatt stiger og ventes å nå flomtopp snart. Høy vannstand og stor vannføring kan føre til utgraving av masser ved foten av skråninger, og rask senkning etter flom kan gi lokale utglidninger. Hold deg unna elver og bekker med stor vannføring, og hold deg oppdatert om situasjonen.",
+       "text_en": "The flood warning for Gran concerns Randsfjorden and Tyrifjorden, where the water level is still rising and is expected to reach its peak soon. High water and large flows can cause material to be washed out at the foot of slopes, and rapid lowering after the flood can cause local slides. Keep away from rivers and streams with high flow, and stay updated on the situation."
+      },
+      {
+       "id": "3447-flood",
+       "municipality_id": "3447",
+       "hazard": "flood",
+       "max_level": 4,
+       "text_nb": "Varselet for Søndre Land gjelder flom i Randsfjorden og Tyrifjorden, der vannstanden fortsatt stiger og ventes å nå flomtopp snart. Høy vannstand og stor vannføring kan føre til utgraving av masser ved foten av skråninger, og rask senkning etter flom kan gi lokale utglidninger. Hold deg unna elver og bekker med stor vannføring, og hold deg oppdatert om situasjonen.",
+       "text_en": "The flood warning for Søndre Land concerns Randsfjorden and Tyrifjorden, where the water level is still rising and is expected to reach its peak soon. High water and large flows can cause material to be washed out at the foot of slopes, and rapid lowering after the flood can cause local slides. Keep away from rivers and streams with high flow, and stay updated on the situation."
+      },
+      {
+       "id": "3407-flood",
+       "municipality_id": "3407",
+       "hazard": "flood",
+       "max_level": 3,
+       "text_nb": "Varselet for Gjøvik gjelder flom i Mjøsa og Vorma. Vannstanden i Mjøsa har nå flatet ut, men ventes å holde seg høy, og det er flomvannføring i Vorma. Situasjonen kan fortsatt føre til oversvømmelse og flomskader på utsatte steder, så hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "The flood warning for Gjøvik concerns Mjøsa and Vorma. The water level in Mjøsa has now levelled off but is expected to stay high, and there is also high flood flow in Vorma. The situation may still cause flooding and flood damage in exposed places, so stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow."
+      },
+      {
+       "id": "3403-flood",
+       "municipality_id": "3403",
+       "hazard": "flood",
+       "max_level": 3,
+       "text_nb": "Varselet for Hamar gjelder flom i Mjøsa og Vorma. Vannstanden i Mjøsa har nå flatet ut, men ventes å holde seg høy, og det er flomvannføring i Vorma. Situasjonen kan fortsatt føre til oversvømmelse og flomskader på utsatte steder, så hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "The flood warning for Hamar concerns Mjøsa and Vorma. The water level in Mjøsa has now levelled off but is expected to stay high, and there is also high flood flow in Vorma. The situation may still cause flooding and flood damage in exposed places, so stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow."
+      },
+      {
+       "id": "3405-flood",
+       "municipality_id": "3405",
+       "hazard": "flood",
+       "max_level": 3,
+       "text_nb": "Varselet for Lillehammer gjelder flom i Mjøsa og Vorma. Vannstanden i Mjøsa har nå flatet ut, men ventes å holde seg høy, og det er flomvannføring i Vorma. Situasjonen kan fortsatt føre til oversvømmelse og flomskader på utsatte steder, så hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "The flood warning for Lillehammer concerns Mjøsa and Vorma. The water level in Mjøsa has now levelled off but is expected to stay high, and there is also high flood flow in Vorma. The situation may still cause flooding and flood damage in exposed places, so stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow."
+      },
+      {
+       "id": "3451-flood",
+       "municipality_id": "3451",
+       "hazard": "flood",
+       "max_level": 3,
+       "text_nb": "Varselet for Nord-Aurdal gjelder flom i deler av Innlandet og Viken. Vannføringen er høy, men synkende i mange elver og bekker, og i områder nedenfor myrer og innsjøer kan vannstanden fortsatt være høy. Sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "The flood warning for Nord-Aurdal covers parts of Innlandet and Viken. Water flow is high but falling in many rivers and streams, and the water level may still be high in areas below bogs and lakes. Secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow."
+      },
+      {
+       "id": "3411-flood",
+       "municipality_id": "3411",
+       "hazard": "flood",
+       "max_level": 3,
+       "text_nb": "Varselet for Ringsaker gjelder flom i Mjøsa og Vorma. Vannstanden i Mjøsa har nå flatet ut, men ventes å holde seg høy, og det er flomvannføring i Vorma. Situasjonen kan fortsatt føre til oversvømmelse og flomskader på utsatte steder, så hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "The flood warning for Ringsaker concerns Mjøsa and Vorma. The water level in Mjøsa has now levelled off but is expected to stay high, and there is also high flood flow in Vorma. The situation may still cause flooding and flood damage in exposed places, so stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow."
+      },
+      {
+       "id": "3413-flood",
+       "municipality_id": "3413",
+       "hazard": "flood",
+       "max_level": 3,
+       "text_nb": "Varselet for Stange gjelder flom i Mjøsa og Vorma. Vannstanden i Mjøsa har nå flatet ut, men ventes å holde seg høy, og det er flomvannføring i Vorma. Situasjonen kan fortsatt føre til oversvømmelse og flomskader på utsatte steder, så hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "The flood warning for Stange concerns Mjøsa and Vorma. The water level in Mjøsa has now levelled off but is expected to stay high, and there is also high flood flow in Vorma. The situation may still cause flooding and flood damage in exposed places, so stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow."
+      },
+      {
+       "id": "3449-flood",
+       "municipality_id": "3449",
+       "hazard": "flood",
+       "max_level": 3,
+       "text_nb": "Varselet for Sør-Aurdal gjelder flom i deler av Innlandet og Viken. Vannføringen er høy, men synkende i mange elver og bekker, og i områder nedenfor myrer og innsjøer kan vannstanden fortsatt være høy. Sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "The flood warning for Sør-Aurdal covers parts of Innlandet and Viken. Water flow is high but falling in many rivers and streams, and the water level may still be high in areas below bogs and lakes. Secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow."
+      },
+      {
+       "id": "3443-flood",
+       "municipality_id": "3443",
+       "hazard": "flood",
+       "max_level": 3,
+       "text_nb": "Varselet for Vestre Toten gjelder flom i Mjøsa og Vorma. Vannstanden i Mjøsa har nå flatet ut, men ventes å holde seg høy, og det er flomvannføring i Vorma. Situasjonen kan fortsatt føre til oversvømmelse og flomskader på utsatte steder, så hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "The flood warning for Vestre Toten concerns Mjøsa and Vorma. The water level in Mjøsa has now levelled off but is expected to stay high, and there is also high flood flow in Vorma. The situation may still cause flooding and flood damage in exposed places, so stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow."
+      },
+      {
+       "id": "3442-flood",
+       "municipality_id": "3442",
+       "hazard": "flood",
+       "max_level": 3,
+       "text_nb": "Varselet for Østre Toten gjelder flom i Mjøsa og Vorma. Vannstanden i Mjøsa har nå flatet ut, men ventes å holde seg høy, og det er flomvannføring i Vorma. Situasjonen kan fortsatt føre til oversvømmelse og flomskader på utsatte steder, så hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "The flood warning for Østre Toten concerns Mjøsa and Vorma. The water level in Mjøsa has now levelled off but is expected to stay high, and there is also high flood flow in Vorma. The situation may still cause flooding and flood damage in exposed places, so stay updated, secure and move valuables away from exposed areas, and keep away from rivers and streams with high flow."
+      },
+      {
+       "id": "3428-flood",
+       "municipality_id": "3428",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Varselet for Alvdal gjelder flom i store deler av Østlandet. Vannføringen i mange elver og bekker er høy, men synkende, mens vannstanden fortsatt kan øke i områder nedenfor myrer og innsjøer. Hold deg oppdatert, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "The flood warning for Alvdal covers large parts of Eastern Norway. Water flow is high but falling in many rivers and streams, while the water level may still rise in areas below bogs and lakes. Stay updated, and keep away from rivers and streams with high flow."
+      },
+      {
+       "id": "3431-flood",
+       "municipality_id": "3431",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Varselet for Dovre gjelder flom i store deler av Østlandet. Vannføringen i mange elver og bekker er høy, men synkende, mens vannstanden fortsatt kan øke i områder nedenfor myrer og innsjøer. Hold deg oppdatert, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "The flood warning for Dovre covers large parts of Eastern Norway. Water flow is high but falling in many rivers and streams, while the water level may still rise in areas below bogs and lakes. Stay updated, and keep away from rivers and streams with high flow."
+      },
+      {
+       "id": "3416-flood",
+       "municipality_id": "3416",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Varselet for Eidskog gjelder flom i store deler av Østlandet. Vannføringen i mange elver og bekker er høy, men synkende, mens vannstanden fortsatt kan øke i områder nedenfor myrer og innsjøer. Hold deg oppdatert, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "The flood warning for Eidskog covers large parts of Eastern Norway. Water flow is high but falling in many rivers and streams, while the water level may still rise in areas below bogs and lakes. Stay updated, and keep away from rivers and streams with high flow."
+      },
+      {
+       "id": "3420-flood",
+       "municipality_id": "3420",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Varselet for Elverum gjelder flom i store deler av Østlandet. Vannføringen i mange elver og bekker er høy, men synkende, mens vannstanden fortsatt kan øke i områder nedenfor myrer og innsjøer. Hold deg oppdatert, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "The flood warning for Elverum covers large parts of Eastern Norway. Water flow is high but falling in many rivers and streams, while the water level may still rise in areas below bogs and lakes. Stay updated, and keep away from rivers and streams with high flow."
+      }
+     ]
+    },
+    "ttft_ms": 16701,
+    "type": "result",
+    "duration_ms": 29046,
+    "uuid": "3ffe7dae-1255-420e-99d9-57c508dc344c",
+    "ttft_stream_ms": 1635,
+    "time_to_request_ms": 66,
+    "first_content_frame_ms": 1635,
+    "queued_turn_count": 0,
+    "result_index": 0
+   },
+   "subtype": "success",
+   "is_error": false,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5154,
+    "cache_read_input_tokens": 1695,
+    "output_tokens": 8638,
+    "output_tokens_details": {
+     "thinking_tokens": 3974
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 5154
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 8638,
+      "cache_read_input_tokens": 1695,
+      "cache_creation_input_tokens": 5154,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 5154,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "models_observed": [
+    "claude-haiku-5-5"
+   ],
+   "cost_reported_raw": 0.004980399999999999,
+   "chunk": 1,
+   "ids_returned": [
+    "3446-flood",
+    "3447-flood",
+    "3407-flood",
+    "3403-flood",
+    "3405-flood",
+    "3451-flood",
+    "3411-flood",
+    "3413-flood",
+    "3449-flood",
+    "3443-flood",
+    "3442-flood",
+    "3428-flood",
+    "3431-flood",
+    "3416-flood",
+    "3420-flood"
+   ]
+  },
+  {
+   "ids": [
+    "3425-flood",
+    "3450-flood",
+    "3429-flood",
+    "3441-flood",
+    "3407-landslide",
+    "3446-landslide",
+    "3417-flood",
+    "3403-landslide",
+    "3401-flood",
+    "3432-flood",
+    "3405-landslide",
+    "3434-flood",
+    "3412-flood",
+    "3451-landslide",
+    "3436-flood"
+   ],
+   "granted_usd": 0.1983,
+   "model_requested": [
+    "haiku"
+   ],
+   "billing": "api_key",
+   "prompt": "<items>\n{\"texts\":{\"T1\":\"Varsel om flomfare, gult nivå for Store deler av Østlandet\",\"T2\":\"Det er høy, men synkende, vannføring i mange elver og bekker på grunn av regnet som kom i helga. For områder nedenfor myrer og innsjøer kan vannstanden fremdeles øke i dag mandag. Det er mulig for mer regn i området mandag og tirsdag. Dette kan gi ytterligere økning i elver og bekker. Langs elver og bekker kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"T3\":\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\",\"T4\":\"Varsel om jordskredfare, gult nivå for deler av Østlandet\",\"T5\":\"Skredfaren er nå generelt liten. Under en større flomhendelse vil det, fram til vannstanden igjen er normal, likevel være fare for lokale utglidinger langs vassdrag i flomområdene. Langs vassdrag i flomområdene kan stor vannføring også føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"T6\":\"Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. Vær spesielt oppmerksom på slike utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser. Unngå opphold nær elvebredden.\",\"T7\":\"Skredfaren er nå generelt liten. Under en større flomhendelse vil det, fram til vannstanden igjen er normal, likevel være fare for lokale utglidinger langs vassdrag i flomområdene. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"T8\":\"Unngå opphold nær elvebredden. Vær spesielt oppmerksom på utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\"},\"items\":[{\"id\":\"3425-flood\",\"municipality_id\":\"3425\",\"municipality_name\":\"Engerdal\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3450-flood\",\"municipality_id\":\"3450\",\"municipality_name\":\"Etnedal\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3429-flood\",\"municipality_id\":\"3429\",\"municipality_name\":\"Folldal\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3441-flood\",\"municipality_id\":\"3441\",\"municipality_name\":\"Gausdal\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3407-landslide\",\"municipality_id\":\"3407\",\"municipality_name\":\"Gjøvik\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2},{\"date\":\"2023-08-29\",\"level\":2},{\"date\":\"2023-08-30\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3446-landslide\",\"municipality_id\":\"3446\",\"municipality_name\":\"Gran\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2},{\"date\":\"2023-08-29\",\"level\":2},{\"date\":\"2023-08-30\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3417-flood\",\"municipality_id\":\"3417\",\"municipality_name\":\"Grue\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3403-landslide\",\"municipality_id\":\"3403\",\"municipality_name\":\"Hamar\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2},{\"date\":\"2023-08-29\",\"level\":2},{\"date\":\"2023-08-30\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3401-flood\",\"municipality_id\":\"3401\",\"municipality_name\":\"Kongsvinger\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3432-flood\",\"municipality_id\":\"3432\",\"municipality_name\":\"Lesja\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3405-landslide\",\"municipality_id\":\"3405\",\"municipality_name\":\"Lillehammer\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2},{\"date\":\"2023-08-29\",\"level\":2},{\"date\":\"2023-08-30\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3434-flood\",\"municipality_id\":\"3434\",\"municipality_name\":\"Lom\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3412-flood\",\"municipality_id\":\"3412\",\"municipality_name\":\"Løten\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3451-landslide\",\"municipality_id\":\"3451\",\"municipality_name\":\"Nord-Aurdal\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2},{\"date\":\"2023-08-29\",\"level\":2},{\"date\":\"2023-08-30\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3436-flood\",\"municipality_id\":\"3436\",\"municipality_name\":\"Nord-Fron\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]}]}\n</items>",
+   "cost_usd": 0.0056584750000000005,
+   "exit_code": 0,
+   "latency_s": 33.89,
+   "envelope": {
+    "duration_api_ms": 30629,
+    "stop_reason": "tool_use",
+    "session_id": "c38c15da-392e-47ca-9181-f03dccc3dc7c",
+    "total_cost_usd": 0.0056584750000000005,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_input_tokens": 6223,
+     "cache_read_input_tokens": 6470,
+     "output_tokens": 9631,
+     "output_tokens_details": {
+      "thinking_tokens": 1762
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 6223
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 3936,
+       "cache_read_input_tokens": 4775,
+       "cache_creation_input_tokens": 3143,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 3143,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "modelUsage": {
+     "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 9631,
+      "cacheReadInputTokens": 6470,
+      "cacheCreationInputTokens": 6223,
+      "webSearchRequests": 0,
+      "costUSD": 0.0056584750000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1762,
+      "cacheCreationEphemeral5mInputTokens": 6223,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+     }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+     "spawned": 0,
+     "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+     },
+     "started_in_background": 0,
+     "max_depth": 0,
+     "spawned_by_subagents": 0,
+     "completed": 0,
+     "failed": 0,
+     "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+     },
+     "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+     },
+     "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "{\"entries\":[{\"id\":\"3425-flood\",\"municipality_id\":\"3425\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Flomfare i Engerdal. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.\",\"text_en\":\"Flood risk in Engerdal. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas.\"},{\"id\":\"3450-flood\",\"municipality_id\":\"3450\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Flomfare i Etnedal. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.\",\"text_en\":\"Flood risk in Etnedal. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas.\"},{\"id\":\"3429-flood\",\"municipality_id\":\"3429\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Flomfare i Folldal. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.\",\"text_en\":\"Flood risk in Folldal. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas.\"},{\"id\":\"3441-flood\",\"municipality_id\":\"3441\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Flomfare i Gausdal. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.\",\"text_en\":\"Flood risk in Gausdal. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas.\"},{\"id\":\"3407-landslide\",\"municipality_id\":\"3407\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Jordskredfare i Gjøvik. Under en større flomhendelse kan det, til vannstanden igjen er normal, være fare for lokale utglidninger langs vassdrag i flomområdene. Unngå opphold nær elvebredden, og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\",\"text_en\":\"Landslide risk in Gjøvik. During a larger flood event, and until water levels return to normal, there may be a risk of local slope slides along watercourses in flood areas. Avoid staying near the riverbank and report such events to the municipal emergency coordinator.\"},{\"id\":\"3446-landslide\",\"municipality_id\":\"3446\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Jordskredfare i Gran. Under en større flomhendelse kan det, til vannstanden igjen er normal, være fare for lokale utglidninger langs vassdrag i flomområdene. Unngå opphold nær elvebredden, og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\",\"text_en\":\"Landslide risk in Gran. During a larger flood event, and until water levels return to normal, there may be a risk of local slope slides along watercourses in flood areas. Avoid staying near the riverbank and report such events to the municipal emergency coordinator.\"},{\"id\":\"3417-flood\",\"municipality_id\":\"3417\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Flomfare i Grue. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.\",\"text_en\":\"Flood risk in Grue. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas.\"},{\"id\":\"3403-landslide\",\"municipality_id\":\"3403\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Jordskredfare i Hamar. Under en større flomhendelse kan det, til vannstanden igjen er normal, være fare for lokale utglidninger langs vassdrag i flomområdene. Unngå opphold nær elvebredden, og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\",\"text_en\":\"Landslide risk in Hamar. During a larger flood event, and until water levels return to normal, there may be a risk of local slope slides along watercourses in flood areas. Avoid staying near the riverbank and report such events to the municipal emergency coordinator.\"},{\"id\":\"3401-flood\",\"municipality_id\":\"3401\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Flomfare i Kongsvinger. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.\",\"text_en\":\"Flood risk in Kongsvinger. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas.\"},{\"id\":\"3432-flood\",\"municipality_id\":\"3432\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Flomfare i Lesja. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.\",\"text_en\":\"Flood risk in Lesja. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas.\"},{\"id\":\"3405-landslide\",\"municipality_id\":\"3405\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Jordskredfare i Lillehammer. Under en større flomhendelse kan det, til vannstanden igjen er normal, være fare for lokale utglidninger langs vassdrag i flomområdene. Unngå opphold nær elvebredden, og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\",\"text_en\":\"Landslide risk in Lillehammer. During a larger flood event, and until water levels return to normal, there may be a risk of local slope slides along watercourses in flood areas. Avoid staying near the riverbank and report such events to the municipal emergency coordinator.\"},{\"id\":\"3434-flood\",\"municipality_id\":\"3434\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Flomfare i Lom. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.\",\"text_en\":\"Flood risk in Lom. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas.\"},{\"id\":\"3412-flood\",\"municipality_id\":\"3412\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Flomfare i Løten. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.\",\"text_en\":\"Flood risk in Løten. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas.\"},{\"id\":\"3451-landslide\",\"municipality_id\":\"3451\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Jordskredfare i Nord-Aurdal. Under en større flomhendelse kan det, til vannstanden igjen er normal, være fare for lokale utglidninger langs vassdrag i flomområdene. Unngå opphold nær elvebredden, og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\",\"text_en\":\"Landslide risk in Nord-Aurdal. During a larger flood event, and until water levels return to normal, there may be a risk of local slope slides along watercourses in flood areas. Avoid staying near the riverbank and report such events to the municipal emergency coordinator.\"},{\"id\":\"3436-flood\",\"municipality_id\":\"3436\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Flomfare i Nord-Fron. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.\",\"text_en\":\"Flood risk in Nord-Fron. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas.\"}]}",
+    "structured_output": {
+     "entries": [
+      {
+       "id": "3425-flood",
+       "municipality_id": "3425",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Flomfare i Engerdal. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.",
+       "text_en": "Flood risk in Engerdal. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas."
+      },
+      {
+       "id": "3450-flood",
+       "municipality_id": "3450",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Flomfare i Etnedal. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.",
+       "text_en": "Flood risk in Etnedal. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas."
+      },
+      {
+       "id": "3429-flood",
+       "municipality_id": "3429",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Flomfare i Folldal. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.",
+       "text_en": "Flood risk in Folldal. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas."
+      },
+      {
+       "id": "3441-flood",
+       "municipality_id": "3441",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Flomfare i Gausdal. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.",
+       "text_en": "Flood risk in Gausdal. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas."
+      },
+      {
+       "id": "3407-landslide",
+       "municipality_id": "3407",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Jordskredfare i Gjøvik. Under en større flomhendelse kan det, til vannstanden igjen er normal, være fare for lokale utglidninger langs vassdrag i flomområdene. Unngå opphold nær elvebredden, og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.",
+       "text_en": "Landslide risk in Gjøvik. During a larger flood event, and until water levels return to normal, there may be a risk of local slope slides along watercourses in flood areas. Avoid staying near the riverbank and report such events to the municipal emergency coordinator."
+      },
+      {
+       "id": "3446-landslide",
+       "municipality_id": "3446",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Jordskredfare i Gran. Under en større flomhendelse kan det, til vannstanden igjen er normal, være fare for lokale utglidninger langs vassdrag i flomområdene. Unngå opphold nær elvebredden, og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.",
+       "text_en": "Landslide risk in Gran. During a larger flood event, and until water levels return to normal, there may be a risk of local slope slides along watercourses in flood areas. Avoid staying near the riverbank and report such events to the municipal emergency coordinator."
+      },
+      {
+       "id": "3417-flood",
+       "municipality_id": "3417",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Flomfare i Grue. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.",
+       "text_en": "Flood risk in Grue. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas."
+      },
+      {
+       "id": "3403-landslide",
+       "municipality_id": "3403",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Jordskredfare i Hamar. Under en større flomhendelse kan det, til vannstanden igjen er normal, være fare for lokale utglidninger langs vassdrag i flomområdene. Unngå opphold nær elvebredden, og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.",
+       "text_en": "Landslide risk in Hamar. During a larger flood event, and until water levels return to normal, there may be a risk of local slope slides along watercourses in flood areas. Avoid staying near the riverbank and report such events to the municipal emergency coordinator."
+      },
+      {
+       "id": "3401-flood",
+       "municipality_id": "3401",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Flomfare i Kongsvinger. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.",
+       "text_en": "Flood risk in Kongsvinger. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas."
+      },
+      {
+       "id": "3432-flood",
+       "municipality_id": "3432",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Flomfare i Lesja. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.",
+       "text_en": "Flood risk in Lesja. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas."
+      },
+      {
+       "id": "3405-landslide",
+       "municipality_id": "3405",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Jordskredfare i Lillehammer. Under en større flomhendelse kan det, til vannstanden igjen er normal, være fare for lokale utglidninger langs vassdrag i flomområdene. Unngå opphold nær elvebredden, og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.",
+       "text_en": "Landslide risk in Lillehammer. During a larger flood event, and until water levels return to normal, there may be a risk of local slope slides along watercourses in flood areas. Avoid staying near the riverbank and report such events to the municipal emergency coordinator."
+      },
+      {
+       "id": "3434-flood",
+       "municipality_id": "3434",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Flomfare i Lom. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.",
+       "text_en": "Flood risk in Lom. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas."
+      },
+      {
+       "id": "3412-flood",
+       "municipality_id": "3412",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Flomfare i Løten. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.",
+       "text_en": "Flood risk in Løten. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas."
+      },
+      {
+       "id": "3451-landslide",
+       "municipality_id": "3451",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Jordskredfare i Nord-Aurdal. Under en større flomhendelse kan det, til vannstanden igjen er normal, være fare for lokale utglidninger langs vassdrag i flomområdene. Unngå opphold nær elvebredden, og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.",
+       "text_en": "Landslide risk in Nord-Aurdal. During a larger flood event, and until water levels return to normal, there may be a risk of local slope slides along watercourses in flood areas. Avoid staying near the riverbank and report such events to the municipal emergency coordinator."
+      },
+      {
+       "id": "3436-flood",
+       "municipality_id": "3436",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Flomfare i Nord-Fron. Vannføringen i mange elver og bekker er høy, men synkende, og vannstanden nedenfor myrer og innsjøer kan fortsatt øke. Det kan komme mer regn, så hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og flytt verdier bort fra utsatte områder.",
+       "text_en": "Flood risk in Nord-Fron. Water flow in many rivers and streams is high but falling, and water levels below bogs and lakes may still rise. More rain is possible, so stay updated, keep away from rivers and streams with high water flow, and move valuables away from exposed areas."
+      }
+     ]
+    },
+    "ttft_ms": 9229,
+    "type": "result",
+    "duration_ms": 30698,
+    "uuid": "5bd6f7fe-4dd7-4543-a2c0-01b22ce9664b",
+    "ttft_stream_ms": 2411,
+    "time_to_request_ms": 64,
+    "first_content_frame_ms": 2411,
+    "queued_turn_count": 0,
+    "result_index": 0
+   },
+   "subtype": "success",
+   "is_error": false,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 6223,
+    "cache_read_input_tokens": 6470,
+    "output_tokens": 9631,
+    "output_tokens_details": {
+     "thinking_tokens": 1762
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 6223
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 3936,
+      "cache_read_input_tokens": 4775,
+      "cache_creation_input_tokens": 3143,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3143,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "models_observed": [
+    "claude-haiku-5-5"
+   ],
+   "cost_reported_raw": 0.0056584750000000005,
+   "chunk": 2,
+   "ids_returned": [
+    "3425-flood",
+    "3450-flood",
+    "3429-flood",
+    "3441-flood",
+    "3407-landslide",
+    "3446-landslide",
+    "3417-flood",
+    "3403-landslide",
+    "3401-flood",
+    "3432-flood",
+    "3405-landslide",
+    "3434-flood",
+    "3412-flood",
+    "3451-landslide",
+    "3436-flood"
+   ]
+  },
+  {
+   "ids": [
+    "3414-flood",
+    "3448-flood",
+    "3430-flood",
+    "3424-flood",
+    "3439-flood",
+    "3411-landslide",
+    "3437-flood",
+    "3433-flood",
+    "3413-landslide",
+    "3423-flood",
+    "3447-landslide",
+    "3449-landslide",
+    "3438-flood",
+    "3415-flood",
+    "3426-flood"
+   ],
+   "granted_usd": 0.2947,
+   "model_requested": [
+    "haiku"
+   ],
+   "billing": "api_key",
+   "prompt": "<items>\n{\"texts\":{\"T1\":\"Varsel om flomfare, gult nivå for Store deler av Østlandet\",\"T2\":\"Det er høy, men synkende, vannføring i mange elver og bekker på grunn av regnet som kom i helga. For områder nedenfor myrer og innsjøer kan vannstanden fremdeles øke i dag mandag. Det er mulig for mer regn i området mandag og tirsdag. Dette kan gi ytterligere økning i elver og bekker. Langs elver og bekker kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"T3\":\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\",\"T4\":\"Varsel om jordskredfare, gult nivå for deler av Østlandet\",\"T5\":\"Skredfaren er nå generelt liten. Under en større flomhendelse vil det, fram til vannstanden igjen er normal, likevel være fare for lokale utglidinger langs vassdrag i flomområdene. Langs vassdrag i flomområdene kan stor vannføring også føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"T6\":\"Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. Vær spesielt oppmerksom på slike utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser. Unngå opphold nær elvebredden.\",\"T7\":\"Skredfaren er nå generelt liten. Under en større flomhendelse vil det, fram til vannstanden igjen er normal, likevel være fare for lokale utglidinger langs vassdrag i flomområdene. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"T8\":\"Unngå opphold nær elvebredden. Vær spesielt oppmerksom på utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\"},\"items\":[{\"id\":\"3414-flood\",\"municipality_id\":\"3414\",\"municipality_name\":\"Nord-Odal\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3448-flood\",\"municipality_id\":\"3448\",\"municipality_name\":\"Nordre Land\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3430-flood\",\"municipality_id\":\"3430\",\"municipality_name\":\"Os\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3424-flood\",\"municipality_id\":\"3424\",\"municipality_name\":\"Rendalen\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3439-flood\",\"municipality_id\":\"3439\",\"municipality_name\":\"Ringebu\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3411-landslide\",\"municipality_id\":\"3411\",\"municipality_name\":\"Ringsaker\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2},{\"date\":\"2023-08-29\",\"level\":2},{\"date\":\"2023-08-30\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3437-flood\",\"municipality_id\":\"3437\",\"municipality_name\":\"Sel\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3433-flood\",\"municipality_id\":\"3433\",\"municipality_name\":\"Skjåk\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3413-landslide\",\"municipality_id\":\"3413\",\"municipality_name\":\"Stange\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2},{\"date\":\"2023-08-29\",\"level\":2},{\"date\":\"2023-08-30\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3423-flood\",\"municipality_id\":\"3423\",\"municipality_name\":\"Stor-Elvdal\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3447-landslide\",\"municipality_id\":\"3447\",\"municipality_name\":\"Søndre Land\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2},{\"date\":\"2023-08-29\",\"level\":2},{\"date\":\"2023-08-30\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3449-landslide\",\"municipality_id\":\"3449\",\"municipality_name\":\"Sør-Aurdal\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2},{\"date\":\"2023-08-29\",\"level\":2},{\"date\":\"2023-08-30\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3438-flood\",\"municipality_id\":\"3438\",\"municipality_name\":\"Sør-Fron\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3415-flood\",\"municipality_id\":\"3415\",\"municipality_name\":\"Sør-Odal\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3426-flood\",\"municipality_id\":\"3426\",\"municipality_name\":\"Tolga\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]}]}\n</items>",
+   "cost_usd": 0.0031019000000000003,
+   "exit_code": 0,
+   "latency_s": 19.77,
+   "envelope": {
+    "duration_api_ms": 16773,
+    "stop_reason": "tool_use",
+    "session_id": "b78c84c9-666a-4467-bdf7-7bd38a9cce5a",
+    "total_cost_usd": 0.0031019000000000003,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 3050,
+     "cache_read_input_tokens": 1695,
+     "output_tokens": 5407,
+     "output_tokens_details": {
+      "thinking_tokens": 1189
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 3050
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 5407,
+       "cache_read_input_tokens": 1695,
+       "cache_creation_input_tokens": 3050,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 3050,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "modelUsage": {
+     "claude-haiku-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 5407,
+      "cacheReadInputTokens": 1695,
+      "cacheCreationInputTokens": 3050,
+      "webSearchRequests": 0,
+      "costUSD": 0.0031019000000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1189,
+      "cacheCreationEphemeral5mInputTokens": 3050,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+     }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+     "spawned": 0,
+     "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+     },
+     "started_in_background": 0,
+     "max_depth": 0,
+     "spawned_by_subagents": 0,
+     "completed": 0,
+     "failed": 0,
+     "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+     },
+     "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+     },
+     "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "{\"entries\":[{\"id\":\"3414-flood\",\"municipality_id\":\"3414\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Flom i Nord-Odal: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood in Nord-Odal: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow.\"},{\"id\":\"3448-flood\",\"municipality_id\":\"3448\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Flom i Nordre Land: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood in Nordre Land: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow.\"},{\"id\":\"3430-flood\",\"municipality_id\":\"3430\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Flom i Os: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood in Os: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow.\"},{\"id\":\"3424-flood\",\"municipality_id\":\"3424\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Flom i Rendalen: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood in Rendalen: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow.\"},{\"id\":\"3439-flood\",\"municipality_id\":\"3439\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Flom i Ringebu: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood in Ringebu: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow.\"},{\"id\":\"3411-landslide\",\"municipality_id\":\"3411\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Jordskredfare i Ringsaker: Skredfaren er generelt liten. Under en større flomhendelse kan det likevel være fare for lokale utglidninger langs vassdrag, og rask senkning av vannstanden kan også gi utglidninger. Unngå opphold nær elvebredden og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\",\"text_en\":\"Landslide danger in Ringsaker: The landslide danger is generally low. During a larger flood event, there may still be a risk of local slope failures along watercourses, and rapid lowering of water levels can also cause them. Avoid staying near the riverbank and notify the municipal emergency officer if such events are observed.\"},{\"id\":\"3437-flood\",\"municipality_id\":\"3437\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Flom i Sel: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood in Sel: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow.\"},{\"id\":\"3433-flood\",\"municipality_id\":\"3433\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Flom i Skjåk: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood in Skjåk: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow.\"},{\"id\":\"3413-landslide\",\"municipality_id\":\"3413\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Jordskredfare i Stange: Skredfaren er generelt liten. Under en større flomhendelse kan det likevel være fare for lokale utglidninger langs vassdrag, og rask senkning av vannstanden kan også gi utglidninger. Unngå opphold nær elvebredden og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\",\"text_en\":\"Landslide danger in Stange: The landslide danger is generally low. During a larger flood event, there may still be a risk of local slope failures along watercourses, and rapid lowering of water levels can also cause them. Avoid staying near the riverbank and notify the municipal emergency officer if such events are observed.\"},{\"id\":\"3423-flood\",\"municipality_id\":\"3423\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Flom i Stor-Elvdal: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood in Stor-Elvdal: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow.\"},{\"id\":\"3447-landslide\",\"municipality_id\":\"3447\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Jordskredfare i Søndre Land: Skredfaren er generelt liten. Under en større flomhendelse kan det likevel være fare for lokale utglidninger langs vassdrag, og rask senkning av vannstanden kan også gi utglidninger. Unngå opphold nær elvebredden og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\",\"text_en\":\"Landslide danger in Søndre Land: The landslide danger is generally low. During a larger flood event, there may still be a risk of local slope failures along watercourses, and rapid lowering of water levels can also cause them. Avoid staying near the riverbank and notify the municipal emergency officer if such events are observed.\"},{\"id\":\"3449-landslide\",\"municipality_id\":\"3449\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Jordskredfare i Sør-Aurdal: Skredfaren er generelt liten. Under en større flomhendelse kan det likevel være fare for lokale utglidninger langs vassdrag, og rask senkning av vannstanden kan også gi utglidninger. Unngå opphold nær elvebredden og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\",\"text_en\":\"Landslide danger in Sør-Aurdal: The landslide danger is generally low. During a larger flood event, there may still be a risk of local slope failures along watercourses, and rapid lowering of water levels can also cause them. Avoid staying near the riverbank and notify the municipal emergency officer if such events are observed.\"},{\"id\":\"3438-flood\",\"municipality_id\":\"3438\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Flom i Sør-Fron: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood in Sør-Fron: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow.\"},{\"id\":\"3415-flood\",\"municipality_id\":\"3415\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Flom i Sør-Odal: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood in Sør-Odal: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow.\"},{\"id\":\"3426-flood\",\"municipality_id\":\"3426\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Flom i Tolga: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood in Tolga: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow.\"}]}",
+    "structured_output": {
+     "entries": [
+      {
+       "id": "3414-flood",
+       "municipality_id": "3414",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Flom i Nord-Odal: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood in Nord-Odal: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3448-flood",
+       "municipality_id": "3448",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Flom i Nordre Land: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood in Nordre Land: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3430-flood",
+       "municipality_id": "3430",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Flom i Os: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood in Os: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3424-flood",
+       "municipality_id": "3424",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Flom i Rendalen: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood in Rendalen: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3439-flood",
+       "municipality_id": "3439",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Flom i Ringebu: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood in Ringebu: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3411-landslide",
+       "municipality_id": "3411",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Jordskredfare i Ringsaker: Skredfaren er generelt liten. Under en større flomhendelse kan det likevel være fare for lokale utglidninger langs vassdrag, og rask senkning av vannstanden kan også gi utglidninger. Unngå opphold nær elvebredden og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.",
+       "text_en": "Landslide danger in Ringsaker: The landslide danger is generally low. During a larger flood event, there may still be a risk of local slope failures along watercourses, and rapid lowering of water levels can also cause them. Avoid staying near the riverbank and notify the municipal emergency officer if such events are observed."
+      },
+      {
+       "id": "3437-flood",
+       "municipality_id": "3437",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Flom i Sel: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood in Sel: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3433-flood",
+       "municipality_id": "3433",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Flom i Skjåk: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood in Skjåk: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3413-landslide",
+       "municipality_id": "3413",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Jordskredfare i Stange: Skredfaren er generelt liten. Under en større flomhendelse kan det likevel være fare for lokale utglidninger langs vassdrag, og rask senkning av vannstanden kan også gi utglidninger. Unngå opphold nær elvebredden og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.",
+       "text_en": "Landslide danger in Stange: The landslide danger is generally low. During a larger flood event, there may still be a risk of local slope failures along watercourses, and rapid lowering of water levels can also cause them. Avoid staying near the riverbank and notify the municipal emergency officer if such events are observed."
+      },
+      {
+       "id": "3423-flood",
+       "municipality_id": "3423",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Flom i Stor-Elvdal: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood in Stor-Elvdal: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3447-landslide",
+       "municipality_id": "3447",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Jordskredfare i Søndre Land: Skredfaren er generelt liten. Under en større flomhendelse kan det likevel være fare for lokale utglidninger langs vassdrag, og rask senkning av vannstanden kan også gi utglidninger. Unngå opphold nær elvebredden og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.",
+       "text_en": "Landslide danger in Søndre Land: The landslide danger is generally low. During a larger flood event, there may still be a risk of local slope failures along watercourses, and rapid lowering of water levels can also cause them. Avoid staying near the riverbank and notify the municipal emergency officer if such events are observed."
+      },
+      {
+       "id": "3449-landslide",
+       "municipality_id": "3449",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Jordskredfare i Sør-Aurdal: Skredfaren er generelt liten. Under en større flomhendelse kan det likevel være fare for lokale utglidninger langs vassdrag, og rask senkning av vannstanden kan også gi utglidninger. Unngå opphold nær elvebredden og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.",
+       "text_en": "Landslide danger in Sør-Aurdal: The landslide danger is generally low. During a larger flood event, there may still be a risk of local slope failures along watercourses, and rapid lowering of water levels can also cause them. Avoid staying near the riverbank and notify the municipal emergency officer if such events are observed."
+      },
+      {
+       "id": "3438-flood",
+       "municipality_id": "3438",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Flom i Sør-Fron: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood in Sør-Fron: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3415-flood",
+       "municipality_id": "3415",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Flom i Sør-Odal: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood in Sør-Odal: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3426-flood",
+       "municipality_id": "3426",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Flom i Tolga: Det er høy, men synkende, vannføring i mange elver og bekker etter regn. Vannstanden kan fortsatt øke noen steder nedenfor myrer og innsjøer, og det kan komme mer regn. Hold deg oppdatert, sikre verdier i utsatte områder og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood in Tolga: Water flow in many rivers and streams is high but decreasing after rain. Water levels may still rise in some areas below bogs and lakes, and more rain is possible. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow."
+      }
+     ]
+    },
+    "ttft_ms": 5625,
+    "type": "result",
+    "duration_ms": 16848,
+    "uuid": "eb344cf3-d7b5-4b34-907c-45c69f6c95b0",
+    "ttft_stream_ms": 1647,
+    "time_to_request_ms": 79,
+    "first_content_frame_ms": 1647,
+    "queued_turn_count": 0,
+    "result_index": 0
+   },
+   "subtype": "success",
+   "is_error": false,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3050,
+    "cache_read_input_tokens": 1695,
+    "output_tokens": 5407,
+    "output_tokens_details": {
+     "thinking_tokens": 1189
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 3050
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 5407,
+      "cache_read_input_tokens": 1695,
+      "cache_creation_input_tokens": 3050,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3050,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "models_observed": [
+    "claude-haiku-5-5"
+   ],
+   "cost_reported_raw": 0.0031019000000000003,
+   "chunk": 3,
+   "ids_returned": [
+    "3414-flood",
+    "3448-flood",
+    "3430-flood",
+    "3424-flood",
+    "3439-flood",
+    "3411-landslide",
+    "3437-flood",
+    "3433-flood",
+    "3413-landslide",
+    "3423-flood",
+    "3447-landslide",
+    "3449-landslide",
+    "3438-flood",
+    "3415-flood",
+    "3426-flood"
+   ]
+  },
+  {
+   "ids": [
+    "3421-flood",
+    "3427-flood",
+    "3454-flood",
+    "3452-flood",
+    "3443-landslide",
+    "3435-flood",
+    "3419-flood",
+    "3422-flood",
+    "3418-flood",
+    "3442-landslide",
+    "3440-flood",
+    "3453-flood"
+   ],
+   "granted_usd": 0.5863,
+   "model_requested": [
+    "haiku"
+   ],
+   "billing": "api_key",
+   "prompt": "<items>\n{\"texts\":{\"T1\":\"Varsel om flomfare, gult nivå for Store deler av Østlandet\",\"T2\":\"Det er høy, men synkende, vannføring i mange elver og bekker på grunn av regnet som kom i helga. For områder nedenfor myrer og innsjøer kan vannstanden fremdeles øke i dag mandag. Det er mulig for mer regn i området mandag og tirsdag. Dette kan gi ytterligere økning i elver og bekker. Langs elver og bekker kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"T3\":\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\",\"T4\":\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"T5\":\"Det er høy, men synkende, vannføring i mange elver og bekker på grunn av regnet som kom i helga. Langs elver og bekker kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"T6\":\"Varsel om jordskredfare, gult nivå for deler av Østlandet\",\"T7\":\"Skredfaren er nå generelt liten. Under en større flomhendelse vil det, fram til vannstanden igjen er normal, likevel være fare for lokale utglidinger langs vassdrag i flomområdene. Langs vassdrag i flomområdene kan stor vannføring også føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"T8\":\"Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. Vær spesielt oppmerksom på slike utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser. Unngå opphold nær elvebredden.\",\"T9\":\"Skredfaren er nå generelt liten. Under en større flomhendelse vil det, fram til vannstanden igjen er normal, likevel være fare for lokale utglidinger langs vassdrag i flomområdene. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"T10\":\"Unngå opphold nær elvebredden. Vær spesielt oppmerksom på utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\"},\"items\":[{\"id\":\"3421-flood\",\"municipality_id\":\"3421\",\"municipality_name\":\"Trysil\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3427-flood\",\"municipality_id\":\"3427\",\"municipality_name\":\"Tynset\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3454-flood\",\"municipality_id\":\"3454\",\"municipality_name\":\"Vang\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2},{\"date\":\"2023-08-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\",\"T5\"]},{\"id\":\"3452-flood\",\"municipality_id\":\"3452\",\"municipality_name\":\"Vestre Slidre\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2},{\"date\":\"2023-08-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\",\"T5\"]},{\"id\":\"3443-landslide\",\"municipality_id\":\"3443\",\"municipality_name\":\"Vestre Toten\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2},{\"date\":\"2023-08-29\",\"level\":2},{\"date\":\"2023-08-30\",\"level\":2}],\"text_refs\":[\"T6\",\"T7\",\"T8\",\"T9\",\"T10\"]},{\"id\":\"3435-flood\",\"municipality_id\":\"3435\",\"municipality_name\":\"Vågå\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3419-flood\",\"municipality_id\":\"3419\",\"municipality_name\":\"Våler\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3422-flood\",\"municipality_id\":\"3422\",\"municipality_name\":\"Åmot\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3418-flood\",\"municipality_id\":\"3418\",\"municipality_name\":\"Åsnes\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3442-landslide\",\"municipality_id\":\"3442\",\"municipality_name\":\"Østre Toten\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2},{\"date\":\"2023-08-29\",\"level\":2},{\"date\":\"2023-08-30\",\"level\":2}],\"text_refs\":[\"T6\",\"T7\",\"T8\",\"T9\",\"T10\"]},{\"id\":\"3440-flood\",\"municipality_id\":\"3440\",\"municipality_name\":\"Øyer\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3453-flood\",\"municipality_id\":\"3453\",\"municipality_name\":\"Øystre Slidre\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-08-28\",\"level\":2},{\"date\":\"2023-08-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\",\"T5\"]}]}\n</items>",
+   "cost_usd": 0.00320715,
+   "exit_code": 0,
+   "latency_s": 22.05,
+   "envelope": {
+    "duration_api_ms": 19129,
+    "stop_reason": "tool_use",
+    "session_id": "61a5b8ca-7ad2-4c82-9d5d-2036c800906a",
+    "total_cost_usd": 0.00320715,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 2908,
+     "cache_read_input_tokens": 1695,
+     "output_tokens": 5653,
+     "output_tokens_details": {
+      "thinking_tokens": 2385
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 2908
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 5653,
+       "cache_read_input_tokens": 1695,
+       "cache_creation_input_tokens": 2908,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 2908,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "modelUsage": {
+     "claude-haiku-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 5653,
+      "cacheReadInputTokens": 1695,
+      "cacheCreationInputTokens": 2908,
+      "webSearchRequests": 0,
+      "costUSD": 0.00320715,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2385,
+      "cacheCreationEphemeral5mInputTokens": 2908,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+     }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+     "spawned": 0,
+     "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+     },
+     "started_in_background": 0,
+     "max_depth": 0,
+     "spawned_by_subagents": 0,
+     "completed": 0,
+     "failed": 0,
+     "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+     },
+     "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+     },
+     "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "{\"entries\":[{\"id\":\"3421-flood\",\"municipality_id\":\"3421\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er flomfare i Trysil. Vannføringen er høy, men synkende, i mange elver og bekker etter regnet, men vannstanden kan fortsatt øke enkelte steder og mer regn er mulig. Hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og sikre verdier i utsatte områder.\",\"text_en\":\"There is flood danger in Trysil. Many rivers and streams have high but decreasing water flow after recent rain, though water levels may still rise in some areas and more rain is possible. Stay updated, keep away from rivers and streams with high water flow, and secure valuables in exposed areas.\"},{\"id\":\"3427-flood\",\"municipality_id\":\"3427\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er flomfare i Tynset. Vannføringen er høy, men synkende, i mange elver og bekker etter regnet, men vannstanden kan fortsatt øke enkelte steder og mer regn er mulig. Hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og sikre verdier i utsatte områder.\",\"text_en\":\"There is flood danger in Tynset. Many rivers and streams have high but decreasing water flow after recent rain, though water levels may still rise in some areas and more rain is possible. Stay updated, keep away from rivers and streams with high water flow, and secure valuables in exposed areas.\"},{\"id\":\"3454-flood\",\"municipality_id\":\"3454\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er flomfare i Vang. Vannføringen er høy, men synkende, i mange elver og bekker, og stor vannføring kan føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også gi lokale utglidninger, så hold deg oppdatert og unngå elver og bekker med stor vannføring.\",\"text_en\":\"There is flood danger in Vang. Many rivers and streams have high but decreasing water flow, and high flow can wash away material at the foot of slopes. Rapid falling water levels after a flood can also cause local landslides, so stay updated and avoid rivers and streams with high water flow.\"},{\"id\":\"3452-flood\",\"municipality_id\":\"3452\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er flomfare i Vestre Slidre. Vannføringen er høy, men synkende, i mange elver og bekker, og stor vannføring kan føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også gi lokale utglidninger, så hold deg oppdatert og unngå elver og bekker med stor vannføring.\",\"text_en\":\"There is flood danger in Vestre Slidre. Many rivers and streams have high but decreasing water flow, and high flow can wash away material at the foot of slopes. Rapid falling water levels after a flood can also cause local landslides, so stay updated and avoid rivers and streams with high water flow.\"},{\"id\":\"3443-landslide\",\"municipality_id\":\"3443\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er jordskredfare i Vestre Toten, men den er generelt liten. Under en større flomhendelse kan det likevel være fare for lokale utglidninger langs elver og bekker til vannstanden er normal igjen. Unngå opphold nær elvebredden, og varsle beredskapsansvarlig i kommunen ved observasjon av utglidninger, særlig i områder med marine avsetninger.\",\"text_en\":\"There is landslide danger in Vestre Toten, but it is generally small. During a larger flood there may still be a risk of local landslides along rivers and streams until water levels are normal again. Avoid staying near the riverbank, and notify the municipal emergency officer if such landslides are observed, especially in areas with marine deposits.\"},{\"id\":\"3435-flood\",\"municipality_id\":\"3435\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er flomfare i Vågå. Vannføringen er høy, men synkende, i mange elver og bekker etter regnet, men vannstanden kan fortsatt øke enkelte steder og mer regn er mulig. Hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og sikre verdier i utsatte områder.\",\"text_en\":\"There is flood danger in Vågå. Many rivers and streams have high but decreasing water flow after recent rain, though water levels may still rise in some areas and more rain is possible. Stay updated, keep away from rivers and streams with high water flow, and secure valuables in exposed areas.\"},{\"id\":\"3419-flood\",\"municipality_id\":\"3419\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er flomfare i Våler. Vannføringen er høy, men synkende, i mange elver og bekker etter regnet, men vannstanden kan fortsatt øke enkelte steder og mer regn er mulig. Hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og sikre verdier i utsatte områder.\",\"text_en\":\"There is flood danger in Våler. Many rivers and streams have high but decreasing water flow after recent rain, though water levels may still rise in some areas and more rain is possible. Stay updated, keep away from rivers and streams with high water flow, and secure valuables in exposed areas.\"},{\"id\":\"3422-flood\",\"municipality_id\":\"3422\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er flomfare i Åmot. Vannføringen er høy, men synkende, i mange elver og bekker etter regnet, men vannstanden kan fortsatt øke enkelte steder og mer regn er mulig. Hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og sikre verdier i utsatte områder.\",\"text_en\":\"There is flood danger in Åmot. Many rivers and streams have high but decreasing water flow after recent rain, though water levels may still rise in some areas and more rain is possible. Stay updated, keep away from rivers and streams with high water flow, and secure valuables in exposed areas.\"},{\"id\":\"3418-flood\",\"municipality_id\":\"3418\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er flomfare i Åsnes. Vannføringen er høy, men synkende, i mange elver og bekker etter regnet, men vannstanden kan fortsatt øke enkelte steder og mer regn er mulig. Hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og sikre verdier i utsatte områder.\",\"text_en\":\"There is flood danger in Åsnes. Many rivers and streams have high but decreasing water flow after recent rain, though water levels may still rise in some areas and more rain is possible. Stay updated, keep away from rivers and streams with high water flow, and secure valuables in exposed areas.\"},{\"id\":\"3442-landslide\",\"municipality_id\":\"3442\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er jordskredfare i Østre Toten, men den er generelt liten. Under en større flomhendelse kan det likevel være fare for lokale utglidninger langs elver og bekker til vannstanden er normal igjen. Unngå opphold nær elvebredden, og varsle beredskapsansvarlig i kommunen ved observasjon av utglidninger, særlig i områder med marine avsetninger.\",\"text_en\":\"There is landslide danger in Østre Toten, but it is generally small. During a larger flood there may still be a risk of local landslides along rivers and streams until water levels are normal again. Avoid staying near the riverbank, and notify the municipal emergency officer if such landslides are observed, especially in areas with marine deposits.\"},{\"id\":\"3440-flood\",\"municipality_id\":\"3440\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er flomfare i Øyer. Vannføringen er høy, men synkende, i mange elver og bekker etter regnet, men vannstanden kan fortsatt øke enkelte steder og mer regn er mulig. Hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og sikre verdier i utsatte områder.\",\"text_en\":\"There is flood danger in Øyer. Many rivers and streams have high but decreasing water flow after recent rain, though water levels may still rise in some areas and more rain is possible. Stay updated, keep away from rivers and streams with high water flow, and secure valuables in exposed areas.\"},{\"id\":\"3453-flood\",\"municipality_id\":\"3453\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er flomfare i Øystre Slidre. Vannføringen er høy, men synkende, i mange elver og bekker, og stor vannføring kan føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også gi lokale utglidninger, så hold deg oppdatert og unngå elver og bekker med stor vannføring.\",\"text_en\":\"There is flood danger in Øystre Slidre. Many rivers and streams have high but decreasing water flow, and high flow can wash away material at the foot of slopes. Rapid falling water levels after a flood can also cause local landslides, so stay updated and avoid rivers and streams with high water flow.\"}]}",
+    "structured_output": {
+     "entries": [
+      {
+       "id": "3421-flood",
+       "municipality_id": "3421",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er flomfare i Trysil. Vannføringen er høy, men synkende, i mange elver og bekker etter regnet, men vannstanden kan fortsatt øke enkelte steder og mer regn er mulig. Hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og sikre verdier i utsatte områder.",
+       "text_en": "There is flood danger in Trysil. Many rivers and streams have high but decreasing water flow after recent rain, though water levels may still rise in some areas and more rain is possible. Stay updated, keep away from rivers and streams with high water flow, and secure valuables in exposed areas."
+      },
+      {
+       "id": "3427-flood",
+       "municipality_id": "3427",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er flomfare i Tynset. Vannføringen er høy, men synkende, i mange elver og bekker etter regnet, men vannstanden kan fortsatt øke enkelte steder og mer regn er mulig. Hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og sikre verdier i utsatte områder.",
+       "text_en": "There is flood danger in Tynset. Many rivers and streams have high but decreasing water flow after recent rain, though water levels may still rise in some areas and more rain is possible. Stay updated, keep away from rivers and streams with high water flow, and secure valuables in exposed areas."
+      },
+      {
+       "id": "3454-flood",
+       "municipality_id": "3454",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er flomfare i Vang. Vannføringen er høy, men synkende, i mange elver og bekker, og stor vannføring kan føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også gi lokale utglidninger, så hold deg oppdatert og unngå elver og bekker med stor vannføring.",
+       "text_en": "There is flood danger in Vang. Many rivers and streams have high but decreasing water flow, and high flow can wash away material at the foot of slopes. Rapid falling water levels after a flood can also cause local landslides, so stay updated and avoid rivers and streams with high water flow."
+      },
+      {
+       "id": "3452-flood",
+       "municipality_id": "3452",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er flomfare i Vestre Slidre. Vannføringen er høy, men synkende, i mange elver og bekker, og stor vannføring kan føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også gi lokale utglidninger, så hold deg oppdatert og unngå elver og bekker med stor vannføring.",
+       "text_en": "There is flood danger in Vestre Slidre. Many rivers and streams have high but decreasing water flow, and high flow can wash away material at the foot of slopes. Rapid falling water levels after a flood can also cause local landslides, so stay updated and avoid rivers and streams with high water flow."
+      },
+      {
+       "id": "3443-landslide",
+       "municipality_id": "3443",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er jordskredfare i Vestre Toten, men den er generelt liten. Under en større flomhendelse kan det likevel være fare for lokale utglidninger langs elver og bekker til vannstanden er normal igjen. Unngå opphold nær elvebredden, og varsle beredskapsansvarlig i kommunen ved observasjon av utglidninger, særlig i områder med marine avsetninger.",
+       "text_en": "There is landslide danger in Vestre Toten, but it is generally small. During a larger flood there may still be a risk of local landslides along rivers and streams until water levels are normal again. Avoid staying near the riverbank, and notify the municipal emergency officer if such landslides are observed, especially in areas with marine deposits."
+      },
+      {
+       "id": "3435-flood",
+       "municipality_id": "3435",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er flomfare i Vågå. Vannføringen er høy, men synkende, i mange elver og bekker etter regnet, men vannstanden kan fortsatt øke enkelte steder og mer regn er mulig. Hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og sikre verdier i utsatte områder.",
+       "text_en": "There is flood danger in Vågå. Many rivers and streams have high but decreasing water flow after recent rain, though water levels may still rise in some areas and more rain is possible. Stay updated, keep away from rivers and streams with high water flow, and secure valuables in exposed areas."
+      },
+      {
+       "id": "3419-flood",
+       "municipality_id": "3419",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er flomfare i Våler. Vannføringen er høy, men synkende, i mange elver og bekker etter regnet, men vannstanden kan fortsatt øke enkelte steder og mer regn er mulig. Hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og sikre verdier i utsatte områder.",
+       "text_en": "There is flood danger in Våler. Many rivers and streams have high but decreasing water flow after recent rain, though water levels may still rise in some areas and more rain is possible. Stay updated, keep away from rivers and streams with high water flow, and secure valuables in exposed areas."
+      },
+      {
+       "id": "3422-flood",
+       "municipality_id": "3422",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er flomfare i Åmot. Vannføringen er høy, men synkende, i mange elver og bekker etter regnet, men vannstanden kan fortsatt øke enkelte steder og mer regn er mulig. Hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og sikre verdier i utsatte områder.",
+       "text_en": "There is flood danger in Åmot. Many rivers and streams have high but decreasing water flow after recent rain, though water levels may still rise in some areas and more rain is possible. Stay updated, keep away from rivers and streams with high water flow, and secure valuables in exposed areas."
+      },
+      {
+       "id": "3418-flood",
+       "municipality_id": "3418",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er flomfare i Åsnes. Vannføringen er høy, men synkende, i mange elver og bekker etter regnet, men vannstanden kan fortsatt øke enkelte steder og mer regn er mulig. Hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og sikre verdier i utsatte områder.",
+       "text_en": "There is flood danger in Åsnes. Many rivers and streams have high but decreasing water flow after recent rain, though water levels may still rise in some areas and more rain is possible. Stay updated, keep away from rivers and streams with high water flow, and secure valuables in exposed areas."
+      },
+      {
+       "id": "3442-landslide",
+       "municipality_id": "3442",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er jordskredfare i Østre Toten, men den er generelt liten. Under en større flomhendelse kan det likevel være fare for lokale utglidninger langs elver og bekker til vannstanden er normal igjen. Unngå opphold nær elvebredden, og varsle beredskapsansvarlig i kommunen ved observasjon av utglidninger, særlig i områder med marine avsetninger.",
+       "text_en": "There is landslide danger in Østre Toten, but it is generally small. During a larger flood there may still be a risk of local landslides along rivers and streams until water levels are normal again. Avoid staying near the riverbank, and notify the municipal emergency officer if such landslides are observed, especially in areas with marine deposits."
+      },
+      {
+       "id": "3440-flood",
+       "municipality_id": "3440",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er flomfare i Øyer. Vannføringen er høy, men synkende, i mange elver og bekker etter regnet, men vannstanden kan fortsatt øke enkelte steder og mer regn er mulig. Hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og sikre verdier i utsatte områder.",
+       "text_en": "There is flood danger in Øyer. Many rivers and streams have high but decreasing water flow after recent rain, though water levels may still rise in some areas and more rain is possible. Stay updated, keep away from rivers and streams with high water flow, and secure valuables in exposed areas."
+      },
+      {
+       "id": "3453-flood",
+       "municipality_id": "3453",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er flomfare i Øystre Slidre. Vannføringen er høy, men synkende, i mange elver og bekker, og stor vannføring kan føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også gi lokale utglidninger, så hold deg oppdatert og unngå elver og bekker med stor vannføring.",
+       "text_en": "There is flood danger in Øystre Slidre. Many rivers and streams have high but decreasing water flow, and high flow can wash away material at the foot of slopes. Rapid falling water levels after a flood can also cause local landslides, so stay updated and avoid rivers and streams with high water flow."
+      }
+     ]
+    },
+    "ttft_ms": 10663,
+    "type": "result",
+    "duration_ms": 19188,
+    "uuid": "3a3a69c7-b9d2-4d80-a260-8565e098fcf4",
+    "ttft_stream_ms": 1650,
+    "time_to_request_ms": 62,
+    "first_content_frame_ms": 1651,
+    "queued_turn_count": 0,
+    "result_index": 0
+   },
+   "subtype": "success",
+   "is_error": false,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2908,
+    "cache_read_input_tokens": 1695,
+    "output_tokens": 5653,
+    "output_tokens_details": {
+     "thinking_tokens": 2385
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 2908
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 5653,
+      "cache_read_input_tokens": 1695,
+      "cache_creation_input_tokens": 2908,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 2908,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "models_observed": [
+    "claude-haiku-5-5"
+   ],
+   "cost_reported_raw": 0.00320715,
+   "chunk": 4,
+   "ids_returned": [
+    "3421-flood",
+    "3427-flood",
+    "3454-flood",
+    "3452-flood",
+    "3443-landslide",
+    "3435-flood",
+    "3419-flood",
+    "3422-flood",
+    "3418-flood",
+    "3442-landslide",
+    "3440-flood",
+    "3453-flood"
+   ]
+  }
+ ]
+}

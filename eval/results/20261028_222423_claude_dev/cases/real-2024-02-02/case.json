@@ -1,0 +1,16 @@
+{
+ "id": "real-2024-02-02",
+ "split": "dev",
+ "family": "2024-02-winter",
+ "provenance": "real archived NVE data",
+ "purpose": "Landslide only, orange, one day.",
+ "input": "data/cases/real/2024-02-02",
+ "expected": {
+  "outcome": "digest"
+ },
+ "reviewed_by": [],
+ "source_window": "data/cases/real/2024-02-02",
+ "parent_case": null,
+ "review_disputed_by": [],
+ "review_stale_by": []
+}

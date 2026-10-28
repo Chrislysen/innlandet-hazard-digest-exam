@@ -1,0 +1,700 @@
+[
+ {
+  "id": "3431-flood",
+  "municipality_id": "3431",
+  "municipality_name": "Dovre",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2024-05-28",
+    "level": 2
+   },
+   {
+    "date": "2024-05-29",
+    "level": 2
+   },
+   {
+    "date": "2024-05-30",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Gudbrandsdalslågen fra Dovre til Mjøsa",
+   "Vannføringen vil øke i Gudbransdalslågen og i større sideelver. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Gudbrandsdalslågen fra Dovre til Mjøsa",
+    "warning": "Vannføringen vil øke i Gudbransdalslågen og i større sideelver. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og erosjonsskader.",
+    "level_meaning": "Situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2024-05-28T07:00:00",
+    "valid_to": "2024-05-29T06:59:00",
+    "version": 1,
+    "dates": [
+     "2024-05-28",
+     "2024-05-29",
+     "2024-05-30"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3407-flood",
+  "municipality_id": "3407",
+  "municipality_name": "Gjøvik",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2024-05-30",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Mjøsa",
+   "Vannstanden i Mjøsa stiger sakte pga. snøsmelting i fjellet og var torsdag kl. 10:00 på 123,55 moh. (NN1954). Det ventes at vannstanden i Mjøsa vil kulminere lørdag den 1. juni rundt 123,62 moh. (NN1954) som er 123,83 moh. i kotehøyde NN2000, eller 5,93 meter på lokal skala, rett under det begynnende skadenivået for flom.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc.). Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Mjøsa",
+    "warning": "Vannstanden i Mjøsa stiger sakte pga. snøsmelting i fjellet og var torsdag kl. 10:00 på 123,55 moh. (NN1954). Det ventes at vannstanden i Mjøsa vil kulminere lørdag den 1. juni rundt 123,62 moh. (NN1954) som er 123,83 moh. i kotehøyde NN2000, eller 5,93 meter på lokal skala, rett under det begynnende skadenivået for flom.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc.). Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser.",
+    "level_meaning": "Situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2024-05-30T07:00:00",
+    "valid_to": "2024-05-31T06:59:00",
+    "version": 3,
+    "dates": [
+     "2024-05-30"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3403-flood",
+  "municipality_id": "3403",
+  "municipality_name": "Hamar",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2024-05-30",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Mjøsa",
+   "Vannstanden i Mjøsa stiger sakte pga. snøsmelting i fjellet og var torsdag kl. 10:00 på 123,55 moh. (NN1954). Det ventes at vannstanden i Mjøsa vil kulminere lørdag den 1. juni rundt 123,62 moh. (NN1954) som er 123,83 moh. i kotehøyde NN2000, eller 5,93 meter på lokal skala, rett under det begynnende skadenivået for flom.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc.). Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Mjøsa",
+    "warning": "Vannstanden i Mjøsa stiger sakte pga. snøsmelting i fjellet og var torsdag kl. 10:00 på 123,55 moh. (NN1954). Det ventes at vannstanden i Mjøsa vil kulminere lørdag den 1. juni rundt 123,62 moh. (NN1954) som er 123,83 moh. i kotehøyde NN2000, eller 5,93 meter på lokal skala, rett under det begynnende skadenivået for flom.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc.). Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser.",
+    "level_meaning": "Situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2024-05-30T07:00:00",
+    "valid_to": "2024-05-31T06:59:00",
+    "version": 3,
+    "dates": [
+     "2024-05-30"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3432-flood",
+  "municipality_id": "3432",
+  "municipality_name": "Lesja",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2024-05-28",
+    "level": 2
+   },
+   {
+    "date": "2024-05-29",
+    "level": 2
+   },
+   {
+    "date": "2024-05-30",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Fjellområder i Agder, Telemark, Vestland, Buskerud, Innlandet",
+   "Vannføringen vil øke i vassdrag i høyfjellet og tilgrensende dalstrøk pga. snøsmelting. Dette kan føre til lokale oversvømmelser og erosjonsskader. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden. Reguleringer kan i noen grad virke flomdempende.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Fjellområder i Agder, Telemark, Vestland, Buskerud, Innlandet",
+    "warning": "Vannføringen vil øke i vassdrag i høyfjellet og tilgrensende dalstrøk pga. snøsmelting. Dette kan føre til lokale oversvømmelser og erosjonsskader. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden. Reguleringer kan i noen grad virke flomdempende.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og erosjonsskader i bekker og mindre elver.",
+    "level_meaning": "Situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2024-05-28T07:00:00",
+    "valid_to": "2024-05-29T06:59:00",
+    "version": 1,
+    "dates": [
+     "2024-05-28",
+     "2024-05-29",
+     "2024-05-30"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3405-flood",
+  "municipality_id": "3405",
+  "municipality_name": "Lillehammer",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2024-05-28",
+    "level": 2
+   },
+   {
+    "date": "2024-05-29",
+    "level": 2
+   },
+   {
+    "date": "2024-05-30",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Gudbrandsdalslågen fra Dovre til Mjøsa",
+   "Vannføringen vil øke i Gudbransdalslågen og i større sideelver. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Gudbrandsdalslågen fra Dovre til Mjøsa",
+    "warning": "Vannføringen vil øke i Gudbransdalslågen og i større sideelver. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og erosjonsskader.",
+    "level_meaning": "Situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2024-05-28T07:00:00",
+    "valid_to": "2024-05-29T06:59:00",
+    "version": 1,
+    "dates": [
+     "2024-05-28",
+     "2024-05-29",
+     "2024-05-30"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3434-flood",
+  "municipality_id": "3434",
+  "municipality_name": "Lom",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2024-05-28",
+    "level": 2
+   },
+   {
+    "date": "2024-05-29",
+    "level": 2
+   },
+   {
+    "date": "2024-05-30",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Fjellområder i Agder, Telemark, Vestland, Buskerud, Innlandet",
+   "Vannføringen vil øke i vassdrag i høyfjellet og tilgrensende dalstrøk pga. snøsmelting. Dette kan føre til lokale oversvømmelser og erosjonsskader. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden. Reguleringer kan i noen grad virke flomdempende.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Fjellområder i Agder, Telemark, Vestland, Buskerud, Innlandet",
+    "warning": "Vannføringen vil øke i vassdrag i høyfjellet og tilgrensende dalstrøk pga. snøsmelting. Dette kan føre til lokale oversvømmelser og erosjonsskader. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden. Reguleringer kan i noen grad virke flomdempende.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og erosjonsskader i bekker og mindre elver.",
+    "level_meaning": "Situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2024-05-28T07:00:00",
+    "valid_to": "2024-05-29T06:59:00",
+    "version": 1,
+    "dates": [
+     "2024-05-28",
+     "2024-05-29",
+     "2024-05-30"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3436-flood",
+  "municipality_id": "3436",
+  "municipality_name": "Nord-Fron",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2024-05-28",
+    "level": 2
+   },
+   {
+    "date": "2024-05-29",
+    "level": 2
+   },
+   {
+    "date": "2024-05-30",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Gudbrandsdalslågen fra Dovre til Mjøsa",
+   "Vannføringen vil øke i Gudbransdalslågen og i større sideelver. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Gudbrandsdalslågen fra Dovre til Mjøsa",
+    "warning": "Vannføringen vil øke i Gudbransdalslågen og i større sideelver. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og erosjonsskader.",
+    "level_meaning": "Situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2024-05-28T07:00:00",
+    "valid_to": "2024-05-29T06:59:00",
+    "version": 1,
+    "dates": [
+     "2024-05-28",
+     "2024-05-29",
+     "2024-05-30"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3439-flood",
+  "municipality_id": "3439",
+  "municipality_name": "Ringebu",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2024-05-28",
+    "level": 2
+   },
+   {
+    "date": "2024-05-29",
+    "level": 2
+   },
+   {
+    "date": "2024-05-30",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Gudbrandsdalslågen fra Dovre til Mjøsa",
+   "Vannføringen vil øke i Gudbransdalslågen og i større sideelver. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Gudbrandsdalslågen fra Dovre til Mjøsa",
+    "warning": "Vannføringen vil øke i Gudbransdalslågen og i større sideelver. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og erosjonsskader.",
+    "level_meaning": "Situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2024-05-28T07:00:00",
+    "valid_to": "2024-05-29T06:59:00",
+    "version": 1,
+    "dates": [
+     "2024-05-28",
+     "2024-05-29",
+     "2024-05-30"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3411-flood",
+  "municipality_id": "3411",
+  "municipality_name": "Ringsaker",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2024-05-30",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Mjøsa",
+   "Vannstanden i Mjøsa stiger sakte pga. snøsmelting i fjellet og var torsdag kl. 10:00 på 123,55 moh. (NN1954). Det ventes at vannstanden i Mjøsa vil kulminere lørdag den 1. juni rundt 123,62 moh. (NN1954) som er 123,83 moh. i kotehøyde NN2000, eller 5,93 meter på lokal skala, rett under det begynnende skadenivået for flom.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc.). Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Mjøsa",
+    "warning": "Vannstanden i Mjøsa stiger sakte pga. snøsmelting i fjellet og var torsdag kl. 10:00 på 123,55 moh. (NN1954). Det ventes at vannstanden i Mjøsa vil kulminere lørdag den 1. juni rundt 123,62 moh. (NN1954) som er 123,83 moh. i kotehøyde NN2000, eller 5,93 meter på lokal skala, rett under det begynnende skadenivået for flom.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc.). Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser.",
+    "level_meaning": "Situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2024-05-30T07:00:00",
+    "valid_to": "2024-05-31T06:59:00",
+    "version": 3,
+    "dates": [
+     "2024-05-30"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3437-flood",
+  "municipality_id": "3437",
+  "municipality_name": "Sel",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2024-05-28",
+    "level": 2
+   },
+   {
+    "date": "2024-05-29",
+    "level": 2
+   },
+   {
+    "date": "2024-05-30",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Gudbrandsdalslågen fra Dovre til Mjøsa",
+   "Vannføringen vil øke i Gudbransdalslågen og i større sideelver. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Gudbrandsdalslågen fra Dovre til Mjøsa",
+    "warning": "Vannføringen vil øke i Gudbransdalslågen og i større sideelver. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og erosjonsskader.",
+    "level_meaning": "Situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2024-05-28T07:00:00",
+    "valid_to": "2024-05-29T06:59:00",
+    "version": 1,
+    "dates": [
+     "2024-05-28",
+     "2024-05-29",
+     "2024-05-30"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3433-flood",
+  "municipality_id": "3433",
+  "municipality_name": "Skjåk",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2024-05-28",
+    "level": 2
+   },
+   {
+    "date": "2024-05-29",
+    "level": 2
+   },
+   {
+    "date": "2024-05-30",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Fjellområder i Agder, Telemark, Vestland, Buskerud, Innlandet",
+   "Vannføringen vil øke i vassdrag i høyfjellet og tilgrensende dalstrøk pga. snøsmelting. Dette kan føre til lokale oversvømmelser og erosjonsskader. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden. Reguleringer kan i noen grad virke flomdempende.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Fjellområder i Agder, Telemark, Vestland, Buskerud, Innlandet",
+    "warning": "Vannføringen vil øke i vassdrag i høyfjellet og tilgrensende dalstrøk pga. snøsmelting. Dette kan føre til lokale oversvømmelser og erosjonsskader. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden. Reguleringer kan i noen grad virke flomdempende.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og erosjonsskader i bekker og mindre elver.",
+    "level_meaning": "Situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2024-05-28T07:00:00",
+    "valid_to": "2024-05-29T06:59:00",
+    "version": 1,
+    "dates": [
+     "2024-05-28",
+     "2024-05-29",
+     "2024-05-30"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3413-flood",
+  "municipality_id": "3413",
+  "municipality_name": "Stange",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2024-05-30",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Mjøsa",
+   "Vannstanden i Mjøsa stiger sakte pga. snøsmelting i fjellet og var torsdag kl. 10:00 på 123,55 moh. (NN1954). Det ventes at vannstanden i Mjøsa vil kulminere lørdag den 1. juni rundt 123,62 moh. (NN1954) som er 123,83 moh. i kotehøyde NN2000, eller 5,93 meter på lokal skala, rett under det begynnende skadenivået for flom.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc.). Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Mjøsa",
+    "warning": "Vannstanden i Mjøsa stiger sakte pga. snøsmelting i fjellet og var torsdag kl. 10:00 på 123,55 moh. (NN1954). Det ventes at vannstanden i Mjøsa vil kulminere lørdag den 1. juni rundt 123,62 moh. (NN1954) som er 123,83 moh. i kotehøyde NN2000, eller 5,93 meter på lokal skala, rett under det begynnende skadenivået for flom.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc.). Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser.",
+    "level_meaning": "Situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2024-05-30T07:00:00",
+    "valid_to": "2024-05-31T06:59:00",
+    "version": 3,
+    "dates": [
+     "2024-05-30"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3438-flood",
+  "municipality_id": "3438",
+  "municipality_name": "Sør-Fron",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2024-05-28",
+    "level": 2
+   },
+   {
+    "date": "2024-05-29",
+    "level": 2
+   },
+   {
+    "date": "2024-05-30",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Gudbrandsdalslågen fra Dovre til Mjøsa",
+   "Vannføringen vil øke i Gudbransdalslågen og i større sideelver. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Gudbrandsdalslågen fra Dovre til Mjøsa",
+    "warning": "Vannføringen vil øke i Gudbransdalslågen og i større sideelver. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og erosjonsskader.",
+    "level_meaning": "Situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2024-05-28T07:00:00",
+    "valid_to": "2024-05-29T06:59:00",
+    "version": 1,
+    "dates": [
+     "2024-05-28",
+     "2024-05-29",
+     "2024-05-30"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3454-flood",
+  "municipality_id": "3454",
+  "municipality_name": "Vang",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2024-05-28",
+    "level": 2
+   },
+   {
+    "date": "2024-05-29",
+    "level": 2
+   },
+   {
+    "date": "2024-05-30",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Fjellområder i Agder, Telemark, Vestland, Buskerud, Innlandet",
+   "Vannføringen vil øke i vassdrag i høyfjellet og tilgrensende dalstrøk pga. snøsmelting. Dette kan føre til lokale oversvømmelser og erosjonsskader. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden. Reguleringer kan i noen grad virke flomdempende.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Fjellområder i Agder, Telemark, Vestland, Buskerud, Innlandet",
+    "warning": "Vannføringen vil øke i vassdrag i høyfjellet og tilgrensende dalstrøk pga. snøsmelting. Dette kan føre til lokale oversvømmelser og erosjonsskader. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden. Reguleringer kan i noen grad virke flomdempende.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og erosjonsskader i bekker og mindre elver.",
+    "level_meaning": "Situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2024-05-28T07:00:00",
+    "valid_to": "2024-05-29T06:59:00",
+    "version": 1,
+    "dates": [
+     "2024-05-28",
+     "2024-05-29",
+     "2024-05-30"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3435-flood",
+  "municipality_id": "3435",
+  "municipality_name": "Vågå",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2024-05-28",
+    "level": 2
+   },
+   {
+    "date": "2024-05-29",
+    "level": 2
+   },
+   {
+    "date": "2024-05-30",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Fjellområder i Agder, Telemark, Vestland, Buskerud, Innlandet",
+   "Vannføringen vil øke i vassdrag i høyfjellet og tilgrensende dalstrøk pga. snøsmelting. Dette kan føre til lokale oversvømmelser og erosjonsskader. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden. Reguleringer kan i noen grad virke flomdempende.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Fjellområder i Agder, Telemark, Vestland, Buskerud, Innlandet",
+    "warning": "Vannføringen vil øke i vassdrag i høyfjellet og tilgrensende dalstrøk pga. snøsmelting. Dette kan føre til lokale oversvømmelser og erosjonsskader. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden. Reguleringer kan i noen grad virke flomdempende.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og erosjonsskader i bekker og mindre elver.",
+    "level_meaning": "Situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2024-05-28T07:00:00",
+    "valid_to": "2024-05-29T06:59:00",
+    "version": 1,
+    "dates": [
+     "2024-05-28",
+     "2024-05-29",
+     "2024-05-30"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3442-flood",
+  "municipality_id": "3442",
+  "municipality_name": "Østre Toten",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2024-05-30",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Mjøsa",
+   "Vannstanden i Mjøsa stiger sakte pga. snøsmelting i fjellet og var torsdag kl. 10:00 på 123,55 moh. (NN1954). Det ventes at vannstanden i Mjøsa vil kulminere lørdag den 1. juni rundt 123,62 moh. (NN1954) som er 123,83 moh. i kotehøyde NN2000, eller 5,93 meter på lokal skala, rett under det begynnende skadenivået for flom.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc.). Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Mjøsa",
+    "warning": "Vannstanden i Mjøsa stiger sakte pga. snøsmelting i fjellet og var torsdag kl. 10:00 på 123,55 moh. (NN1954). Det ventes at vannstanden i Mjøsa vil kulminere lørdag den 1. juni rundt 123,62 moh. (NN1954) som er 123,83 moh. i kotehøyde NN2000, eller 5,93 meter på lokal skala, rett under det begynnende skadenivået for flom.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc.). Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser.",
+    "level_meaning": "Situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2024-05-30T07:00:00",
+    "valid_to": "2024-05-31T06:59:00",
+    "version": 3,
+    "dates": [
+     "2024-05-30"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3440-flood",
+  "municipality_id": "3440",
+  "municipality_name": "Øyer",
+  "hazard": "flood",
+  "max_level": 2,
+  "days": [
+   {
+    "date": "2024-05-28",
+    "level": 2
+   },
+   {
+    "date": "2024-05-29",
+    "level": 2
+   },
+   {
+    "date": "2024-05-30",
+    "level": 2
+   }
+  ],
+  "texts": [
+   "Varsel om flomfare, gult nivå for Gudbrandsdalslågen fra Dovre til Mjøsa",
+   "Vannføringen vil øke i Gudbransdalslågen og i større sideelver. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden.",
+   "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak."
+  ],
+  "official": [
+   {
+    "main": "Varsel om flomfare, gult nivå for Gudbrandsdalslågen fra Dovre til Mjøsa",
+    "warning": "Vannføringen vil øke i Gudbransdalslågen og i større sideelver. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden.",
+    "advice": "Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.",
+    "consequence": "Lokale oversvømmelser og erosjonsskader.",
+    "level_meaning": "Situasjon som krever oppfølging og kan medføre skader lokalt.",
+    "level": 2,
+    "valid_from": "2024-05-28T07:00:00",
+    "valid_to": "2024-05-29T06:59:00",
+    "version": 1,
+    "dates": [
+     "2024-05-28",
+     "2024-05-29",
+     "2024-05-30"
+    ]
+   }
+  ]
+ }
+]

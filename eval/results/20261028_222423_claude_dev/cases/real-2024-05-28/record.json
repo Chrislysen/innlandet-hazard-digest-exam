@@ -1,0 +1,85 @@
+{
+ "id": "real-2024-05-28",
+ "split": "dev",
+ "family": "2024-05-spring",
+ "provenance": "real archived NVE data",
+ "purpose": "Flood only, yellow, 12-17 municipalities.",
+ "source_window": "data/cases/real/2024-05-28",
+ "exposure": null,
+ "expected_outcome": "digest",
+ "reviewed_by": [],
+ "input_sha256": "bcc611b525f6e0e77728457a496c84ae52a1c7187445bf6991b5d8e9c68e05af",
+ "input_ref": {
+  "source": "data/cases/real/2024-05-28",
+  "perturb": []
+ },
+ "latency_s": 90.649,
+ "artifacts": "real-2024-05-28/run",
+ "actual_outcome": "digest",
+ "outcome_ok": true,
+ "published": false,
+ "status_after_run": "pending_approval",
+ "digest_says_unable": false,
+ "first_attempt_ok": false,
+ "first_attempt_problems": [
+  "3440-flood.text_nb: does not mention the hazard (flood)",
+  "3440-flood.text_en: does not mention the hazard (flood)"
+ ],
+ "degraded": false,
+ "attempts": [
+  {
+   "n": 1,
+   "backend": "claude",
+   "ok": false,
+   "cost_usd": 0.006946,
+   "cost_assumed_usd": 0.0
+  },
+  {
+   "n": 2,
+   "backend": "claude",
+   "ok": true,
+   "cost_usd": 0.007047,
+   "cost_assumed_usd": 0.0
+  }
+ ],
+ "cost_usd": 0.014,
+ "cost_measured_usd": 0.014,
+ "cost_assumed_usd": 0.0,
+ "fact_pairs_expected": 41,
+ "fact_pairs_correct": 41,
+ "fact_pairs_missing_n": 0,
+ "fact_pairs_extra_n": 0,
+ "fact_pairs_missing": [],
+ "fact_pairs_extra": [],
+ "shown_md": {
+  "correct": 41,
+  "wrong_level": 0,
+  "extra": 0,
+  "missing": 0,
+  "duplicate": 0,
+  "conflicting": 0,
+  "label_wrong": 0,
+  "heading_max_wrong": 0,
+  "unknown_heading": 0,
+  "no_facts_line": 0
+ },
+ "shown_md_examples": {},
+ "shown_html": {
+  "correct": 41,
+  "wrong_level": 0,
+  "extra": 0,
+  "missing": 0,
+  "duplicate": 0,
+  "conflicting": 0,
+  "label_wrong": 0,
+  "heading_max_wrong": 0,
+  "unknown_heading": 0,
+  "no_facts_line": 0
+ },
+ "shown_html_examples": {},
+ "rendered_pairs_correct": 41,
+ "rendered_pairs_wrong": 0,
+ "flags_expected": [],
+ "flags_actual": [],
+ "flags_ok": true
+}

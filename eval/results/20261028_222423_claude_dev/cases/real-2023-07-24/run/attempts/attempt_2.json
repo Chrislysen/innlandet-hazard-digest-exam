@@ -1,0 +1,1241 @@
+{
+ "backend": "claude",
+ "feedback": "- 3450-flood.text_nb: does not mention the hazard (flood)\n- 3450-landslide.text_en: mentions the wrong hazard (flood)\n- 3441-flood.text_nb: does not mention the hazard (flood)\n- 3441-landslide.text_en: mentions the wrong hazard (flood)\n- 3407-flood.text_nb: does not mention the hazard (flood)\n- 3407-landslide.text_en: mentions the wrong hazard (flood)\n- 3446-flood.text_nb: does not mention the hazard (flood)\n- 3446-landslide.text_en: mentions the wrong hazard (flood)\n- 3405-flood.text_nb: does not mention the hazard (flood)\n- 3405-landslide.text_en: mentions the wrong hazard (flood)\n- 3434-landslide.text_en: mentions the wrong hazard (flood)\n- 3451-flood.text_nb: does not mention the hazard (flood)\n- 3451-landslide.text_en: mentions the wrong hazard (flood)\n- 3436-flood.text_nb: does not mention the hazard (flood)\n- 3436-landslide.text_en: mentions the wrong hazard (flood)\n- 3441-flood-placeholder: not in source (invented entry)",
+ "granted_usd": 0.5906,
+ "entries": [
+  {
+   "id": "3450-flood",
+   "municipality_id": "3450",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flom i Etnedal. Vannføringen i små og middels store elver vil øke raskt, og det kan gi lokale oversvømmelser og erosjonsskader. Officielt råd er å holde stikkrenner og andre vannveier fri for jord, grus, kvist og løv, og å holde seg unna elver og bekker med stor vannføring.",
+   "text_en": "A flood warning applies to Etnedal. Water levels in small and medium-sized rivers will rise quickly, which can cause local flooding and erosion damage. Official advice is to keep culverts and other drainage channels clear of soil, gravel, twigs and leaves, and to stay away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3450-landslide",
+   "municipality_id": "3450",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varslet jordskred i Etnedal. Mye regn og stedvis kraftige byger gir økt fare for jordskred, særlig i områdene som får mest nedbør. Officielt råd er å følge med på utviklingen og værradaren, og å holde stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv, fordi oppdemmet vann kan føre til skred.",
+   "text_en": "A landslide warning applies to Etnedal. Heavy rain and local downpours increase the risk of landslides, especially in the areas that receive the most rain. Official advice is to follow the weather and landslide situation and the weather radar, and to keep culverts and other drainage channels clear of snow, ice, gravel, litter, twigs and leaves, as dammed-up water can cause slides."
+  },
+  {
+   "id": "3441-flood",
+   "municipality_id": "3441",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flom i Gausdal. Vannføringen i små og middels store elver vil øke raskt, og det kan gi lokale oversvømmelser og erosjonsskader. Officielt råd er å holde stikkrenner og andre vannveier fri for jord, grus, kvist og løv, og å holde seg unna elver og bekker med stor vannføring.",
+   "text_en": "A flood warning applies to Gausdal. Water levels in small and medium-sized rivers will rise quickly, which can cause local flooding and erosion damage. Official advice is to keep culverts and other drainage channels clear of soil, gravel, twigs and leaves, and to stay away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3441-landslide",
+   "municipality_id": "3441",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varslet jordskred i Gausdal. Mye regn og stedvis kraftige byger gir økt fare for jordskred, særlig i områdene som får mest nedbør. Officielt råd er å følge med på utviklingen og værradaren, og å holde stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv, fordi oppdemmet vann kan føre til skred.",
+   "text_en": "A landslide warning applies to Gausdal. Heavy rain and local downpours increase the risk of landslides, especially in the areas that receive the most rain. Official advice is to follow the weather and landslide situation and the weather radar, and to keep culverts and other drainage channels clear of snow, ice, gravel, litter, twigs and leaves, as dammed-up water can cause slides."
+  },
+  {
+   "id": "3407-flood",
+   "municipality_id": "3407",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flom i Gjøvik. Vannføringen i små og middels store elver vil øke raskt, og det kan gi lokale oversvømmelser og erosjonsskader. Officielt råd er å holde stikkrenner og andre vannveier fri for jord, grus, kvist og løv, og å holde seg unna elver og bekker med stor vannføring.",
+   "text_en": "A flood warning applies to Gjøvik. Water levels in small and medium-sized rivers will rise quickly, which can cause local flooding and erosion damage. Official advice is to keep culverts and other drainage channels clear of soil, gravel, twigs and leaves, and to stay away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3407-landslide",
+   "municipality_id": "3407",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varslet jordskred i Gjøvik. Mye regn og stedvis kraftige byger gir økt fare for jordskred, særlig i områdene som får mest nedbør. Officielt råd er å følge med på utviklingen og værradaren, og å holde stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv, fordi oppdemmet vann kan føre til skred.",
+   "text_en": "A landslide warning applies to Gjøvik. Heavy rain and local downpours increase the risk of landslides, especially in the areas that receive the most rain. Official advice is to follow the weather and landslide situation and the weather radar, and to keep culverts and other drainage channels clear of snow, ice, gravel, litter, twigs and leaves, as dammed-up water can cause slides."
+  },
+  {
+   "id": "3446-flood",
+   "municipality_id": "3446",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flom i Gran. Vannføringen i små og middels store elver vil øke raskt, og det kan gi lokale oversvømmelser og erosjonsskader. Officielt råd er å holde stikkrenner og andre vannveier fri for jord, grus, kvist og løv, og å holde seg unna elver og bekker med stor vannføring.",
+   "text_en": "A flood warning applies to Gran. Water levels in small and medium-sized rivers will rise quickly, which can cause local flooding and erosion damage. Official advice is to keep culverts and other drainage channels clear of soil, gravel, twigs and leaves, and to stay away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3446-landslide",
+   "municipality_id": "3446",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varslet jordskred i Gran. Mye regn og stedvis kraftige byger gir økt fare for jordskred, særlig i områdene som får mest nedbør. Officielt råd er å følge med på utviklingen og værradaren, og å holde stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv, fordi oppdemmet vann kan føre til skred.",
+   "text_en": "A landslide warning applies to Gran. Heavy rain and local downpours increase the risk of landslides, especially in the areas that receive the most rain. Official advice is to follow the weather and landslide situation and the weather radar, and to keep culverts and other drainage channels clear of snow, ice, gravel, litter, twigs and leaves, as dammed-up water can cause slides."
+  },
+  {
+   "id": "3405-flood",
+   "municipality_id": "3405",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flom i Lillehammer. Vannføringen i små og middels store elver vil øke raskt, og det kan gi lokale oversvømmelser og erosjonsskader. Officielt råd er å holde stikkrenner og andre vannveier fri for jord, grus, kvist og løv, og å holde seg unna elver og bekker med stor vannføring.",
+   "text_en": "A flood warning applies to Lillehammer. Water levels in small and medium-sized rivers will rise quickly, which can cause local flooding and erosion damage. Official advice is to keep culverts and other drainage channels clear of soil, gravel, twigs and leaves, and to stay away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3405-landslide",
+   "municipality_id": "3405",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varslet jordskred i Lillehammer. Mye regn og stedvis kraftige byger gir økt fare for jordskred, særlig i områdene som får mest nedbør. Officielt råd er å følge med på utviklingen og værradaren, og å holde stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv, fordi oppdemmet vann kan føre til skred.",
+   "text_en": "A landslide warning applies to Lillehammer. Heavy rain and local downpours increase the risk of landslides, especially in the areas that receive the most rain. Official advice is to follow the weather and landslide situation and the weather radar, and to keep culverts and other drainage channels clear of snow, ice, gravel, litter, twigs and leaves, as dammed-up water can cause slides."
+  },
+  {
+   "id": "3434-landslide",
+   "municipality_id": "3434",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varslet jordskred i Lom. Mye regn og stedvis kraftige byger gir økt fare for jordskred, særlig i områdene som får mest nedbør. Officielt råd er å følge med på utviklingen og værradaren, og å holde stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv, fordi oppdemmet vann kan føre til skred.",
+   "text_en": "A landslide warning applies to Lom. Heavy rain and local downpours increase the risk of landslides, especially in the areas that receive the most rain. Official advice is to follow the weather and landslide situation and the weather radar, and to keep culverts and other drainage channels clear of snow, ice, gravel, litter, twigs and leaves, as dammed-up water can cause slides."
+  },
+  {
+   "id": "3451-flood",
+   "municipality_id": "3451",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flom i Nord-Aurdal. Vannføringen i små og middels store elver vil øke raskt, og det kan gi lokale oversvømmelser og erosjonsskader. Officielt råd er å holde stikkrenner og andre vannveier fri for jord, grus, kvist og løv, og å holde seg unna elver og bekker med stor vannføring.",
+   "text_en": "A flood warning applies to Nord-Aurdal. Water levels in small and medium-sized rivers will rise quickly, which can cause local flooding and erosion damage. Official advice is to keep culverts and other drainage channels clear of soil, gravel, twigs and leaves, and to stay away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3451-landslide",
+   "municipality_id": "3451",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varslet jordskred i Nord-Aurdal. Mye regn og stedvis kraftige byger gir økt fare for jordskred, særlig i områdene som får mest nedbør. Officielt råd er å følge med på utviklingen og værradaren, og å holde stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv, fordi oppdemmet vann kan føre til skred.",
+   "text_en": "A landslide warning applies to Nord-Aurdal. Heavy rain and local downpours increase the risk of landslides, especially in the areas that receive the most rain. Official advice is to follow the weather and landslide situation and the weather radar, and to keep culverts and other drainage channels clear of snow, ice, gravel, litter, twigs and leaves, as dammed-up water can cause slides."
+  },
+  {
+   "id": "3436-flood",
+   "municipality_id": "3436",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "Det er varslet flom i Nord-Fron. Vannføringen i små og middels store elver vil øke raskt, og det kan gi lokale oversvømmelser og erosjonsskader. Officielt råd er å holde stikkrenner og andre vannveier fri for jord, grus, kvist og løv, og å holde seg unna elver og bekker med stor vannføring.",
+   "text_en": "A flood warning applies to Nord-Fron. Water levels in small and medium-sized rivers will rise quickly, which can cause local flooding and erosion damage. Official advice is to keep culverts and other drainage channels clear of soil, gravel, twigs and leaves, and to stay away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3436-landslide",
+   "municipality_id": "3436",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varslet jordskred i Nord-Fron. Mye regn og stedvis kraftige byger gir økt fare for jordskred, særlig i områdene som får mest nedbør. Officielt råd er å følge med på utviklingen og værradaren, og å holde stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv, fordi oppdemmet vann kan føre til skred.",
+   "text_en": "A landslide warning applies to Nord-Fron. Heavy rain and local downpours increase the risk of landslides, especially in the areas that receive the most rain. Official advice is to follow the weather and landslide situation and the weather radar, and to keep culverts and other drainage channels clear of snow, ice, gravel, litter, twigs and leaves, as dammed-up water can cause slides."
+  },
+  {
+   "id": "3448-flood",
+   "municipality_id": "3448",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "I Nordre Land er det fare for flom i små og middels store elver. Det ventes mye regn, som kan gi lokale oversvømmelser og erosjonsskader. Rens stikkrenner og andre vannveier for jord, grus, kvist og løv, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "In Nordre Land, there is a risk of flooding in small and medium-sized rivers. A lot of rain is expected, which may cause local flooding and erosion damage. Clear culverts and other waterways of soil, gravel, twigs and leaves, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3448-landslide",
+   "municipality_id": "3448",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Nordre Land er det fare for jordskred og flomskred, særlig der det kommer mest regn. Mye regn og kraftige regnbyger ventes å øke faren. Hold deg oppdatert om vær og skred- og flomsituasjonen, og hold stikkrenner og vannveier fri for snø/is, grus, søppel, kvist og løv.",
+   "text_en": "In Nordre Land, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3439-flood",
+   "municipality_id": "3439",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "I Ringebu er det fare for flom i små og middels store elver. Det ventes mye regn, som kan gi lokale oversvømmelser og erosjonsskader. Rens stikkrenner og andre vannveier for jord, grus, kvist og løv, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "In Ringebu, there is a risk of flooding in small and medium-sized rivers. A lot of rain is expected, which may cause local flooding and erosion damage. Clear culverts and other waterways of soil, gravel, twigs and leaves, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3439-landslide",
+   "municipality_id": "3439",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Ringebu er det fare for jordskred og flomskred, særlig der det kommer mest regn. Mye regn og kraftige regnbyger ventes å øke faren. Hold deg oppdatert om vær og skred- og flomsituasjonen, og hold stikkrenner og vannveier fri for snø/is, grus, søppel, kvist og løv.",
+   "text_en": "In Ringebu, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3411-landslide",
+   "municipality_id": "3411",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Ringsaker er det fare for jordskred og flomskred, særlig der det kommer mest regn. Mye regn og kraftige regnbyger ventes å øke faren. Hold deg oppdatert om vær og skred- og flomsituasjonen, og hold stikkrenner og vannveier fri for snø/is, grus, søppel, kvist og løv.",
+   "text_en": "In Ringsaker, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3437-flood",
+   "municipality_id": "3437",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "I Sel er det fare for flom i små og middels store elver. Det ventes mye regn, som kan gi lokale oversvømmelser og erosjonsskader. Rens stikkrenner og andre vannveier for jord, grus, kvist og løv, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "In Sel, there is a risk of flooding in small and medium-sized rivers. A lot of rain is expected, which may cause local flooding and erosion damage. Clear culverts and other waterways of soil, gravel, twigs and leaves, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3437-landslide",
+   "municipality_id": "3437",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Sel er det fare for jordskred og flomskred, særlig der det kommer mest regn. Mye regn og kraftige regnbyger ventes å øke faren. Hold deg oppdatert om vær og skred- og flomsituasjonen, og hold stikkrenner og vannveier fri for snø/is, grus, søppel, kvist og løv.",
+   "text_en": "In Sel, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3447-flood",
+   "municipality_id": "3447",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "I Søndre Land er det fare for flom i små og middels store elver. Det ventes mye regn, som kan gi lokale oversvømmelser og erosjonsskader. Rens stikkrenner og andre vannveier for jord, grus, kvist og løv, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "In Søndre Land, there is a risk of flooding in small and medium-sized rivers. A lot of rain is expected, which may cause local flooding and erosion damage. Clear culverts and other waterways of soil, gravel, twigs and leaves, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3447-landslide",
+   "municipality_id": "3447",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Søndre Land er det fare for jordskred og flomskred, særlig der det kommer mest regn. Mye regn og kraftige regnbyger ventes å øke faren. Hold deg oppdatert om vær og skred- og flomsituasjonen, og hold stikkrenner og vannveier fri for snø/is, grus, søppel, kvist og løv.",
+   "text_en": "In Søndre Land, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3449-flood",
+   "municipality_id": "3449",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "I Sør-Aurdal er det fare for flom i små og middels store elver. Det ventes mye regn, som kan gi lokale oversvømmelser og erosjonsskader. Rens stikkrenner og andre vannveier for jord, grus, kvist og løv, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "In Sør-Aurdal, there is a risk of flooding in small and medium-sized rivers. A lot of rain is expected, which may cause local flooding and erosion damage. Clear culverts and other waterways of soil, gravel, twigs and leaves, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3449-landslide",
+   "municipality_id": "3449",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Sør-Aurdal er det fare for jordskred og flomskred, særlig der det kommer mest regn. Mye regn og kraftige regnbyger ventes å øke faren. Hold deg oppdatert om vær og skred- og flomsituasjonen, og hold stikkrenner og vannveier fri for snø/is, grus, søppel, kvist og løv.",
+   "text_en": "In Sør-Aurdal, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3438-flood",
+   "municipality_id": "3438",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "I Sør-Fron er det fare for flom i små og middels store elver. Det ventes mye regn, som kan gi lokale oversvømmelser og erosjonsskader. Rens stikkrenner og andre vannveier for jord, grus, kvist og løv, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "In Sør-Fron, there is a risk of flooding in small and medium-sized rivers. A lot of rain is expected, which may cause local flooding and erosion damage. Clear culverts and other waterways of soil, gravel, twigs and leaves, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3438-landslide",
+   "municipality_id": "3438",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Sør-Fron er det fare for jordskred og flomskred, særlig der det kommer mest regn. Mye regn og kraftige regnbyger ventes å øke faren. Hold deg oppdatert om vær og skred- og flomsituasjonen, og hold stikkrenner og vannveier fri for snø/is, grus, søppel, kvist og løv.",
+   "text_en": "In Sør-Fron, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3454-flood",
+   "municipality_id": "3454",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "I Vang er det fare for flom i små og middels store elver. Det ventes mye regn, som kan gi lokale oversvømmelser og erosjonsskader. Rens stikkrenner og andre vannveier for jord, grus, kvist og løv, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "In Vang, there is a risk of flooding in small and medium-sized rivers. A lot of rain is expected, which may cause local flooding and erosion damage. Clear culverts and other waterways of soil, gravel, twigs and leaves, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3454-landslide",
+   "municipality_id": "3454",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Vang er det fare for jordskred og flomskred, særlig der det kommer mest regn. Mye regn og kraftige regnbyger ventes å øke faren. Hold deg oppdatert om vær og skred- og flomsituasjonen, og hold stikkrenner og vannveier fri for snø/is, grus, søppel, kvist og løv.",
+   "text_en": "In Vang, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3452-flood",
+   "municipality_id": "3452",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "I Vestre Slidre ventes det mye regn, som kan føre til flom i små og middels store elver med lokale oversvømmelser og erosjonsskader. Hold deg oppdatert, rens stikkrenner og andre vannveier, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Heavy rain is expected in Vestre Slidre, which may cause flooding in small and medium-sized rivers, with local flooding and erosion damage possible. Stay updated, clear culverts and other water channels of debris, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3452-landslide",
+   "municipality_id": "3452",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred i Vestre Slidre. Nedbørmengden og plasseringen er usikker, og faren er størst der det faller mest nedbør. Hold deg oppdatert og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel, kvist og løv.",
+   "text_en": "Heavy rain and intense showers in places increase the risk of soil and flood slides in Vestre Slidre. The amount and location of rainfall are uncertain, and the risk is greatest where the most rain falls. Stay updated and keep culverts and other water channels free of snow, ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3443-flood",
+   "municipality_id": "3443",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "I Vestre Toten ventes det mye regn, som kan føre til flom i små og middels store elver med lokale oversvømmelser og erosjonsskader. Hold deg oppdatert, rens stikkrenner og andre vannveier, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Heavy rain is expected in Vestre Toten, which may cause flooding in small and medium-sized rivers, with local flooding and erosion damage possible. Stay updated, clear culverts and other water channels of debris, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3443-landslide",
+   "municipality_id": "3443",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred i Vestre Toten. Nedbørmengden og plasseringen er usikker, og faren er størst der det faller mest nedbør. Hold deg oppdatert og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel, kvist og løv.",
+   "text_en": "Heavy rain and intense showers in places increase the risk of soil and flood slides in Vestre Toten. The amount and location of rainfall are uncertain, and the risk is greatest where the most rain falls. Stay updated and keep culverts and other water channels free of snow, ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3435-flood",
+   "municipality_id": "3435",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "I Vågå ventes det mye regn, som kan føre til flom i små og middels store elver med lokale oversvømmelser og erosjonsskader. Hold deg oppdatert, rens stikkrenner og andre vannveier, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Heavy rain is expected in Vågå, which may cause flooding in small and medium-sized rivers, with local flooding and erosion damage possible. Stay updated, clear culverts and other water channels of debris, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3435-landslide",
+   "municipality_id": "3435",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred i Vågå. Nedbørmengden og plasseringen er usikker, og faren er størst der det faller mest nedbør. Hold deg oppdatert og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel, kvist og løv.",
+   "text_en": "Heavy rain and intense showers in places increase the risk of soil and flood slides in Vågå. The amount and location of rainfall are uncertain, and the risk is greatest where the most rain falls. Stay updated and keep culverts and other water channels free of snow, ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3442-landslide",
+   "municipality_id": "3442",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred i Østre Toten. Nedbørmengden og plasseringen er usikker, og faren er størst der det faller mest nedbør. Hold deg oppdatert og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel, kvist og løv.",
+   "text_en": "Heavy rain and intense showers in places increase the risk of soil and flood slides in Østre Toten. The amount and location of rainfall are uncertain, and the risk is greatest where the most rain falls. Stay updated and keep culverts and other water channels free of snow, ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3440-flood",
+   "municipality_id": "3440",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "I Øyer ventes det mye regn, som kan føre til flom i små og middels store elver med lokale oversvømmelser og erosjonsskader. Hold deg oppdatert, rens stikkrenner og andre vannveier, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Heavy rain is expected in Øyer, which may cause flooding in small and medium-sized rivers, with local flooding and erosion damage possible. Stay updated, clear culverts and other water channels of debris, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3440-landslide",
+   "municipality_id": "3440",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred i Øyer. Nedbørmengden og plasseringen er usikker, og faren er størst der det faller mest nedbør. Hold deg oppdatert og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel, kvist og løv.",
+   "text_en": "Heavy rain and intense showers in places increase the risk of soil and flood slides in Øyer. The amount and location of rainfall are uncertain, and the risk is greatest where the most rain falls. Stay updated and keep culverts and other water channels free of snow, ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3453-flood",
+   "municipality_id": "3453",
+   "hazard": "flood",
+   "max_level": 2,
+   "text_nb": "I Øystre Slidre ventes det mye regn, som kan føre til flom i små og middels store elver med lokale oversvømmelser og erosjonsskader. Hold deg oppdatert, rens stikkrenner og andre vannveier, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Heavy rain is expected in Øystre Slidre, which may cause flooding in small and medium-sized rivers, with local flooding and erosion damage possible. Stay updated, clear culverts and other water channels of debris, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3453-landslide",
+   "municipality_id": "3453",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred i Øystre Slidre. Nedbørmengden og plasseringen er usikker, og faren er størst der det faller mest nedbør. Hold deg oppdatert og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel, kvist og løv.",
+   "text_en": "Heavy rain and intense showers in places increase the risk of soil and flood slides in Øystre Slidre. The amount and location of rainfall are uncertain, and the risk is greatest where the most rain falls. Stay updated and keep culverts and other water channels free of snow, ice, gravel, litter, twigs and leaves."
+  }
+ ],
+ "ok": false,
+ "problems": [
+  "3448-landslide.text_en: mentions the wrong hazard (flood)",
+  "3439-landslide.text_en: mentions the wrong hazard (flood)",
+  "3411-landslide.text_en: mentions the wrong hazard (flood)",
+  "3437-landslide.text_en: mentions the wrong hazard (flood)",
+  "3447-landslide.text_en: mentions the wrong hazard (flood)",
+  "3449-landslide.text_en: mentions the wrong hazard (flood)",
+  "3438-landslide.text_en: mentions the wrong hazard (flood)",
+  "3454-landslide.text_en: mentions the wrong hazard (flood)"
+ ],
+ "call_log": [
+  {
+   "ids": [
+    "3450-flood",
+    "3450-landslide",
+    "3441-flood",
+    "3441-landslide",
+    "3407-flood",
+    "3407-landslide",
+    "3446-flood",
+    "3446-landslide",
+    "3405-flood",
+    "3405-landslide",
+    "3434-landslide",
+    "3451-flood",
+    "3451-landslide",
+    "3436-flood",
+    "3436-landslide"
+   ],
+   "granted_usd": 0.1969,
+   "model_requested": [
+    "haiku"
+   ],
+   "billing": "api_key",
+   "prompt": "<items>\n{\"texts\":{\"T1\":\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"T2\":\"Vannføringen vil øke raskt i små og middels store elver. Dette kan føre til lokale oversvømmelser og erosjonsskader. Årsaken er at det ventes mye regn, opp mot 50-80 mm i løpet av mandag kveld og tirsdag.\",\"T3\":\"Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring.\",\"T4\":\"Varsel om jord- og flomskredfare, gult nivå for deler av Østlandet\",\"T5\":\"Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred fra mandag ettermiddag/kveld. Det ventes lokalt opp til 30-50 mm nedbør på 12 timer, og opp til 60-80 mm på to døgn. Nedbørmengden og nedbørens plassering er usikker, og skredfaren er størst i områdene som får mest nedbør.\",\"T6\":\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"},\"items\":[{\"id\":\"3450-flood\",\"municipality_id\":\"3450\",\"municipality_name\":\"Etnedal\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2},{\"date\":\"2023-07-26\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3450-landslide\",\"municipality_id\":\"3450\",\"municipality_name\":\"Etnedal\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\"]},{\"id\":\"3441-flood\",\"municipality_id\":\"3441\",\"municipality_name\":\"Gausdal\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-25\",\"level\":2},{\"date\":\"2023-07-26\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3441-landslide\",\"municipality_id\":\"3441\",\"municipality_name\":\"Gausdal\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\"]},{\"id\":\"3407-flood\",\"municipality_id\":\"3407\",\"municipality_name\":\"Gjøvik\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-25\",\"level\":2},{\"date\":\"2023-07-26\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3407-landslide\",\"municipality_id\":\"3407\",\"municipality_name\":\"Gjøvik\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\"]},{\"id\":\"3446-flood\",\"municipality_id\":\"3446\",\"municipality_name\":\"Gran\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2},{\"date\":\"2023-07-26\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3446-landslide\",\"municipality_id\":\"3446\",\"municipality_name\":\"Gran\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\"]},{\"id\":\"3405-flood\",\"municipality_id\":\"3405\",\"municipality_name\":\"Lillehammer\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-25\",\"level\":2},{\"date\":\"2023-07-26\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3405-landslide\",\"municipality_id\":\"3405\",\"municipality_name\":\"Lillehammer\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\"]},{\"id\":\"3434-landslide\",\"municipality_id\":\"3434\",\"municipality_name\":\"Lom\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\"]},{\"id\":\"3451-flood\",\"municipality_id\":\"3451\",\"municipality_name\":\"Nord-Aurdal\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2},{\"date\":\"2023-07-26\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3451-landslide\",\"municipality_id\":\"3451\",\"municipality_name\":\"Nord-Aurdal\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\"]},{\"id\":\"3436-flood\",\"municipality_id\":\"3436\",\"municipality_name\":\"Nord-Fron\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-25\",\"level\":2},{\"date\":\"2023-07-26\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3436-landslide\",\"municipality_id\":\"3436\",\"municipality_name\":\"Nord-Fron\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\"]}]}\n</items>\n\nYour previous draft failed automatic checks. Fix exactly these problems:\n- 3450-flood.text_nb: does not mention the hazard (flood)\n- 3450-landslide.text_en: mentions the wrong hazard (flood)\n- 3441-flood.text_nb: does not mention the hazard (flood)\n- 3441-landslide.text_en: mentions the wrong hazard (flood)\n- 3407-flood.text_nb: does not mention the hazard (flood)\n- 3407-landslide.text_en: mentions the wrong hazard (flood)\n- 3446-flood.text_nb: does not mention the hazard (flood)\n- 3446-landslide.text_en: mentions the wrong hazard (flood)\n- 3405-flood.text_nb: does not mention the hazard (flood)\n- 3405-landslide.text_en: mentions the wrong hazard (flood)\n- 3434-landslide.text_en: mentions the wrong hazard (flood)\n- 3451-flood.text_nb: does not mention the hazard (flood)\n- 3451-landslide.text_en: mentions the wrong hazard (flood)\n- 3436-flood.text_nb: does not mention the hazard (flood)\n- 3436-landslide.text_en: mentions the wrong hazard (flood)\n- 3441-flood-placeholder: not in source (invented entry)",
+   "cost_usd": 0.003683525,
+   "exit_code": 0,
+   "latency_s": 23.84,
+   "envelope": {
+    "duration_api_ms": 20828,
+    "stop_reason": "tool_use",
+    "session_id": "8a8d88c9-e9a6-4231-bce3-437a48839407",
+    "total_cost_usd": 0.003683525,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 3147,
+     "cache_read_input_tokens": 1695,
+     "output_tokens": 6546,
+     "output_tokens_details": {
+      "thinking_tokens": 1989
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 3147
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 6546,
+       "cache_read_input_tokens": 1695,
+       "cache_creation_input_tokens": 3147,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 3147,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "modelUsage": {
+     "claude-haiku-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 6546,
+      "cacheReadInputTokens": 1695,
+      "cacheCreationInputTokens": 3147,
+      "webSearchRequests": 0,
+      "costUSD": 0.003683525,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1989,
+      "cacheCreationEphemeral5mInputTokens": 3147,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+     }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+     "spawned": 0,
+     "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+     },
+     "started_in_background": 0,
+     "max_depth": 0,
+     "spawned_by_subagents": 0,
+     "completed": 0,
+     "failed": 0,
+     "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+     },
+     "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+     },
+     "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "{\"entries\":[{\"id\":\"3450-flood\",\"municipality_id\":\"3450\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er varslet flom i Etnedal. Vannføringen i små og middels store elver vil øke raskt, og det kan gi lokale oversvømmelser og erosjonsskader. Officielt råd er å holde stikkrenner og andre vannveier fri for jord, grus, kvist og løv, og å holde seg unna elver og bekker med stor vannføring.\",\"text_en\":\"A flood warning applies to Etnedal. Water levels in small and medium-sized rivers will rise quickly, which can cause local flooding and erosion damage. Official advice is to keep culverts and other drainage channels clear of soil, gravel, twigs and leaves, and to stay away from rivers and streams with high water flow.\"},{\"id\":\"3450-landslide\",\"municipality_id\":\"3450\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varslet jordskred i Etnedal. Mye regn og stedvis kraftige byger gir økt fare for jordskred, særlig i områdene som får mest nedbør. Officielt råd er å følge med på utviklingen og værradaren, og å holde stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv, fordi oppdemmet vann kan føre til skred.\",\"text_en\":\"A landslide warning applies to Etnedal. Heavy rain and local downpours increase the risk of landslides, especially in the areas that receive the most rain. Official advice is to follow the weather and landslide situation and the weather radar, and to keep culverts and other drainage channels clear of snow, ice, gravel, litter, twigs and leaves, as dammed-up water can cause slides.\"},{\"id\":\"3441-flood\",\"municipality_id\":\"3441\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er varslet flom i Gausdal. Vannføringen i små og middels store elver vil øke raskt, og det kan gi lokale oversvømmelser og erosjonsskader. Officielt råd er å holde stikkrenner og andre vannveier fri for jord, grus, kvist og løv, og å holde seg unna elver og bekker med stor vannføring.\",\"text_en\":\"A flood warning applies to Gausdal. Water levels in small and medium-sized rivers will rise quickly, which can cause local flooding and erosion damage. Official advice is to keep culverts and other drainage channels clear of soil, gravel, twigs and leaves, and to stay away from rivers and streams with high water flow.\"},{\"id\":\"3441-landslide\",\"municipality_id\":\"3441\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varslet jordskred i Gausdal. Mye regn og stedvis kraftige byger gir økt fare for jordskred, særlig i områdene som får mest nedbør. Officielt råd er å følge med på utviklingen og værradaren, og å holde stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv, fordi oppdemmet vann kan føre til skred.\",\"text_en\":\"A landslide warning applies to Gausdal. Heavy rain and local downpours increase the risk of landslides, especially in the areas that receive the most rain. Official advice is to follow the weather and landslide situation and the weather radar, and to keep culverts and other drainage channels clear of snow, ice, gravel, litter, twigs and leaves, as dammed-up water can cause slides.\"},{\"id\":\"3407-flood\",\"municipality_id\":\"3407\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er varslet flom i Gjøvik. Vannføringen i små og middels store elver vil øke raskt, og det kan gi lokale oversvømmelser og erosjonsskader. Officielt råd er å holde stikkrenner og andre vannveier fri for jord, grus, kvist og løv, og å holde seg unna elver og bekker med stor vannføring.\",\"text_en\":\"A flood warning applies to Gjøvik. Water levels in small and medium-sized rivers will rise quickly, which can cause local flooding and erosion damage. Official advice is to keep culverts and other drainage channels clear of soil, gravel, twigs and leaves, and to stay away from rivers and streams with high water flow.\"},{\"id\":\"3407-landslide\",\"municipality_id\":\"3407\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varslet jordskred i Gjøvik. Mye regn og stedvis kraftige byger gir økt fare for jordskred, særlig i områdene som får mest nedbør. Officielt råd er å følge med på utviklingen og værradaren, og å holde stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv, fordi oppdemmet vann kan føre til skred.\",\"text_en\":\"A landslide warning applies to Gjøvik. Heavy rain and local downpours increase the risk of landslides, especially in the areas that receive the most rain. Official advice is to follow the weather and landslide situation and the weather radar, and to keep culverts and other drainage channels clear of snow, ice, gravel, litter, twigs and leaves, as dammed-up water can cause slides.\"},{\"id\":\"3446-flood\",\"municipality_id\":\"3446\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er varslet flom i Gran. Vannføringen i små og middels store elver vil øke raskt, og det kan gi lokale oversvømmelser og erosjonsskader. Officielt råd er å holde stikkrenner og andre vannveier fri for jord, grus, kvist og løv, og å holde seg unna elver og bekker med stor vannføring.\",\"text_en\":\"A flood warning applies to Gran. Water levels in small and medium-sized rivers will rise quickly, which can cause local flooding and erosion damage. Official advice is to keep culverts and other drainage channels clear of soil, gravel, twigs and leaves, and to stay away from rivers and streams with high water flow.\"},{\"id\":\"3446-landslide\",\"municipality_id\":\"3446\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varslet jordskred i Gran. Mye regn og stedvis kraftige byger gir økt fare for jordskred, særlig i områdene som får mest nedbør. Officielt råd er å følge med på utviklingen og værradaren, og å holde stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv, fordi oppdemmet vann kan føre til skred.\",\"text_en\":\"A landslide warning applies to Gran. Heavy rain and local downpours increase the risk of landslides, especially in the areas that receive the most rain. Official advice is to follow the weather and landslide situation and the weather radar, and to keep culverts and other drainage channels clear of snow, ice, gravel, litter, twigs and leaves, as dammed-up water can cause slides.\"},{\"id\":\"3405-flood\",\"municipality_id\":\"3405\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er varslet flom i Lillehammer. Vannføringen i små og middels store elver vil øke raskt, og det kan gi lokale oversvømmelser og erosjonsskader. Officielt råd er å holde stikkrenner og andre vannveier fri for jord, grus, kvist og løv, og å holde seg unna elver og bekker med stor vannføring.\",\"text_en\":\"A flood warning applies to Lillehammer. Water levels in small and medium-sized rivers will rise quickly, which can cause local flooding and erosion damage. Official advice is to keep culverts and other drainage channels clear of soil, gravel, twigs and leaves, and to stay away from rivers and streams with high water flow.\"},{\"id\":\"3405-landslide\",\"municipality_id\":\"3405\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varslet jordskred i Lillehammer. Mye regn og stedvis kraftige byger gir økt fare for jordskred, særlig i områdene som får mest nedbør. Officielt råd er å følge med på utviklingen og værradaren, og å holde stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv, fordi oppdemmet vann kan føre til skred.\",\"text_en\":\"A landslide warning applies to Lillehammer. Heavy rain and local downpours increase the risk of landslides, especially in the areas that receive the most rain. Official advice is to follow the weather and landslide situation and the weather radar, and to keep culverts and other drainage channels clear of snow, ice, gravel, litter, twigs and leaves, as dammed-up water can cause slides.\"},{\"id\":\"3434-landslide\",\"municipality_id\":\"3434\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varslet jordskred i Lom. Mye regn og stedvis kraftige byger gir økt fare for jordskred, særlig i områdene som får mest nedbør. Officielt råd er å følge med på utviklingen og værradaren, og å holde stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv, fordi oppdemmet vann kan føre til skred.\",\"text_en\":\"A landslide warning applies to Lom. Heavy rain and local downpours increase the risk of landslides, especially in the areas that receive the most rain. Official advice is to follow the weather and landslide situation and the weather radar, and to keep culverts and other drainage channels clear of snow, ice, gravel, litter, twigs and leaves, as dammed-up water can cause slides.\"},{\"id\":\"3451-flood\",\"municipality_id\":\"3451\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er varslet flom i Nord-Aurdal. Vannføringen i små og middels store elver vil øke raskt, og det kan gi lokale oversvømmelser og erosjonsskader. Officielt råd er å holde stikkrenner og andre vannveier fri for jord, grus, kvist og løv, og å holde seg unna elver og bekker med stor vannføring.\",\"text_en\":\"A flood warning applies to Nord-Aurdal. Water levels in small and medium-sized rivers will rise quickly, which can cause local flooding and erosion damage. Official advice is to keep culverts and other drainage channels clear of soil, gravel, twigs and leaves, and to stay away from rivers and streams with high water flow.\"},{\"id\":\"3451-landslide\",\"municipality_id\":\"3451\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varslet jordskred i Nord-Aurdal. Mye regn og stedvis kraftige byger gir økt fare for jordskred, særlig i områdene som får mest nedbør. Officielt råd er å følge med på utviklingen og værradaren, og å holde stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv, fordi oppdemmet vann kan føre til skred.\",\"text_en\":\"A landslide warning applies to Nord-Aurdal. Heavy rain and local downpours increase the risk of landslides, especially in the areas that receive the most rain. Official advice is to follow the weather and landslide situation and the weather radar, and to keep culverts and other drainage channels clear of snow, ice, gravel, litter, twigs and leaves, as dammed-up water can cause slides.\"},{\"id\":\"3436-flood\",\"municipality_id\":\"3436\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"Det er varslet flom i Nord-Fron. Vannføringen i små og middels store elver vil øke raskt, og det kan gi lokale oversvømmelser og erosjonsskader. Officielt råd er å holde stikkrenner og andre vannveier fri for jord, grus, kvist og løv, og å holde seg unna elver og bekker med stor vannføring.\",\"text_en\":\"A flood warning applies to Nord-Fron. Water levels in small and medium-sized rivers will rise quickly, which can cause local flooding and erosion damage. Official advice is to keep culverts and other drainage channels clear of soil, gravel, twigs and leaves, and to stay away from rivers and streams with high water flow.\"},{\"id\":\"3436-landslide\",\"municipality_id\":\"3436\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det er varslet jordskred i Nord-Fron. Mye regn og stedvis kraftige byger gir økt fare for jordskred, særlig i områdene som får mest nedbør. Officielt råd er å følge med på utviklingen og værradaren, og å holde stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv, fordi oppdemmet vann kan føre til skred.\",\"text_en\":\"A landslide warning applies to Nord-Fron. Heavy rain and local downpours increase the risk of landslides, especially in the areas that receive the most rain. Official advice is to follow the weather and landslide situation and the weather radar, and to keep culverts and other drainage channels clear of snow, ice, gravel, litter, twigs and leaves, as dammed-up water can cause slides.\"}]}",
+    "structured_output": {
+     "entries": [
+      {
+       "id": "3450-flood",
+       "municipality_id": "3450",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er varslet flom i Etnedal. Vannføringen i små og middels store elver vil øke raskt, og det kan gi lokale oversvømmelser og erosjonsskader. Officielt råd er å holde stikkrenner og andre vannveier fri for jord, grus, kvist og løv, og å holde seg unna elver og bekker med stor vannføring.",
+       "text_en": "A flood warning applies to Etnedal. Water levels in small and medium-sized rivers will rise quickly, which can cause local flooding and erosion damage. Official advice is to keep culverts and other drainage channels clear of soil, gravel, twigs and leaves, and to stay away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3450-landslide",
+       "municipality_id": "3450",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varslet jordskred i Etnedal. Mye regn og stedvis kraftige byger gir økt fare for jordskred, særlig i områdene som får mest nedbør. Officielt råd er å følge med på utviklingen og værradaren, og å holde stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv, fordi oppdemmet vann kan føre til skred.",
+       "text_en": "A landslide warning applies to Etnedal. Heavy rain and local downpours increase the risk of landslides, especially in the areas that receive the most rain. Official advice is to follow the weather and landslide situation and the weather radar, and to keep culverts and other drainage channels clear of snow, ice, gravel, litter, twigs and leaves, as dammed-up water can cause slides."
+      },
+      {
+       "id": "3441-flood",
+       "municipality_id": "3441",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er varslet flom i Gausdal. Vannføringen i små og middels store elver vil øke raskt, og det kan gi lokale oversvømmelser og erosjonsskader. Officielt råd er å holde stikkrenner og andre vannveier fri for jord, grus, kvist og løv, og å holde seg unna elver og bekker med stor vannføring.",
+       "text_en": "A flood warning applies to Gausdal. Water levels in small and medium-sized rivers will rise quickly, which can cause local flooding and erosion damage. Official advice is to keep culverts and other drainage channels clear of soil, gravel, twigs and leaves, and to stay away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3441-landslide",
+       "municipality_id": "3441",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varslet jordskred i Gausdal. Mye regn og stedvis kraftige byger gir økt fare for jordskred, særlig i områdene som får mest nedbør. Officielt råd er å følge med på utviklingen og værradaren, og å holde stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv, fordi oppdemmet vann kan føre til skred.",
+       "text_en": "A landslide warning applies to Gausdal. Heavy rain and local downpours increase the risk of landslides, especially in the areas that receive the most rain. Official advice is to follow the weather and landslide situation and the weather radar, and to keep culverts and other drainage channels clear of snow, ice, gravel, litter, twigs and leaves, as dammed-up water can cause slides."
+      },
+      {
+       "id": "3407-flood",
+       "municipality_id": "3407",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er varslet flom i Gjøvik. Vannføringen i små og middels store elver vil øke raskt, og det kan gi lokale oversvømmelser og erosjonsskader. Officielt råd er å holde stikkrenner og andre vannveier fri for jord, grus, kvist og løv, og å holde seg unna elver og bekker med stor vannføring.",
+       "text_en": "A flood warning applies to Gjøvik. Water levels in small and medium-sized rivers will rise quickly, which can cause local flooding and erosion damage. Official advice is to keep culverts and other drainage channels clear of soil, gravel, twigs and leaves, and to stay away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3407-landslide",
+       "municipality_id": "3407",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varslet jordskred i Gjøvik. Mye regn og stedvis kraftige byger gir økt fare for jordskred, særlig i områdene som får mest nedbør. Officielt råd er å følge med på utviklingen og værradaren, og å holde stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv, fordi oppdemmet vann kan føre til skred.",
+       "text_en": "A landslide warning applies to Gjøvik. Heavy rain and local downpours increase the risk of landslides, especially in the areas that receive the most rain. Official advice is to follow the weather and landslide situation and the weather radar, and to keep culverts and other drainage channels clear of snow, ice, gravel, litter, twigs and leaves, as dammed-up water can cause slides."
+      },
+      {
+       "id": "3446-flood",
+       "municipality_id": "3446",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er varslet flom i Gran. Vannføringen i små og middels store elver vil øke raskt, og det kan gi lokale oversvømmelser og erosjonsskader. Officielt råd er å holde stikkrenner og andre vannveier fri for jord, grus, kvist og løv, og å holde seg unna elver og bekker med stor vannføring.",
+       "text_en": "A flood warning applies to Gran. Water levels in small and medium-sized rivers will rise quickly, which can cause local flooding and erosion damage. Official advice is to keep culverts and other drainage channels clear of soil, gravel, twigs and leaves, and to stay away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3446-landslide",
+       "municipality_id": "3446",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varslet jordskred i Gran. Mye regn og stedvis kraftige byger gir økt fare for jordskred, særlig i områdene som får mest nedbør. Officielt råd er å følge med på utviklingen og værradaren, og å holde stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv, fordi oppdemmet vann kan føre til skred.",
+       "text_en": "A landslide warning applies to Gran. Heavy rain and local downpours increase the risk of landslides, especially in the areas that receive the most rain. Official advice is to follow the weather and landslide situation and the weather radar, and to keep culverts and other drainage channels clear of snow, ice, gravel, litter, twigs and leaves, as dammed-up water can cause slides."
+      },
+      {
+       "id": "3405-flood",
+       "municipality_id": "3405",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er varslet flom i Lillehammer. Vannføringen i små og middels store elver vil øke raskt, og det kan gi lokale oversvømmelser og erosjonsskader. Officielt råd er å holde stikkrenner og andre vannveier fri for jord, grus, kvist og løv, og å holde seg unna elver og bekker med stor vannføring.",
+       "text_en": "A flood warning applies to Lillehammer. Water levels in small and medium-sized rivers will rise quickly, which can cause local flooding and erosion damage. Official advice is to keep culverts and other drainage channels clear of soil, gravel, twigs and leaves, and to stay away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3405-landslide",
+       "municipality_id": "3405",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varslet jordskred i Lillehammer. Mye regn og stedvis kraftige byger gir økt fare for jordskred, særlig i områdene som får mest nedbør. Officielt råd er å følge med på utviklingen og værradaren, og å holde stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv, fordi oppdemmet vann kan føre til skred.",
+       "text_en": "A landslide warning applies to Lillehammer. Heavy rain and local downpours increase the risk of landslides, especially in the areas that receive the most rain. Official advice is to follow the weather and landslide situation and the weather radar, and to keep culverts and other drainage channels clear of snow, ice, gravel, litter, twigs and leaves, as dammed-up water can cause slides."
+      },
+      {
+       "id": "3434-landslide",
+       "municipality_id": "3434",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varslet jordskred i Lom. Mye regn og stedvis kraftige byger gir økt fare for jordskred, særlig i områdene som får mest nedbør. Officielt råd er å følge med på utviklingen og værradaren, og å holde stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv, fordi oppdemmet vann kan føre til skred.",
+       "text_en": "A landslide warning applies to Lom. Heavy rain and local downpours increase the risk of landslides, especially in the areas that receive the most rain. Official advice is to follow the weather and landslide situation and the weather radar, and to keep culverts and other drainage channels clear of snow, ice, gravel, litter, twigs and leaves, as dammed-up water can cause slides."
+      },
+      {
+       "id": "3451-flood",
+       "municipality_id": "3451",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er varslet flom i Nord-Aurdal. Vannføringen i små og middels store elver vil øke raskt, og det kan gi lokale oversvømmelser og erosjonsskader. Officielt råd er å holde stikkrenner og andre vannveier fri for jord, grus, kvist og løv, og å holde seg unna elver og bekker med stor vannføring.",
+       "text_en": "A flood warning applies to Nord-Aurdal. Water levels in small and medium-sized rivers will rise quickly, which can cause local flooding and erosion damage. Official advice is to keep culverts and other drainage channels clear of soil, gravel, twigs and leaves, and to stay away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3451-landslide",
+       "municipality_id": "3451",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varslet jordskred i Nord-Aurdal. Mye regn og stedvis kraftige byger gir økt fare for jordskred, særlig i områdene som får mest nedbør. Officielt råd er å følge med på utviklingen og værradaren, og å holde stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv, fordi oppdemmet vann kan føre til skred.",
+       "text_en": "A landslide warning applies to Nord-Aurdal. Heavy rain and local downpours increase the risk of landslides, especially in the areas that receive the most rain. Official advice is to follow the weather and landslide situation and the weather radar, and to keep culverts and other drainage channels clear of snow, ice, gravel, litter, twigs and leaves, as dammed-up water can cause slides."
+      },
+      {
+       "id": "3436-flood",
+       "municipality_id": "3436",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "Det er varslet flom i Nord-Fron. Vannføringen i små og middels store elver vil øke raskt, og det kan gi lokale oversvømmelser og erosjonsskader. Officielt råd er å holde stikkrenner og andre vannveier fri for jord, grus, kvist og løv, og å holde seg unna elver og bekker med stor vannføring.",
+       "text_en": "A flood warning applies to Nord-Fron. Water levels in small and medium-sized rivers will rise quickly, which can cause local flooding and erosion damage. Official advice is to keep culverts and other drainage channels clear of soil, gravel, twigs and leaves, and to stay away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3436-landslide",
+       "municipality_id": "3436",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det er varslet jordskred i Nord-Fron. Mye regn og stedvis kraftige byger gir økt fare for jordskred, særlig i områdene som får mest nedbør. Officielt råd er å følge med på utviklingen og værradaren, og å holde stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv, fordi oppdemmet vann kan føre til skred.",
+       "text_en": "A landslide warning applies to Nord-Fron. Heavy rain and local downpours increase the risk of landslides, especially in the areas that receive the most rain. Official advice is to follow the weather and landslide situation and the weather radar, and to keep culverts and other drainage channels clear of snow, ice, gravel, litter, twigs and leaves, as dammed-up water can cause slides."
+      }
+     ]
+    },
+    "ttft_ms": 9181,
+    "type": "result",
+    "duration_ms": 20886,
+    "uuid": "0d2fa6b3-816c-4421-8df7-20159ae4a0b5",
+    "ttft_stream_ms": 1630,
+    "time_to_request_ms": 62,
+    "first_content_frame_ms": 1630,
+    "queued_turn_count": 0,
+    "result_index": 0
+   },
+   "subtype": "success",
+   "is_error": false,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3147,
+    "cache_read_input_tokens": 1695,
+    "output_tokens": 6546,
+    "output_tokens_details": {
+     "thinking_tokens": 1989
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 3147
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 6546,
+      "cache_read_input_tokens": 1695,
+      "cache_creation_input_tokens": 3147,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3147,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "models_observed": [
+    "claude-haiku-5-5"
+   ],
+   "cost_reported_raw": 0.003683525,
+   "chunk": 1,
+   "ids_returned": [
+    "3450-flood",
+    "3450-landslide",
+    "3441-flood",
+    "3441-landslide",
+    "3407-flood",
+    "3407-landslide",
+    "3446-flood",
+    "3446-landslide",
+    "3405-flood",
+    "3405-landslide",
+    "3434-landslide",
+    "3451-flood",
+    "3451-landslide",
+    "3436-flood",
+    "3436-landslide"
+   ]
+  },
+  {
+   "ids": [
+    "3448-flood",
+    "3448-landslide",
+    "3439-flood",
+    "3439-landslide",
+    "3411-landslide",
+    "3437-flood",
+    "3437-landslide",
+    "3447-flood",
+    "3447-landslide",
+    "3449-flood",
+    "3449-landslide",
+    "3438-flood",
+    "3438-landslide",
+    "3454-flood",
+    "3454-landslide"
+   ],
+   "granted_usd": 0.2935,
+   "model_requested": [
+    "haiku"
+   ],
+   "billing": "api_key",
+   "prompt": "<items>\n{\"texts\":{\"T1\":\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"T2\":\"Vannføringen vil øke raskt i små og middels store elver. Dette kan føre til lokale oversvømmelser og erosjonsskader. Årsaken er at det ventes mye regn, opp mot 50-80 mm i løpet av mandag kveld og tirsdag.\",\"T3\":\"Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring.\",\"T4\":\"Varsel om jord- og flomskredfare, gult nivå for deler av Østlandet\",\"T5\":\"Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred fra mandag ettermiddag/kveld. Det ventes lokalt opp til 30-50 mm nedbør på 12 timer, og opp til 60-80 mm på to døgn. Nedbørmengden og nedbørens plassering er usikker, og skredfaren er størst i områdene som får mest nedbør.\",\"T6\":\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"},\"items\":[{\"id\":\"3448-flood\",\"municipality_id\":\"3448\",\"municipality_name\":\"Nordre Land\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2},{\"date\":\"2023-07-26\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3448-landslide\",\"municipality_id\":\"3448\",\"municipality_name\":\"Nordre Land\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\"]},{\"id\":\"3439-flood\",\"municipality_id\":\"3439\",\"municipality_name\":\"Ringebu\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-25\",\"level\":2},{\"date\":\"2023-07-26\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3439-landslide\",\"municipality_id\":\"3439\",\"municipality_name\":\"Ringebu\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\"]},{\"id\":\"3411-landslide\",\"municipality_id\":\"3411\",\"municipality_name\":\"Ringsaker\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\"]},{\"id\":\"3437-flood\",\"municipality_id\":\"3437\",\"municipality_name\":\"Sel\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-25\",\"level\":2},{\"date\":\"2023-07-26\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3437-landslide\",\"municipality_id\":\"3437\",\"municipality_name\":\"Sel\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\"]},{\"id\":\"3447-flood\",\"municipality_id\":\"3447\",\"municipality_name\":\"Søndre Land\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2},{\"date\":\"2023-07-26\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3447-landslide\",\"municipality_id\":\"3447\",\"municipality_name\":\"Søndre Land\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\"]},{\"id\":\"3449-flood\",\"municipality_id\":\"3449\",\"municipality_name\":\"Sør-Aurdal\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2},{\"date\":\"2023-07-26\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3449-landslide\",\"municipality_id\":\"3449\",\"municipality_name\":\"Sør-Aurdal\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\"]},{\"id\":\"3438-flood\",\"municipality_id\":\"3438\",\"municipality_name\":\"Sør-Fron\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-25\",\"level\":2},{\"date\":\"2023-07-26\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3438-landslide\",\"municipality_id\":\"3438\",\"municipality_name\":\"Sør-Fron\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\"]},{\"id\":\"3454-flood\",\"municipality_id\":\"3454\",\"municipality_name\":\"Vang\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2},{\"date\":\"2023-07-26\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3454-landslide\",\"municipality_id\":\"3454\",\"municipality_name\":\"Vang\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\"]}]}\n</items>\n\nYour previous draft failed automatic checks. Fix exactly these problems:\n- 3441-flood-placeholder: not in source (invented entry)",
+   "cost_usd": 0.00335015,
+   "exit_code": 0,
+   "latency_s": 22.53,
+   "envelope": {
+    "duration_api_ms": 19573,
+    "stop_reason": "tool_use",
+    "session_id": "6e08a99d-15fc-492d-a0af-8677759486b6",
+    "total_cost_usd": 0.00335015,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 2756,
+     "cache_read_input_tokens": 1695,
+     "output_tokens": 5977,
+     "output_tokens_details": {
+      "thinking_tokens": 1894
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 2756
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 5977,
+       "cache_read_input_tokens": 1695,
+       "cache_creation_input_tokens": 2756,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 2756,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "modelUsage": {
+     "claude-haiku-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 5977,
+      "cacheReadInputTokens": 1695,
+      "cacheCreationInputTokens": 2756,
+      "webSearchRequests": 0,
+      "costUSD": 0.00335015,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1894,
+      "cacheCreationEphemeral5mInputTokens": 2756,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+     }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+     "spawned": 0,
+     "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+     },
+     "started_in_background": 0,
+     "max_depth": 0,
+     "spawned_by_subagents": 0,
+     "completed": 0,
+     "failed": 0,
+     "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+     },
+     "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+     },
+     "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "{\"entries\":[{\"id\":\"3448-flood\",\"municipality_id\":\"3448\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"I Nordre Land er det fare for flom i små og middels store elver. Det ventes mye regn, som kan gi lokale oversvømmelser og erosjonsskader. Rens stikkrenner og andre vannveier for jord, grus, kvist og løv, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"In Nordre Land, there is a risk of flooding in small and medium-sized rivers. A lot of rain is expected, which may cause local flooding and erosion damage. Clear culverts and other waterways of soil, gravel, twigs and leaves, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3448-landslide\",\"municipality_id\":\"3448\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Nordre Land er det fare for jordskred og flomskred, særlig der det kommer mest regn. Mye regn og kraftige regnbyger ventes å øke faren. Hold deg oppdatert om vær og skred- og flomsituasjonen, og hold stikkrenner og vannveier fri for snø/is, grus, søppel, kvist og løv.\",\"text_en\":\"In Nordre Land, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3439-flood\",\"municipality_id\":\"3439\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"I Ringebu er det fare for flom i små og middels store elver. Det ventes mye regn, som kan gi lokale oversvømmelser og erosjonsskader. Rens stikkrenner og andre vannveier for jord, grus, kvist og løv, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"In Ringebu, there is a risk of flooding in small and medium-sized rivers. A lot of rain is expected, which may cause local flooding and erosion damage. Clear culverts and other waterways of soil, gravel, twigs and leaves, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3439-landslide\",\"municipality_id\":\"3439\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Ringebu er det fare for jordskred og flomskred, særlig der det kommer mest regn. Mye regn og kraftige regnbyger ventes å øke faren. Hold deg oppdatert om vær og skred- og flomsituasjonen, og hold stikkrenner og vannveier fri for snø/is, grus, søppel, kvist og løv.\",\"text_en\":\"In Ringebu, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3411-landslide\",\"municipality_id\":\"3411\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Ringsaker er det fare for jordskred og flomskred, særlig der det kommer mest regn. Mye regn og kraftige regnbyger ventes å øke faren. Hold deg oppdatert om vær og skred- og flomsituasjonen, og hold stikkrenner og vannveier fri for snø/is, grus, søppel, kvist og løv.\",\"text_en\":\"In Ringsaker, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3437-flood\",\"municipality_id\":\"3437\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"I Sel er det fare for flom i små og middels store elver. Det ventes mye regn, som kan gi lokale oversvømmelser og erosjonsskader. Rens stikkrenner og andre vannveier for jord, grus, kvist og løv, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"In Sel, there is a risk of flooding in small and medium-sized rivers. A lot of rain is expected, which may cause local flooding and erosion damage. Clear culverts and other waterways of soil, gravel, twigs and leaves, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3437-landslide\",\"municipality_id\":\"3437\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Sel er det fare for jordskred og flomskred, særlig der det kommer mest regn. Mye regn og kraftige regnbyger ventes å øke faren. Hold deg oppdatert om vær og skred- og flomsituasjonen, og hold stikkrenner og vannveier fri for snø/is, grus, søppel, kvist og løv.\",\"text_en\":\"In Sel, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3447-flood\",\"municipality_id\":\"3447\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"I Søndre Land er det fare for flom i små og middels store elver. Det ventes mye regn, som kan gi lokale oversvømmelser og erosjonsskader. Rens stikkrenner og andre vannveier for jord, grus, kvist og løv, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"In Søndre Land, there is a risk of flooding in small and medium-sized rivers. A lot of rain is expected, which may cause local flooding and erosion damage. Clear culverts and other waterways of soil, gravel, twigs and leaves, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3447-landslide\",\"municipality_id\":\"3447\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Søndre Land er det fare for jordskred og flomskred, særlig der det kommer mest regn. Mye regn og kraftige regnbyger ventes å øke faren. Hold deg oppdatert om vær og skred- og flomsituasjonen, og hold stikkrenner og vannveier fri for snø/is, grus, søppel, kvist og løv.\",\"text_en\":\"In Søndre Land, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3449-flood\",\"municipality_id\":\"3449\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"I Sør-Aurdal er det fare for flom i små og middels store elver. Det ventes mye regn, som kan gi lokale oversvømmelser og erosjonsskader. Rens stikkrenner og andre vannveier for jord, grus, kvist og løv, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"In Sør-Aurdal, there is a risk of flooding in small and medium-sized rivers. A lot of rain is expected, which may cause local flooding and erosion damage. Clear culverts and other waterways of soil, gravel, twigs and leaves, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3449-landslide\",\"municipality_id\":\"3449\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Sør-Aurdal er det fare for jordskred og flomskred, særlig der det kommer mest regn. Mye regn og kraftige regnbyger ventes å øke faren. Hold deg oppdatert om vær og skred- og flomsituasjonen, og hold stikkrenner og vannveier fri for snø/is, grus, søppel, kvist og løv.\",\"text_en\":\"In Sør-Aurdal, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3438-flood\",\"municipality_id\":\"3438\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"I Sør-Fron er det fare for flom i små og middels store elver. Det ventes mye regn, som kan gi lokale oversvømmelser og erosjonsskader. Rens stikkrenner og andre vannveier for jord, grus, kvist og løv, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"In Sør-Fron, there is a risk of flooding in small and medium-sized rivers. A lot of rain is expected, which may cause local flooding and erosion damage. Clear culverts and other waterways of soil, gravel, twigs and leaves, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3438-landslide\",\"municipality_id\":\"3438\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Sør-Fron er det fare for jordskred og flomskred, særlig der det kommer mest regn. Mye regn og kraftige regnbyger ventes å øke faren. Hold deg oppdatert om vær og skred- og flomsituasjonen, og hold stikkrenner og vannveier fri for snø/is, grus, søppel, kvist og løv.\",\"text_en\":\"In Sør-Fron, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3454-flood\",\"municipality_id\":\"3454\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"I Vang er det fare for flom i små og middels store elver. Det ventes mye regn, som kan gi lokale oversvømmelser og erosjonsskader. Rens stikkrenner og andre vannveier for jord, grus, kvist og løv, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"In Vang, there is a risk of flooding in small and medium-sized rivers. A lot of rain is expected, which may cause local flooding and erosion damage. Clear culverts and other waterways of soil, gravel, twigs and leaves, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3454-landslide\",\"municipality_id\":\"3454\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Vang er det fare for jordskred og flomskred, særlig der det kommer mest regn. Mye regn og kraftige regnbyger ventes å øke faren. Hold deg oppdatert om vær og skred- og flomsituasjonen, og hold stikkrenner og vannveier fri for snø/is, grus, søppel, kvist og løv.\",\"text_en\":\"In Vang, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves.\"}]}",
+    "structured_output": {
+     "entries": [
+      {
+       "id": "3448-flood",
+       "municipality_id": "3448",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "I Nordre Land er det fare for flom i små og middels store elver. Det ventes mye regn, som kan gi lokale oversvømmelser og erosjonsskader. Rens stikkrenner og andre vannveier for jord, grus, kvist og løv, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "In Nordre Land, there is a risk of flooding in small and medium-sized rivers. A lot of rain is expected, which may cause local flooding and erosion damage. Clear culverts and other waterways of soil, gravel, twigs and leaves, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3448-landslide",
+       "municipality_id": "3448",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Nordre Land er det fare for jordskred og flomskred, særlig der det kommer mest regn. Mye regn og kraftige regnbyger ventes å øke faren. Hold deg oppdatert om vær og skred- og flomsituasjonen, og hold stikkrenner og vannveier fri for snø/is, grus, søppel, kvist og løv.",
+       "text_en": "In Nordre Land, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3439-flood",
+       "municipality_id": "3439",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "I Ringebu er det fare for flom i små og middels store elver. Det ventes mye regn, som kan gi lokale oversvømmelser og erosjonsskader. Rens stikkrenner og andre vannveier for jord, grus, kvist og løv, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "In Ringebu, there is a risk of flooding in small and medium-sized rivers. A lot of rain is expected, which may cause local flooding and erosion damage. Clear culverts and other waterways of soil, gravel, twigs and leaves, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3439-landslide",
+       "municipality_id": "3439",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Ringebu er det fare for jordskred og flomskred, særlig der det kommer mest regn. Mye regn og kraftige regnbyger ventes å øke faren. Hold deg oppdatert om vær og skred- og flomsituasjonen, og hold stikkrenner og vannveier fri for snø/is, grus, søppel, kvist og løv.",
+       "text_en": "In Ringebu, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3411-landslide",
+       "municipality_id": "3411",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Ringsaker er det fare for jordskred og flomskred, særlig der det kommer mest regn. Mye regn og kraftige regnbyger ventes å øke faren. Hold deg oppdatert om vær og skred- og flomsituasjonen, og hold stikkrenner og vannveier fri for snø/is, grus, søppel, kvist og løv.",
+       "text_en": "In Ringsaker, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3437-flood",
+       "municipality_id": "3437",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "I Sel er det fare for flom i små og middels store elver. Det ventes mye regn, som kan gi lokale oversvømmelser og erosjonsskader. Rens stikkrenner og andre vannveier for jord, grus, kvist og løv, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "In Sel, there is a risk of flooding in small and medium-sized rivers. A lot of rain is expected, which may cause local flooding and erosion damage. Clear culverts and other waterways of soil, gravel, twigs and leaves, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3437-landslide",
+       "municipality_id": "3437",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Sel er det fare for jordskred og flomskred, særlig der det kommer mest regn. Mye regn og kraftige regnbyger ventes å øke faren. Hold deg oppdatert om vær og skred- og flomsituasjonen, og hold stikkrenner og vannveier fri for snø/is, grus, søppel, kvist og løv.",
+       "text_en": "In Sel, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3447-flood",
+       "municipality_id": "3447",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "I Søndre Land er det fare for flom i små og middels store elver. Det ventes mye regn, som kan gi lokale oversvømmelser og erosjonsskader. Rens stikkrenner og andre vannveier for jord, grus, kvist og løv, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "In Søndre Land, there is a risk of flooding in small and medium-sized rivers. A lot of rain is expected, which may cause local flooding and erosion damage. Clear culverts and other waterways of soil, gravel, twigs and leaves, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3447-landslide",
+       "municipality_id": "3447",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Søndre Land er det fare for jordskred og flomskred, særlig der det kommer mest regn. Mye regn og kraftige regnbyger ventes å øke faren. Hold deg oppdatert om vær og skred- og flomsituasjonen, og hold stikkrenner og vannveier fri for snø/is, grus, søppel, kvist og løv.",
+       "text_en": "In Søndre Land, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3449-flood",
+       "municipality_id": "3449",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "I Sør-Aurdal er det fare for flom i små og middels store elver. Det ventes mye regn, som kan gi lokale oversvømmelser og erosjonsskader. Rens stikkrenner og andre vannveier for jord, grus, kvist og løv, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "In Sør-Aurdal, there is a risk of flooding in small and medium-sized rivers. A lot of rain is expected, which may cause local flooding and erosion damage. Clear culverts and other waterways of soil, gravel, twigs and leaves, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3449-landslide",
+       "municipality_id": "3449",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Sør-Aurdal er det fare for jordskred og flomskred, særlig der det kommer mest regn. Mye regn og kraftige regnbyger ventes å øke faren. Hold deg oppdatert om vær og skred- og flomsituasjonen, og hold stikkrenner og vannveier fri for snø/is, grus, søppel, kvist og løv.",
+       "text_en": "In Sør-Aurdal, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3438-flood",
+       "municipality_id": "3438",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "I Sør-Fron er det fare for flom i små og middels store elver. Det ventes mye regn, som kan gi lokale oversvømmelser og erosjonsskader. Rens stikkrenner og andre vannveier for jord, grus, kvist og løv, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "In Sør-Fron, there is a risk of flooding in small and medium-sized rivers. A lot of rain is expected, which may cause local flooding and erosion damage. Clear culverts and other waterways of soil, gravel, twigs and leaves, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3438-landslide",
+       "municipality_id": "3438",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Sør-Fron er det fare for jordskred og flomskred, særlig der det kommer mest regn. Mye regn og kraftige regnbyger ventes å øke faren. Hold deg oppdatert om vær og skred- og flomsituasjonen, og hold stikkrenner og vannveier fri for snø/is, grus, søppel, kvist og løv.",
+       "text_en": "In Sør-Fron, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3454-flood",
+       "municipality_id": "3454",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "I Vang er det fare for flom i små og middels store elver. Det ventes mye regn, som kan gi lokale oversvømmelser og erosjonsskader. Rens stikkrenner og andre vannveier for jord, grus, kvist og løv, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "In Vang, there is a risk of flooding in small and medium-sized rivers. A lot of rain is expected, which may cause local flooding and erosion damage. Clear culverts and other waterways of soil, gravel, twigs and leaves, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3454-landslide",
+       "municipality_id": "3454",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Vang er det fare for jordskred og flomskred, særlig der det kommer mest regn. Mye regn og kraftige regnbyger ventes å øke faren. Hold deg oppdatert om vær og skred- og flomsituasjonen, og hold stikkrenner og vannveier fri for snø/is, grus, søppel, kvist og løv.",
+       "text_en": "In Vang, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves."
+      }
+     ]
+    },
+    "ttft_ms": 8876,
+    "type": "result",
+    "duration_ms": 19626,
+    "uuid": "bd43ab35-eebc-41ea-8f75-7fe9abff688a",
+    "ttft_stream_ms": 1679,
+    "time_to_request_ms": 56,
+    "first_content_frame_ms": 1679,
+    "queued_turn_count": 0,
+    "result_index": 0
+   },
+   "subtype": "success",
+   "is_error": false,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2756,
+    "cache_read_input_tokens": 1695,
+    "output_tokens": 5977,
+    "output_tokens_details": {
+     "thinking_tokens": 1894
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 2756
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 5977,
+      "cache_read_input_tokens": 1695,
+      "cache_creation_input_tokens": 2756,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 2756,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "models_observed": [
+    "claude-haiku-5-5"
+   ],
+   "cost_reported_raw": 0.00335015,
+   "chunk": 2,
+   "ids_returned": [
+    "3448-flood",
+    "3448-landslide",
+    "3439-flood",
+    "3439-landslide",
+    "3411-landslide",
+    "3437-flood",
+    "3437-landslide",
+    "3447-flood",
+    "3447-landslide",
+    "3449-flood",
+    "3449-landslide",
+    "3438-flood",
+    "3438-landslide",
+    "3454-flood",
+    "3454-landslide"
+   ]
+  },
+  {
+   "ids": [
+    "3452-flood",
+    "3452-landslide",
+    "3443-flood",
+    "3443-landslide",
+    "3435-flood",
+    "3435-landslide",
+    "3442-landslide",
+    "3440-flood",
+    "3440-landslide",
+    "3453-flood",
+    "3453-landslide"
+   ],
+   "granted_usd": 0.5836,
+   "model_requested": [
+    "haiku"
+   ],
+   "billing": "api_key",
+   "prompt": "<items>\n{\"texts\":{\"T1\":\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"T2\":\"Vannføringen vil øke raskt i små og middels store elver. Dette kan føre til lokale oversvømmelser og erosjonsskader. Årsaken er at det ventes mye regn, opp mot 50-80 mm i løpet av mandag kveld og tirsdag.\",\"T3\":\"Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring.\",\"T4\":\"Varsel om jord- og flomskredfare, gult nivå for deler av Østlandet\",\"T5\":\"Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred fra mandag ettermiddag/kveld. Det ventes lokalt opp til 30-50 mm nedbør på 12 timer, og opp til 60-80 mm på to døgn. Nedbørmengden og nedbørens plassering er usikker, og skredfaren er størst i områdene som får mest nedbør.\",\"T6\":\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"},\"items\":[{\"id\":\"3452-flood\",\"municipality_id\":\"3452\",\"municipality_name\":\"Vestre Slidre\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2},{\"date\":\"2023-07-26\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3452-landslide\",\"municipality_id\":\"3452\",\"municipality_name\":\"Vestre Slidre\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\"]},{\"id\":\"3443-flood\",\"municipality_id\":\"3443\",\"municipality_name\":\"Vestre Toten\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-25\",\"level\":2},{\"date\":\"2023-07-26\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3443-landslide\",\"municipality_id\":\"3443\",\"municipality_name\":\"Vestre Toten\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\"]},{\"id\":\"3435-flood\",\"municipality_id\":\"3435\",\"municipality_name\":\"Vågå\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-25\",\"level\":2},{\"date\":\"2023-07-26\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3435-landslide\",\"municipality_id\":\"3435\",\"municipality_name\":\"Vågå\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\"]},{\"id\":\"3442-landslide\",\"municipality_id\":\"3442\",\"municipality_name\":\"Østre Toten\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\"]},{\"id\":\"3440-flood\",\"municipality_id\":\"3440\",\"municipality_name\":\"Øyer\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-25\",\"level\":2},{\"date\":\"2023-07-26\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3440-landslide\",\"municipality_id\":\"3440\",\"municipality_name\":\"Øyer\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\"]},{\"id\":\"3453-flood\",\"municipality_id\":\"3453\",\"municipality_name\":\"Øystre Slidre\",\"hazard\":\"flood\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2},{\"date\":\"2023-07-26\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3453-landslide\",\"municipality_id\":\"3453\",\"municipality_name\":\"Øystre Slidre\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2023-07-24\",\"level\":2},{\"date\":\"2023-07-25\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\"]}]}\n</items>\n\nYour previous draft failed automatic checks. Fix exactly these problems:\n- 3441-flood-placeholder: not in source (invented entry)",
+   "cost_usd": 0.00245015,
+   "exit_code": 0,
+   "latency_s": 17.44,
+   "envelope": {
+    "duration_api_ms": 14556,
+    "stop_reason": "tool_use",
+    "session_id": "4c55bdb7-a7e8-4737-963a-fbe18443a8bc",
+    "total_cost_usd": 0.00245015,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 2312,
+     "cache_read_input_tokens": 1695,
+     "output_tokens": 4288,
+     "output_tokens_details": {
+      "thinking_tokens": 1358
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 2312
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 4288,
+       "cache_read_input_tokens": 1695,
+       "cache_creation_input_tokens": 2312,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 2312,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "modelUsage": {
+     "claude-haiku-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 4288,
+      "cacheReadInputTokens": 1695,
+      "cacheCreationInputTokens": 2312,
+      "webSearchRequests": 0,
+      "costUSD": 0.00245015,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1358,
+      "cacheCreationEphemeral5mInputTokens": 2312,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+     }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+     "spawned": 0,
+     "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+     },
+     "started_in_background": 0,
+     "max_depth": 0,
+     "spawned_by_subagents": 0,
+     "completed": 0,
+     "failed": 0,
+     "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+     },
+     "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+     },
+     "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "{\"entries\":[{\"id\":\"3452-flood\",\"municipality_id\":\"3452\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"I Vestre Slidre ventes det mye regn, som kan føre til flom i små og middels store elver med lokale oversvømmelser og erosjonsskader. Hold deg oppdatert, rens stikkrenner og andre vannveier, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Heavy rain is expected in Vestre Slidre, which may cause flooding in small and medium-sized rivers, with local flooding and erosion damage possible. Stay updated, clear culverts and other water channels of debris, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3452-landslide\",\"municipality_id\":\"3452\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred i Vestre Slidre. Nedbørmengden og plasseringen er usikker, og faren er størst der det faller mest nedbør. Hold deg oppdatert og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel, kvist og løv.\",\"text_en\":\"Heavy rain and intense showers in places increase the risk of soil and flood slides in Vestre Slidre. The amount and location of rainfall are uncertain, and the risk is greatest where the most rain falls. Stay updated and keep culverts and other water channels free of snow, ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3443-flood\",\"municipality_id\":\"3443\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"I Vestre Toten ventes det mye regn, som kan føre til flom i små og middels store elver med lokale oversvømmelser og erosjonsskader. Hold deg oppdatert, rens stikkrenner og andre vannveier, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Heavy rain is expected in Vestre Toten, which may cause flooding in small and medium-sized rivers, with local flooding and erosion damage possible. Stay updated, clear culverts and other water channels of debris, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3443-landslide\",\"municipality_id\":\"3443\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred i Vestre Toten. Nedbørmengden og plasseringen er usikker, og faren er størst der det faller mest nedbør. Hold deg oppdatert og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel, kvist og løv.\",\"text_en\":\"Heavy rain and intense showers in places increase the risk of soil and flood slides in Vestre Toten. The amount and location of rainfall are uncertain, and the risk is greatest where the most rain falls. Stay updated and keep culverts and other water channels free of snow, ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3435-flood\",\"municipality_id\":\"3435\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"I Vågå ventes det mye regn, som kan føre til flom i små og middels store elver med lokale oversvømmelser og erosjonsskader. Hold deg oppdatert, rens stikkrenner og andre vannveier, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Heavy rain is expected in Vågå, which may cause flooding in small and medium-sized rivers, with local flooding and erosion damage possible. Stay updated, clear culverts and other water channels of debris, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3435-landslide\",\"municipality_id\":\"3435\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred i Vågå. Nedbørmengden og plasseringen er usikker, og faren er størst der det faller mest nedbør. Hold deg oppdatert og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel, kvist og løv.\",\"text_en\":\"Heavy rain and intense showers in places increase the risk of soil and flood slides in Vågå. The amount and location of rainfall are uncertain, and the risk is greatest where the most rain falls. Stay updated and keep culverts and other water channels free of snow, ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3442-landslide\",\"municipality_id\":\"3442\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred i Østre Toten. Nedbørmengden og plasseringen er usikker, og faren er størst der det faller mest nedbør. Hold deg oppdatert og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel, kvist og løv.\",\"text_en\":\"Heavy rain and intense showers in places increase the risk of soil and flood slides in Østre Toten. The amount and location of rainfall are uncertain, and the risk is greatest where the most rain falls. Stay updated and keep culverts and other water channels free of snow, ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3440-flood\",\"municipality_id\":\"3440\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"I Øyer ventes det mye regn, som kan føre til flom i små og middels store elver med lokale oversvømmelser og erosjonsskader. Hold deg oppdatert, rens stikkrenner og andre vannveier, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Heavy rain is expected in Øyer, which may cause flooding in small and medium-sized rivers, with local flooding and erosion damage possible. Stay updated, clear culverts and other water channels of debris, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3440-landslide\",\"municipality_id\":\"3440\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred i Øyer. Nedbørmengden og plasseringen er usikker, og faren er størst der det faller mest nedbør. Hold deg oppdatert og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel, kvist og løv.\",\"text_en\":\"Heavy rain and intense showers in places increase the risk of soil and flood slides in Øyer. The amount and location of rainfall are uncertain, and the risk is greatest where the most rain falls. Stay updated and keep culverts and other water channels free of snow, ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3453-flood\",\"municipality_id\":\"3453\",\"hazard\":\"flood\",\"max_level\":2,\"text_nb\":\"I Øystre Slidre ventes det mye regn, som kan føre til flom i små og middels store elver med lokale oversvømmelser og erosjonsskader. Hold deg oppdatert, rens stikkrenner og andre vannveier, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Heavy rain is expected in Øystre Slidre, which may cause flooding in small and medium-sized rivers, with local flooding and erosion damage possible. Stay updated, clear culverts and other water channels of debris, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3453-landslide\",\"municipality_id\":\"3453\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred i Øystre Slidre. Nedbørmengden og plasseringen er usikker, og faren er størst der det faller mest nedbør. Hold deg oppdatert og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel, kvist og løv.\",\"text_en\":\"Heavy rain and intense showers in places increase the risk of soil and flood slides in Øystre Slidre. The amount and location of rainfall are uncertain, and the risk is greatest where the most rain falls. Stay updated and keep culverts and other water channels free of snow, ice, gravel, litter, twigs and leaves.\"}]}",
+    "structured_output": {
+     "entries": [
+      {
+       "id": "3452-flood",
+       "municipality_id": "3452",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "I Vestre Slidre ventes det mye regn, som kan føre til flom i små og middels store elver med lokale oversvømmelser og erosjonsskader. Hold deg oppdatert, rens stikkrenner og andre vannveier, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Heavy rain is expected in Vestre Slidre, which may cause flooding in small and medium-sized rivers, with local flooding and erosion damage possible. Stay updated, clear culverts and other water channels of debris, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3452-landslide",
+       "municipality_id": "3452",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred i Vestre Slidre. Nedbørmengden og plasseringen er usikker, og faren er størst der det faller mest nedbør. Hold deg oppdatert og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel, kvist og løv.",
+       "text_en": "Heavy rain and intense showers in places increase the risk of soil and flood slides in Vestre Slidre. The amount and location of rainfall are uncertain, and the risk is greatest where the most rain falls. Stay updated and keep culverts and other water channels free of snow, ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3443-flood",
+       "municipality_id": "3443",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "I Vestre Toten ventes det mye regn, som kan føre til flom i små og middels store elver med lokale oversvømmelser og erosjonsskader. Hold deg oppdatert, rens stikkrenner og andre vannveier, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Heavy rain is expected in Vestre Toten, which may cause flooding in small and medium-sized rivers, with local flooding and erosion damage possible. Stay updated, clear culverts and other water channels of debris, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3443-landslide",
+       "municipality_id": "3443",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred i Vestre Toten. Nedbørmengden og plasseringen er usikker, og faren er størst der det faller mest nedbør. Hold deg oppdatert og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel, kvist og løv.",
+       "text_en": "Heavy rain and intense showers in places increase the risk of soil and flood slides in Vestre Toten. The amount and location of rainfall are uncertain, and the risk is greatest where the most rain falls. Stay updated and keep culverts and other water channels free of snow, ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3435-flood",
+       "municipality_id": "3435",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "I Vågå ventes det mye regn, som kan føre til flom i små og middels store elver med lokale oversvømmelser og erosjonsskader. Hold deg oppdatert, rens stikkrenner og andre vannveier, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Heavy rain is expected in Vågå, which may cause flooding in small and medium-sized rivers, with local flooding and erosion damage possible. Stay updated, clear culverts and other water channels of debris, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3435-landslide",
+       "municipality_id": "3435",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred i Vågå. Nedbørmengden og plasseringen er usikker, og faren er størst der det faller mest nedbør. Hold deg oppdatert og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel, kvist og løv.",
+       "text_en": "Heavy rain and intense showers in places increase the risk of soil and flood slides in Vågå. The amount and location of rainfall are uncertain, and the risk is greatest where the most rain falls. Stay updated and keep culverts and other water channels free of snow, ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3442-landslide",
+       "municipality_id": "3442",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred i Østre Toten. Nedbørmengden og plasseringen er usikker, og faren er størst der det faller mest nedbør. Hold deg oppdatert og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel, kvist og løv.",
+       "text_en": "Heavy rain and intense showers in places increase the risk of soil and flood slides in Østre Toten. The amount and location of rainfall are uncertain, and the risk is greatest where the most rain falls. Stay updated and keep culverts and other water channels free of snow, ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3440-flood",
+       "municipality_id": "3440",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "I Øyer ventes det mye regn, som kan føre til flom i små og middels store elver med lokale oversvømmelser og erosjonsskader. Hold deg oppdatert, rens stikkrenner og andre vannveier, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Heavy rain is expected in Øyer, which may cause flooding in small and medium-sized rivers, with local flooding and erosion damage possible. Stay updated, clear culverts and other water channels of debris, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3440-landslide",
+       "municipality_id": "3440",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred i Øyer. Nedbørmengden og plasseringen er usikker, og faren er størst der det faller mest nedbør. Hold deg oppdatert og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel, kvist og løv.",
+       "text_en": "Heavy rain and intense showers in places increase the risk of soil and flood slides in Øyer. The amount and location of rainfall are uncertain, and the risk is greatest where the most rain falls. Stay updated and keep culverts and other water channels free of snow, ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3453-flood",
+       "municipality_id": "3453",
+       "hazard": "flood",
+       "max_level": 2,
+       "text_nb": "I Øystre Slidre ventes det mye regn, som kan føre til flom i små og middels store elver med lokale oversvømmelser og erosjonsskader. Hold deg oppdatert, rens stikkrenner og andre vannveier, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Heavy rain is expected in Øystre Slidre, which may cause flooding in small and medium-sized rivers, with local flooding and erosion damage possible. Stay updated, clear culverts and other water channels of debris, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3453-landslide",
+       "municipality_id": "3453",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred i Øystre Slidre. Nedbørmengden og plasseringen er usikker, og faren er størst der det faller mest nedbør. Hold deg oppdatert og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel, kvist og løv.",
+       "text_en": "Heavy rain and intense showers in places increase the risk of soil and flood slides in Øystre Slidre. The amount and location of rainfall are uncertain, and the risk is greatest where the most rain falls. Stay updated and keep culverts and other water channels free of snow, ice, gravel, litter, twigs and leaves."
+      }
+     ]
+    },
+    "ttft_ms": 6590,
+    "type": "result",
+    "duration_ms": 14617,
+    "uuid": "6819c922-1d8f-4290-91d7-c349aece3637",
+    "ttft_stream_ms": 1671,
+    "time_to_request_ms": 67,
+    "first_content_frame_ms": 1671,
+    "queued_turn_count": 0,
+    "result_index": 0
+   },
+   "subtype": "success",
+   "is_error": false,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2312,
+    "cache_read_input_tokens": 1695,
+    "output_tokens": 4288,
+    "output_tokens_details": {
+     "thinking_tokens": 1358
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 2312
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 4288,
+      "cache_read_input_tokens": 1695,
+      "cache_creation_input_tokens": 2312,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 2312,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "models_observed": [
+    "claude-haiku-5-5"
+   ],
+   "cost_reported_raw": 0.00245015,
+   "chunk": 3,
+   "ids_returned": [
+    "3452-flood",
+    "3452-landslide",
+    "3443-flood",
+    "3443-landslide",
+    "3435-flood",
+    "3435-landslide",
+    "3442-landslide",
+    "3440-flood",
+    "3440-landslide",
+    "3453-flood",
+    "3453-landslide"
+   ]
+  }
+ ]
+}

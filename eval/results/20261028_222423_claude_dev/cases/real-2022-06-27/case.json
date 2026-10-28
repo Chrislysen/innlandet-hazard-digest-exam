@@ -1,0 +1,16 @@
+{
+ "id": "real-2022-06-27",
+ "split": "dev",
+ "family": "2022-06-summer",
+ "provenance": "real archived NVE data",
+ "purpose": "Flood yellow and orange, landslide yellow.",
+ "input": "data/cases/real/2022-06-27",
+ "expected": {
+  "outcome": "digest"
+ },
+ "reviewed_by": [],
+ "source_window": "data/cases/real/2022-06-27",
+ "parent_case": null,
+ "review_disputed_by": [],
+ "review_stale_by": []
+}

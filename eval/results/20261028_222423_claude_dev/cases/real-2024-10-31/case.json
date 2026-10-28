@@ -1,0 +1,16 @@
+{
+ "id": "real-2024-10-31",
+ "split": "dev",
+ "family": "2024-10-autumn",
+ "provenance": "real archived NVE data",
+ "purpose": "Orange flood and landslide in mountain municipalities, one day.",
+ "input": "data/cases/real/2024-10-31",
+ "expected": {
+  "outcome": "digest"
+ },
+ "reviewed_by": [],
+ "source_window": "data/cases/real/2024-10-31",
+ "parent_case": null,
+ "review_disputed_by": [],
+ "review_stale_by": []
+}

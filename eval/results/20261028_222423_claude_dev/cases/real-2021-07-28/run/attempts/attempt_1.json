@@ -1,0 +1,1483 @@
+{
+ "backend": "claude",
+ "feedback": null,
+ "granted_usd": 0.6,
+ "entries": [
+  {
+   "id": "3428-landslide",
+   "municipality_id": "3428",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jordskredhendelser i Alvdal, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+   "text_en": "Some landslide events are expected in Alvdal, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+  },
+  {
+   "id": "3431-landslide",
+   "municipality_id": "3431",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jordskredhendelser i Dovre, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+   "text_en": "Some landslide events are expected in Dovre, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+  },
+  {
+   "id": "3416-landslide",
+   "municipality_id": "3416",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jordskredhendelser i Eidskog, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+   "text_en": "Some landslide events are expected in Eidskog, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+  },
+  {
+   "id": "3420-landslide",
+   "municipality_id": "3420",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jordskredhendelser i Elverum, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+   "text_en": "Some landslide events are expected in Elverum, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+  },
+  {
+   "id": "3425-landslide",
+   "municipality_id": "3425",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jordskredhendelser i Engerdal, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+   "text_en": "Some landslide events are expected in Engerdal, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+  },
+  {
+   "id": "3450-landslide",
+   "municipality_id": "3450",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jordskredhendelser i Etnedal, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+   "text_en": "Some landslide events are expected in Etnedal, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+  },
+  {
+   "id": "3429-landslide",
+   "municipality_id": "3429",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jordskredhendelser i Folldal, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+   "text_en": "Some landslide events are expected in Folldal, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+  },
+  {
+   "id": "3441-landslide",
+   "municipality_id": "3441",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jordskredhendelser i Gausdal, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+   "text_en": "Some landslide events are expected in Gausdal, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+  },
+  {
+   "id": "3407-landslide",
+   "municipality_id": "3407",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jordskredhendelser i Gjøvik, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+   "text_en": "Some landslide events are expected in Gjøvik, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+  },
+  {
+   "id": "3446-landslide",
+   "municipality_id": "3446",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jordskredhendelser i Gran, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+   "text_en": "Some landslide events are expected in Gran, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+  },
+  {
+   "id": "3417-landslide",
+   "municipality_id": "3417",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jordskredhendelser i Grue, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+   "text_en": "Some landslide events are expected in Grue, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+  },
+  {
+   "id": "3403-landslide",
+   "municipality_id": "3403",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jordskredhendelser i Hamar, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+   "text_en": "Some landslide events are expected in Hamar, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+  },
+  {
+   "id": "3401-landslide",
+   "municipality_id": "3401",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jordskredhendelser i Kongsvinger, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+   "text_en": "Some landslide events are expected in Kongsvinger, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+  },
+  {
+   "id": "3432-landslide",
+   "municipality_id": "3432",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jordskredhendelser i Lesja, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+   "text_en": "Some landslide events are expected in Lesja, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+  },
+  {
+   "id": "3405-landslide",
+   "municipality_id": "3405",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jordskredhendelser i Lillehammer, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+   "text_en": "Some landslide events are expected in Lillehammer, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+  },
+  {
+   "id": "3434-landslide",
+   "municipality_id": "3434",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jord- og flomskredhendelser i Lom kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+   "text_en": "Some landslide and flood slide events are expected in Lom municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+  },
+  {
+   "id": "3412-landslide",
+   "municipality_id": "3412",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jord- og flomskredhendelser i Løten kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+   "text_en": "Some landslide and flood slide events are expected in Løten municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+  },
+  {
+   "id": "3451-landslide",
+   "municipality_id": "3451",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jord- og flomskredhendelser i Nord-Aurdal kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+   "text_en": "Some landslide and flood slide events are expected in Nord-Aurdal municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+  },
+  {
+   "id": "3436-landslide",
+   "municipality_id": "3436",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jord- og flomskredhendelser i Nord-Fron kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+   "text_en": "Some landslide and flood slide events are expected in Nord-Fron municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+  },
+  {
+   "id": "3414-landslide",
+   "municipality_id": "3414",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jord- og flomskredhendelser i Nord-Odal kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+   "text_en": "Some landslide and flood slide events are expected in Nord-Odal municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+  },
+  {
+   "id": "3448-landslide",
+   "municipality_id": "3448",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jord- og flomskredhendelser i Nordre Land kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+   "text_en": "Some landslide and flood slide events are expected in Nordre Land municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+  },
+  {
+   "id": "3430-landslide",
+   "municipality_id": "3430",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jord- og flomskredhendelser i Os kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+   "text_en": "Some landslide and flood slide events are expected in Os municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+  },
+  {
+   "id": "3424-landslide",
+   "municipality_id": "3424",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jord- og flomskredhendelser i Rendalen kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+   "text_en": "Some landslide and flood slide events are expected in Rendalen municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+  },
+  {
+   "id": "3439-landslide",
+   "municipality_id": "3439",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jord- og flomskredhendelser i Ringebu kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+   "text_en": "Some landslide and flood slide events are expected in Ringebu municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+  },
+  {
+   "id": "3411-landslide",
+   "municipality_id": "3411",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jord- og flomskredhendelser i Ringsaker kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+   "text_en": "Some landslide and flood slide events are expected in Ringsaker municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+  },
+  {
+   "id": "3437-landslide",
+   "municipality_id": "3437",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jord- og flomskredhendelser i Sel kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+   "text_en": "Some landslide and flood slide events are expected in Sel municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+  },
+  {
+   "id": "3433-landslide",
+   "municipality_id": "3433",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jord- og flomskredhendelser i Skjåk kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+   "text_en": "Some landslide and flood slide events are expected in Skjåk municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+  },
+  {
+   "id": "3413-landslide",
+   "municipality_id": "3413",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jord- og flomskredhendelser i Stange kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+   "text_en": "Some landslide and flood slide events are expected in Stange municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+  },
+  {
+   "id": "3423-landslide",
+   "municipality_id": "3423",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jord- og flomskredhendelser i Stor-Elvdal kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+   "text_en": "Some landslide and flood slide events are expected in Stor-Elvdal municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+  },
+  {
+   "id": "3447-landslide",
+   "municipality_id": "3447",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jord- og flomskredhendelser i Søndre Land kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+   "text_en": "Some landslide and flood slide events are expected in Søndre Land municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+  },
+  {
+   "id": "3449-landslide",
+   "municipality_id": "3449",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Sør-Aurdal ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+   "text_en": "In Sør-Aurdal, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3438-landslide",
+   "municipality_id": "3438",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Sør-Fron ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+   "text_en": "In Sør-Fron, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3415-landslide",
+   "municipality_id": "3415",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Sør-Odal ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+   "text_en": "In Sør-Odal, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3426-landslide",
+   "municipality_id": "3426",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Tolga ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+   "text_en": "In Tolga, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3421-landslide",
+   "municipality_id": "3421",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Trysil ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+   "text_en": "In Trysil, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3427-landslide",
+   "municipality_id": "3427",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Tynset ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+   "text_en": "In Tynset, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3454-landslide",
+   "municipality_id": "3454",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Vang ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+   "text_en": "In Vang, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3452-landslide",
+   "municipality_id": "3452",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Vestre Slidre ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+   "text_en": "In Vestre Slidre, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3443-landslide",
+   "municipality_id": "3443",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Vestre Toten ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+   "text_en": "In Vestre Toten, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3435-landslide",
+   "municipality_id": "3435",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Vågå ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+   "text_en": "In Vågå, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3419-landslide",
+   "municipality_id": "3419",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Våler ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+   "text_en": "In Våler, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3422-landslide",
+   "municipality_id": "3422",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Åmot ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+   "text_en": "In Åmot, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3418-landslide",
+   "municipality_id": "3418",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Åsnes ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+   "text_en": "In Åsnes, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3442-landslide",
+   "municipality_id": "3442",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Østre Toten ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+   "text_en": "In Østre Toten, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3440-landslide",
+   "municipality_id": "3440",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "I Øyer ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+   "text_en": "In Øyer, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+  },
+  {
+   "id": "3453-landslide",
+   "municipality_id": "3453",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det ventes noen jord- og flomskredhendelser i Øystre Slidre kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det anbefales å holde seg unna bratte skråninger og bekke- og elveløp med stor vannføring, og å holde stikkrenner, kummer og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+   "text_en": "Some landslide and flood slide events are expected in Øystre Slidre municipality, and a few large events may occur. Exposed railway and road sections may be closed. The official advice is to stay away from steep slopes and from streams and watercourses with high water flow, and to keep culverts, drains and other water channels free of snow, ice, gravel, litter, twigs and leaves."
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "call_log": [
+  {
+   "ids": [
+    "3428-landslide",
+    "3431-landslide",
+    "3416-landslide",
+    "3420-landslide",
+    "3425-landslide",
+    "3450-landslide",
+    "3429-landslide",
+    "3441-landslide",
+    "3407-landslide",
+    "3446-landslide",
+    "3417-landslide",
+    "3403-landslide",
+    "3401-landslide",
+    "3432-landslide",
+    "3405-landslide"
+   ],
+   "granted_usd": 0.15,
+   "model_requested": [
+    "haiku"
+   ],
+   "billing": "api_key",
+   "prompt": "<items>\n{\"texts\":{\"T1\":\"Varsel om jord- og flomskredfare, gult nivå for Innlandet\",\"T2\":\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det ventes stedvis kraftige regnbyger på dagen onsdag. Bygeaktiviteten vil så avta noe før det ventes mer nedbør og kraftige byger utover dagen torsdag. Med gjeldende prognose er dalstrøkene i Innlandet mest utsatt, og skredfaren vil være størst der de kraftigste bygene treffer. Bratte skråninger samt bekke- og elveløp med stor vannføring kan være spesielt utsatt.\",\"T3\":\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\",\"T4\":\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det ventes mye regn og kraftige byger utover dagen torsdag. Med gjeldende prognose er dalstrøkene i Innlandet mest utsatt, og skredfaren vil være størst der de kraftigste bygene treffer. Bratte skråninger samt bekke- og elveløp med stor vannføring kan være spesielt utsatt.\"},\"items\":[{\"id\":\"3428-landslide\",\"municipality_id\":\"3428\",\"municipality_name\":\"Alvdal\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3431-landslide\",\"municipality_id\":\"3431\",\"municipality_name\":\"Dovre\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3416-landslide\",\"municipality_id\":\"3416\",\"municipality_name\":\"Eidskog\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3420-landslide\",\"municipality_id\":\"3420\",\"municipality_name\":\"Elverum\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3425-landslide\",\"municipality_id\":\"3425\",\"municipality_name\":\"Engerdal\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3450-landslide\",\"municipality_id\":\"3450\",\"municipality_name\":\"Etnedal\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3429-landslide\",\"municipality_id\":\"3429\",\"municipality_name\":\"Folldal\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3441-landslide\",\"municipality_id\":\"3441\",\"municipality_name\":\"Gausdal\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3407-landslide\",\"municipality_id\":\"3407\",\"municipality_name\":\"Gjøvik\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3446-landslide\",\"municipality_id\":\"3446\",\"municipality_name\":\"Gran\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3417-landslide\",\"municipality_id\":\"3417\",\"municipality_name\":\"Grue\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3403-landslide\",\"municipality_id\":\"3403\",\"municipality_name\":\"Hamar\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3401-landslide\",\"municipality_id\":\"3401\",\"municipality_name\":\"Kongsvinger\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3432-landslide\",\"municipality_id\":\"3432\",\"municipality_name\":\"Lesja\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3405-landslide\",\"municipality_id\":\"3405\",\"municipality_name\":\"Lillehammer\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]}]}\n</items>",
+   "cost_usd": 0.00309365,
+   "exit_code": 0,
+   "latency_s": 20.5,
+   "envelope": {
+    "duration_api_ms": 17355,
+    "stop_reason": "tool_use",
+    "session_id": "60d20114-93ca-45f8-a9f1-62628a6efb5d",
+    "total_cost_usd": 0.00309365,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 2760,
+     "cache_read_input_tokens": 1695,
+     "output_tokens": 5463,
+     "output_tokens_details": {
+      "thinking_tokens": 1909
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 2760
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 5463,
+       "cache_read_input_tokens": 1695,
+       "cache_creation_input_tokens": 2760,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 2760,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "modelUsage": {
+     "claude-haiku-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 5463,
+      "cacheReadInputTokens": 1695,
+      "cacheCreationInputTokens": 2760,
+      "webSearchRequests": 0,
+      "costUSD": 0.00309365,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1909,
+      "cacheCreationEphemeral5mInputTokens": 2760,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+     }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+     "spawned": 0,
+     "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+     },
+     "started_in_background": 0,
+     "max_depth": 0,
+     "spawned_by_subagents": 0,
+     "completed": 0,
+     "failed": 0,
+     "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+     },
+     "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+     },
+     "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "{\"entries\":[{\"id\":\"3428-landslide\",\"municipality_id\":\"3428\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jordskredhendelser i Alvdal, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.\",\"text_en\":\"Some landslide events are expected in Alvdal, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops.\"},{\"id\":\"3431-landslide\",\"municipality_id\":\"3431\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jordskredhendelser i Dovre, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.\",\"text_en\":\"Some landslide events are expected in Dovre, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops.\"},{\"id\":\"3416-landslide\",\"municipality_id\":\"3416\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jordskredhendelser i Eidskog, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.\",\"text_en\":\"Some landslide events are expected in Eidskog, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops.\"},{\"id\":\"3420-landslide\",\"municipality_id\":\"3420\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jordskredhendelser i Elverum, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.\",\"text_en\":\"Some landslide events are expected in Elverum, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops.\"},{\"id\":\"3425-landslide\",\"municipality_id\":\"3425\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jordskredhendelser i Engerdal, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.\",\"text_en\":\"Some landslide events are expected in Engerdal, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops.\"},{\"id\":\"3450-landslide\",\"municipality_id\":\"3450\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jordskredhendelser i Etnedal, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.\",\"text_en\":\"Some landslide events are expected in Etnedal, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops.\"},{\"id\":\"3429-landslide\",\"municipality_id\":\"3429\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jordskredhendelser i Folldal, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.\",\"text_en\":\"Some landslide events are expected in Folldal, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops.\"},{\"id\":\"3441-landslide\",\"municipality_id\":\"3441\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jordskredhendelser i Gausdal, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.\",\"text_en\":\"Some landslide events are expected in Gausdal, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops.\"},{\"id\":\"3407-landslide\",\"municipality_id\":\"3407\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jordskredhendelser i Gjøvik, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.\",\"text_en\":\"Some landslide events are expected in Gjøvik, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops.\"},{\"id\":\"3446-landslide\",\"municipality_id\":\"3446\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jordskredhendelser i Gran, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.\",\"text_en\":\"Some landslide events are expected in Gran, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops.\"},{\"id\":\"3417-landslide\",\"municipality_id\":\"3417\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jordskredhendelser i Grue, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.\",\"text_en\":\"Some landslide events are expected in Grue, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops.\"},{\"id\":\"3403-landslide\",\"municipality_id\":\"3403\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jordskredhendelser i Hamar, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.\",\"text_en\":\"Some landslide events are expected in Hamar, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops.\"},{\"id\":\"3401-landslide\",\"municipality_id\":\"3401\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jordskredhendelser i Kongsvinger, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.\",\"text_en\":\"Some landslide events are expected in Kongsvinger, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops.\"},{\"id\":\"3432-landslide\",\"municipality_id\":\"3432\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jordskredhendelser i Lesja, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.\",\"text_en\":\"Some landslide events are expected in Lesja, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops.\"},{\"id\":\"3405-landslide\",\"municipality_id\":\"3405\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jordskredhendelser i Lillehammer, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.\",\"text_en\":\"Some landslide events are expected in Lillehammer, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops.\"}]}",
+    "structured_output": {
+     "entries": [
+      {
+       "id": "3428-landslide",
+       "municipality_id": "3428",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jordskredhendelser i Alvdal, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+       "text_en": "Some landslide events are expected in Alvdal, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+      },
+      {
+       "id": "3431-landslide",
+       "municipality_id": "3431",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jordskredhendelser i Dovre, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+       "text_en": "Some landslide events are expected in Dovre, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+      },
+      {
+       "id": "3416-landslide",
+       "municipality_id": "3416",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jordskredhendelser i Eidskog, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+       "text_en": "Some landslide events are expected in Eidskog, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+      },
+      {
+       "id": "3420-landslide",
+       "municipality_id": "3420",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jordskredhendelser i Elverum, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+       "text_en": "Some landslide events are expected in Elverum, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+      },
+      {
+       "id": "3425-landslide",
+       "municipality_id": "3425",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jordskredhendelser i Engerdal, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+       "text_en": "Some landslide events are expected in Engerdal, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+      },
+      {
+       "id": "3450-landslide",
+       "municipality_id": "3450",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jordskredhendelser i Etnedal, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+       "text_en": "Some landslide events are expected in Etnedal, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+      },
+      {
+       "id": "3429-landslide",
+       "municipality_id": "3429",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jordskredhendelser i Folldal, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+       "text_en": "Some landslide events are expected in Folldal, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+      },
+      {
+       "id": "3441-landslide",
+       "municipality_id": "3441",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jordskredhendelser i Gausdal, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+       "text_en": "Some landslide events are expected in Gausdal, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+      },
+      {
+       "id": "3407-landslide",
+       "municipality_id": "3407",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jordskredhendelser i Gjøvik, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+       "text_en": "Some landslide events are expected in Gjøvik, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+      },
+      {
+       "id": "3446-landslide",
+       "municipality_id": "3446",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jordskredhendelser i Gran, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+       "text_en": "Some landslide events are expected in Gran, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+      },
+      {
+       "id": "3417-landslide",
+       "municipality_id": "3417",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jordskredhendelser i Grue, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+       "text_en": "Some landslide events are expected in Grue, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+      },
+      {
+       "id": "3403-landslide",
+       "municipality_id": "3403",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jordskredhendelser i Hamar, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+       "text_en": "Some landslide events are expected in Hamar, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+      },
+      {
+       "id": "3401-landslide",
+       "municipality_id": "3401",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jordskredhendelser i Kongsvinger, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+       "text_en": "Some landslide events are expected in Kongsvinger, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+      },
+      {
+       "id": "3432-landslide",
+       "municipality_id": "3432",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jordskredhendelser i Lesja, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+       "text_en": "Some landslide events are expected in Lesja, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+      },
+      {
+       "id": "3405-landslide",
+       "municipality_id": "3405",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jordskredhendelser i Lillehammer, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring, og følg med på utviklingen.",
+       "text_en": "Some landslide events are expected in Lillehammer, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on how the situation develops."
+      }
+     ]
+    },
+    "ttft_ms": 8296,
+    "type": "result",
+    "duration_ms": 17413,
+    "uuid": "6c52040a-40cb-4c1c-88eb-c89a3f2085c2",
+    "ttft_stream_ms": 1686,
+    "time_to_request_ms": 61,
+    "first_content_frame_ms": 1687,
+    "queued_turn_count": 0,
+    "result_index": 0
+   },
+   "subtype": "success",
+   "is_error": false,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2760,
+    "cache_read_input_tokens": 1695,
+    "output_tokens": 5463,
+    "output_tokens_details": {
+     "thinking_tokens": 1909
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 2760
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 5463,
+      "cache_read_input_tokens": 1695,
+      "cache_creation_input_tokens": 2760,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 2760,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "models_observed": [
+    "claude-haiku-5-5"
+   ],
+   "cost_reported_raw": 0.00309365,
+   "chunk": 1,
+   "ids_returned": [
+    "3428-landslide",
+    "3431-landslide",
+    "3416-landslide",
+    "3420-landslide",
+    "3425-landslide",
+    "3450-landslide",
+    "3429-landslide",
+    "3441-landslide",
+    "3407-landslide",
+    "3446-landslide",
+    "3417-landslide",
+    "3403-landslide",
+    "3401-landslide",
+    "3432-landslide",
+    "3405-landslide"
+   ]
+  },
+  {
+   "ids": [
+    "3434-landslide",
+    "3412-landslide",
+    "3451-landslide",
+    "3436-landslide",
+    "3414-landslide",
+    "3448-landslide",
+    "3430-landslide",
+    "3424-landslide",
+    "3439-landslide",
+    "3411-landslide",
+    "3437-landslide",
+    "3433-landslide",
+    "3413-landslide",
+    "3423-landslide",
+    "3447-landslide"
+   ],
+   "granted_usd": 0.199,
+   "model_requested": [
+    "haiku"
+   ],
+   "billing": "api_key",
+   "prompt": "<items>\n{\"texts\":{\"T1\":\"Varsel om jord- og flomskredfare, gult nivå for Innlandet\",\"T2\":\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det ventes stedvis kraftige regnbyger på dagen onsdag. Bygeaktiviteten vil så avta noe før det ventes mer nedbør og kraftige byger utover dagen torsdag. Med gjeldende prognose er dalstrøkene i Innlandet mest utsatt, og skredfaren vil være størst der de kraftigste bygene treffer. Bratte skråninger samt bekke- og elveløp med stor vannføring kan være spesielt utsatt.\",\"T3\":\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\",\"T4\":\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det ventes mye regn og kraftige byger utover dagen torsdag. Med gjeldende prognose er dalstrøkene i Innlandet mest utsatt, og skredfaren vil være størst der de kraftigste bygene treffer. Bratte skråninger samt bekke- og elveløp med stor vannføring kan være spesielt utsatt.\"},\"items\":[{\"id\":\"3434-landslide\",\"municipality_id\":\"3434\",\"municipality_name\":\"Lom\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3412-landslide\",\"municipality_id\":\"3412\",\"municipality_name\":\"Løten\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3451-landslide\",\"municipality_id\":\"3451\",\"municipality_name\":\"Nord-Aurdal\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3436-landslide\",\"municipality_id\":\"3436\",\"municipality_name\":\"Nord-Fron\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3414-landslide\",\"municipality_id\":\"3414\",\"municipality_name\":\"Nord-Odal\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3448-landslide\",\"municipality_id\":\"3448\",\"municipality_name\":\"Nordre Land\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3430-landslide\",\"municipality_id\":\"3430\",\"municipality_name\":\"Os\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3424-landslide\",\"municipality_id\":\"3424\",\"municipality_name\":\"Rendalen\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3439-landslide\",\"municipality_id\":\"3439\",\"municipality_name\":\"Ringebu\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3411-landslide\",\"municipality_id\":\"3411\",\"municipality_name\":\"Ringsaker\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3437-landslide\",\"municipality_id\":\"3437\",\"municipality_name\":\"Sel\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3433-landslide\",\"municipality_id\":\"3433\",\"municipality_name\":\"Skjåk\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3413-landslide\",\"municipality_id\":\"3413\",\"municipality_name\":\"Stange\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3423-landslide\",\"municipality_id\":\"3423\",\"municipality_name\":\"Stor-Elvdal\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3447-landslide\",\"municipality_id\":\"3447\",\"municipality_name\":\"Søndre Land\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]}]}\n</items>",
+   "cost_usd": 0.002962775,
+   "exit_code": 0,
+   "latency_s": 19.35,
+   "envelope": {
+    "duration_api_ms": 16244,
+    "stop_reason": "tool_use",
+    "session_id": "2bb1b2ac-cb5d-44a8-937b-8fe5f33cbb70",
+    "total_cost_usd": 0.002962775,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 2769,
+     "cache_read_input_tokens": 1695,
+     "output_tokens": 5199,
+     "output_tokens_details": {
+      "thinking_tokens": 1342
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 2769
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 5199,
+       "cache_read_input_tokens": 1695,
+       "cache_creation_input_tokens": 2769,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 2769,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "modelUsage": {
+     "claude-haiku-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 5199,
+      "cacheReadInputTokens": 1695,
+      "cacheCreationInputTokens": 2769,
+      "webSearchRequests": 0,
+      "costUSD": 0.002962775,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1342,
+      "cacheCreationEphemeral5mInputTokens": 2769,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+     }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+     "spawned": 0,
+     "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+     },
+     "started_in_background": 0,
+     "max_depth": 0,
+     "spawned_by_subagents": 0,
+     "completed": 0,
+     "failed": 0,
+     "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+     },
+     "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+     },
+     "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "{\"entries\":[{\"id\":\"3434-landslide\",\"municipality_id\":\"3434\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jord- og flomskredhendelser i Lom kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.\",\"text_en\":\"Some landslide and flood slide events are expected in Lom municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation.\"},{\"id\":\"3412-landslide\",\"municipality_id\":\"3412\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jord- og flomskredhendelser i Løten kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.\",\"text_en\":\"Some landslide and flood slide events are expected in Løten municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation.\"},{\"id\":\"3451-landslide\",\"municipality_id\":\"3451\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jord- og flomskredhendelser i Nord-Aurdal kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.\",\"text_en\":\"Some landslide and flood slide events are expected in Nord-Aurdal municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation.\"},{\"id\":\"3436-landslide\",\"municipality_id\":\"3436\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jord- og flomskredhendelser i Nord-Fron kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.\",\"text_en\":\"Some landslide and flood slide events are expected in Nord-Fron municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation.\"},{\"id\":\"3414-landslide\",\"municipality_id\":\"3414\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jord- og flomskredhendelser i Nord-Odal kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.\",\"text_en\":\"Some landslide and flood slide events are expected in Nord-Odal municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation.\"},{\"id\":\"3448-landslide\",\"municipality_id\":\"3448\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jord- og flomskredhendelser i Nordre Land kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.\",\"text_en\":\"Some landslide and flood slide events are expected in Nordre Land municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation.\"},{\"id\":\"3430-landslide\",\"municipality_id\":\"3430\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jord- og flomskredhendelser i Os kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.\",\"text_en\":\"Some landslide and flood slide events are expected in Os municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation.\"},{\"id\":\"3424-landslide\",\"municipality_id\":\"3424\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jord- og flomskredhendelser i Rendalen kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.\",\"text_en\":\"Some landslide and flood slide events are expected in Rendalen municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation.\"},{\"id\":\"3439-landslide\",\"municipality_id\":\"3439\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jord- og flomskredhendelser i Ringebu kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.\",\"text_en\":\"Some landslide and flood slide events are expected in Ringebu municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation.\"},{\"id\":\"3411-landslide\",\"municipality_id\":\"3411\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jord- og flomskredhendelser i Ringsaker kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.\",\"text_en\":\"Some landslide and flood slide events are expected in Ringsaker municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation.\"},{\"id\":\"3437-landslide\",\"municipality_id\":\"3437\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jord- og flomskredhendelser i Sel kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.\",\"text_en\":\"Some landslide and flood slide events are expected in Sel municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation.\"},{\"id\":\"3433-landslide\",\"municipality_id\":\"3433\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jord- og flomskredhendelser i Skjåk kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.\",\"text_en\":\"Some landslide and flood slide events are expected in Skjåk municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation.\"},{\"id\":\"3413-landslide\",\"municipality_id\":\"3413\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jord- og flomskredhendelser i Stange kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.\",\"text_en\":\"Some landslide and flood slide events are expected in Stange municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation.\"},{\"id\":\"3423-landslide\",\"municipality_id\":\"3423\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jord- og flomskredhendelser i Stor-Elvdal kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.\",\"text_en\":\"Some landslide and flood slide events are expected in Stor-Elvdal municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation.\"},{\"id\":\"3447-landslide\",\"municipality_id\":\"3447\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jord- og flomskredhendelser i Søndre Land kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.\",\"text_en\":\"Some landslide and flood slide events are expected in Søndre Land municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation.\"}]}",
+    "structured_output": {
+     "entries": [
+      {
+       "id": "3434-landslide",
+       "municipality_id": "3434",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jord- og flomskredhendelser i Lom kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+       "text_en": "Some landslide and flood slide events are expected in Lom municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+      },
+      {
+       "id": "3412-landslide",
+       "municipality_id": "3412",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jord- og flomskredhendelser i Løten kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+       "text_en": "Some landslide and flood slide events are expected in Løten municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+      },
+      {
+       "id": "3451-landslide",
+       "municipality_id": "3451",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jord- og flomskredhendelser i Nord-Aurdal kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+       "text_en": "Some landslide and flood slide events are expected in Nord-Aurdal municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+      },
+      {
+       "id": "3436-landslide",
+       "municipality_id": "3436",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jord- og flomskredhendelser i Nord-Fron kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+       "text_en": "Some landslide and flood slide events are expected in Nord-Fron municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+      },
+      {
+       "id": "3414-landslide",
+       "municipality_id": "3414",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jord- og flomskredhendelser i Nord-Odal kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+       "text_en": "Some landslide and flood slide events are expected in Nord-Odal municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+      },
+      {
+       "id": "3448-landslide",
+       "municipality_id": "3448",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jord- og flomskredhendelser i Nordre Land kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+       "text_en": "Some landslide and flood slide events are expected in Nordre Land municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+      },
+      {
+       "id": "3430-landslide",
+       "municipality_id": "3430",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jord- og flomskredhendelser i Os kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+       "text_en": "Some landslide and flood slide events are expected in Os municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+      },
+      {
+       "id": "3424-landslide",
+       "municipality_id": "3424",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jord- og flomskredhendelser i Rendalen kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+       "text_en": "Some landslide and flood slide events are expected in Rendalen municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+      },
+      {
+       "id": "3439-landslide",
+       "municipality_id": "3439",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jord- og flomskredhendelser i Ringebu kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+       "text_en": "Some landslide and flood slide events are expected in Ringebu municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+      },
+      {
+       "id": "3411-landslide",
+       "municipality_id": "3411",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jord- og flomskredhendelser i Ringsaker kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+       "text_en": "Some landslide and flood slide events are expected in Ringsaker municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+      },
+      {
+       "id": "3437-landslide",
+       "municipality_id": "3437",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jord- og flomskredhendelser i Sel kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+       "text_en": "Some landslide and flood slide events are expected in Sel municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+      },
+      {
+       "id": "3433-landslide",
+       "municipality_id": "3433",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jord- og flomskredhendelser i Skjåk kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+       "text_en": "Some landslide and flood slide events are expected in Skjåk municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+      },
+      {
+       "id": "3413-landslide",
+       "municipality_id": "3413",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jord- og flomskredhendelser i Stange kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+       "text_en": "Some landslide and flood slide events are expected in Stange municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+      },
+      {
+       "id": "3423-landslide",
+       "municipality_id": "3423",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jord- og flomskredhendelser i Stor-Elvdal kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+       "text_en": "Some landslide and flood slide events are expected in Stor-Elvdal municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+      },
+      {
+       "id": "3447-landslide",
+       "municipality_id": "3447",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jord- og flomskredhendelser i Søndre Land kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger samt bekke- og elveløp med stor vannføring, og hold deg oppdatert om utviklingen.",
+       "text_en": "Some landslide and flood slide events are expected in Søndre Land municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and keep up to date on the situation."
+      }
+     ]
+    },
+    "ttft_ms": 6446,
+    "type": "result",
+    "duration_ms": 16312,
+    "uuid": "8caedd49-15ee-4542-863d-34b4a7bcd2f7",
+    "ttft_stream_ms": 1720,
+    "time_to_request_ms": 73,
+    "first_content_frame_ms": 1721,
+    "queued_turn_count": 0,
+    "result_index": 0
+   },
+   "subtype": "success",
+   "is_error": false,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2769,
+    "cache_read_input_tokens": 1695,
+    "output_tokens": 5199,
+    "output_tokens_details": {
+     "thinking_tokens": 1342
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 2769
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 5199,
+      "cache_read_input_tokens": 1695,
+      "cache_creation_input_tokens": 2769,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 2769,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "models_observed": [
+    "claude-haiku-5-5"
+   ],
+   "cost_reported_raw": 0.002962775,
+   "chunk": 2,
+   "ids_returned": [
+    "3434-landslide",
+    "3412-landslide",
+    "3451-landslide",
+    "3436-landslide",
+    "3414-landslide",
+    "3448-landslide",
+    "3430-landslide",
+    "3424-landslide",
+    "3439-landslide",
+    "3411-landslide",
+    "3437-landslide",
+    "3433-landslide",
+    "3413-landslide",
+    "3423-landslide",
+    "3447-landslide"
+   ]
+  },
+  {
+   "ids": [
+    "3449-landslide",
+    "3438-landslide",
+    "3415-landslide",
+    "3426-landslide",
+    "3421-landslide",
+    "3427-landslide",
+    "3454-landslide",
+    "3452-landslide",
+    "3443-landslide",
+    "3435-landslide",
+    "3419-landslide",
+    "3422-landslide",
+    "3418-landslide",
+    "3442-landslide",
+    "3440-landslide"
+   ],
+   "granted_usd": 0.297,
+   "model_requested": [
+    "haiku"
+   ],
+   "billing": "api_key",
+   "prompt": "<items>\n{\"texts\":{\"T1\":\"Varsel om jord- og flomskredfare, gult nivå for Innlandet\",\"T2\":\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det ventes stedvis kraftige regnbyger på dagen onsdag. Bygeaktiviteten vil så avta noe før det ventes mer nedbør og kraftige byger utover dagen torsdag. Med gjeldende prognose er dalstrøkene i Innlandet mest utsatt, og skredfaren vil være størst der de kraftigste bygene treffer. Bratte skråninger samt bekke- og elveløp med stor vannføring kan være spesielt utsatt.\",\"T3\":\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\",\"T4\":\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det ventes mye regn og kraftige byger utover dagen torsdag. Med gjeldende prognose er dalstrøkene i Innlandet mest utsatt, og skredfaren vil være størst der de kraftigste bygene treffer. Bratte skråninger samt bekke- og elveløp med stor vannføring kan være spesielt utsatt.\"},\"items\":[{\"id\":\"3449-landslide\",\"municipality_id\":\"3449\",\"municipality_name\":\"Sør-Aurdal\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3438-landslide\",\"municipality_id\":\"3438\",\"municipality_name\":\"Sør-Fron\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3415-landslide\",\"municipality_id\":\"3415\",\"municipality_name\":\"Sør-Odal\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3426-landslide\",\"municipality_id\":\"3426\",\"municipality_name\":\"Tolga\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3421-landslide\",\"municipality_id\":\"3421\",\"municipality_name\":\"Trysil\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3427-landslide\",\"municipality_id\":\"3427\",\"municipality_name\":\"Tynset\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3454-landslide\",\"municipality_id\":\"3454\",\"municipality_name\":\"Vang\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3452-landslide\",\"municipality_id\":\"3452\",\"municipality_name\":\"Vestre Slidre\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3443-landslide\",\"municipality_id\":\"3443\",\"municipality_name\":\"Vestre Toten\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3435-landslide\",\"municipality_id\":\"3435\",\"municipality_name\":\"Vågå\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3419-landslide\",\"municipality_id\":\"3419\",\"municipality_name\":\"Våler\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3422-landslide\",\"municipality_id\":\"3422\",\"municipality_name\":\"Åmot\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3418-landslide\",\"municipality_id\":\"3418\",\"municipality_name\":\"Åsnes\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3442-landslide\",\"municipality_id\":\"3442\",\"municipality_name\":\"Østre Toten\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]},{\"id\":\"3440-landslide\",\"municipality_id\":\"3440\",\"municipality_name\":\"Øyer\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\"]}]}\n</items>",
+   "cost_usd": 0.0073496149999999994,
+   "exit_code": 0,
+   "latency_s": 41.96,
+   "envelope": {
+    "duration_api_ms": 39027,
+    "stop_reason": "tool_use",
+    "session_id": "3442d6e9-8202-4830-a711-e6d5a0abcdf6",
+    "total_cost_usd": 0.0073496149999999994,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_input_tokens": 5893,
+     "cache_read_input_tokens": 6159,
+     "output_tokens": 13102,
+     "output_tokens_details": {
+      "thinking_tokens": 1817
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 5893
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 5683,
+       "cache_read_input_tokens": 4464,
+       "cache_creation_input_tokens": 3124,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 3124,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "modelUsage": {
+     "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 13102,
+      "cacheReadInputTokens": 6159,
+      "cacheCreationInputTokens": 5893,
+      "webSearchRequests": 0,
+      "costUSD": 0.0073496149999999994,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1817,
+      "cacheCreationEphemeral5mInputTokens": 5893,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+     }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+     "spawned": 0,
+     "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+     },
+     "started_in_background": 0,
+     "max_depth": 0,
+     "spawned_by_subagents": 0,
+     "completed": 0,
+     "failed": 0,
+     "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+     },
+     "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+     },
+     "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "{\"entries\":[{\"id\":\"3449-landslide\",\"municipality_id\":\"3449\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Sør-Aurdal ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.\",\"text_en\":\"In Sør-Aurdal, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3438-landslide\",\"municipality_id\":\"3438\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Sør-Fron ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.\",\"text_en\":\"In Sør-Fron, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3415-landslide\",\"municipality_id\":\"3415\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Sør-Odal ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.\",\"text_en\":\"In Sør-Odal, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3426-landslide\",\"municipality_id\":\"3426\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Tolga ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.\",\"text_en\":\"In Tolga, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3421-landslide\",\"municipality_id\":\"3421\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Trysil ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.\",\"text_en\":\"In Trysil, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3427-landslide\",\"municipality_id\":\"3427\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Tynset ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.\",\"text_en\":\"In Tynset, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3454-landslide\",\"municipality_id\":\"3454\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Vang ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.\",\"text_en\":\"In Vang, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3452-landslide\",\"municipality_id\":\"3452\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Vestre Slidre ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.\",\"text_en\":\"In Vestre Slidre, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3443-landslide\",\"municipality_id\":\"3443\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Vestre Toten ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.\",\"text_en\":\"In Vestre Toten, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3435-landslide\",\"municipality_id\":\"3435\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Vågå ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.\",\"text_en\":\"In Vågå, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3419-landslide\",\"municipality_id\":\"3419\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Våler ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.\",\"text_en\":\"In Våler, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3422-landslide\",\"municipality_id\":\"3422\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Åmot ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.\",\"text_en\":\"In Åmot, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3418-landslide\",\"municipality_id\":\"3418\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Åsnes ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.\",\"text_en\":\"In Åsnes, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3442-landslide\",\"municipality_id\":\"3442\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Østre Toten ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.\",\"text_en\":\"In Østre Toten, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves.\"},{\"id\":\"3440-landslide\",\"municipality_id\":\"3440\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"I Øyer ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.\",\"text_en\":\"In Øyer, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves.\"}]}",
+    "structured_output": {
+     "entries": [
+      {
+       "id": "3449-landslide",
+       "municipality_id": "3449",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Sør-Aurdal ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+       "text_en": "In Sør-Aurdal, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3438-landslide",
+       "municipality_id": "3438",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Sør-Fron ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+       "text_en": "In Sør-Fron, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3415-landslide",
+       "municipality_id": "3415",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Sør-Odal ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+       "text_en": "In Sør-Odal, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3426-landslide",
+       "municipality_id": "3426",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Tolga ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+       "text_en": "In Tolga, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3421-landslide",
+       "municipality_id": "3421",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Trysil ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+       "text_en": "In Trysil, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3427-landslide",
+       "municipality_id": "3427",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Tynset ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+       "text_en": "In Tynset, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3454-landslide",
+       "municipality_id": "3454",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Vang ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+       "text_en": "In Vang, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3452-landslide",
+       "municipality_id": "3452",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Vestre Slidre ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+       "text_en": "In Vestre Slidre, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3443-landslide",
+       "municipality_id": "3443",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Vestre Toten ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+       "text_en": "In Vestre Toten, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3435-landslide",
+       "municipality_id": "3435",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Vågå ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+       "text_en": "In Vågå, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3419-landslide",
+       "municipality_id": "3419",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Våler ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+       "text_en": "In Våler, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3422-landslide",
+       "municipality_id": "3422",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Åmot ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+       "text_en": "In Åmot, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3418-landslide",
+       "municipality_id": "3418",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Åsnes ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+       "text_en": "In Åsnes, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3442-landslide",
+       "municipality_id": "3442",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Østre Toten ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+       "text_en": "In Østre Toten, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+      },
+      {
+       "id": "3440-landslide",
+       "municipality_id": "3440",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "I Øyer ventes noen jordskred- og flomskredhendelser, og enkelte store hendelser kan forekomme. Stedvis kraftige regnbyger kan gi størst skredfare i dalstrøkene der bygene treffer, og utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+       "text_en": "In Øyer, some landslide and flood-slide events are expected, and some large events may occur. Heavy showers may occur in places, and the risk is expected to be greatest in the valley areas where the heaviest showers hit; exposed railway and road sections may be closed. Stay away from steep slopes and from streams and watercourses with high flow, and keep culverts and other water channels clear of snow, ice, gravel, litter, twigs and leaves."
+      }
+     ]
+    },
+    "ttft_ms": 8348,
+    "type": "result",
+    "duration_ms": 39099,
+    "uuid": "86d3ca1c-244f-49a7-a967-0430e4999092",
+    "ttft_stream_ms": 1624,
+    "time_to_request_ms": 60,
+    "first_content_frame_ms": 1624,
+    "queued_turn_count": 0,
+    "result_index": 0
+   },
+   "subtype": "success",
+   "is_error": false,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 5893,
+    "cache_read_input_tokens": 6159,
+    "output_tokens": 13102,
+    "output_tokens_details": {
+     "thinking_tokens": 1817
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 5893
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 5683,
+      "cache_read_input_tokens": 4464,
+      "cache_creation_input_tokens": 3124,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3124,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "models_observed": [
+    "claude-haiku-5-5"
+   ],
+   "cost_reported_raw": 0.0073496149999999994,
+   "chunk": 3,
+   "ids_returned": [
+    "3449-landslide",
+    "3438-landslide",
+    "3415-landslide",
+    "3426-landslide",
+    "3421-landslide",
+    "3427-landslide",
+    "3454-landslide",
+    "3452-landslide",
+    "3443-landslide",
+    "3435-landslide",
+    "3419-landslide",
+    "3422-landslide",
+    "3418-landslide",
+    "3442-landslide",
+    "3440-landslide"
+   ]
+  },
+  {
+   "ids": [
+    "3453-landslide"
+   ],
+   "granted_usd": 0.5866,
+   "model_requested": [
+    "haiku"
+   ],
+   "billing": "api_key",
+   "prompt": "<items>\n[{\"id\":\"3453-landslide\",\"municipality_id\":\"3453\",\"municipality_name\":\"Øystre Slidre\",\"hazard\":\"landslide\",\"max_level\":2,\"days\":[{\"date\":\"2021-07-28\",\"level\":2},{\"date\":\"2021-07-29\",\"level\":2}],\"texts\":[\"Varsel om jord- og flomskredfare, gult nivå for Innlandet\",\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det ventes stedvis kraftige regnbyger på dagen onsdag. Bygeaktiviteten vil så avta noe før det ventes mer nedbør og kraftige byger utover dagen torsdag. Med gjeldende prognose er dalstrøkene i Innlandet mest utsatt, og skredfaren vil være størst der de kraftigste bygene treffer. Bratte skråninger samt bekke- og elveløp med stor vannføring kan være spesielt utsatt.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\",\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det ventes mye regn og kraftige byger utover dagen torsdag. Med gjeldende prognose er dalstrøkene i Innlandet mest utsatt, og skredfaren vil være størst der de kraftigste bygene treffer. Bratte skråninger samt bekke- og elveløp med stor vannføring kan være spesielt utsatt.\"]}]\n</items>",
+   "cost_usd": 0.00072565,
+   "exit_code": 0,
+   "latency_s": 8.26,
+   "envelope": {
+    "duration_api_ms": 5038,
+    "stop_reason": "tool_use",
+    "session_id": "71a4f9d2-a671-4e0c-bb8b-57763ad1ac33",
+    "total_cost_usd": 0.00072565,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 1216,
+     "cache_read_input_tokens": 1695,
+     "output_tokens": 1113,
+     "output_tokens_details": {
+      "thinking_tokens": 735
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 1216
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 1113,
+       "cache_read_input_tokens": 1695,
+       "cache_creation_input_tokens": 1216,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 1216,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "modelUsage": {
+     "claude-haiku-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 1113,
+      "cacheReadInputTokens": 1695,
+      "cacheCreationInputTokens": 1216,
+      "webSearchRequests": 0,
+      "costUSD": 0.00072565,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 735,
+      "cacheCreationEphemeral5mInputTokens": 1216,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+     }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+     "spawned": 0,
+     "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+     },
+     "started_in_background": 0,
+     "max_depth": 0,
+     "spawned_by_subagents": 0,
+     "completed": 0,
+     "failed": 0,
+     "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+     },
+     "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+     },
+     "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "{\"entries\":[{\"id\":\"3453-landslide\",\"municipality_id\":\"3453\",\"hazard\":\"landslide\",\"max_level\":2,\"text_nb\":\"Det ventes noen jord- og flomskredhendelser i Øystre Slidre kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det anbefales å holde seg unna bratte skråninger og bekke- og elveløp med stor vannføring, og å holde stikkrenner, kummer og andre vannveier fri for snø, is, grus, søppel, kvist og løv.\",\"text_en\":\"Some landslide and flood slide events are expected in Øystre Slidre municipality, and a few large events may occur. Exposed railway and road sections may be closed. The official advice is to stay away from steep slopes and from streams and watercourses with high water flow, and to keep culverts, drains and other water channels free of snow, ice, gravel, litter, twigs and leaves.\"}]}",
+    "structured_output": {
+     "entries": [
+      {
+       "id": "3453-landslide",
+       "municipality_id": "3453",
+       "hazard": "landslide",
+       "max_level": 2,
+       "text_nb": "Det ventes noen jord- og flomskredhendelser i Øystre Slidre kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det anbefales å holde seg unna bratte skråninger og bekke- og elveløp med stor vannføring, og å holde stikkrenner, kummer og andre vannveier fri for snø, is, grus, søppel, kvist og løv.",
+       "text_en": "Some landslide and flood slide events are expected in Øystre Slidre municipality, and a few large events may occur. Exposed railway and road sections may be closed. The official advice is to stay away from steep slopes and from streams and watercourses with high water flow, and to keep culverts, drains and other water channels free of snow, ice, gravel, litter, twigs and leaves."
+      }
+     ]
+    },
+    "ttft_ms": 4022,
+    "type": "result",
+    "duration_ms": 5102,
+    "uuid": "066ebdb8-6971-4572-b951-09a9bc6cf147",
+    "ttft_stream_ms": 1636,
+    "time_to_request_ms": 70,
+    "first_content_frame_ms": 1636,
+    "queued_turn_count": 0,
+    "result_index": 0
+   },
+   "subtype": "success",
+   "is_error": false,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1216,
+    "cache_read_input_tokens": 1695,
+    "output_tokens": 1113,
+    "output_tokens_details": {
+     "thinking_tokens": 735
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 1216
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1113,
+      "cache_read_input_tokens": 1695,
+      "cache_creation_input_tokens": 1216,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 1216,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "models_observed": [
+    "claude-haiku-5-5"
+   ],
+   "cost_reported_raw": 0.00072565,
+   "chunk": 4,
+   "ids_returned": [
+    "3453-landslide"
+   ]
+  }
+ ]
+}

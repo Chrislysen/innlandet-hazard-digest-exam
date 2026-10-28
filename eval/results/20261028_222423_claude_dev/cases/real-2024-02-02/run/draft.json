@@ -1,0 +1,53 @@
+{
+ "backend": "claude",
+ "entries": [
+  {
+   "id": "3432-landslide",
+   "municipality_id": "3432",
+   "hazard": "landslide",
+   "max_level": 3,
+   "text_nb": "Det er fare for jordskred i Lesja på grunn av snøsmelting og regn, særlig i bratte skråninger og langs bekker og elveløp. Hold deg unna bratte skråninger og bekker og elveløp med stor vannføring, og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel og løv.",
+   "text_en": "There is a risk of landslides in Lesja due to snowmelt and rain, especially on steep slopes and along streams and watercourses. Keep away from steep slopes and from streams and river channels with high water flow, and keep culverts and other water channels clear of snow, ice, gravel, debris and leaves."
+  },
+  {
+   "id": "3434-landslide",
+   "municipality_id": "3434",
+   "hazard": "landslide",
+   "max_level": 3,
+   "text_nb": "Det er fare for jordskred i Lom på grunn av snøsmelting og regn, særlig i bratte skråninger og langs bekker og elveløp. Hold deg unna bratte skråninger og bekker og elveløp med stor vannføring, og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel og løv.",
+   "text_en": "There is a risk of landslides in Lom due to snowmelt and rain, especially on steep slopes and along streams and watercourses. Keep away from steep slopes and from streams and river channels with high water flow, and keep culverts and other water channels clear of snow, ice, gravel, debris and leaves."
+  },
+  {
+   "id": "3433-landslide",
+   "municipality_id": "3433",
+   "hazard": "landslide",
+   "max_level": 3,
+   "text_nb": "Det er fare for jordskred i Skjåk på grunn av snøsmelting og regn, særlig i bratte skråninger og langs bekker og elveløp. Hold deg unna bratte skråninger og bekker og elveløp med stor vannføring, og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel og løv.",
+   "text_en": "There is a risk of landslides in Skjåk due to snowmelt and rain, especially on steep slopes and along streams and watercourses. Keep away from steep slopes and from streams and river channels with high water flow, and keep culverts and other water channels clear of snow, ice, gravel, debris and leaves."
+  },
+  {
+   "id": "3454-landslide",
+   "municipality_id": "3454",
+   "hazard": "landslide",
+   "max_level": 3,
+   "text_nb": "Det er fare for jordskred i Vang på grunn av snøsmelting og regn, særlig i bratte skråninger og langs bekker og elveløp. Hold deg unna bratte skråninger og bekker og elveløp med stor vannføring, og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel og løv.",
+   "text_en": "There is a risk of landslides in Vang due to snowmelt and rain, especially on steep slopes and along streams and watercourses. Keep away from steep slopes and from streams and river channels with high water flow, and keep culverts and other water channels clear of snow, ice, gravel, debris and leaves."
+  },
+  {
+   "id": "3452-landslide",
+   "municipality_id": "3452",
+   "hazard": "landslide",
+   "max_level": 3,
+   "text_nb": "Det er fare for jordskred i Vestre Slidre på grunn av snøsmelting og regn, særlig i bratte skråninger og langs bekker og elveløp. Hold deg unna bratte skråninger og bekker og elveløp med stor vannføring, og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel og løv.",
+   "text_en": "There is a risk of landslides in Vestre Slidre due to snowmelt and rain, especially on steep slopes and along streams and watercourses. Keep away from steep slopes and from streams and river channels with high water flow, and keep culverts and other water channels clear of snow, ice, gravel, debris and leaves."
+  },
+  {
+   "id": "3435-landslide",
+   "municipality_id": "3435",
+   "hazard": "landslide",
+   "max_level": 3,
+   "text_nb": "Det er fare for jordskred i Vågå på grunn av snøsmelting og regn, særlig i bratte skråninger og langs bekker og elveløp. Hold deg unna bratte skråninger og bekker og elveløp med stor vannføring, og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel og løv.",
+   "text_en": "There is a risk of landslides in Vågå due to snowmelt and rain, especially on steep slopes and along streams and watercourses. Keep away from steep slopes and from streams and river channels with high water flow, and keep culverts and other water channels clear of snow, ice, gravel, debris and leaves."
+  }
+ ]
+}

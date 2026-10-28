@@ -1,0 +1,693 @@
+{
+ "backend": "claude",
+ "feedback": null,
+ "granted_usd": 0.6,
+ "entries": [
+  {
+   "id": "3428-flood",
+   "municipality_id": "3428",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Flomfare i Alvdal knyttet til økt vannføring i bekker og elver, mulig isgang og lokale oversvømmelser. Det ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm på 24 timer. Hold deg oppdatert, flytt verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood risk in Alvdal from rising water in streams and rivers, possible ice movement and local flooding. Very heavy rain, 60-80 mm in 24 hours, is expected in the far northwest of Innlandet. Stay informed, move valuables away from exposed areas, clear culverts and water channels, and keep away from rivers and streams with high flow."
+  },
+  {
+   "id": "3428-landslide",
+   "municipality_id": "3428",
+   "hazard": "landslide",
+   "max_level": 3,
+   "text_nb": "Jord-, sørpe- og flomskred er forventet i Alvdal, og noen kan få store konsekvenser. Det ventes 100-150 mm nedbør i perioden, lokalt nærmere 200 mm, og stor snøsmelting på grunn av høye temperaturer og mye vind. Hold deg unna bratte skråninger og bekker med stor vannføring, vær oppmerksom på sørpeskred også i slakt terreng, og hold stikkrenner og vannveier frie.",
+   "text_en": "Landslides, slush slides and debris flows are expected in Alvdal, and some could have serious consequences. About 100-150 mm of rain is expected in the period, locally near 200 mm, along with heavy snowmelt from high temperatures and wind. Stay away from steep slopes and streams with high flow, be aware of slush slides even in flat terrain, and keep culverts and water channels clear."
+  },
+  {
+   "id": "3431-flood",
+   "municipality_id": "3431",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Flomfare i Dovre knyttet til økt vannføring i bekker og elver, mulig isgang og lokale oversvømmelser. Det ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm på 24 timer. Hold deg oppdatert, flytt verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood risk in Dovre from rising water in streams and rivers, possible ice movement and local flooding. Very heavy rain, 60-80 mm in 24 hours, is expected in the far northwest of Innlandet. Stay informed, move valuables away from exposed areas, clear culverts and water channels, and keep away from rivers and streams with high flow."
+  },
+  {
+   "id": "3431-landslide",
+   "municipality_id": "3431",
+   "hazard": "landslide",
+   "max_level": 3,
+   "text_nb": "Jord-, sørpe- og flomskred er forventet i Dovre, og noen kan få store konsekvenser. Det ventes 100-150 mm nedbør i perioden, lokalt nærmere 200 mm, og stor snøsmelting på grunn av høye temperaturer og mye vind. Hold deg unna bratte skråninger og bekker med stor vannføring, vær oppmerksom på sørpeskred også i slakt terreng, og hold stikkrenner og vannveier frie.",
+   "text_en": "Landslides, slush slides and debris flows are expected in Dovre, and some could have serious consequences. About 100-150 mm of rain is expected in the period, locally near 200 mm, along with heavy snowmelt from high temperatures and wind. Stay away from steep slopes and streams with high flow, be aware of slush slides even in flat terrain, and keep culverts and water channels clear."
+  },
+  {
+   "id": "3429-flood",
+   "municipality_id": "3429",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Flomfare i Folldal knyttet til økt vannføring i bekker og elver, mulig isgang og lokale oversvømmelser. Det ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm på 24 timer. Hold deg oppdatert, flytt verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood risk in Folldal from rising water in streams and rivers, possible ice movement and local flooding. Very heavy rain, 60-80 mm in 24 hours, is expected in the far northwest of Innlandet. Stay informed, move valuables away from exposed areas, clear culverts and water channels, and keep away from rivers and streams with high flow."
+  },
+  {
+   "id": "3429-landslide",
+   "municipality_id": "3429",
+   "hazard": "landslide",
+   "max_level": 3,
+   "text_nb": "Jord-, sørpe- og flomskred er forventet i Folldal, og noen kan få store konsekvenser. Det ventes 100-150 mm nedbør i perioden, lokalt nærmere 200 mm, og stor snøsmelting på grunn av høye temperaturer og mye vind. Hold deg unna bratte skråninger og bekker med stor vannføring, vær oppmerksom på sørpeskred også i slakt terreng, og hold stikkrenner og vannveier frie.",
+   "text_en": "Landslides, slush slides and debris flows are expected in Folldal, and some could have serious consequences. About 100-150 mm of rain is expected in the period, locally near 200 mm, along with heavy snowmelt from high temperatures and wind. Stay away from steep slopes and streams with high flow, be aware of slush slides even in flat terrain, and keep culverts and water channels clear."
+  },
+  {
+   "id": "3432-flood",
+   "municipality_id": "3432",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Flomfare i Lesja knyttet til økt vannføring i bekker og elver, mulig isgang og lokale oversvømmelser. Det ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm på 24 timer. Hold deg oppdatert, flytt verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood risk in Lesja from rising water in streams and rivers, possible ice movement and local flooding. Very heavy rain, 60-80 mm in 24 hours, is expected in the far northwest of Innlandet. Stay informed, move valuables away from exposed areas, clear culverts and water channels, and keep away from rivers and streams with high flow."
+  },
+  {
+   "id": "3432-landslide",
+   "municipality_id": "3432",
+   "hazard": "landslide",
+   "max_level": 3,
+   "text_nb": "Jord-, sørpe- og flomskred er forventet i Lesja, og noen kan få store konsekvenser. Det ventes 100-150 mm nedbør i perioden, lokalt nærmere 200 mm, og stor snøsmelting på grunn av høye temperaturer og mye vind. Hold deg unna bratte skråninger og bekker med stor vannføring, vær oppmerksom på sørpeskred også i slakt terreng, og hold stikkrenner og vannveier frie.",
+   "text_en": "Landslides, slush slides and debris flows are expected in Lesja, and some could have serious consequences. About 100-150 mm of rain is expected in the period, locally near 200 mm, along with heavy snowmelt from high temperatures and wind. Stay away from steep slopes and streams with high flow, be aware of slush slides even in flat terrain, and keep culverts and water channels clear."
+  },
+  {
+   "id": "3434-flood",
+   "municipality_id": "3434",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Flomfare i Lom knyttet til økt vannføring i bekker og elver, mulig isgang og lokale oversvømmelser. Det ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm på 24 timer. Hold deg oppdatert, flytt verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood risk in Lom from rising water in streams and rivers, possible ice movement and local flooding. Very heavy rain, 60-80 mm in 24 hours, is expected in the far northwest of Innlandet. Stay informed, move valuables away from exposed areas, clear culverts and water channels, and keep away from rivers and streams with high flow."
+  },
+  {
+   "id": "3434-landslide",
+   "municipality_id": "3434",
+   "hazard": "landslide",
+   "max_level": 3,
+   "text_nb": "Jord-, sørpe- og flomskred er forventet i Lom, og noen kan få store konsekvenser. Det ventes 100-150 mm nedbør i perioden, lokalt nærmere 200 mm, og stor snøsmelting på grunn av høye temperaturer og mye vind. Hold deg unna bratte skråninger og bekker med stor vannføring, vær oppmerksom på sørpeskred også i slakt terreng, og hold stikkrenner og vannveier frie.",
+   "text_en": "Landslides, slush slides and debris flows are expected in Lom, and some could have serious consequences. About 100-150 mm of rain is expected in the period, locally near 200 mm, along with heavy snowmelt from high temperatures and wind. Stay away from steep slopes and streams with high flow, be aware of slush slides even in flat terrain, and keep culverts and water channels clear."
+  },
+  {
+   "id": "3437-flood",
+   "municipality_id": "3437",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Flomfare i Sel knyttet til økt vannføring i bekker og elver, mulig isgang og lokale oversvømmelser. Det ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm på 24 timer. Hold deg oppdatert, flytt verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood risk in Sel from rising water in streams and rivers, possible ice movement and local flooding. Very heavy rain, 60-80 mm in 24 hours, is expected in the far northwest of Innlandet. Stay informed, move valuables away from exposed areas, clear culverts and water channels, and keep away from rivers and streams with high flow."
+  },
+  {
+   "id": "3437-landslide",
+   "municipality_id": "3437",
+   "hazard": "landslide",
+   "max_level": 3,
+   "text_nb": "Jord-, sørpe- og flomskred er forventet i Sel, og noen kan få store konsekvenser. Det ventes 100-150 mm nedbør i perioden, lokalt nærmere 200 mm, og stor snøsmelting på grunn av høye temperaturer og mye vind. Hold deg unna bratte skråninger og bekker med stor vannføring, vær oppmerksom på sørpeskred også i slakt terreng, og hold stikkrenner og vannveier frie.",
+   "text_en": "Landslides, slush slides and debris flows are expected in Sel, and some could have serious consequences. About 100-150 mm of rain is expected in the period, locally near 200 mm, along with heavy snowmelt from high temperatures and wind. Stay away from steep slopes and streams with high flow, be aware of slush slides even in flat terrain, and keep culverts and water channels clear."
+  },
+  {
+   "id": "3433-flood",
+   "municipality_id": "3433",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Flomfare i Skjåk knyttet til økt vannføring i bekker og elver, mulig isgang og lokale oversvømmelser. Det ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm på 24 timer. Hold deg oppdatert, flytt verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood risk in Skjåk from rising water in streams and rivers, possible ice movement and local flooding. Very heavy rain, 60-80 mm in 24 hours, is expected in the far northwest of Innlandet. Stay informed, move valuables away from exposed areas, clear culverts and water channels, and keep away from rivers and streams with high flow."
+  },
+  {
+   "id": "3433-landslide",
+   "municipality_id": "3433",
+   "hazard": "landslide",
+   "max_level": 3,
+   "text_nb": "Jord-, sørpe- og flomskred er forventet i Skjåk, og noen kan få store konsekvenser. Det ventes 100-150 mm nedbør i perioden, lokalt nærmere 200 mm, og stor snøsmelting på grunn av høye temperaturer og mye vind. Hold deg unna bratte skråninger og bekker med stor vannføring, vær oppmerksom på sørpeskred også i slakt terreng, og hold stikkrenner og vannveier frie.",
+   "text_en": "Landslides, slush slides and debris flows are expected in Skjåk, and some could have serious consequences. About 100-150 mm of rain is expected in the period, locally near 200 mm, along with heavy snowmelt from high temperatures and wind. Stay away from steep slopes and streams with high flow, be aware of slush slides even in flat terrain, and keep culverts and water channels clear."
+  },
+  {
+   "id": "3427-flood",
+   "municipality_id": "3427",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Flomfare i Tynset knyttet til økt vannføring i bekker og elver, mulig isgang og lokale oversvømmelser. Det ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm på 24 timer. Hold deg oppdatert, flytt verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood risk in Tynset from rising water in streams and rivers, possible ice movement and local flooding. Very heavy rain, 60-80 mm in 24 hours, is expected in the far northwest of Innlandet. Stay informed, move valuables away from exposed areas, clear culverts and water channels, and keep away from rivers and streams with high flow."
+  },
+  {
+   "id": "3427-landslide",
+   "municipality_id": "3427",
+   "hazard": "landslide",
+   "max_level": 3,
+   "text_nb": "For Tynset kommune er det varslet flere jord-, sørpe- og flomskred, og noen kan få store konsekvenser. Utsatt bebyggelse kan bli berørt, og framkommeligheten på veg og jernbane kan bli redusert. Hold deg oppdatert, hold deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og andre vannveier frie for snø, grus, kvist og løv.",
+   "text_en": "Several landslides, slush slides and debris flows (jord-, sørpe- og flomskred) are expected in Tynset municipality, and some may have large consequences. Exposed buildings may be affected, and travel on roads and railway may be reduced. Stay updated, keep away from steep slopes and streams with high water flow, and keep culverts and other water channels clear of snow, gravel, branches and leaves."
+  },
+  {
+   "id": "3454-flood",
+   "municipality_id": "3454",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Det er varslet flomfare i Vang kommune. Vannføringen i bekker og elver ventes å øke på grunn av mye nedbør og snøsmelting, og det kan oppstå lokale oversvømmelser og isgang. Hold deg oppdatert, sikre verdier i utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for Vang municipality. Water flow in streams and rivers is expected to rise due to heavy rain and snowmelt, and local flooding and ice run may occur. Stay updated, secure valuables in exposed areas, clear culverts and water channels, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3454-landslide",
+   "municipality_id": "3454",
+   "hazard": "landslide",
+   "max_level": 3,
+   "text_nb": "For Vang kommune er det varslet flere jord-, sørpe- og flomskred, og noen kan få store konsekvenser. Utsatt bebyggelse kan bli berørt, og framkommeligheten på veg og jernbane kan bli redusert. Hold deg oppdatert, hold deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og andre vannveier frie for snø, grus, kvist og løv.",
+   "text_en": "Several landslides, slush slides and debris flows (jord-, sørpe- og flomskred) are expected in Vang municipality, and some may have large consequences. Exposed buildings may be affected, and travel on roads and railway may be reduced. Stay updated, keep away from steep slopes and streams with high water flow, and keep culverts and other water channels clear of snow, gravel, branches and leaves."
+  },
+  {
+   "id": "3435-flood",
+   "municipality_id": "3435",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Det er varslet flomfare i Vågå kommune. Vannføringen i bekker og elver ventes å øke på grunn av mye nedbør og snøsmelting, og det kan oppstå lokale oversvømmelser og isgang. Hold deg oppdatert, sikre verdier i utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Flood warning for Vågå municipality. Water flow in streams and rivers is expected to rise due to heavy rain and snowmelt, and local flooding and ice run may occur. Stay updated, secure valuables in exposed areas, clear culverts and water channels, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3435-landslide",
+   "municipality_id": "3435",
+   "hazard": "landslide",
+   "max_level": 3,
+   "text_nb": "For Vågå kommune er det varslet flere jord-, sørpe- og flomskred, og noen kan få store konsekvenser. Utsatt bebyggelse kan bli berørt, og framkommeligheten på veg og jernbane kan bli redusert. Hold deg oppdatert, hold deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og andre vannveier frie for snø, grus, kvist og løv.",
+   "text_en": "Several landslides, slush slides and debris flows (jord-, sørpe- og flomskred) are expected in Vågå municipality, and some may have large consequences. Exposed buildings may be affected, and travel on roads and railway may be reduced. Stay updated, keep away from steep slopes and streams with high water flow, and keep culverts and other water channels clear of snow, gravel, branches and leaves."
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "call_log": [
+  {
+   "ids": [
+    "3428-flood",
+    "3428-landslide",
+    "3431-flood",
+    "3431-landslide",
+    "3429-flood",
+    "3429-landslide",
+    "3432-flood",
+    "3432-landslide",
+    "3434-flood",
+    "3434-landslide",
+    "3437-flood",
+    "3437-landslide",
+    "3433-flood",
+    "3433-landslide",
+    "3427-flood"
+   ],
+   "granted_usd": 0.3,
+   "model_requested": [
+    "haiku"
+   ],
+   "billing": "api_key",
+   "prompt": "<items>\n{\"texts\":{\"T1\":\"Varsel om flomfare, oransje nivå for nordvestlige deler av Innlandet fylke\",\"T2\":\"Vannføringen ventes å øke i bekker og elver i løpet av onsdag på grunn av mye nedbør og snøsmelting. Fra onsdag ettermiddag til torsdag kveld ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm/24t. Dette kan føre til lokale oversvømmelser fordi det er mye is i vassdragene og redusert infiltrasjonskapasitet i bakken pga. tele. Økt vannføring kan også føre til isgang med påfølgende fare for lokale oversvømmelser.\",\"T3\":\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"T4\":\"Varsel om flomfare, gult nivå for nordvestlige deler av Innlandet\",\"T5\":\"Det ventes ikke flomnivåer i de større elvene, men det vil fortsatt være fare for isgang og lokale oversvømmelser. Fra onsdag ettermiddag til torsdag kveld ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm/24t. Det blir kjøligere vær fra kvelden.\",\"T6\":\"Varsel om jord-, sørpe- og flomskredfare, oransje nivå for deler av Sør- og Midt-Norge\",\"T7\":\"Flere jord- sørpe- og flomskred er forventet. Noen kan få store konsekvenser. Utsatt bebyggelse kan bli berørt. Framkommelighet på veg og jernbane kan bli redusert. Sørpeskred løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. For flom- og jordskred er bratte skråninger, samt bekker og elveløp med stor vannføring spesielt utsatt. Med gjeldende prognose er indre strøk av Vestlandet og Midt-Norge særdeles utsatt. Det ventes 100-150 mm, lokalt nærmere 200 mm i perioden onsdag-torsdag. Høye temperaturer og mye vind fører til stor snøsmelting.\",\"T8\":\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Vær oppmerksom på mulige sørpeskred også i slak terreng. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Vær spesielt oppmerksom på slike utglidninger i områder hvor det er kartlagt kvikkleire, og i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\"},\"items\":[{\"id\":\"3428-flood\",\"municipality_id\":\"3428\",\"municipality_name\":\"Alvdal\",\"hazard\":\"flood\",\"max_level\":3,\"days\":[{\"date\":\"2022-01-12\",\"level\":3},{\"date\":\"2022-01-13\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\",\"T5\"]},{\"id\":\"3428-landslide\",\"municipality_id\":\"3428\",\"municipality_name\":\"Alvdal\",\"hazard\":\"landslide\",\"max_level\":3,\"days\":[{\"date\":\"2022-01-12\",\"level\":3},{\"date\":\"2022-01-13\",\"level\":3}],\"text_refs\":[\"T6\",\"T7\",\"T8\"]},{\"id\":\"3431-flood\",\"municipality_id\":\"3431\",\"municipality_name\":\"Dovre\",\"hazard\":\"flood\",\"max_level\":3,\"days\":[{\"date\":\"2022-01-12\",\"level\":3},{\"date\":\"2022-01-13\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\",\"T5\"]},{\"id\":\"3431-landslide\",\"municipality_id\":\"3431\",\"municipality_name\":\"Dovre\",\"hazard\":\"landslide\",\"max_level\":3,\"days\":[{\"date\":\"2022-01-12\",\"level\":3},{\"date\":\"2022-01-13\",\"level\":3}],\"text_refs\":[\"T6\",\"T7\",\"T8\"]},{\"id\":\"3429-flood\",\"municipality_id\":\"3429\",\"municipality_name\":\"Folldal\",\"hazard\":\"flood\",\"max_level\":3,\"days\":[{\"date\":\"2022-01-12\",\"level\":3},{\"date\":\"2022-01-13\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\",\"T5\"]},{\"id\":\"3429-landslide\",\"municipality_id\":\"3429\",\"municipality_name\":\"Folldal\",\"hazard\":\"landslide\",\"max_level\":3,\"days\":[{\"date\":\"2022-01-12\",\"level\":3},{\"date\":\"2022-01-13\",\"level\":3}],\"text_refs\":[\"T6\",\"T7\",\"T8\"]},{\"id\":\"3432-flood\",\"municipality_id\":\"3432\",\"municipality_name\":\"Lesja\",\"hazard\":\"flood\",\"max_level\":3,\"days\":[{\"date\":\"2022-01-12\",\"level\":3},{\"date\":\"2022-01-13\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\",\"T5\"]},{\"id\":\"3432-landslide\",\"municipality_id\":\"3432\",\"municipality_name\":\"Lesja\",\"hazard\":\"landslide\",\"max_level\":3,\"days\":[{\"date\":\"2022-01-12\",\"level\":3},{\"date\":\"2022-01-13\",\"level\":3}],\"text_refs\":[\"T6\",\"T7\",\"T8\"]},{\"id\":\"3434-flood\",\"municipality_id\":\"3434\",\"municipality_name\":\"Lom\",\"hazard\":\"flood\",\"max_level\":3,\"days\":[{\"date\":\"2022-01-12\",\"level\":3},{\"date\":\"2022-01-13\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\",\"T5\"]},{\"id\":\"3434-landslide\",\"municipality_id\":\"3434\",\"municipality_name\":\"Lom\",\"hazard\":\"landslide\",\"max_level\":3,\"days\":[{\"date\":\"2022-01-12\",\"level\":3},{\"date\":\"2022-01-13\",\"level\":3}],\"text_refs\":[\"T6\",\"T7\",\"T8\"]},{\"id\":\"3437-flood\",\"municipality_id\":\"3437\",\"municipality_name\":\"Sel\",\"hazard\":\"flood\",\"max_level\":3,\"days\":[{\"date\":\"2022-01-12\",\"level\":3},{\"date\":\"2022-01-13\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\",\"T5\"]},{\"id\":\"3437-landslide\",\"municipality_id\":\"3437\",\"municipality_name\":\"Sel\",\"hazard\":\"landslide\",\"max_level\":3,\"days\":[{\"date\":\"2022-01-12\",\"level\":3},{\"date\":\"2022-01-13\",\"level\":3}],\"text_refs\":[\"T6\",\"T7\",\"T8\"]},{\"id\":\"3433-flood\",\"municipality_id\":\"3433\",\"municipality_name\":\"Skjåk\",\"hazard\":\"flood\",\"max_level\":3,\"days\":[{\"date\":\"2022-01-12\",\"level\":3},{\"date\":\"2022-01-13\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\",\"T5\"]},{\"id\":\"3433-landslide\",\"municipality_id\":\"3433\",\"municipality_name\":\"Skjåk\",\"hazard\":\"landslide\",\"max_level\":3,\"days\":[{\"date\":\"2022-01-12\",\"level\":3},{\"date\":\"2022-01-13\",\"level\":3}],\"text_refs\":[\"T6\",\"T7\",\"T8\"]},{\"id\":\"3427-flood\",\"municipality_id\":\"3427\",\"municipality_name\":\"Tynset\",\"hazard\":\"flood\",\"max_level\":3,\"days\":[{\"date\":\"2022-01-12\",\"level\":3},{\"date\":\"2022-01-13\",\"level\":2}],\"text_refs\":[\"T1\",\"T2\",\"T3\",\"T4\",\"T5\"]}]}\n</items>",
+   "cost_usd": 0.0045485249999999994,
+   "exit_code": 0,
+   "latency_s": 29.24,
+   "envelope": {
+    "duration_api_ms": 26182,
+    "stop_reason": "tool_use",
+    "session_id": "31d89b4c-9f38-453e-8614-773cc22ecac7",
+    "total_cost_usd": 0.0045485249999999994,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 3467,
+     "cache_read_input_tokens": 1695,
+     "output_tokens": 8196,
+     "output_tokens_details": {
+      "thinking_tokens": 3208
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 3467
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 8196,
+       "cache_read_input_tokens": 1695,
+       "cache_creation_input_tokens": 3467,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 3467,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "modelUsage": {
+     "claude-haiku-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 8196,
+      "cacheReadInputTokens": 1695,
+      "cacheCreationInputTokens": 3467,
+      "webSearchRequests": 0,
+      "costUSD": 0.0045485249999999994,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3208,
+      "cacheCreationEphemeral5mInputTokens": 3467,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+     }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+     "spawned": 0,
+     "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+     },
+     "started_in_background": 0,
+     "max_depth": 0,
+     "spawned_by_subagents": 0,
+     "completed": 0,
+     "failed": 0,
+     "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+     },
+     "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+     },
+     "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "{\"entries\":[{\"id\":\"3428-flood\",\"municipality_id\":\"3428\",\"hazard\":\"flood\",\"max_level\":3,\"text_nb\":\"Flomfare i Alvdal knyttet til økt vannføring i bekker og elver, mulig isgang og lokale oversvømmelser. Det ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm på 24 timer. Hold deg oppdatert, flytt verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood risk in Alvdal from rising water in streams and rivers, possible ice movement and local flooding. Very heavy rain, 60-80 mm in 24 hours, is expected in the far northwest of Innlandet. Stay informed, move valuables away from exposed areas, clear culverts and water channels, and keep away from rivers and streams with high flow.\"},{\"id\":\"3428-landslide\",\"municipality_id\":\"3428\",\"hazard\":\"landslide\",\"max_level\":3,\"text_nb\":\"Jord-, sørpe- og flomskred er forventet i Alvdal, og noen kan få store konsekvenser. Det ventes 100-150 mm nedbør i perioden, lokalt nærmere 200 mm, og stor snøsmelting på grunn av høye temperaturer og mye vind. Hold deg unna bratte skråninger og bekker med stor vannføring, vær oppmerksom på sørpeskred også i slakt terreng, og hold stikkrenner og vannveier frie.\",\"text_en\":\"Landslides, slush slides and debris flows are expected in Alvdal, and some could have serious consequences. About 100-150 mm of rain is expected in the period, locally near 200 mm, along with heavy snowmelt from high temperatures and wind. Stay away from steep slopes and streams with high flow, be aware of slush slides even in flat terrain, and keep culverts and water channels clear.\"},{\"id\":\"3431-flood\",\"municipality_id\":\"3431\",\"hazard\":\"flood\",\"max_level\":3,\"text_nb\":\"Flomfare i Dovre knyttet til økt vannføring i bekker og elver, mulig isgang og lokale oversvømmelser. Det ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm på 24 timer. Hold deg oppdatert, flytt verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood risk in Dovre from rising water in streams and rivers, possible ice movement and local flooding. Very heavy rain, 60-80 mm in 24 hours, is expected in the far northwest of Innlandet. Stay informed, move valuables away from exposed areas, clear culverts and water channels, and keep away from rivers and streams with high flow.\"},{\"id\":\"3431-landslide\",\"municipality_id\":\"3431\",\"hazard\":\"landslide\",\"max_level\":3,\"text_nb\":\"Jord-, sørpe- og flomskred er forventet i Dovre, og noen kan få store konsekvenser. Det ventes 100-150 mm nedbør i perioden, lokalt nærmere 200 mm, og stor snøsmelting på grunn av høye temperaturer og mye vind. Hold deg unna bratte skråninger og bekker med stor vannføring, vær oppmerksom på sørpeskred også i slakt terreng, og hold stikkrenner og vannveier frie.\",\"text_en\":\"Landslides, slush slides and debris flows are expected in Dovre, and some could have serious consequences. About 100-150 mm of rain is expected in the period, locally near 200 mm, along with heavy snowmelt from high temperatures and wind. Stay away from steep slopes and streams with high flow, be aware of slush slides even in flat terrain, and keep culverts and water channels clear.\"},{\"id\":\"3429-flood\",\"municipality_id\":\"3429\",\"hazard\":\"flood\",\"max_level\":3,\"text_nb\":\"Flomfare i Folldal knyttet til økt vannføring i bekker og elver, mulig isgang og lokale oversvømmelser. Det ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm på 24 timer. Hold deg oppdatert, flytt verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood risk in Folldal from rising water in streams and rivers, possible ice movement and local flooding. Very heavy rain, 60-80 mm in 24 hours, is expected in the far northwest of Innlandet. Stay informed, move valuables away from exposed areas, clear culverts and water channels, and keep away from rivers and streams with high flow.\"},{\"id\":\"3429-landslide\",\"municipality_id\":\"3429\",\"hazard\":\"landslide\",\"max_level\":3,\"text_nb\":\"Jord-, sørpe- og flomskred er forventet i Folldal, og noen kan få store konsekvenser. Det ventes 100-150 mm nedbør i perioden, lokalt nærmere 200 mm, og stor snøsmelting på grunn av høye temperaturer og mye vind. Hold deg unna bratte skråninger og bekker med stor vannføring, vær oppmerksom på sørpeskred også i slakt terreng, og hold stikkrenner og vannveier frie.\",\"text_en\":\"Landslides, slush slides and debris flows are expected in Folldal, and some could have serious consequences. About 100-150 mm of rain is expected in the period, locally near 200 mm, along with heavy snowmelt from high temperatures and wind. Stay away from steep slopes and streams with high flow, be aware of slush slides even in flat terrain, and keep culverts and water channels clear.\"},{\"id\":\"3432-flood\",\"municipality_id\":\"3432\",\"hazard\":\"flood\",\"max_level\":3,\"text_nb\":\"Flomfare i Lesja knyttet til økt vannføring i bekker og elver, mulig isgang og lokale oversvømmelser. Det ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm på 24 timer. Hold deg oppdatert, flytt verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood risk in Lesja from rising water in streams and rivers, possible ice movement and local flooding. Very heavy rain, 60-80 mm in 24 hours, is expected in the far northwest of Innlandet. Stay informed, move valuables away from exposed areas, clear culverts and water channels, and keep away from rivers and streams with high flow.\"},{\"id\":\"3432-landslide\",\"municipality_id\":\"3432\",\"hazard\":\"landslide\",\"max_level\":3,\"text_nb\":\"Jord-, sørpe- og flomskred er forventet i Lesja, og noen kan få store konsekvenser. Det ventes 100-150 mm nedbør i perioden, lokalt nærmere 200 mm, og stor snøsmelting på grunn av høye temperaturer og mye vind. Hold deg unna bratte skråninger og bekker med stor vannføring, vær oppmerksom på sørpeskred også i slakt terreng, og hold stikkrenner og vannveier frie.\",\"text_en\":\"Landslides, slush slides and debris flows are expected in Lesja, and some could have serious consequences. About 100-150 mm of rain is expected in the period, locally near 200 mm, along with heavy snowmelt from high temperatures and wind. Stay away from steep slopes and streams with high flow, be aware of slush slides even in flat terrain, and keep culverts and water channels clear.\"},{\"id\":\"3434-flood\",\"municipality_id\":\"3434\",\"hazard\":\"flood\",\"max_level\":3,\"text_nb\":\"Flomfare i Lom knyttet til økt vannføring i bekker og elver, mulig isgang og lokale oversvømmelser. Det ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm på 24 timer. Hold deg oppdatert, flytt verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood risk in Lom from rising water in streams and rivers, possible ice movement and local flooding. Very heavy rain, 60-80 mm in 24 hours, is expected in the far northwest of Innlandet. Stay informed, move valuables away from exposed areas, clear culverts and water channels, and keep away from rivers and streams with high flow.\"},{\"id\":\"3434-landslide\",\"municipality_id\":\"3434\",\"hazard\":\"landslide\",\"max_level\":3,\"text_nb\":\"Jord-, sørpe- og flomskred er forventet i Lom, og noen kan få store konsekvenser. Det ventes 100-150 mm nedbør i perioden, lokalt nærmere 200 mm, og stor snøsmelting på grunn av høye temperaturer og mye vind. Hold deg unna bratte skråninger og bekker med stor vannføring, vær oppmerksom på sørpeskred også i slakt terreng, og hold stikkrenner og vannveier frie.\",\"text_en\":\"Landslides, slush slides and debris flows are expected in Lom, and some could have serious consequences. About 100-150 mm of rain is expected in the period, locally near 200 mm, along with heavy snowmelt from high temperatures and wind. Stay away from steep slopes and streams with high flow, be aware of slush slides even in flat terrain, and keep culverts and water channels clear.\"},{\"id\":\"3437-flood\",\"municipality_id\":\"3437\",\"hazard\":\"flood\",\"max_level\":3,\"text_nb\":\"Flomfare i Sel knyttet til økt vannføring i bekker og elver, mulig isgang og lokale oversvømmelser. Det ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm på 24 timer. Hold deg oppdatert, flytt verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood risk in Sel from rising water in streams and rivers, possible ice movement and local flooding. Very heavy rain, 60-80 mm in 24 hours, is expected in the far northwest of Innlandet. Stay informed, move valuables away from exposed areas, clear culverts and water channels, and keep away from rivers and streams with high flow.\"},{\"id\":\"3437-landslide\",\"municipality_id\":\"3437\",\"hazard\":\"landslide\",\"max_level\":3,\"text_nb\":\"Jord-, sørpe- og flomskred er forventet i Sel, og noen kan få store konsekvenser. Det ventes 100-150 mm nedbør i perioden, lokalt nærmere 200 mm, og stor snøsmelting på grunn av høye temperaturer og mye vind. Hold deg unna bratte skråninger og bekker med stor vannføring, vær oppmerksom på sørpeskred også i slakt terreng, og hold stikkrenner og vannveier frie.\",\"text_en\":\"Landslides, slush slides and debris flows are expected in Sel, and some could have serious consequences. About 100-150 mm of rain is expected in the period, locally near 200 mm, along with heavy snowmelt from high temperatures and wind. Stay away from steep slopes and streams with high flow, be aware of slush slides even in flat terrain, and keep culverts and water channels clear.\"},{\"id\":\"3433-flood\",\"municipality_id\":\"3433\",\"hazard\":\"flood\",\"max_level\":3,\"text_nb\":\"Flomfare i Skjåk knyttet til økt vannføring i bekker og elver, mulig isgang og lokale oversvømmelser. Det ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm på 24 timer. Hold deg oppdatert, flytt verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood risk in Skjåk from rising water in streams and rivers, possible ice movement and local flooding. Very heavy rain, 60-80 mm in 24 hours, is expected in the far northwest of Innlandet. Stay informed, move valuables away from exposed areas, clear culverts and water channels, and keep away from rivers and streams with high flow.\"},{\"id\":\"3433-landslide\",\"municipality_id\":\"3433\",\"hazard\":\"landslide\",\"max_level\":3,\"text_nb\":\"Jord-, sørpe- og flomskred er forventet i Skjåk, og noen kan få store konsekvenser. Det ventes 100-150 mm nedbør i perioden, lokalt nærmere 200 mm, og stor snøsmelting på grunn av høye temperaturer og mye vind. Hold deg unna bratte skråninger og bekker med stor vannføring, vær oppmerksom på sørpeskred også i slakt terreng, og hold stikkrenner og vannveier frie.\",\"text_en\":\"Landslides, slush slides and debris flows are expected in Skjåk, and some could have serious consequences. About 100-150 mm of rain is expected in the period, locally near 200 mm, along with heavy snowmelt from high temperatures and wind. Stay away from steep slopes and streams with high flow, be aware of slush slides even in flat terrain, and keep culverts and water channels clear.\"},{\"id\":\"3427-flood\",\"municipality_id\":\"3427\",\"hazard\":\"flood\",\"max_level\":3,\"text_nb\":\"Flomfare i Tynset knyttet til økt vannføring i bekker og elver, mulig isgang og lokale oversvømmelser. Det ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm på 24 timer. Hold deg oppdatert, flytt verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood risk in Tynset from rising water in streams and rivers, possible ice movement and local flooding. Very heavy rain, 60-80 mm in 24 hours, is expected in the far northwest of Innlandet. Stay informed, move valuables away from exposed areas, clear culverts and water channels, and keep away from rivers and streams with high flow.\"}]}",
+    "structured_output": {
+     "entries": [
+      {
+       "id": "3428-flood",
+       "municipality_id": "3428",
+       "hazard": "flood",
+       "max_level": 3,
+       "text_nb": "Flomfare i Alvdal knyttet til økt vannføring i bekker og elver, mulig isgang og lokale oversvømmelser. Det ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm på 24 timer. Hold deg oppdatert, flytt verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood risk in Alvdal from rising water in streams and rivers, possible ice movement and local flooding. Very heavy rain, 60-80 mm in 24 hours, is expected in the far northwest of Innlandet. Stay informed, move valuables away from exposed areas, clear culverts and water channels, and keep away from rivers and streams with high flow."
+      },
+      {
+       "id": "3428-landslide",
+       "municipality_id": "3428",
+       "hazard": "landslide",
+       "max_level": 3,
+       "text_nb": "Jord-, sørpe- og flomskred er forventet i Alvdal, og noen kan få store konsekvenser. Det ventes 100-150 mm nedbør i perioden, lokalt nærmere 200 mm, og stor snøsmelting på grunn av høye temperaturer og mye vind. Hold deg unna bratte skråninger og bekker med stor vannføring, vær oppmerksom på sørpeskred også i slakt terreng, og hold stikkrenner og vannveier frie.",
+       "text_en": "Landslides, slush slides and debris flows are expected in Alvdal, and some could have serious consequences. About 100-150 mm of rain is expected in the period, locally near 200 mm, along with heavy snowmelt from high temperatures and wind. Stay away from steep slopes and streams with high flow, be aware of slush slides even in flat terrain, and keep culverts and water channels clear."
+      },
+      {
+       "id": "3431-flood",
+       "municipality_id": "3431",
+       "hazard": "flood",
+       "max_level": 3,
+       "text_nb": "Flomfare i Dovre knyttet til økt vannføring i bekker og elver, mulig isgang og lokale oversvømmelser. Det ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm på 24 timer. Hold deg oppdatert, flytt verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood risk in Dovre from rising water in streams and rivers, possible ice movement and local flooding. Very heavy rain, 60-80 mm in 24 hours, is expected in the far northwest of Innlandet. Stay informed, move valuables away from exposed areas, clear culverts and water channels, and keep away from rivers and streams with high flow."
+      },
+      {
+       "id": "3431-landslide",
+       "municipality_id": "3431",
+       "hazard": "landslide",
+       "max_level": 3,
+       "text_nb": "Jord-, sørpe- og flomskred er forventet i Dovre, og noen kan få store konsekvenser. Det ventes 100-150 mm nedbør i perioden, lokalt nærmere 200 mm, og stor snøsmelting på grunn av høye temperaturer og mye vind. Hold deg unna bratte skråninger og bekker med stor vannføring, vær oppmerksom på sørpeskred også i slakt terreng, og hold stikkrenner og vannveier frie.",
+       "text_en": "Landslides, slush slides and debris flows are expected in Dovre, and some could have serious consequences. About 100-150 mm of rain is expected in the period, locally near 200 mm, along with heavy snowmelt from high temperatures and wind. Stay away from steep slopes and streams with high flow, be aware of slush slides even in flat terrain, and keep culverts and water channels clear."
+      },
+      {
+       "id": "3429-flood",
+       "municipality_id": "3429",
+       "hazard": "flood",
+       "max_level": 3,
+       "text_nb": "Flomfare i Folldal knyttet til økt vannføring i bekker og elver, mulig isgang og lokale oversvømmelser. Det ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm på 24 timer. Hold deg oppdatert, flytt verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood risk in Folldal from rising water in streams and rivers, possible ice movement and local flooding. Very heavy rain, 60-80 mm in 24 hours, is expected in the far northwest of Innlandet. Stay informed, move valuables away from exposed areas, clear culverts and water channels, and keep away from rivers and streams with high flow."
+      },
+      {
+       "id": "3429-landslide",
+       "municipality_id": "3429",
+       "hazard": "landslide",
+       "max_level": 3,
+       "text_nb": "Jord-, sørpe- og flomskred er forventet i Folldal, og noen kan få store konsekvenser. Det ventes 100-150 mm nedbør i perioden, lokalt nærmere 200 mm, og stor snøsmelting på grunn av høye temperaturer og mye vind. Hold deg unna bratte skråninger og bekker med stor vannføring, vær oppmerksom på sørpeskred også i slakt terreng, og hold stikkrenner og vannveier frie.",
+       "text_en": "Landslides, slush slides and debris flows are expected in Folldal, and some could have serious consequences. About 100-150 mm of rain is expected in the period, locally near 200 mm, along with heavy snowmelt from high temperatures and wind. Stay away from steep slopes and streams with high flow, be aware of slush slides even in flat terrain, and keep culverts and water channels clear."
+      },
+      {
+       "id": "3432-flood",
+       "municipality_id": "3432",
+       "hazard": "flood",
+       "max_level": 3,
+       "text_nb": "Flomfare i Lesja knyttet til økt vannføring i bekker og elver, mulig isgang og lokale oversvømmelser. Det ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm på 24 timer. Hold deg oppdatert, flytt verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood risk in Lesja from rising water in streams and rivers, possible ice movement and local flooding. Very heavy rain, 60-80 mm in 24 hours, is expected in the far northwest of Innlandet. Stay informed, move valuables away from exposed areas, clear culverts and water channels, and keep away from rivers and streams with high flow."
+      },
+      {
+       "id": "3432-landslide",
+       "municipality_id": "3432",
+       "hazard": "landslide",
+       "max_level": 3,
+       "text_nb": "Jord-, sørpe- og flomskred er forventet i Lesja, og noen kan få store konsekvenser. Det ventes 100-150 mm nedbør i perioden, lokalt nærmere 200 mm, og stor snøsmelting på grunn av høye temperaturer og mye vind. Hold deg unna bratte skråninger og bekker med stor vannføring, vær oppmerksom på sørpeskred også i slakt terreng, og hold stikkrenner og vannveier frie.",
+       "text_en": "Landslides, slush slides and debris flows are expected in Lesja, and some could have serious consequences. About 100-150 mm of rain is expected in the period, locally near 200 mm, along with heavy snowmelt from high temperatures and wind. Stay away from steep slopes and streams with high flow, be aware of slush slides even in flat terrain, and keep culverts and water channels clear."
+      },
+      {
+       "id": "3434-flood",
+       "municipality_id": "3434",
+       "hazard": "flood",
+       "max_level": 3,
+       "text_nb": "Flomfare i Lom knyttet til økt vannføring i bekker og elver, mulig isgang og lokale oversvømmelser. Det ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm på 24 timer. Hold deg oppdatert, flytt verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood risk in Lom from rising water in streams and rivers, possible ice movement and local flooding. Very heavy rain, 60-80 mm in 24 hours, is expected in the far northwest of Innlandet. Stay informed, move valuables away from exposed areas, clear culverts and water channels, and keep away from rivers and streams with high flow."
+      },
+      {
+       "id": "3434-landslide",
+       "municipality_id": "3434",
+       "hazard": "landslide",
+       "max_level": 3,
+       "text_nb": "Jord-, sørpe- og flomskred er forventet i Lom, og noen kan få store konsekvenser. Det ventes 100-150 mm nedbør i perioden, lokalt nærmere 200 mm, og stor snøsmelting på grunn av høye temperaturer og mye vind. Hold deg unna bratte skråninger og bekker med stor vannføring, vær oppmerksom på sørpeskred også i slakt terreng, og hold stikkrenner og vannveier frie.",
+       "text_en": "Landslides, slush slides and debris flows are expected in Lom, and some could have serious consequences. About 100-150 mm of rain is expected in the period, locally near 200 mm, along with heavy snowmelt from high temperatures and wind. Stay away from steep slopes and streams with high flow, be aware of slush slides even in flat terrain, and keep culverts and water channels clear."
+      },
+      {
+       "id": "3437-flood",
+       "municipality_id": "3437",
+       "hazard": "flood",
+       "max_level": 3,
+       "text_nb": "Flomfare i Sel knyttet til økt vannføring i bekker og elver, mulig isgang og lokale oversvømmelser. Det ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm på 24 timer. Hold deg oppdatert, flytt verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood risk in Sel from rising water in streams and rivers, possible ice movement and local flooding. Very heavy rain, 60-80 mm in 24 hours, is expected in the far northwest of Innlandet. Stay informed, move valuables away from exposed areas, clear culverts and water channels, and keep away from rivers and streams with high flow."
+      },
+      {
+       "id": "3437-landslide",
+       "municipality_id": "3437",
+       "hazard": "landslide",
+       "max_level": 3,
+       "text_nb": "Jord-, sørpe- og flomskred er forventet i Sel, og noen kan få store konsekvenser. Det ventes 100-150 mm nedbør i perioden, lokalt nærmere 200 mm, og stor snøsmelting på grunn av høye temperaturer og mye vind. Hold deg unna bratte skråninger og bekker med stor vannføring, vær oppmerksom på sørpeskred også i slakt terreng, og hold stikkrenner og vannveier frie.",
+       "text_en": "Landslides, slush slides and debris flows are expected in Sel, and some could have serious consequences. About 100-150 mm of rain is expected in the period, locally near 200 mm, along with heavy snowmelt from high temperatures and wind. Stay away from steep slopes and streams with high flow, be aware of slush slides even in flat terrain, and keep culverts and water channels clear."
+      },
+      {
+       "id": "3433-flood",
+       "municipality_id": "3433",
+       "hazard": "flood",
+       "max_level": 3,
+       "text_nb": "Flomfare i Skjåk knyttet til økt vannføring i bekker og elver, mulig isgang og lokale oversvømmelser. Det ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm på 24 timer. Hold deg oppdatert, flytt verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood risk in Skjåk from rising water in streams and rivers, possible ice movement and local flooding. Very heavy rain, 60-80 mm in 24 hours, is expected in the far northwest of Innlandet. Stay informed, move valuables away from exposed areas, clear culverts and water channels, and keep away from rivers and streams with high flow."
+      },
+      {
+       "id": "3433-landslide",
+       "municipality_id": "3433",
+       "hazard": "landslide",
+       "max_level": 3,
+       "text_nb": "Jord-, sørpe- og flomskred er forventet i Skjåk, og noen kan få store konsekvenser. Det ventes 100-150 mm nedbør i perioden, lokalt nærmere 200 mm, og stor snøsmelting på grunn av høye temperaturer og mye vind. Hold deg unna bratte skråninger og bekker med stor vannføring, vær oppmerksom på sørpeskred også i slakt terreng, og hold stikkrenner og vannveier frie.",
+       "text_en": "Landslides, slush slides and debris flows are expected in Skjåk, and some could have serious consequences. About 100-150 mm of rain is expected in the period, locally near 200 mm, along with heavy snowmelt from high temperatures and wind. Stay away from steep slopes and streams with high flow, be aware of slush slides even in flat terrain, and keep culverts and water channels clear."
+      },
+      {
+       "id": "3427-flood",
+       "municipality_id": "3427",
+       "hazard": "flood",
+       "max_level": 3,
+       "text_nb": "Flomfare i Tynset knyttet til økt vannføring i bekker og elver, mulig isgang og lokale oversvømmelser. Det ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm på 24 timer. Hold deg oppdatert, flytt verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood risk in Tynset from rising water in streams and rivers, possible ice movement and local flooding. Very heavy rain, 60-80 mm in 24 hours, is expected in the far northwest of Innlandet. Stay informed, move valuables away from exposed areas, clear culverts and water channels, and keep away from rivers and streams with high flow."
+      }
+     ]
+    },
+    "ttft_ms": 13202,
+    "type": "result",
+    "duration_ms": 26255,
+    "uuid": "b4ba9fa2-d66c-4158-91f6-c8d83e2d866f",
+    "ttft_stream_ms": 1667,
+    "time_to_request_ms": 74,
+    "first_content_frame_ms": 1667,
+    "queued_turn_count": 0,
+    "result_index": 0
+   },
+   "subtype": "success",
+   "is_error": false,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3467,
+    "cache_read_input_tokens": 1695,
+    "output_tokens": 8196,
+    "output_tokens_details": {
+     "thinking_tokens": 3208
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 3467
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 8196,
+      "cache_read_input_tokens": 1695,
+      "cache_creation_input_tokens": 3467,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3467,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "models_observed": [
+    "claude-haiku-5-5"
+   ],
+   "cost_reported_raw": 0.0045485249999999994,
+   "chunk": 1,
+   "ids_returned": [
+    "3428-flood",
+    "3428-landslide",
+    "3431-flood",
+    "3431-landslide",
+    "3429-flood",
+    "3429-landslide",
+    "3432-flood",
+    "3432-landslide",
+    "3434-flood",
+    "3434-landslide",
+    "3437-flood",
+    "3437-landslide",
+    "3433-flood",
+    "3433-landslide",
+    "3427-flood"
+   ]
+  },
+  {
+   "ids": [
+    "3427-landslide",
+    "3454-flood",
+    "3454-landslide",
+    "3435-flood",
+    "3435-landslide"
+   ],
+   "granted_usd": 0.5955,
+   "model_requested": [
+    "haiku"
+   ],
+   "billing": "api_key",
+   "prompt": "<items>\n{\"texts\":{\"T1\":\"Varsel om jord-, sørpe- og flomskredfare, oransje nivå for deler av Sør- og Midt-Norge\",\"T2\":\"Flere jord- sørpe- og flomskred er forventet. Noen kan få store konsekvenser. Utsatt bebyggelse kan bli berørt. Framkommelighet på veg og jernbane kan bli redusert. Sørpeskred løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. For flom- og jordskred er bratte skråninger, samt bekker og elveløp med stor vannføring spesielt utsatt. Med gjeldende prognose er indre strøk av Vestlandet og Midt-Norge særdeles utsatt. Det ventes 100-150 mm, lokalt nærmere 200 mm i perioden onsdag-torsdag. Høye temperaturer og mye vind fører til stor snøsmelting.\",\"T3\":\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Vær oppmerksom på mulige sørpeskred også i slak terreng. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Vær spesielt oppmerksom på slike utglidninger i områder hvor det er kartlagt kvikkleire, og i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\",\"T4\":\"Varsel om flomfare, oransje nivå for nordvestlige deler av Innlandet fylke\",\"T5\":\"Vannføringen ventes å øke i bekker og elver i løpet av onsdag på grunn av mye nedbør og snøsmelting. Fra onsdag ettermiddag til torsdag kveld ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm/24t. Dette kan føre til lokale oversvømmelser fordi det er mye is i vassdragene og redusert infiltrasjonskapasitet i bakken pga. tele. Økt vannføring kan også føre til isgang med påfølgende fare for lokale oversvømmelser.\",\"T6\":\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"T7\":\"Varsel om flomfare, gult nivå for nordvestlige deler av Innlandet\",\"T8\":\"Det ventes ikke flomnivåer i de større elvene, men det vil fortsatt være fare for isgang og lokale oversvømmelser. Fra onsdag ettermiddag til torsdag kveld ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm/24t. Det blir kjøligere vær fra kvelden.\"},\"items\":[{\"id\":\"3427-landslide\",\"municipality_id\":\"3427\",\"municipality_name\":\"Tynset\",\"hazard\":\"landslide\",\"max_level\":3,\"days\":[{\"date\":\"2022-01-12\",\"level\":3},{\"date\":\"2022-01-13\",\"level\":3}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3454-flood\",\"municipality_id\":\"3454\",\"municipality_name\":\"Vang\",\"hazard\":\"flood\",\"max_level\":3,\"days\":[{\"date\":\"2022-01-12\",\"level\":3},{\"date\":\"2022-01-13\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3454-landslide\",\"municipality_id\":\"3454\",\"municipality_name\":\"Vang\",\"hazard\":\"landslide\",\"max_level\":3,\"days\":[{\"date\":\"2022-01-12\",\"level\":3},{\"date\":\"2022-01-13\",\"level\":3}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]},{\"id\":\"3435-flood\",\"municipality_id\":\"3435\",\"municipality_name\":\"Vågå\",\"hazard\":\"flood\",\"max_level\":3,\"days\":[{\"date\":\"2022-01-12\",\"level\":3},{\"date\":\"2022-01-13\",\"level\":2}],\"text_refs\":[\"T4\",\"T5\",\"T6\",\"T7\",\"T8\"]},{\"id\":\"3435-landslide\",\"municipality_id\":\"3435\",\"municipality_name\":\"Vågå\",\"hazard\":\"landslide\",\"max_level\":3,\"days\":[{\"date\":\"2022-01-12\",\"level\":3},{\"date\":\"2022-01-13\",\"level\":3}],\"text_refs\":[\"T1\",\"T2\",\"T3\"]}]}\n</items>",
+   "cost_usd": 0.002184025,
+   "exit_code": 0,
+   "latency_s": 18.5,
+   "envelope": {
+    "duration_api_ms": 14496,
+    "stop_reason": "tool_use",
+    "session_id": "1bc74f69-86d2-4329-af5f-eb24dc321de6",
+    "total_cost_usd": 0.002184025,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_input_tokens": 2403,
+     "cache_read_input_tokens": 1695,
+     "output_tokens": 3733,
+     "output_tokens_details": {
+      "thinking_tokens": 2088
+     },
+     "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+     },
+     "service_tier": "standard",
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 2403
+     },
+     "inference_geo": "global",
+     "iterations": [
+      {
+       "input_tokens": 2,
+       "output_tokens": 3733,
+       "cache_read_input_tokens": 1695,
+       "cache_creation_input_tokens": 2403,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 2403,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message"
+      }
+     ],
+     "speed": "standard",
+     "fallback_credit": null
+    },
+    "modelUsage": {
+     "claude-haiku-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 3733,
+      "cacheReadInputTokens": 1695,
+      "cacheCreationInputTokens": 2403,
+      "webSearchRequests": 0,
+      "costUSD": 0.002184025,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2088,
+      "cacheCreationEphemeral5mInputTokens": 2403,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+     }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+     "spawned": 0,
+     "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+     },
+     "started_in_background": 0,
+     "max_depth": 0,
+     "spawned_by_subagents": 0,
+     "completed": 0,
+     "failed": 0,
+     "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+     },
+     "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+     },
+     "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "{\"entries\":[{\"id\":\"3427-landslide\",\"municipality_id\":\"3427\",\"hazard\":\"landslide\",\"max_level\":3,\"text_nb\":\"For Tynset kommune er det varslet flere jord-, sørpe- og flomskred, og noen kan få store konsekvenser. Utsatt bebyggelse kan bli berørt, og framkommeligheten på veg og jernbane kan bli redusert. Hold deg oppdatert, hold deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og andre vannveier frie for snø, grus, kvist og løv.\",\"text_en\":\"Several landslides, slush slides and debris flows (jord-, sørpe- og flomskred) are expected in Tynset municipality, and some may have large consequences. Exposed buildings may be affected, and travel on roads and railway may be reduced. Stay updated, keep away from steep slopes and streams with high water flow, and keep culverts and other water channels clear of snow, gravel, branches and leaves.\"},{\"id\":\"3454-flood\",\"municipality_id\":\"3454\",\"hazard\":\"flood\",\"max_level\":3,\"text_nb\":\"Det er varslet flomfare i Vang kommune. Vannføringen i bekker og elver ventes å øke på grunn av mye nedbør og snøsmelting, og det kan oppstå lokale oversvømmelser og isgang. Hold deg oppdatert, sikre verdier i utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood warning for Vang municipality. Water flow in streams and rivers is expected to rise due to heavy rain and snowmelt, and local flooding and ice run may occur. Stay updated, secure valuables in exposed areas, clear culverts and water channels, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3454-landslide\",\"municipality_id\":\"3454\",\"hazard\":\"landslide\",\"max_level\":3,\"text_nb\":\"For Vang kommune er det varslet flere jord-, sørpe- og flomskred, og noen kan få store konsekvenser. Utsatt bebyggelse kan bli berørt, og framkommeligheten på veg og jernbane kan bli redusert. Hold deg oppdatert, hold deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og andre vannveier frie for snø, grus, kvist og løv.\",\"text_en\":\"Several landslides, slush slides and debris flows (jord-, sørpe- og flomskred) are expected in Vang municipality, and some may have large consequences. Exposed buildings may be affected, and travel on roads and railway may be reduced. Stay updated, keep away from steep slopes and streams with high water flow, and keep culverts and other water channels clear of snow, gravel, branches and leaves.\"},{\"id\":\"3435-flood\",\"municipality_id\":\"3435\",\"hazard\":\"flood\",\"max_level\":3,\"text_nb\":\"Det er varslet flomfare i Vågå kommune. Vannføringen i bekker og elver ventes å øke på grunn av mye nedbør og snøsmelting, og det kan oppstå lokale oversvømmelser og isgang. Hold deg oppdatert, sikre verdier i utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.\",\"text_en\":\"Flood warning for Vågå municipality. Water flow in streams and rivers is expected to rise due to heavy rain and snowmelt, and local flooding and ice run may occur. Stay updated, secure valuables in exposed areas, clear culverts and water channels, and keep away from rivers and streams with high water flow.\"},{\"id\":\"3435-landslide\",\"municipality_id\":\"3435\",\"hazard\":\"landslide\",\"max_level\":3,\"text_nb\":\"For Vågå kommune er det varslet flere jord-, sørpe- og flomskred, og noen kan få store konsekvenser. Utsatt bebyggelse kan bli berørt, og framkommeligheten på veg og jernbane kan bli redusert. Hold deg oppdatert, hold deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og andre vannveier frie for snø, grus, kvist og løv.\",\"text_en\":\"Several landslides, slush slides and debris flows (jord-, sørpe- og flomskred) are expected in Vågå municipality, and some may have large consequences. Exposed buildings may be affected, and travel on roads and railway may be reduced. Stay updated, keep away from steep slopes and streams with high water flow, and keep culverts and other water channels clear of snow, gravel, branches and leaves.\"}]}",
+    "structured_output": {
+     "entries": [
+      {
+       "id": "3427-landslide",
+       "municipality_id": "3427",
+       "hazard": "landslide",
+       "max_level": 3,
+       "text_nb": "For Tynset kommune er det varslet flere jord-, sørpe- og flomskred, og noen kan få store konsekvenser. Utsatt bebyggelse kan bli berørt, og framkommeligheten på veg og jernbane kan bli redusert. Hold deg oppdatert, hold deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og andre vannveier frie for snø, grus, kvist og løv.",
+       "text_en": "Several landslides, slush slides and debris flows (jord-, sørpe- og flomskred) are expected in Tynset municipality, and some may have large consequences. Exposed buildings may be affected, and travel on roads and railway may be reduced. Stay updated, keep away from steep slopes and streams with high water flow, and keep culverts and other water channels clear of snow, gravel, branches and leaves."
+      },
+      {
+       "id": "3454-flood",
+       "municipality_id": "3454",
+       "hazard": "flood",
+       "max_level": 3,
+       "text_nb": "Det er varslet flomfare i Vang kommune. Vannføringen i bekker og elver ventes å øke på grunn av mye nedbør og snøsmelting, og det kan oppstå lokale oversvømmelser og isgang. Hold deg oppdatert, sikre verdier i utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood warning for Vang municipality. Water flow in streams and rivers is expected to rise due to heavy rain and snowmelt, and local flooding and ice run may occur. Stay updated, secure valuables in exposed areas, clear culverts and water channels, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3454-landslide",
+       "municipality_id": "3454",
+       "hazard": "landslide",
+       "max_level": 3,
+       "text_nb": "For Vang kommune er det varslet flere jord-, sørpe- og flomskred, og noen kan få store konsekvenser. Utsatt bebyggelse kan bli berørt, og framkommeligheten på veg og jernbane kan bli redusert. Hold deg oppdatert, hold deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og andre vannveier frie for snø, grus, kvist og løv.",
+       "text_en": "Several landslides, slush slides and debris flows (jord-, sørpe- og flomskred) are expected in Vang municipality, and some may have large consequences. Exposed buildings may be affected, and travel on roads and railway may be reduced. Stay updated, keep away from steep slopes and streams with high water flow, and keep culverts and other water channels clear of snow, gravel, branches and leaves."
+      },
+      {
+       "id": "3435-flood",
+       "municipality_id": "3435",
+       "hazard": "flood",
+       "max_level": 3,
+       "text_nb": "Det er varslet flomfare i Vågå kommune. Vannføringen i bekker og elver ventes å øke på grunn av mye nedbør og snøsmelting, og det kan oppstå lokale oversvømmelser og isgang. Hold deg oppdatert, sikre verdier i utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+       "text_en": "Flood warning for Vågå municipality. Water flow in streams and rivers is expected to rise due to heavy rain and snowmelt, and local flooding and ice run may occur. Stay updated, secure valuables in exposed areas, clear culverts and water channels, and keep away from rivers and streams with high water flow."
+      },
+      {
+       "id": "3435-landslide",
+       "municipality_id": "3435",
+       "hazard": "landslide",
+       "max_level": 3,
+       "text_nb": "For Vågå kommune er det varslet flere jord-, sørpe- og flomskred, og noen kan få store konsekvenser. Utsatt bebyggelse kan bli berørt, og framkommeligheten på veg og jernbane kan bli redusert. Hold deg oppdatert, hold deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og andre vannveier frie for snø, grus, kvist og løv.",
+       "text_en": "Several landslides, slush slides and debris flows (jord-, sørpe- og flomskred) are expected in Vågå municipality, and some may have large consequences. Exposed buildings may be affected, and travel on roads and railway may be reduced. Stay updated, keep away from steep slopes and streams with high water flow, and keep culverts and other water channels clear of snow, gravel, branches and leaves."
+      }
+     ]
+    },
+    "ttft_ms": 10161,
+    "type": "result",
+    "duration_ms": 14570,
+    "uuid": "7bc6bb31-7cf7-47d7-896d-768f71d4a55e",
+    "ttft_stream_ms": 1794,
+    "time_to_request_ms": 73,
+    "first_content_frame_ms": 1794,
+    "queued_turn_count": 0,
+    "result_index": 0
+   },
+   "subtype": "success",
+   "is_error": false,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2403,
+    "cache_read_input_tokens": 1695,
+    "output_tokens": 3733,
+    "output_tokens_details": {
+     "thinking_tokens": 2088
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 2403
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 3733,
+      "cache_read_input_tokens": 1695,
+      "cache_creation_input_tokens": 2403,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 2403,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "models_observed": [
+    "claude-haiku-5-5"
+   ],
+   "cost_reported_raw": 0.002184025,
+   "chunk": 2,
+   "ids_returned": [
+    "3427-landslide",
+    "3454-flood",
+    "3454-landslide",
+    "3435-flood",
+    "3435-landslide"
+   ]
+  }
+ ]
+}
