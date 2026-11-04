@@ -1,0 +1,502 @@
+"""Exhibition kiosk "Break the feed": a visitor picks a fault, and the kiosk runs it live through the last version of
+the code that got it wrong and through today's code, then shows what each one wrote.
+
+  python scripts/kiosk.py              # then open http://127.0.0.1:8765 full screen
+  http://127.0.0.1:8765/?run=fault-drop-day,fault-truncated   # optional: run these cases on load (&prove=1 too)
+  http://127.0.0.1:8765/replay         # storm Hans replay for a second screen (loops; space pauses, arrows step)
+
+Start it with the Python you run the tests with: "Prove the repair holds" runs the unit tests with the same
+interpreter, and without shapely the map-data tests show as skipped.
+
+Everything runs on this machine with the template backend: no network, no agent, no cost. The faults are the dev and
+stress cases of eval/cases.json, built by evaluate.prepare() exactly as in an evaluation run; held-out cases are never
+offered. Today's code runs in-process against a sandbox out/ and KILL file, so visitors can trip the kill switch
+without touching the real out/ or KILL. Older versions are unpacked from git (git archive, no worktree) into a
+temporary folder and run as a user would run them, as in scripts/stress_replay.py.
+"""
+import argparse
+import http.server
+import io
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import threading
+import time
+import zipfile
+from contextlib import contextmanager
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "scripts"))
+from hazard import config, evaluate, fetch, normalize, pipeline  # noqa: E402
+import stress_replay  # noqa: E402
+
+PAGE = ROOT / "kiosk" / "index.html"
+CONTROL = "real-2025-10-03"          # normal real data, no fault
+FALLBACK_BEFORE = "v2-compulsory-2"  # shown for faults that no version ever got wrong
+KEEP_RUNS = 20                       # sandbox run folders kept
+VERSIONS = {name: (commit, what) for commit, name, what in stress_replay.VERSIONS if commit != "HEAD"}
+LOCK = threading.RLock()             # config paths are module globals: one run at a time
+TMP = Path(tempfile.mkdtemp(prefix="kiosk_"))
+SANDBOX = TMP / "sandbox"
+
+
+def _git(*args) -> str:
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+
+
+def catalogue() -> dict[str, dict]:
+    """Every offered case, with the version shown as 'before the repair': the newest one that got it wrong in the
+    stored replay (logs/stress/replay/matrix.json)."""
+    rows = {r["id"]: r for r in json.loads((stress_replay.OUT / "matrix.json").read_text("utf-8"))["cases"]}
+    cases = json.loads((ROOT / "eval" / "cases.json").read_text("utf-8"))["cases"]
+    out = {}
+    for c in [c for c in cases if c["id"] == CONTROL] + stress_replay.stress_cases():
+        row = rows.get(c["id"])
+        failed = [n for n in VERSIONS if row and not row["by_version"][n]["ok"]]
+        out[c["id"]] = {"case": c, "before": failed[-1] if failed else FALLBACK_BEFORE, "failed_in": failed}
+    return out
+
+
+CASES = catalogue()
+
+
+def describe(case: dict) -> list[str]:
+    """What the fault changes, in plain words."""
+    names = config.expected_municipalities()
+    out = []
+    for p in case.get("perturb") or []:
+        who = f"{names.get(p.get('id'), p.get('id'))}" if p.get("id") else "every municipality"
+        k = p["kind"]
+        if k == "drop_municipality":
+            out.append(f"remove {who} from the {' and '.join(p.get('hazards') or config.HAZARDS)} feed")
+        elif k == "drop_day":
+            out.append(f"remove every warning dated {p['date']}")
+        elif k == "set_level":
+            scope = ", ".join(x for x in (p.get("id") and who, p.get("hazard"), p.get("date")) if x)
+            out.append(f"set the level of {scope or 'every warning'} to {json.dumps(p['value'])}")
+        elif k == "set_text":
+            out.append(f"replace {who} {p['hazard']} {p['field']} with: “{p['text']}”")
+        elif k == "empty_counties":
+            out.append("empty the county list in both feeds")
+        elif k == "truncate_file":
+            out.append(f"cut {p['hazard']}.json off halfway through")
+        elif k == "missing_file":
+            out.append(f"{p['hazard']}.json never arrives")
+        elif k == "invalid_shape":
+            out.append(f"replace {p['hazard']}.json with valid JSON of the wrong shape")
+    return out or ["nothing: real archived data, unchanged"]
+
+
+def unpack(name: str) -> Path:
+    commit = VERSIONS[name][0]
+    d = TMP / name
+    if not d.exists():
+        tar = subprocess.run(["git", "archive", "--format=tar", commit], cwd=ROOT, capture_output=True, check=True)
+        with tarfile.open(fileobj=io.BytesIO(tar.stdout)) as t:
+            t.extractall(d, filter="data")
+    return d
+
+
+@contextmanager
+def sandboxed(root: Path = SANDBOX):
+    with LOCK:
+        old = (config.OUT_DIR, config.FAILURE_STREAK_FILE, config.KILL_FILE, config.RAW_DIR)
+        config.OUT_DIR = root / "out"
+        config.FAILURE_STREAK_FILE = config.OUT_DIR / ".failure_streak"
+        config.KILL_FILE = root / "KILL"
+        config.RAW_DIR = root / "raw"
+        try:
+            yield
+        finally:
+            config.OUT_DIR, config.FAILURE_STREAK_FILE, config.KILL_FILE, config.RAW_DIR = old
+
+
+def kill_state() -> dict:
+    with sandboxed():
+        kill = config.KILL_FILE.exists()
+        return {"streak": pipeline._streak(), "max": config.MAX_CONSECUTIVE_FAILURES, "kill": kill,
+                "kill_text": config.KILL_FILE.read_text("utf-8").strip() if kill else None}
+
+
+def _clean(text: str) -> str:
+    """Temporary paths are noise on a kiosk screen (they also appear backslash-escaped inside error reprs)."""
+    for p in (str(TMP), tempfile.gettempdir()):
+        text = text.replace(p.replace("\\", "\\\\"), "<tmp>").replace(p, "<tmp>")
+    return text
+
+
+def run_before(name: str, src: Path, case: dict) -> dict:
+    wt = unpack(name)
+    r = stress_replay.run_version(VERSIONS[name][0], wt, {"x": src})["x"]
+    got = stress_replay.classify(r["digest"], r["rc"])
+    leaked = stress_replay.leaked(r["digest"], case)
+    want = case["expected"]["outcome"]
+    if leaked:
+        verdict = "leaked"
+    elif got == want:
+        verdict = "ok"
+    elif r["digest"] is None:
+        verdict = "silent"
+    else:
+        verdict = "false_all_clear" if got == "all_clear" else "looks_normal"
+    return {"version": name, "commit": VERSIONS[name][0], "what": VERSIONS[name][1], "rc": r["rc"],
+            "stdout": _clean(r["stdout"].replace(str(wt), ".")), "digest": r["digest"], "outcome": got,
+            "leaked": leaked, "verdict": verdict}
+
+
+def input_stage(src: Path) -> int:
+    """Which input stage stopped a run: 0 if the files cannot be loaded (fetch), else 1 (normalise + data guard)."""
+    try:
+        fetch.load_dir(src)
+    except Exception:
+        return 0
+    return 1
+
+
+def run_today(src: Path, case: dict) -> dict:
+    t0 = time.perf_counter()
+    with sandboxed():
+        seen = set(config.OUT_DIR.glob("run_*"))
+        try:
+            pipeline.run("template", src)
+        except pipeline.Halted as e:
+            return {"outcome": "halted", "error": str(e), "stages": [{"state": "skip"}] * 6, "as_expected": False,
+                    "ms": round((time.perf_counter() - t0) * 1000)}
+        except Exception:
+            pass  # the run's own log says what happened
+        ms = round((time.perf_counter() - t0) * 1000)
+        run_dir = sorted(set(config.OUT_DIR.glob("run_*")) - seen)[-1]
+        for old in sorted(config.OUT_DIR.glob("run_*"))[:-KEEP_RUNS]:
+            shutil.rmtree(old, ignore_errors=True)
+    log = json.loads((run_dir / "log.json").read_text("utf-8"))
+    items = json.loads((run_dir / "items.json").read_text("utf-8")) if (run_dir / "items.json").exists() else []
+    page = (run_dir / "digest.html").read_text("utf-8") if (run_dir / "digest.html").exists() else None
+    outcome, flags = log.get("outcome", "failed"), log.get("flags") or {}
+    names = {i["id"]: f"{i['municipality_name']} {i['hazard']}" for i in items}
+    files = ", ".join(sorted(p.name for p in src.glob("*.json") if p.name != "source.json")) or "no files"
+    if outcome == "unable_to_determine":
+        at = input_stage(src)
+        stages = ([{"state": "pass", "note": f"{files} loaded"}] * at
+                  + [{"state": "caught", "note": _clean(log.get("error", ""))}]
+                  + [{"state": "skip"}] * (4 - at)
+                  + [{"state": "notice", "note": "shows UNABLE TO DETERMINE, never an all-clear"}])
+    elif outcome in ("digest", "all_clear"):
+        first = (log.get("attempts") or [{}])[0]
+        check = "every listed fact matches the data" if first.get("ok") else "repaired on attempt 2"
+        if flags:
+            check += "; official text withheld for " + ", ".join(names.get(i, i) for i in flags)
+        days = log.get("covered_days") or []
+        stages = [{"state": "pass", "note": f"{files} loaded"},
+                  {"state": "pass", "note": f"{len(items)} warnings; every municipality assessed for "
+                                            f"{len(days)} days ({days[0]} to {days[-1]})" if days else "ok"},
+                  {"state": "pass", "note": "template text (the kiosk never calls the AI)"},
+                  {"state": "flag" if flags else "pass", "note": check},
+                  {"state": "wait", "note": "waits for a person; the kiosk never approves"},
+                  {"state": "skip", "note": "nothing reaches the phone before approval"}]
+    else:
+        stages = [{"state": "pass"}] * 2 + [{"state": "caught", "note": _clean(log.get("error", ""))}] + \
+                 [{"state": "skip"}] * 3
+    want = case["expected"]
+    as_expected = outcome == want["outcome"] and (set(flags) == set(want.get("flags", [])) if outcome == "digest"
+                                                  else not want.get("flags"))
+    return {"outcome": outcome, "error": _clean(log.get("error") or ""), "flags": {names.get(k, k): v for k, v in
+            flags.items()}, "stages": stages, "page": page, "as_expected": as_expected, "ms": ms,
+            "run": run_dir.name}
+
+
+def run(cid: str) -> dict:
+    entry = CASES[cid]
+    with LOCK, tempfile.TemporaryDirectory(dir=TMP) as tmp:
+        src, _ = evaluate.prepare(entry["case"], Path(tmp))
+        before = run_before(entry["before"], src, entry["case"])
+        today = run_today(src, entry["case"])
+    return {"id": cid, "before": before, "today": today, **kill_state()}
+
+
+def reset() -> dict:
+    """The person at the stand plays the operator: delete KILL and clear the failure streak (sandbox only)."""
+    with sandboxed():
+        config.KILL_FILE.unlink(missing_ok=True)
+        config.FAILURE_STREAK_FILE.unlink(missing_ok=True)
+    return kill_state()
+
+
+_TEST = re.compile(r"^(\w+) \([\w.]+\)")
+_RESULT = re.compile(r" \.\.\. (ok|skipped|FAIL|ERROR)\b")
+_ANSI = re.compile(r"\x1b\[[0-9;]*m")  # Python 3.14 colours unittest output when FORCE_COLOR is set
+
+
+def prove(emit):
+    """Every fault through the evaluation harness (evaluate.run_case), then the full unit-test suite."""
+    t0 = time.perf_counter()
+    good = 0
+    faults = [cid for cid in CASES if cid != CONTROL]
+    with LOCK:
+        for cid in faults:
+            rec = evaluate.run_case(CASES[cid]["case"], "template")
+            ok = bool(rec["outcome_ok"] and rec["flags_ok"])
+            good += ok
+            emit({"type": "case", "id": cid, "expected": rec["expected_outcome"], "got": rec["actual_outcome"],
+                  "ok": ok})
+    emit({"type": "cases_done", "ok": good, "total": len(faults)})
+    env = {**os.environ, "PYTHONPATH": str(ROOT / "src"), "PYTHONIOENCODING": "utf-8", "NO_COLOR": "1",
+           "PYTHON_COLORS": "0"}
+    env.pop("FORCE_COLOR", None)
+    p = subprocess.Popen([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], cwd=ROOT, env=env,
+                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8")
+    ran, summary, pending = None, None, None
+    for line in p.stdout:  # -v prints "test_x (module.Class.test_x) ... ok", sometimes over two lines
+        line = _ANSI.sub("", line).rstrip()
+        m = _TEST.match(line)
+        if m:
+            pending = m.group(1)
+        r = _RESULT.search(line)
+        if r and pending:
+            status = {"ok": "ok", "skipped": "skipped"}.get(r.group(1), "fail")
+            emit({"type": "test", "name": pending, "status": status})
+            pending = None
+        if line.startswith("Ran "):
+            ran = line
+        if re.fullmatch(r"(OK|FAILED).*", line):
+            summary = line
+    p.wait()
+    emit({"type": "done", "cases_ok": good, "cases": len(faults), "ran": ran, "summary": summary,
+          "tests_ok": p.returncode == 0, "seconds": round(time.perf_counter() - t0, 1)})
+
+
+# --- Storm Hans replay (/replay): a looping big-screen replay of 6-13 August 2023 -----------------------------------
+# Built once from archived data in the repository: the two archived NVE windows run live through today's pipeline
+# (template backend, in their own sandbox, so the kiosk's failure streak is untouched), Mjøsa daily means from
+# app/data/mjosa.json, municipality outlines from app/data/municipalities.geojson, AI drafts from two stored paid runs
+# (read, never re-run), and the drop-last-day fault run live through the version before the repair and today's code.
+REPLAY_PAGE = ROOT / "kiosk" / "replay.html"
+HANS_WINDOWS = ("2023-08-07", "2023-08-10")  # data/cases/real/<date>: 3 days each, dev split
+HANS_DAYS = [f"2023-08-{d:02d}" for d in range(6, 14)]
+AI_RUNS = ("20261028_211729_claude_dev", "20261028_222423_claude_dev")
+FEATURE = "3403"  # Hamar: the Mjøsa gauge (2.101.0) is at Hamar
+HANS_FAULT = "stress-drop-last-day"
+_REPLAY: dict = {}
+
+
+def _map(width: int = 900, tol: float = 1.3) -> dict:
+    """Municipality outlines as SVG paths (equirectangular, x scaled by cos(latitude), radial-distance thinning)."""
+    feats = json.loads((ROOT / "app" / "data" / "municipalities.geojson").read_text("utf-8"))["features"]
+    pts = [p for f in feats for poly in f["geometry"]["coordinates"] for ring in poly for p in ring]
+    lats = [p[1] for p in pts]
+    k = math.cos(math.radians((min(lats) + max(lats)) / 2))
+    x0, x1 = min(p[0] for p in pts) * k, max(p[0] for p in pts) * k
+    y1 = max(lats)
+    s = width / (x1 - x0)
+
+    def proj(p):
+        return (p[0] * k - x0) * s, (y1 - p[1]) * s
+    out = {}
+    for f in feats:
+        d = []
+        for poly in f["geometry"]["coordinates"]:
+            for ring in poly:
+                keep = [proj(ring[0])]
+                for p in map(proj, ring[1:]):
+                    if math.dist(p, keep[-1]) >= tol:
+                        keep.append(p)
+                if len(keep) >= 3:
+                    d.append("M" + " ".join(f"{x:.1f},{y:.1f}" for x, y in keep) + "Z")
+        cx, cy = proj(f["properties"]["center"])
+        out[f["properties"]["id"]] = {"name": f["properties"]["name"], "d": "".join(d), "c": [round(cx), round(cy)]}
+    return {"w": width, "h": round((y1 - min(lats)) * s), "m": out}
+
+
+def _ai_run(run_id: str, window: str) -> dict:
+    """What the AI wrote for this window in a stored paid run, and what the checker said (read from the zip)."""
+    z = zipfile.ZipFile(ROOT / "eval" / "results" / run_id / "cases.zip")
+    base = f"cases/real-{window}/run/"
+    log, draft = json.loads(z.read(base + "log.json")), json.loads(z.read(base + "draft.json"))
+    attempts = []
+    for a in log.get("attempts") or []:
+        if a.get("n") == "fallback":
+            continue
+        f = json.loads(z.read(f"{base}attempts/attempt_{a['n']}.json"))
+        probs = f.get("problems") or []
+        mine = {e["id"]: e for e in f.get("entries") or [] if e["id"].startswith(FEATURE)}
+        hit = next((p for p in probs if p.startswith(FEATURE)), None)
+        shown = mine.get(hit.split(".")[0].split(":")[0]) if hit else next(iter(mine.values()), None)
+        attempts.append({"n": a["n"], "ok": bool(a.get("ok")), "problems": len(probs),
+                         "error": (a.get("error") or "").removesuffix(": None") or None,
+                         "example": probs[0] if probs else None, "hamar_problem": hit,
+                         "hamar": {"id": shown["id"], "en": shown["text_en"], "nb": shown["text_nb"]} if shown else None})
+    used = draft.get("backend")
+    final = {e["id"]: e["text_en"] for e in draft["entries"] if e["id"].startswith(FEATURE)}
+    return {"run": run_id, "attempts": attempts, "used": "AI draft" if used != "template" else "template fallback",
+            "cost": round(log.get("total_cost_usd") or 0, 4), "status": log.get("status"), "final": final}
+
+
+def _today(src: Path, root: Path) -> tuple[dict, list, dict, float]:
+    """Run today's pipeline on src (template backend) in a sandbox of its own; return log, items, draft, ms."""
+    shutil.rmtree(root, ignore_errors=True)
+    t0 = time.perf_counter()
+    with sandboxed(root):
+        try:
+            pipeline.run("template", src)
+        except Exception:
+            pass  # the run's own log says what happened
+        run_dir = sorted(config.OUT_DIR.glob("run_*"))[-1]
+    ms = round((time.perf_counter() - t0) * 1000)
+    read = lambda n, d: json.loads((run_dir / n).read_text("utf-8")) if (run_dir / n).exists() else d  # noqa: E731
+    return read("log.json", {}), read("items.json", []), read("draft.json", {}), ms
+
+
+def replay_data() -> dict:
+    with LOCK:
+        if _REPLAY:
+            return _REPLAY
+        root = TMP / "replay"
+        runs, levels = {}, {}
+        for w in HANS_WINDOWS:
+            src = ROOT / "data" / "cases" / "real" / w
+            log, items, draft, ms = _today(src, root)
+            for i in items:
+                for d in i["days"]:
+                    levels.setdefault(d["date"], {}).setdefault(i["municipality_id"], {})[i["hazard"]] = d["level"]
+            texts = {e["id"]: e for e in draft.get("entries") or []}
+            hamar = {}
+            for i in items:
+                if i["municipality_id"] == FEATURE:
+                    e = texts.get(i["id"], {})
+                    hamar[i["hazard"]] = {"days": i["days"], "title": i["texts"][0] if i["texts"] else "",
+                                          "texts": i["texts"], "en": e.get("text_en"), "nb": e.get("text_nb")}
+            st = log.get("stats") or {}
+            runs[w] = {"source": f"data/cases/real/{w}", "label": log.get("label"), "outcome": log.get("outcome"),
+                       "status": log.get("status"), "days": log.get("covered_days") or [], "ms": ms,
+                       "warnings_seen": st.get("warnings_seen"), "entries": len(items),
+                       "municipalities": len({i["municipality_id"] for i in items}), "hamar": hamar,
+                       "ai": [_ai_run(r, w) for r in AI_RUNS]}
+        mj = json.loads((ROOT / "app" / "data" / "mjosa.json").read_text("utf-8"))
+        days = []
+        for day in HANS_DAYS:
+            lv = levels.get(day, {})
+            counts = {h: {str(n): sum(1 for m in lv.values() if m.get(h) == n) for n in (2, 3, 4)}
+                      for h in config.HAZARDS}
+            days.append({"date": day, "window": next((w for w in runs if day in runs[w]["days"]), None),
+                         "levels": lv, "counts": counts, "mjosa": mj["daily_mean_nn2000"].get(day)})
+        # the injected fault: 9 Aug cut out of the 7 Aug feed, run through the version before the repair and today
+        entry = CASES[HANS_FAULT]
+        with tempfile.TemporaryDirectory(dir=TMP) as tmp:
+            src, _ = evaluate.prepare(entry["case"], Path(tmp))
+            before = run_before(entry["before"], src, entry["case"])
+            flog, *_ = _today(src, root)
+        md = before["digest"] or ""
+        lines = [ln for ln in md.splitlines() if ln.startswith(("Hamar: flood warning", "Hamar: flood"))]
+        fault = {"id": HANS_FAULT, "purpose": entry["case"]["purpose"], "broken": describe(entry["case"]),
+                 "failed_in": entry["failed_in"],
+                 "before": {"version": before["version"], "commit": before["commit"], "what": before["what"],
+                            "outcome": before["outcome"], "verdict": before["verdict"],
+                            "hamar": lines[0].split(" (Unofficial")[0] if lines else None},
+                 "today": {"outcome": flog.get("outcome"), "status": flog.get("status"),
+                           "error": _clean(flog.get("error") or "")}}
+        shutil.rmtree(root, ignore_errors=True)
+        _REPLAY.update({"days": days, "runs": runs, "fault": fault, "map": _map(), "feature": FEATURE,
+                        "mjosa": {"station": mj["station"], "saved": mj["latest"]["nn2000"],
+                                  "saved_at": mj["latest"]["time"], "peak": mj["hans_2023_peak"],
+                                  "stats": mj["statistical_levels_nn2000"], "around": mj["municipalities"],
+                                  "note": mj["note"]},
+                        "credits": json.loads((ROOT / "app" / "data" / "sources.json").read_text("utf-8"))
+                        ["municipality_outlines"]["credit"],
+                        "today": _git("describe", "--always", "--dirty")})
+        return _REPLAY
+
+
+def state() -> dict:
+    faults = []
+    for cid, e in CASES.items():
+        c = e["case"]
+        src = ROOT / c["input"] / "label.txt"
+        faults.append({"id": cid, "control": cid == CONTROL, "family": c["family"], "purpose": c["purpose"],
+                       "expected": c["expected"]["outcome"], "withhold": bool(c["expected"].get("flags")),
+                       "broken": describe(c), "failed_in": e["failed_in"],
+                       "before": {"version": e["before"], "commit": VERSIONS[e["before"]][0],
+                                  "what": VERSIONS[e["before"]][1]},
+                       "based_on": src.read_text("utf-8").strip() if src.exists() else c["input"]})
+    return {"faults": faults, "today": _git("describe", "--always", "--dirty"), **kill_state(),
+            "versions": [{"name": n, "commit": c, "what": w} for n, (c, w) in VERSIONS.items()]}
+
+
+class Handler(http.server.BaseHTTPRequestHandler):
+    def _send(self, body: bytes, ctype: str, code: int = 200):
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _json(self, obj, code: int = 200):
+        self._send(json.dumps(obj, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8", code)
+
+    def do_GET(self):
+        path = urlsplit(self.path).path
+        if path in ("/", "/index.html"):
+            self._send(PAGE.read_bytes(), "text/html; charset=utf-8")
+        elif path == "/api/state":
+            self._json(state())
+        elif path in ("/replay", "/replay.html"):
+            self._send(REPLAY_PAGE.read_bytes(), "text/html; charset=utf-8")
+        elif path == "/api/replay":
+            self._json(replay_data())
+        else:
+            self._json({"error": "not found"}, 404)
+
+    def do_POST(self):
+        body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
+        if self.path == "/api/run":
+            if body.get("id") not in CASES:
+                return self._json({"error": "unknown case"}, 400)
+            self._json(run(body["id"]))
+        elif self.path == "/api/reset":
+            self._json(reset())
+        elif self.path == "/api/prove":  # newline-delimited JSON, streamed as results arrive
+            self.send_response(200)
+            self.send_header("Content-Type", "application/x-ndjson")
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+
+            def emit(obj):
+                self.wfile.write((json.dumps(obj, ensure_ascii=False) + "\n").encode("utf-8"))
+                self.wfile.flush()
+            prove(emit)
+        else:
+            self._json({"error": "not found"}, 404)
+
+    def log_message(self, fmt, *args):
+        pass
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--port", type=int, default=8765)
+    args = ap.parse_args()
+    for name in sorted({e["before"] for e in CASES.values()}):
+        print(f"unpacking {name} ({VERSIONS[name][0]}) from git ...")
+        unpack(name)
+    threading.Thread(target=replay_data, daemon=True).start()  # build the storm Hans replay in the background
+    try:
+        with http.server.ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as httpd:
+            print(f"kiosk on http://127.0.0.1:{args.port}  (sandbox {SANDBOX}; Ctrl+C to stop)")
+            print(f"storm Hans replay on http://127.0.0.1:{args.port}/replay")
+            httpd.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        shutil.rmtree(TMP, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    main()

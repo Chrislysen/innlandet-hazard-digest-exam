@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storm Hans replay</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #050C10; --panel: rgba(9,21,28,.82); --line: #1C3342; --line2: #2B4150;
+  --ink: #E8EEF1; --muted: #9DB0BC; --dim: #61798A;
+  --yellow: #F5C518; --l2: #F2C94C; --l3: #F2994A; --l4: #EB5757; --none: #1B3442; --nodata: #121F27;
+  --green: #3E9B5A; --green-ink: #86D9A0; --red-ink: #FF8A7F; --blue: #5AA6E8; --water: rgba(47,127,209,.44);
+  --sans: 'Archivo', system-ui, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #020507; color: var(--ink); font-family: var(--sans); overflow: hidden; }
+body { cursor: none; }
+body.cursor { cursor: default; }
+[hidden] { display: none !important; }
+.mono { font-family: var(--mono); }
+
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; overflow: hidden;
+  transform: translate(-50%, -50%) scale(var(--k, 1));
+  background: radial-gradient(1400px 700px at 30% 0%, rgba(90,166,232,.10), transparent 60%),
+              radial-gradient(900px 600px at 85% 100%, rgba(235,87,87,.06), transparent 60%), var(--bg); }
+#rain { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+#flash { position: absolute; inset: 0; z-index: 30; background: #DDEBFF; opacity: 0; pointer-events: none; }
+#flash.on { animation: flash .5s ease-out; }
+@keyframes flash { 0% { opacity: 0; } 12% { opacity: .11; } 22% { opacity: .02; } 34% { opacity: .07; } 100% { opacity: 0; } }
+
+.kick { font: 600 13px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--yellow); }
+.panel { position: absolute; z-index: 2; background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  backdrop-filter: blur(2px); }
+
+/* header */
+.top { position: absolute; z-index: 3; left: 40px; right: 40px; top: 22px; height: 70px; display: flex; justify-content: space-between; align-items: center; }
+.top h1 { margin: 8px 0 0; font-weight: 850; font-stretch: 112%; font-size: 34px; line-height: 1; letter-spacing: -.005em; }
+.top h1 span { color: var(--muted); font-weight: 600; font-stretch: 100%; }
+.archived { display: flex; align-items: center; gap: 16px; padding: 10px 18px 10px 14px; border-radius: 10px; background: #0B1418;
+  border: 2px solid transparent; background-clip: padding-box; position: relative; }
+.archived::before { content: ""; position: absolute; inset: -2px; z-index: -1; border-radius: 11px;
+  background: repeating-linear-gradient(-45deg, var(--yellow) 0 10px, #111 10px 20px); }
+.archived i { width: 40px; height: 40px; flex: none; border-radius: 8px; background: repeating-linear-gradient(-45deg, var(--yellow) 0 6px, #111 6px 12px); }
+.archived b { display: block; font: 700 19px/1.05 var(--mono); letter-spacing: .08em; color: var(--yellow); }
+.archived span { display: block; margin-top: 4px; font: 600 14px/1 var(--mono); letter-spacing: .1em; color: var(--ink); }
+
+/* left: date, caption, map, counts */
+#left { left: 40px; top: 108px; width: 980px; height: 884px; overflow: hidden; }
+.datebox { position: absolute; left: 30px; top: 22px; }
+.wd { font: 600 16px/1 var(--mono); letter-spacing: .2em; color: var(--muted); }
+.dd { margin-top: 8px; font-weight: 900; font-stretch: 112%; font-size: 98px; line-height: .86; letter-spacing: -.025em; white-space: nowrap; }
+.dd.swap { animation: dateIn .7s cubic-bezier(.2,.8,.2,1); }
+@keyframes dateIn { from { opacity: 0; transform: translateY(18px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.yr { margin-top: 8px; font: 600 15px/1 var(--mono); letter-spacing: .16em; color: var(--dim); }
+.caption { position: absolute; left: 470px; right: 28px; top: 26px; margin: 0; }
+.caption h2 { margin: 0; font-weight: 800; font-stretch: 104%; font-size: 31px; line-height: 1.12; text-wrap: balance; }
+.caption p { margin: 10px 0 0; font-size: 18.5px; line-height: 1.4; color: var(--muted); text-wrap: pretty; }
+.caption.swap { animation: capIn .8s .15s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes capIn { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+
+#mapwrap { position: absolute; left: 18px; top: 196px; width: 620px; height: 668px; }
+#map { width: 100%; height: 100%; overflow: visible; }
+#map .m { stroke: #06121A; stroke-width: 1.1; stroke-linejoin: round; transition: fill .9s ease; }
+#map .l0 { fill: var(--nodata); }
+#map .l1 { fill: var(--none); }
+#map .l2 { fill: var(--l2); }
+#map .l3 { fill: var(--l3); }
+#map .l4 { fill: var(--l4); animation: pulse 2.8s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .8; } }
+#map .ring { fill: none; stroke: var(--blue); stroke-width: 2.6; stroke-linejoin: round; pointer-events: none; }
+#map .pin { fill: #fff; stroke: #06121A; stroke-width: 2; }
+#map .pinring { fill: none; stroke: #fff; stroke-width: 2; opacity: .7; transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }
+@keyframes ping { from { transform: scale(.6); opacity: .9; } to { transform: scale(2.6); opacity: 0; } }
+#map text { font: 700 20px var(--sans); fill: #fff; paint-order: stroke; stroke: #06121A; stroke-width: 5px; stroke-linejoin: round; }
+#nodata { position: absolute; left: 50px; right: 50px; top: 8%; text-align: center; padding: 18px 20px; border-radius: 12px;
+  background: rgba(5,12,16,.86); border: 1px dashed var(--line2); font: 600 17px/1.45 var(--mono); color: var(--muted); }
+#nodata b { display: block; font: 800 24px/1.2 var(--sans); color: var(--ink); margin-bottom: 4px; }
+
+.side { position: absolute; left: 660px; right: 28px; top: 232px; }
+.hz { margin-bottom: 28px; }
+.hz h3 { margin: 0 0 10px; display: flex; justify-content: space-between; align-items: baseline; font: 600 13px/1 var(--mono); letter-spacing: .16em; color: var(--muted); }
+.hz h3 b { font: 800 30px/1 var(--sans); letter-spacing: 0; color: var(--ink); }
+.cells { display: grid; grid-template-columns: repeat(23, 1fr); gap: 3px; }
+.cells i { height: 18px; border-radius: 2px; background: var(--none); transition: background .6s ease; }
+.cells i.c2 { background: var(--l2); } .cells i.c3 { background: var(--l3); } .cells i.c4 { background: var(--l4); }
+.cells i.c0 { background: var(--nodata); outline: 1px dashed #24394a; outline-offset: -1px; }
+.tally { margin-top: 9px; display: flex; gap: 16px; font: 500 14px/1 var(--mono); color: var(--muted); }
+.tally span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+.legend { margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+.legend div { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; }
+.legend .sw { display: flex; gap: 3px; flex: none; }
+.legend .sw i { width: 14px; height: 14px; border-radius: 3px; }
+.legend .rg { width: 30px; height: 14px; flex: none; border: 2.5px solid var(--blue); border-radius: 3px; }
+
+/* middle: Mjøsa gauge */
+#gauge { left: 1040px; top: 108px; width: 320px; height: 884px; overflow: hidden; }
+.gh { position: absolute; left: 22px; right: 18px; top: 22px; }
+.gh p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.35; color: var(--muted); }
+#gbox { position: absolute; left: 0; right: 0; top: 112px; height: 548px; }
+.ground { position: absolute; left: 0; width: 176px; bottom: 0; background: #1E2E27; border-top: 2px solid #4E6B5C; }
+#person { position: absolute; left: 24px; width: 120px; }
+.plabel { position: absolute; left: 14px; font: 500 12.5px var(--mono); color: #C9D6DD; white-space: nowrap; }
+#water { position: absolute; left: 0; right: 70px; bottom: 0; background: var(--water); border-top: 2px solid var(--blue); transition: height 2.2s cubic-bezier(.45,0,.2,1); }
+#water::after { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px;
+  background: radial-gradient(8px 4px at 8px 8px, rgba(90,166,232,.5) 50%, transparent 52%) 0 0 / 22px 8px repeat-x; animation: wave 2.4s linear infinite; }
+@keyframes wave { to { background-position: 22px 0; } }
+.tube { position: absolute; right: 18px; top: 0; bottom: 0; width: 40px; background: #08171F; border: 1px solid var(--line2); border-radius: 5px; overflow: hidden; }
+#tubefill { position: absolute; left: 0; right: 0; bottom: 0; background: #2F7FD1; transition: height 2.2s cubic-bezier(.45,0,.2,1); }
+.tube::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(to top, rgba(233,239,242,.4) 0 1px, transparent 1px 20.33px); }
+.mark { position: absolute; right: 64px; display: flex; align-items: center; gap: 7px; transform: translateY(50%); white-space: nowrap; transition: color .5s; }
+.mark span { font: 500 12.5px var(--mono); color: #7F95A3; transition: color .5s; }
+.mark i { width: 20px; height: 2px; background: var(--line2); transition: background .5s; }
+.mark.hit span { color: #F3F7F9; } .mark.hit i { background: var(--blue); }
+.mark.saved span { color: var(--green-ink); } .mark.saved i { background: var(--green); }
+.mark.peak span { color: var(--yellow); font-weight: 600; } .mark.peak i { background: var(--yellow); width: 28px; }
+#bubbles { position: absolute; left: 0; width: 176px; pointer-events: none; }
+#bubbles i { position: absolute; bottom: 0; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid rgba(220,236,250,.75); animation: rise 2.8s ease-in infinite; opacity: 0; }
+@keyframes rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-120px); opacity: 0; } }
+.gread { position: absolute; left: 22px; right: 18px; bottom: 22px; }
+#glvl { font-weight: 900; font-stretch: 112%; font-size: 54px; line-height: 1; font-variant-numeric: tabular-nums; }
+#glvl small { font-size: 26px; font-weight: 700; color: var(--muted); }
+#grise { margin-top: 8px; font-size: 18px; line-height: 1.3; }
+#grise b { font-weight: 800; }
+#grise.under b { color: var(--red-ink); }
+.gnote { margin-top: 8px; font: 500 12px/1.45 var(--mono); color: var(--dim); }
+
+/* right: pipeline and digest */
+#right { left: 1380px; top: 108px; width: 500px; height: 884px; overflow: hidden; }
+.pipe { position: absolute; left: 22px; right: 20px; top: 22px; }
+.runline { margin-top: 8px; font: 500 12.5px/1.45 var(--mono); color: var(--dim); min-height: 36px; }
+.stages { position: relative; margin-top: 10px; }
+.stages::before { content: ""; position: absolute; left: 7px; top: 12px; bottom: 12px; width: 2px; background: var(--line2); }
+#packet { position: absolute; left: 2px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 14px 3px rgba(245,197,24,.55); opacity: 0; transition: top .32s ease, opacity .3s; }
+.st { position: relative; display: grid; grid-template-columns: 16px 1fr; gap: 12px; padding: 4px 0; min-height: 42px; }
+.st > i { width: 16px; height: 16px; margin-top: 3px; border-radius: 50%; background: #0D1E28; border: 2px solid var(--line2); transition: background .3s, border-color .3s; z-index: 1; }
+.st b { display: block; font: 600 13px/1.2 var(--mono); letter-spacing: .12em; color: var(--dim); transition: color .3s; }
+.st span { display: block; margin-top: 3px; font-size: 14px; line-height: 1.3; color: var(--dim); transition: color .3s; }
+.st.pass > i { background: var(--green); border-color: var(--green); } .st.pass b { color: var(--green-ink); }
+.st.flag > i { background: var(--yellow); border-color: var(--yellow); } .st.flag b { color: var(--yellow); }
+.st.wait > i { background: transparent; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(90,166,232,.18); animation: waitp 1.6s ease-in-out infinite; } .st.wait b { color: var(--blue); }
+@keyframes waitp { 50% { box-shadow: 0 0 0 7px rgba(90,166,232,.05); } }
+.st.skip > i { border-style: dashed; }
+.st.pass span, .st.flag span, .st.wait span { color: var(--ink); }
+
+.digest { position: absolute; left: 14px; right: 14px; top: 392px; bottom: 14px; padding: 16px 16px 14px; border-radius: 12px; background: #0A161D; border: 1px solid var(--line2); overflow: hidden; }
+.dh { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pill { font: 600 11px/1 var(--mono); letter-spacing: .1em; padding: 6px 8px; border-radius: 99px; border: 1px solid var(--blue); color: var(--blue); white-space: nowrap; }
+.dsub { margin-top: 6px; font: 500 12px/1.4 var(--mono); color: var(--dim); }
+.row { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+.row b { font-size: 17px; font-weight: 750; }
+.row b small { font-weight: 500; color: var(--muted); font-size: 14px; }
+.chips { display: flex; gap: 5px; }
+.chip { width: 54px; padding: 5px 0 4px; border-radius: 6px; text-align: center; font: 600 11px/1.1 var(--mono); color: #1B2230; background: var(--none); transition: transform .4s, box-shadow .4s, opacity .4s; opacity: .55; }
+.chip em { display: block; font-style: normal; font-size: 10px; font-weight: 500; }
+.chip.c1 { color: var(--muted); } .chip.c2 { background: var(--l2); } .chip.c3 { background: var(--l3); } .chip.c4 { background: var(--l4); }
+.chip.now { opacity: 1; transform: translateY(-2px) scale(1.06); box-shadow: 0 0 0 2px #fff; }
+.tsent { margin: 14px 0 0; min-height: 46px; font-size: 16.5px; line-height: 1.38; }
+.tsent::after { content: "▍"; color: var(--yellow); animation: caret 1s steps(1) infinite; }
+.tsent.done::after { content: ""; }
+@keyframes caret { 50% { opacity: 0; } }
+.off { margin-top: 6px; font: 500 11.5px/1.4 var(--mono); color: var(--dim); }
+.ai { margin-top: 12px; padding: 12px 12px 10px; border-radius: 9px; border: 1px dashed #3A5566; background: rgba(90,166,232,.05); }
+.ai .kick { font-size: 11px; color: var(--blue); }
+.ai q { display: block; margin-top: 8px; font-size: 16px; line-height: 1.35; quotes: "“" "”"; }
+.ai q mark { background: rgba(235,87,87,.3); color: #FFD3CF; border-radius: 3px; padding: 0 2px; }
+.verdict { margin-top: 9px; display: flex; gap: 8px; align-items: flex-start; font: 600 12.5px/1.35 var(--mono); }
+.verdict.fail { color: var(--red-ink); } .verdict.pass { color: var(--green-ink); }
+.verdict.stamp { animation: stamp .45s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes stamp { from { opacity: 0; transform: scale(1.5); } to { opacity: 1; transform: none; } }
+#nofeed { margin-top: 16px; }
+#nofeed .kick { color: var(--blue); }
+#nofeed blockquote { margin: 12px 0 0; padding: 0 0 0 14px; border-left: 3px solid var(--blue); font: 500 15px/1.5 var(--mono); color: #CFE0EA; }
+#nofeed .gloss { margin: 10px 0 0; font-size: 18px; line-height: 1.4; }
+#nofeed .gloss small { display: block; margin-top: 4px; font: 500 11.5px var(--mono); color: var(--dim); }
+#nofeed .src { margin-top: 10px; font: 500 11.5px/1.45 var(--mono); color: var(--dim); }
+.peakcard { margin-top: 18px; padding: 16px; border-radius: 10px; border: 2px solid var(--yellow); background: rgba(245,197,24,.06); }
+.peakcard b { display: block; font: 900 46px/1 var(--sans); font-stretch: 112%; color: var(--yellow); }
+.peakcard span { display: block; margin-top: 8px; font-size: 17px; line-height: 1.4; }
+#introMap { position: absolute; right: 70px; top: 70px; width: 640px; height: 690px; opacity: .5; }
+#introMap .m { stroke: #06121A; stroke-width: 1.1; }
+#introMap .l1 { fill: var(--none); } #introMap .l2 { fill: var(--l2); } #introMap .l3 { fill: var(--l3); }
+#introMap .l4 { fill: var(--l4); animation: pulse 2.8s ease-in-out infinite; }
+#introMapCap { position: absolute; right: 70px; top: 770px; width: 640px; text-align: center; font: 500 14px var(--mono); color: var(--dim); }
+.foot { margin-top: 8px; font: 500 11.5px/1.45 var(--mono); color: var(--dim); }
+
+/* overlays */
+.ov { position: absolute; z-index: 10; left: 40px; right: 40px; top: 108px; height: 884px; border-radius: 14px; overflow: hidden; }
+#intro { background: radial-gradient(1000px 600px at 20% 30%, rgba(90,166,232,.16), transparent 70%), #060D12; border: 1px solid var(--line); }
+#intro .in { position: absolute; left: 110px; top: 150px; right: 760px; }
+#intro h2 { margin: 26px 0 0; font-weight: 900; font-stretch: 125%; font-size: 190px; line-height: .82; letter-spacing: -.02em; }
+#intro h2 span { display: block; font-size: 62px; font-stretch: 112%; font-weight: 800; color: var(--muted); letter-spacing: 0; margin-top: 26px; }
+#intro p { margin: 40px 0 0; max-width: 960px; font-size: 27px; line-height: 1.4; color: var(--ink); }
+#intro .src { margin-top: 26px; font: 500 16px/1.5 var(--mono); color: var(--dim); }
+.big-arch { display: inline-flex; align-items: center; gap: 14px; padding: 12px 20px; border-radius: 10px; background: #111; border: 3px solid var(--yellow); font: 700 22px/1 var(--mono); letter-spacing: .1em; color: var(--yellow); }
+
+#fault { background: #060D12; border: 1px solid var(--line2); }
+.stripe { height: 56px; display: flex; align-items: center; gap: 18px; padding: 0 30px; background: repeating-linear-gradient(-45deg, var(--yellow) 0 22px, #141414 22px 44px); }
+.stripe b { background: #141414; color: var(--yellow); padding: 8px 14px; border-radius: 6px; font: 700 18px/1 var(--mono); letter-spacing: .12em; }
+.stripe span { background: #141414; color: var(--ink); padding: 8px 12px; border-radius: 6px; font: 500 15px/1 var(--mono); }
+.fhead { padding: 34px 56px 0; }
+.fhead h2 { margin: 0; font-weight: 900; font-stretch: 112%; font-size: 64px; line-height: 1; letter-spacing: -.01em; }
+.fhead p { margin: 16px 0 0; max-width: 1400px; font-size: 22px; line-height: 1.4; color: var(--muted); }
+.lanes { position: absolute; left: 56px; right: 56px; top: 290px; bottom: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
+.lane { position: relative; padding: 26px 28px; border-radius: 14px; border: 1px solid var(--line2); background: #08131A; opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .6s; }
+.lane.show { opacity: 1; transform: none; }
+.lane .kick { color: var(--muted); }
+.lane h3 { margin: 10px 0 0; font: 800 30px/1.1 var(--sans); }
+.lane h3 small { display: block; margin-top: 6px; font: 500 15px/1.3 var(--mono); color: var(--dim); }
+.term { margin-top: 22px; padding: 18px 20px; border-radius: 10px; background: #03080B; border: 1px solid var(--line); font: 500 19px/1.5 var(--mono); color: #CFE0EA; min-height: 92px; }
+.lstamp { display: inline-block; margin-top: 24px; padding: 10px 16px; border: 3px solid; border-radius: 8px; font: 800 24px/1 var(--mono); letter-spacing: .1em; transform: rotate(-2deg); opacity: 0; }
+.lane.stamped .lstamp { animation: stamp .5s cubic-bezier(.2,1.6,.4,1) both; }
+.lstamp.bad { color: var(--l3); border-color: var(--l3); }
+.lstamp.good { color: var(--green-ink); border-color: var(--green); }
+.lane p { margin: 18px 0 0; font-size: 20px; line-height: 1.42; color: var(--ink); }
+.lane p.dim { color: var(--muted); font-size: 17px; }
+.utd { margin-top: 22px; padding: 18px 20px; border-radius: 10px; border: 2px solid var(--l3); background: rgba(242,153,74,.08); }
+.utd b { display: block; font: 900 40px/1 var(--sans); font-stretch: 112%; color: var(--l3); letter-spacing: .01em; }
+.utd em { display: block; margin-top: 8px; font: 700 15px/1 var(--mono); font-style: normal; letter-spacing: .1em; color: var(--l3); }
+.utd span { display: block; margin-top: 12px; font-size: 20px; line-height: 1.35; }
+.reason { margin-top: 14px; font: 500 14px/1.5 var(--mono); color: var(--muted); }
+
+#outro { background: radial-gradient(900px 600px at 70% 70%, rgba(245,197,24,.08), transparent 70%), #060D12; border: 1px solid var(--line); }
+#outro .in { position: absolute; left: 110px; right: 110px; top: 170px; }
+.trio { margin: 0; font-weight: 900; font-stretch: 116%; font-size: 112px; line-height: 1; letter-spacing: -.015em; }
+.trio span { display: block; opacity: 0; transform: translateY(20px); transition: opacity .7s, transform .7s; }
+.trio span.show { opacity: 1; transform: none; }
+.trio span:nth-child(3) { color: var(--yellow); }
+#outro p { margin: 46px 0 0; max-width: 1200px; font-size: 26px; line-height: 1.45; color: var(--muted); }
+.cta { margin-top: 40px; display: inline-flex; align-items: center; gap: 18px; padding: 18px 26px; border-radius: 12px; border: 2px solid var(--yellow); font: 800 30px/1 var(--sans); color: var(--yellow); }
+.cta i { font-style: normal; animation: nudge 1.4s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateX(8px); } }
+
+/* footer */
+.bottom { position: absolute; z-index: 3; left: 40px; right: 40px; top: 1004px; }
+.tl { display: flex; gap: 6px; }
+.tl button { flex: 1; position: relative; height: 34px; border: 1px solid var(--line2); border-radius: 7px; background: #0A161D; color: var(--muted); font: 600 13px/1 var(--mono); letter-spacing: .06em; overflow: hidden; cursor: pointer; padding: 0; }
+.tl button.wide { flex: 1.6; }
+.tl button.on { color: var(--yellow); border-color: var(--yellow); }
+.tl button .fill { position: absolute; inset: 0; background: rgba(245,197,24,.3); transform-origin: left; transform: scaleX(0); }
+.tl button.past .fill { transform: scaleX(1); opacity: .6; }
+.tl button.on .fill { animation: fill linear both; }
+.tl button span { position: relative; }
+.tl button.past { color: var(--ink); }
+@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+body.paused .tl button.on .fill { animation-play-state: paused; }
+.credits { margin-top: 10px; display: flex; justify-content: space-between; gap: 20px; font: 500 12.5px/1.3 var(--mono); color: var(--dim); }
+#pausedTag { color: var(--yellow); }
+
+#loading { position: absolute; inset: 0; z-index: 50; display: grid; place-content: center; text-align: center; background: var(--bg); font: 600 18px/1.6 var(--mono); color: var(--muted); }
+#loading b { display: block; font: 900 54px/1.1 var(--sans); font-stretch: 112%; color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .lane, .trio span { opacity: 1 !important; transform: none !important; }
+  .lstamp { opacity: 1 !important; }
+}
+</style>
+</head>
+<body>
+<div id="stage" role="main" aria-label="Storm Hans replay of archived data">
+  <canvas id="rain" width="1920" height="1080" aria-hidden="true"></canvas>
+  <div id="flash" aria-hidden="true"></div>
+
+  <header class="top">
+    <div>
+      <div class="kick">Storm Hans · replay · Innlandet</div>
+      <h1>6–13 August 2023 <span>through today’s code</span></h1>
+    </div>
+    <div class="archived" role="note"><i aria-hidden="true"></i><div><b>ARCHIVED DATA, AUGUST 2023</b><span>NOT A CURRENT WARNING</span></div></div>
+  </header>
+
+  <section id="left" class="panel">
+    <div class="datebox"><div class="wd" id="wd"></div><div class="dd" id="dd"></div><div class="yr">2023 · ARCHIVED</div></div>
+    <div class="caption" id="caption" aria-live="polite"><h2 id="capH"></h2><p id="capP"></p></div>
+    <div id="mapwrap"><svg id="map" role="img" aria-label=""></svg><div id="nodata" hidden></div></div>
+    <div class="side">
+      <div class="hz"><h3>FLOOD <b id="fN"></b></h3><div class="cells" id="fC"></div><div class="tally" id="fT"></div></div>
+      <div class="hz"><h3>LANDSLIDE <b id="lN"></b></h3><div class="cells" id="lC"></div><div class="tally" id="lT"></div></div>
+      <div class="legend">
+        <div><span class="sw"><i style="background:var(--l4)"></i><i style="background:var(--l3)"></i><i style="background:var(--l2)"></i><i style="background:var(--none)"></i></span>red · orange · yellow · no warning</div>
+        <div>Map colour: the higher of the two hazards that day. Each square is one of the 46 municipalities.</div>
+        <div><span class="rg"></span>the six municipalities around Mjøsa</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gauge" class="panel">
+    <div class="gh"><div class="kick" style="color:var(--blue)">Mjøsa · gauge 2.101.0 Hamar</div><p>Daily mean, metres above sea level (NN2000). A comparison, never the warning.</p></div>
+    <div id="gbox" role="img" aria-label="">
+      <div class="ground" id="ground"></div>
+      <svg id="person" viewBox="0 0 60 175" aria-hidden="true"><circle cx="30" cy="11" r="10" fill="#D5DFE5"/><path d="M18 26 Q30 21 42 26 L47 86 Q47 91 42 91 L40 91 L38 60 L37 100 L38 171 Q38 175 34 175 L32 175 L31 108 L29 108 L28 175 L26 175 Q22 175 22 171 L23 100 L22 60 L20 91 L18 91 Q13 91 13 86 Z" fill="#D5DFE5"/></svg>
+      <div class="plabel" id="plabel">1.75 m adult</div>
+      <div id="bubbles" aria-hidden="true"></div>
+      <div id="water"></div>
+      <div class="tube"><div id="tubefill"></div></div>
+      <div id="marks"></div>
+    </div>
+    <div class="gread">
+      <div id="glvl"></div>
+      <div id="grise"></div>
+      <div class="gnote" id="gnote"></div>
+    </div>
+  </section>
+
+  <section id="right" class="panel">
+    <div class="pipe">
+      <div class="kick">Today’s pipeline</div>
+      <div class="runline" id="runline"></div>
+      <div class="stages" id="stages"><div id="packet"></div></div>
+    </div>
+    <div class="digest">
+      <div class="dh"><div class="kick" id="dkick">Digest</div><span class="pill" id="dpill">WAITING FOR A PERSON</span></div>
+      <div class="dsub" id="dsub"></div>
+      <div id="hasfeed">
+      <div class="row"><b>Hamar <small>flood</small></b><div class="chips" id="chF"></div></div>
+      <div class="row"><b>Hamar <small>landslide</small></b><div class="chips" id="chL"></div></div>
+      <p class="tsent done" id="tsent"></p>
+      <div class="off" id="off"></div>
+      </div>
+      <div id="nofeed" hidden></div>
+      <div class="ai" id="ai">
+        <div class="kick" id="aiK"></div>
+        <q id="aiQ"></q>
+        <div class="verdict" id="aiV"></div>
+        <div class="foot" id="aiF"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="intro" class="ov" hidden>
+    <svg id="introMap" aria-hidden="true"></svg><div id="introMapCap"></div>
+    <div class="in">
+      <span class="big-arch">▲ ARCHIVED DATA · NOT A CURRENT WARNING</span>
+      <h2>STORM HANS<span>6–13 August 2023, replayed</span></h2>
+      <p>NVE’s archived flood and landslide warnings for Innlandet, run again through today’s code when this screen started. The lake is NVE’s Mjøsa gauge at Hamar.</p>
+      <div class="src" id="introSrc"></div>
+    </div>
+  </section>
+
+  <section id="fault" class="ov" hidden>
+    <div class="stripe"><b>INJECTED FAULT</b><span>not real data · the team cut it out on purpose</span><span id="fId"></span></div>
+    <div class="fhead"><h2>What if the feed had lost 9 August?</h2><p id="fSub"></p></div>
+    <div class="lanes">
+      <div class="lane" id="laneB">
+        <div class="kick">Before the repair</div>
+        <h3 id="bH"></h3>
+        <div class="term" id="bTerm"></div>
+        <span class="lstamp bad">LOOKS NORMAL</span>
+        <p id="bP"></p>
+        <p class="dim" id="bP2"></p>
+      </div>
+      <div class="lane" id="laneT">
+        <div class="kick">Today’s code</div>
+        <h3 id="tH"></h3>
+        <div class="utd"><b>UNABLE TO DETERMINE</b><em>NB: KAN IKKE AVGJØRES</em><span>The NVE warning data is incomplete, so it is not possible to say whether warnings exist. This is NOT an all-clear.</span></div>
+        <div class="reason" id="tReason"></div>
+        <span class="lstamp good">CAUGHT BY THE DATA GUARD</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="outro" class="ov" hidden>
+    <div class="in">
+      <h2 class="trio"><span>AI writes.</span><span>Code checks.</span><span>A person decides.</span></h2>
+      <p id="outP"></p>
+      <div class="cta">Break it yourself at kiosk 1 <i>→</i></div>
+    </div>
+  </section>
+
+  <footer class="bottom">
+    <div class="tl" id="tl"></div>
+    <div class="credits"><span id="credits"></span><span><span id="pausedTag"></span> space: pause · ← →: step</span></div>
+  </footer>
+
+  <div id="loading"><div><b>Storm Hans replay</b>running the archived feeds through today’s code …</div></div>
+</div>
+
+<script>
+'use strict';
+const $ = (s) => document.querySelector(s);
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const params = new URLSearchParams(location.search);
+const LEVEL = { 1: 'none', 2: 'yellow', 3: 'orange', 4: 'red' };
+const SVGNS = 'http://www.w3.org/2000/svg';
+let D, BEATS, cur = 0, paused = params.get('still') === '1', timer = null, t0 = 0, left = 0, typer = null, seq = [];
+
+function fit() { $('#stage').style.setProperty('--k', Math.min(innerWidth / 1920, innerHeight / 1080)); }
+addEventListener('resize', fit); fit();
+
+const fmtDay = (iso, o) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { timeZone: 'UTC', ...o });
+const short = (iso) => fmtDay(iso, { day: 'numeric', month: 'short' });
+const runId = (r) => r.split('_').slice(0, 2).join('_');
+const firstSentence = (t) => (t || '').split(/(?<=\.)\s/)[0];
+const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const later = (ms, fn) => { const id = setTimeout(fn, REDUCED ? 0 : ms); seq.push(id); return id; };
+
+/* ---------- map ---------- */
+function buildMap() {
+  const svg = $('#map'), M = D.map;
+  svg.setAttribute('viewBox', `0 0 ${M.w} ${M.h}`);
+  let k = 0;
+  for (const [id, m] of Object.entries(M.m)) {
+    const p = document.createElementNS(SVGNS, 'path');
+    p.setAttribute('d', m.d); p.setAttribute('class', 'm l0'); p.dataset.id = id;
+    p.style.transitionDelay = ((k++ * 37) % 420) + 'ms';
+    svg.appendChild(p);
+  }
+  for (const id of D.mjosa.around) {
+    const p = document.createElementNS(SVGNS, 'path');
+    p.setAttribute('d', M.m[id].d); p.setAttribute('class', 'ring'); svg.appendChild(p);
+  }
+  const [x, y] = M.m[D.feature].c;
+  svg.insertAdjacentHTML('beforeend', `<circle class="pinring" cx="${x}" cy="${y}" r="9"/><circle class="pin" cx="${x}" cy="${y}" r="8"/><text x="${x + 16}" y="${y + 7}">Hamar</text>`);
+}
+function buildIntroMap() {
+  const svg = $('#introMap'), M = D.map, day = D.days.find((d) => d.window);
+  svg.setAttribute('viewBox', `0 0 ${M.w} ${M.h}`);
+  svg.innerHTML = Object.entries(M.m).map(([id, m]) => {
+    const l = day.levels[id], top = Math.max(1, l?.flood || 1, l?.landslide || 1);
+    return `<path class="m l${top}" d="${m.d}"/>`;
+  }).join('');
+  $('#introMapCap').textContent = `Innlandet, ${short(day.date)} 2023: the highest warning level per municipality`;
+}
+function paintMap(day) {
+  const lv = day ? day.levels : {};
+  for (const p of $('#map').querySelectorAll('.m')) {
+    const m = lv[p.dataset.id];
+    const top = day && day.window ? Math.max(1, m?.flood || 1, m?.landslide || 1) : 0;
+    p.setAttribute('class', 'm l' + top);
+  }
+}
+
+/* ---------- counts ---------- */
+function cells(el, counts, hasData) {
+  const seq = hasData ? [...Array(counts['4']).fill(4), ...Array(counts['3']).fill(3), ...Array(counts['2']).fill(2)] : [];
+  while (seq.length < 46) seq.push(hasData ? 1 : 0);
+  if (!el.children.length) el.innerHTML = '<i></i>'.repeat(46);
+  [...el.children].forEach((c, i) => { c.className = 'c' + seq[i]; c.style.transitionDelay = (i * 12) + 'ms'; });
+}
+function counts(day) {
+  const has = !!day.window;
+  for (const [h, n, c, t] of [['flood', '#fN', '#fC', '#fT'], ['landslide', '#lN', '#lC', '#lT']]) {
+    const k = day.counts[h], warned = k['2'] + k['3'] + k['4'];
+    cells($(c), k, has);
+    $(n).innerHTML = has ? `${warned} / 46` : '<span style="font-size:15px;color:var(--dim)" class="mono">NO DATA</span>';
+    $(t).innerHTML = has ? `<span style="--c:var(--l4)">red ${k['4']}</span><span style="--c:var(--l3)">orange ${k['3']}</span><span style="--c:var(--l2)">yellow ${k['2']}</span>`
+      : '<span style="--c:var(--nodata)">no archived warnings</span>';
+  }
+}
+
+/* ---------- gauge ---------- */
+const LO = 122.95, HI = 125.95;
+let GH = 610;
+const gy = (v) => (v - LO) / (HI - LO) * GH;  // px from the bottom
+function bodyRef(rise) {
+  return rise < 0.05 ? 'dry feet at the waterline' : rise < 0.5 ? 'below the knee' : rise < 0.9 ? 'up to the thigh'
+    : rise < 1.15 ? 'waist-deep' : rise < 1.45 ? 'chest-deep' : rise < 1.75 ? 'up to the chin'
+    : 'over the head, by ' + Math.round((rise - 1.75) * 100) + ' cm';
+}
+function buildGauge() {
+  GH = $('#gbox').clientHeight;
+  const S = D.mjosa.stats, saved = D.mjosa.saved;
+  const base = gy(saved);
+  $('#ground').style.height = base + 'px';
+  const ph = gy(saved + 1.75) - base;
+  Object.assign($('#person').style, { bottom: base + 'px', height: ph + 'px' });
+  $('#plabel').style.bottom = (base + ph + 8) + 'px';
+  $('#bubbles').style.bottom = (base + ph - 10) + 'px';
+  $('#bubbles').innerHTML = [62, 84, 74, 96].map((x, i) => `<i style="left:${x}px;animation-delay:${i * 0.7}s"></i>`).join('');
+  const marks = [
+    { v: saved, t: `${saved.toFixed(2)} · 28 Oct 2026 (saved)`, c: 'saved' },
+    { v: S.mean, t: `mean flood ${S.mean.toFixed(2)}` }, { v: S['5'], t: `5-year ${S['5'].toFixed(2)}` },
+    { v: S['10'], t: `10-year ${S['10'].toFixed(2)}` }, { v: S['20'], t: `20-year ${S['20'].toFixed(2)}` },
+    { v: S['50'], t: `50-year ${S['50'].toFixed(2)}` },
+    { v: D.mjosa.peak.nn2000, t: `Hans peak ${D.mjosa.peak.nn2000.toFixed(2)}`, c: 'peak', peak: true },
+  ];
+  $('#marks').innerHTML = marks.map((m) => `<div class="mark ${m.c || ''}" data-v="${m.v}" ${m.peak ? 'data-peak="1" hidden' : ''} style="bottom:${gy(m.v)}px"><span>${m.t}</span><i></i></div>`).join('');
+  $('#gnote').textContent = `Statistical lake levels: NVE report 3/2025. Warning colours come from river flow per area, not from this gauge.`;
+}
+function setGauge(level, date, isPeak) {
+  const saved = D.mjosa.saved, rise = Math.round((level - saved) * 100) / 100;
+  $('#water').style.height = gy(level) + 'px';
+  $('#tubefill').style.height = gy(level) + 'px';
+  for (const m of $('#marks').children) {
+    if (m.dataset.peak) m.hidden = !isPeak;
+    else if (!m.classList.contains('saved')) m.classList.toggle('hit', level >= +m.dataset.v);
+  }
+  const ref = bodyRef(rise);
+  $('#glvl').innerHTML = `${level.toFixed(2)}<small> m</small>`;
+  $('#grise').innerHTML = `<b>+${rise.toFixed(2)} m</b> since the level we saved · <b>${ref}</b>`;
+  $('#grise').classList.toggle('under', rise >= 1.75);
+  $('#bubbles').hidden = rise < 1.75;
+  $('#gbox').setAttribute('aria-label', `Mjøsa daily mean on ${fmtDay(date, { day: 'numeric', month: 'long', year: 'numeric' })}: ${level.toFixed(2)} metres, ${rise.toFixed(2)} metres above the level saved on 28 October 2026. A 1.75 metre adult standing at that waterline would be ${ref}.`);
+}
+
+/* ---------- pipeline and digest ---------- */
+const STAGES = ['FETCH', 'NORMALISE + DATA GUARD', 'AI DRAFT', 'CHECK', 'PERSON', 'PHONE'];
+function buildStages() {
+  $('#stages').insertAdjacentHTML('beforeend', STAGES.map((s) => `<div class="st"><i></i><div><b>${s}</b><span></span></div></div>`).join(''));
+}
+function stageInfo(run) {
+  const passed = run.ai.filter((a) => a.used === 'AI draft').length;
+  return [
+    ['pass', `${run.warnings_seen} archived NVE warnings read, no network`],
+    ['pass', `all 46 municipalities assessed for ${run.days.length} days, both hazards · ${run.entries} warnings kept (yellow and up)`],
+    [passed ? 'pass' : 'flag', `stored AI runs: ${passed} of ${run.ai.length} drafts passed the check${passed ? '' : '; template used'}`],
+    ['pass', 'live run: template text, every listed fact matches the data'],
+    ['wait', 'waiting for approval · this replay never approves'],
+    ['skip', 'nothing reaches the phone before approval'],
+  ];
+}
+function setStages(info, animate) {
+  const rows = [...$('#stages').querySelectorAll('.st')], pk = $('#packet');
+  rows.forEach((r, i) => { r.className = 'st'; r.querySelector('span').textContent = info ? '' : (i === 0 ? 'no archived feed for this day in our dataset' : ''); });
+  pk.style.opacity = 0;
+  if (!info) return;
+  const show = (i) => { rows[i].className = 'st ' + info[i][0]; rows[i].querySelector('span').textContent = info[i][1]; };
+  if (!animate || REDUCED) { info.forEach((_, i) => show(i)); return; }
+  pk.style.top = '6px'; pk.style.opacity = 1;
+  info.forEach((_, i) => later(250 + i * 420, () => {
+    pk.style.top = (rows[i].offsetTop + 6) + 'px'; show(i);
+    if (i === info.length - 1) later(500, () => { pk.style.opacity = 0; });
+  }));
+}
+function chips(el, days, item, today) {
+  el.innerHTML = days.map((d) => {
+    const l = item?.days.find((x) => x.date === d)?.level || 1;
+    return `<span class="chip c${l} ${d === today ? 'now' : ''}">${short(d)}<em>${LEVEL[l]}</em></span>`;
+  }).join('');
+}
+function typeText(el, text, animate) {
+  clearInterval(typer);
+  if (!animate || REDUCED) { el.textContent = text; el.classList.add('done'); return; }
+  el.textContent = ''; el.classList.remove('done');
+  let i = 0;
+  typer = setInterval(() => { el.textContent = text.slice(0, ++i); if (i >= text.length) { clearInterval(typer); el.classList.add('done'); } }, 22);
+}
+function aiStory(run) {
+  const foot = run.ai.map((a) => `${runId(a.run)}: ` + a.attempts.map((t) => t.error ? 'AI call errored' : t.ok ? 'passed' : `${t.problems} problem${t.problems === 1 ? '' : 's'}`).join(' → ')
+    + ` → ${a.used === 'AI draft' ? 'AI draft used' : 'template'}`);
+  const used = run.ai.find((a) => a.used === 'AI draft');
+  if (used) {
+    const at = used.attempts[used.attempts.length - 1];
+    return { run: used.run, quote: esc(firstSentence(at.hamar.en)), cls: 'pass',
+      verdict: `✓ CHECK PASSED on try ${at.n} · ${at.hamar.id}`, foot };
+  }
+  const caught = run.ai.find((a) => a.attempts.some((t) => t.hamar_problem));
+  if (caught) {
+    const at = caught.attempts.find((t) => t.hamar_problem), wrong = (at.hamar_problem.match(/\((\w+)\)/) || [])[1];
+    let q = esc(firstSentence(at.hamar.en));
+    if (wrong) q = q.replace(new RegExp(`\\b(${wrong}\\w*)`, 'gi'), '<mark>$1</mark>');
+    return { run: caught.run, quote: q, cls: 'fail', verdict: `✕ CHECKER: ${esc(at.hamar_problem)}`, foot };
+  }
+  return null;
+}
+const LVNB = { 2: 'gult', 3: 'oransje', 4: 'rødt' };
+function officialTitle(item, date) {  // the warning whose level matches this day, as NVE titled it
+  const w = LVNB[item.days.find((d) => d.date === date)?.level];
+  return (w && (item.texts || []).find((t) => /^Varsel/.test(t) && t.includes(w + ' nivå'))) || item.title;
+}
+function setDigest(day, first) {
+  const w = day.window, run = w && D.runs[w];
+  $('#ai').hidden = !run; $('#hasfeed').hidden = !run; $('#nofeed').hidden = !!run;
+  if (!run) {
+    $('#dkick').textContent = 'No digest'; $('#dpill').hidden = true;
+    $('#dsub').textContent = 'No archived feed for this day, so nothing to run.';
+    $('#runline').textContent = `Our archive holds two storm Hans feeds: 7–9 and 10–12 August.`;
+    typeText($('#tsent'), '', false);
+    $('#nofeed').innerHTML = noFeed(day);
+    return;
+  }
+  $('#dpill').hidden = false;
+  $('#dkick').textContent = `Digest · ${fmtDay(run.days[0], { day: 'numeric' })}–${short(run.days[run.days.length - 1])}`;
+  const nth = run.days.indexOf(day.date) + 1;
+  $('#dsub').textContent = `feed of ${short(run.days[0])} · day ${nth} of ${run.days.length} · ${run.entries} warnings · status: ${run.status.replace('_', ' ')}`;
+  $('#runline').textContent = `Ran when this screen started: today’s code ${D.today}, template backend, ${run.ms} ms, no network, no cost.`;
+  chips($('#chF'), run.days, run.hamar.flood, day.date);
+  chips($('#chL'), run.days, run.hamar.landslide, day.date);
+  typeText($('#tsent'), run.hamar.flood?.en || '', first);
+  $('#off').textContent = run.hamar.flood ? `+ official NVE text, complete and unaltered: “${officialTitle(run.hamar.flood, day.date)}”` : '';
+  const s = aiStory(run);
+  $('#aiK').textContent = s ? `Stored AI run ${runId(s.run)} · read, not re-run` : 'Stored AI runs';
+  $('#aiQ').innerHTML = s ? s.quote : '';
+  const v = $('#aiV');
+  v.className = 'verdict ' + (s ? s.cls : '');
+  v.innerHTML = s ? s.verdict : '';
+  if (first && s) { v.classList.remove('stamp'); later(2600, () => v.classList.add('stamp')); }
+  $('#aiF').innerHTML = s ? s.foot.map(esc).join('<br>') : '';
+}
+
+/* the official NVE text of 7 Aug, quoted verbatim from the archived feed (our translation below it) */
+const GLOSS = [
+  [/mm\/døgn/, 'NVE’s archived warning, valid 7 Aug', 'Locally extreme rain and heavy showers: up to 100 mm a day and up to 150 mm over two days, from Sunday evening to Tuesday evening.'],
+  [/innsjøer vil nå/, 'What NVE wrote on 7 Aug', 'Larger rivers and lakes will reach orange or red level in the following days.'],
+];
+function officialSentence(re) {
+  const run = D.runs[Object.keys(D.runs)[0]], texts = run.hamar.flood?.texts || [];
+  for (const t of texts) for (const s of t.split(/(?<=\.)\s+/)) if (re.test(s)) return s;
+  return null;
+}
+function noFeed(day) {
+  const isPeak = day.date === D.mjosa.peak.date, [re, kick, en] = GLOSS[isPeak ? 1 : 0];
+  const s = officialSentence(re), run = D.runs[Object.keys(D.runs)[0]];
+  const rise = (D.mjosa.peak.nn2000 - D.mjosa.saved).toFixed(2);
+  return (s ? `<div class="kick">${kick}</div><blockquote>${esc(s)}</blockquote>
+    <p class="gloss">${esc(en)}<small>our translation</small></p>
+    <div class="src">official text from ${esc(run.source)}, shown complete and unaltered in the digest</div>` : '')
+    + (isPeak ? `<div class="peakcard"><b>${D.mjosa.peak.nn2000.toFixed(2)} m</b><span>Mjøsa’s ${esc(D.mjosa.peak.kind)} in our window (${esc(D.mjosa.peak.window.replace('/', ' to '))}): +${rise} m above the level we saved on 28 Oct 2026.</span></div>` : '');
+}
+
+/* ---------- captions ---------- */
+function caption(day, i, days) {
+  const f = day.counts.flood, l = day.counts.landslide, prev = days[i - 1];
+  const dl = prev && day.mjosa != null && prev.mjosa != null ? day.mjosa - prev.mjosa : null;
+  const lake = dl == null ? '' : `Mjøsa ${dl >= 0 ? '+' : '−'}${Math.abs(dl).toFixed(2)} m since the day before.`;
+  const date = day.date;
+  if (date === D.mjosa.peak.date) {
+    const first = days.find((d) => d.window);
+    const gap = Math.round((Date.parse(date) - Date.parse(first.date)) / 864e5);
+    return [`Mjøsa peaks at ${day.mjosa.toFixed(2)} m, above the 20-year flood level.`,
+      `The red warnings came on ${short(first.date)}. The lake peaked ${['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][gap] || gap} days later. Our archive has no warnings for this day.`];
+  }
+  if (!day.window) return ['The rain arrives.', `Mjøsa is calm at ${day.mjosa.toFixed(2)} m. NVE has warned of extreme rain from Sunday evening; our archived warnings start on ${short(days.find((d) => d.window).date)}.`];
+  const head = f['4'] ? `Red flood warning in ${f['4']} of 46 municipalities.` : `No red flood warnings.`;
+  const newFeed = days[i - 1]?.window !== day.window ? 'A new feed and a new digest. ' : '';
+  const ls = l['4'] ? `Red landslide warning in ${l['4']}.` : l['3'] ? `Orange landslide warning in ${l['3']}.` : `Landslide warnings are down to yellow (${l['2']}).`;
+  return [newFeed + head, `${f['3'] ? `Orange flood in ${f['3']}. ` : ''}${ls} ${lake}`];
+}
+
+/* ---------- beats ---------- */
+function showOverlay(id) { for (const o of ['#intro', '#fault', '#outro']) $(o).hidden = o !== id; }
+function setDate(iso) {
+  $('#wd').textContent = fmtDay(iso, { weekday: 'long' }).toUpperCase();
+  const dd = $('#dd'); dd.textContent = fmtDay(iso, { day: 'numeric', month: 'short' }).toUpperCase();
+  dd.classList.remove('swap'); void dd.offsetWidth; dd.classList.add('swap');
+}
+function renderDay(i) {
+  const days = D.days, day = days[i];
+  showOverlay(null);
+  setDate(day.date);
+  const [h, p] = caption(day, i, days);
+  $('#capH').textContent = h; $('#capP').textContent = p;
+  const c = $('#caption'); c.classList.remove('swap'); void c.offsetWidth; c.classList.add('swap');
+  paintMap(day);
+  const nd = $('#nodata');
+  nd.hidden = !!day.window;
+  nd.innerHTML = `<b>No archived warnings for ${short(day.date)}</b>in our dataset. Grey means “we have no data”, never “no danger”.`;
+  $('#map').setAttribute('aria-label', day.window
+    ? `Map of Innlandet's 46 municipalities on ${short(day.date)} 2023, coloured by the highest warning level: ${h}`
+    : `Map of Innlandet, grey: no archived warnings for ${short(day.date)} 2023 in our dataset.`);
+  counts(day);
+  setGauge(day.mjosa, day.date, day.date === D.mjosa.peak.date);
+  const first = day.window && days[i - 1]?.window !== day.window;
+  setStages(day.window ? stageInfo(D.runs[day.window]) : null, first);
+  setDigest(day, first);
+  rainTo(RAIN[day.date] ?? 0, day.counts.flood['4']);
+}
+function renderFault() {
+  const F = D.fault, A = D.runs[Object.keys(D.runs)[0]];
+  showOverlay('#fault');
+  $('#fId').textContent = `case ${F.id}`;
+  $('#fSub').textContent = `We cut every warning dated 9 August out of the archived feed of 7 August, then ran it when this screen started: through ${F.before.version}, the last version that got it wrong, and through today’s code.`;
+  $('#bH').innerHTML = `${esc(F.before.version)}<small>${esc(F.before.commit)} · ${esc(F.before.what)}</small>`;
+  $('#tH').innerHTML = `today<small>${esc(D.today)} · ${esc(F.today.outcome.replaceAll('_', ' '))}</small>`;
+  const real = A.hamar.flood?.days.find((d) => d.date === '2023-08-09')?.level;
+  $('#bP').textContent = `A normal-looking digest, silent about 9 August.${real ? ` On the real 9 August, Hamar’s flood warning was ${LEVEL[real]}.` : ''}`;
+  $('#bP2').textContent = `All ${F.failed_in.length} older versions we replayed wrote a normal-looking digest for this fault.`;
+  $('#tReason').textContent = 'Reason: ' + F.today.error;
+  const B = $('#laneB'), T = $('#laneT');
+  B.className = 'lane'; T.className = 'lane';
+  $('#bTerm').textContent = '';
+  later(500, () => { B.classList.add('show'); typeText($('#bTerm'), F.before.hamar || '(no digest)', true); });
+  later(3200, () => B.classList.add('stamped'));
+  later(5600, () => T.classList.add('show'));
+  later(7000, () => T.classList.add('stamped'));
+  rainTo(0.15, 0);
+}
+function renderIntro() {
+  showOverlay('#intro');
+  const d0 = D.days[0];
+  setDate(d0.date); paintMap(null); counts(d0); setGauge(d0.mjosa, d0.date, false); setStages(null); setDigest(d0, false);
+  $('#capH').textContent = ''; $('#capP').textContent = '';
+  rainTo(0.45, 0);
+}
+function renderOutro() {
+  showOverlay('#outro');
+  const spans = [...document.querySelectorAll('.trio span')];
+  spans.forEach((s) => s.classList.remove('show'));
+  spans.forEach((s, i) => later(300 + i * 900, () => s.classList.add('show')));
+  $('#outP').textContent = `Both archived feeds ran through today’s code when this screen started, and both stopped at “waiting for a person”. Nothing here was approved, and nothing reached a phone.`;
+  rainTo(0.08, 0);
+}
+
+function go(n) {
+  seq.forEach(clearTimeout); seq = [];
+  cur = (n + BEATS.length) % BEATS.length;
+  const b = BEATS[cur];
+  if (b.k === 'intro') renderIntro();
+  else if (b.k === 'day') renderDay(b.i);
+  else if (b.k === 'fault') renderFault();
+  else renderOutro();
+  [...$('#tl').children].forEach((el, j) => {
+    el.className = (BEATS[j].wide ? 'wide ' : '') + (j === cur ? 'on' : j < cur ? 'past' : '');
+    const f = el.querySelector('.fill');
+    f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
+    f.style.animationDuration = b.t + 's';
+  });
+  schedule(b.t * 1000);
+}
+function schedule(ms) {
+  clearTimeout(timer); left = ms; t0 = performance.now();
+  if (!paused) timer = setTimeout(() => go(cur + 1), ms);
+}
+function setPaused(p) {
+  paused = p;
+  document.body.classList.toggle('paused', p);
+  $('#pausedTag').textContent = p ? '❚❚ PAUSED ·' : '';
+  if (p) { clearTimeout(timer); left -= performance.now() - t0; }
+  else { t0 = performance.now(); timer = setTimeout(() => go(cur + 1), Math.max(300, left)); }
+}
+addEventListener('keydown', (e) => {
+  if (e.key === ' ') { e.preventDefault(); setPaused(!paused); }
+  else if (e.key === 'ArrowRight') go(cur + 1);
+  else if (e.key === 'ArrowLeft') go(cur - 1);
+});
+let mt; addEventListener('mousemove', () => { document.body.classList.add('cursor'); clearTimeout(mt); mt = setTimeout(() => document.body.classList.remove('cursor'), 2500); });
+
+/* ---------- rain (atmosphere: heavy while NVE's text forecast heavy rain, 6–8 Aug) ---------- */
+const RAIN = { '2023-08-06': 0.7, '2023-08-07': 1, '2023-08-08': 0.85, '2023-08-09': 0.3, '2023-08-10': 0.12, '2023-08-11': 0.04, '2023-08-12': 0, '2023-08-13': 0 };
+const cv = $('#rain'), cx = cv.getContext('2d'), drops = [];
+let rainLevel = 0, rainTarget = 0, reds = 0, lastFlash = 0;
+for (let i = 0; i < 1100; i++) drops.push({ x: Math.random() * 2100, y: Math.random() * 1080, v: 16 + Math.random() * 14, l: 14 + Math.random() * 22, a: 0.12 + Math.random() * 0.25 });
+function rainTo(v, redCount) { rainTarget = v; reds = redCount; }
+function tick(t) {
+  rainLevel += (rainTarget - rainLevel) * 0.02;
+  cx.clearRect(0, 0, 1920, 1080);
+  const n = Math.round(drops.length * rainLevel);
+  cx.lineWidth = 1.2; cx.lineCap = 'round';
+  for (let i = 0; i < n; i++) {
+    const d = drops[i];
+    d.y += d.v; d.x -= d.v * 0.22;
+    if (d.y > 1090) { d.y = -30; d.x = Math.random() * 2100; }
+    if (d.x < -40) d.x += 2100;
+    cx.strokeStyle = `rgba(170,200,222,${d.a})`;
+    cx.beginPath(); cx.moveTo(d.x, d.y); cx.lineTo(d.x + d.l * 0.22, d.y - d.l); cx.stroke();
+  }
+  if (rainLevel > 0.8 && reds > 30 && t - lastFlash > 6000 && Math.random() < 0.006) {
+    lastFlash = t; const f = $('#flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ---------- start ---------- */
+async function start() {
+  D = await (await fetch('/api/replay')).json();
+  buildMap(); buildIntroMap(); buildGauge(); buildStages();
+  BEATS = [{ k: 'intro', t: 7, label: 'START', wide: true },
+    ...D.days.map((d, i) => ({ k: 'day', i, t: d.date === D.mjosa.peak.date ? 11 : 7.5, label: short(d.date).toUpperCase() })),
+    { k: 'fault', t: 14, label: 'FAULT', wide: true }, { k: 'outro', t: 9, label: 'END', wide: true }];
+  $('#tl').innerHTML = BEATS.map((b, j) => `<button type="button" data-j="${j}" aria-label="Go to ${b.label}"><span class="fill"></span><span>${b.label}</span></button>`).join('');
+  $('#tl').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) go(+b.dataset.j); });
+  const runs = Object.values(D.runs);
+  $('#credits').textContent = `Warnings: NVE/Varsom, archived (Kilde: NVE) · Outlines ${D.credits} · Mjøsa: NVE gauge ${D.mjosa.station}, daily means · The rain is atmosphere, not measured`;
+  $('#introSrc').textContent = `Sources in the repository: ${runs.map((r) => r.source).join(' and ')} · app/data/mjosa.json · eval/results (stored AI runs).`;
+  $('#loading').hidden = true;
+  const want = params.get('beat');
+  let n = 0;
+  if (want) n = /^\d+$/.test(want) ? +want : Math.max(0, BEATS.findIndex((b) => b.k === want || (b.k === 'day' && D.days[b.i].date === want)));
+  if (paused) setPaused(true);
+  go(n);
+  if (!REDUCED) requestAnimationFrame(tick);
+}
+start().catch((e) => { $('#loading').innerHTML = `<div><b>Replay data did not load</b>${esc(e.message)}</div>`; });
+</script>
+</body>
+</html>
