@@ -1,0 +1,15 @@
+{
+ "study": "ST5",
+ "protocol_sha256": "f77e023eb59e5320220029e25c86544eadc2feae10ce471cf60be616824ecf80",
+ "judge_prompt": "context/judge_prompt_v2.md",
+ "judge_prompt_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+ "sample_json_sha256": "b61ebfaf6cc651ba5de8531cdac977711eda3182bb5668acec32a1d0bc3e3a71",
+ "seed": 20261125,
+ "texts": 520,
+ "real_texts": 500,
+ "spike_ins": 20,
+ "batches": 104,
+ "batch_size": 5,
+ "grant_usd": 0.015,
+ "upper_bound_usd": 1.56
+}
