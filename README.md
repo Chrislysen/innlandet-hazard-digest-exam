@@ -72,12 +72,13 @@ Compulsory 2 is frozen in the public repo at tag
 | F22 | The checker rejected correct agent text ("jord- og flomskred", a faithful translation of NVE's advice) | repaired; re-checked on the stored agent drafts |
 | F23 | The checker accepted text saying the danger is over | repaired: such claims need evidence in NVE's own text |
 | F24 | An evaluation read its checker sentences at the end, not the start, of a long run | repaired; the affected summary row is corrected in the log |
+| F25 | The checker's word screens were easy to slip past: 31,931 of 96,602 injected mechanical faults accepted | repaired for the known forms; new forms and meaning-level faults still pass (measured) |
 
 - **Phone and map view:** see below.
 
 ## Results so far
-Development set, template backend, commit `371f2cb`
-([`eval/results/20261028_233502_template_dev`](eval/results/20261028_233502_template_dev/summary.md)):
+Development set, template backend, commit `1fe4726`
+([`eval/results/20261123_201420_template_dev`](eval/results/20261123_201420_template_dev/summary.md)):
 
 | Measure | Result |
 |---|---|
@@ -87,13 +88,27 @@ Development set, template backend, commit `371f2cb`
 | Wrong, missing, extra, duplicate or mislabelled facts shown in digest.md and digest.html (should be 0) | 0/2023 each |
 | Valid input wrongly rejected | 0/31 |
 | Approved or published after the run (observed) | 0/38 |
-| Checker: bad sentence accepted | 0/27 |
-| Checker: good sentence rejected | 0/16 |
-| Labels checked by a second person | 0/38 cases, 0/43 sentences |
+| Checker: bad sentence accepted | 0/45 |
+| Checker: good sentence rejected | 0/21 |
+| Labels checked by a second person | 0/38 cases, 0/66 sentences |
 
-The checker sentences are development sentences, and several were written after the failure they test (F22, F23).
-Whether the checker generalises is measured once, on the held-out sentences, at the end. Code still cannot judge
-meaning in general, which is why a person approves every digest.
+The checker sentences are development sentences, and many were written after the failure they test (F22, F23, F25).
+A perfect score on them says little, which the next test showed.
+
+**The checker attacked by code** ([before](logs/stress/ST3_checker_mutation.md),
+[after repair](logs/stress/ST3_after_repair.md), `python scripts/mutate_checker.py`): 119,134 faults injected into
+6,099 real AI texts that the checker had accepted.
+
+| Injected faults | Accepted before repair | After repair |
+|---|---|---|
+| Mechanical, 17 families (swapped municipality, added date, weekday, colour, level, number, link, reassurance, "danger over", instructions, markup, wrong language, disguised spellings) | 31,931 of 96,602 | 0 of 96,602 |
+| The same families in new forms written after the repair and never tuned on | 51,156 of 82,361 | 34,902 of 82,361 |
+| Meaning-level (advice negated, severity flipped, advice deleted, invented consequence) | 22,532 of 22,532 | 22,532 of 22,532 |
+| Real AI texts newly rejected by the repaired checker (over-rejection control) | | 0 of 6,099 |
+
+So the repair holds on the faults it was written for, carries over only in part to forms nobody had tried
+(well for municipality names, markup and dates; hardly for reassurance and "danger over" wording), and does nothing
+for meaning. Rules are a screen, not a judge: that is the measured reason a person approves every digest (F25).
 
 **AI backend** (Haiku, all 38 development cases, full per-case evidence kept):
 
@@ -200,7 +215,7 @@ python -m hazard demo                                              # every stage
 python -m hazard eval                           # development set, template, free
 python -m hazard eval --backend claude --max-total-usd 2
 python -m hazard eval --split heldout           # held-out set: final evaluation only
-python -m unittest discover -s tests -v         # 157 tests (1 live test skipped)
+python -m unittest discover -s tests -v         # 236 tests (1 live test skipped)
 ```
 Each run writes `out/run_*/` with `items.json`, `draft.json`, `digest.md`, `digest.html` and `log.json` (attempts,
 checker problems, measured and assumed cost, fallback). Optional settings in the git-ignored `.env` (see
