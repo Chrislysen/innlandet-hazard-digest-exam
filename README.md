@@ -217,6 +217,12 @@ checker problems, measured and assumed cost, fallback). Optional settings in the
   after validation.
 - **Kill switch:** a `KILL` file stops all runs; it is set automatically after 3 failed runs in a row
   (`python -m hazard status`).
+- **Automation:** `tests.yml` runs the tests and the free development evaluation on Linux and Windows for every push.
+  `live.yml` runs the pipeline once a day (05:17 UTC) against live NVE data with the template backend, up to the human
+  gate; nothing is approved or published by it. It keeps the KILL file and the failure streak between days in the
+  Actions cache, and uploads the run folder and a record (`scripts/live_run.py`) for 90 days. A person resets the kill
+  switch by dispatching `live.yml` with `reset_kill`; evidence is collected with `scripts/collect_live_runs.py`
+  into `logs/live/`.
 - **Secrets:** none in the repository; `.env` is git-ignored.
 
 ## Data sources and credits
