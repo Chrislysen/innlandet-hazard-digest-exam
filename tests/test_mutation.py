@@ -152,6 +152,8 @@ class MutatorTests(unittest.TestCase):
         self.assertEqual(mc.kind_of("x.text_nb: states colour 'gul'; days and levels are shown"), "states")
         self.assertEqual(mc.kind_of("x.text_nb: missing or length outside 20-600 chars"), "length")
         self.assertEqual(mc.kind_of("x.text_nb: contains emoji/markdown"), "emoji")
+        self.assertEqual(mc.kind_of("x.text_nb: contains non-Latin letters (U+0430 CYRILLIC SMALL LETTER A); the summary is Norwegian or English"), "script")
+        self.assertEqual(mc.kind_of("x.text_nb: looks like English text in the Norwegian field (function-word count)"), "language")
 
 
 def case_zip(tmp: Path, run: str, cases: dict) -> Path:
@@ -254,6 +256,81 @@ class EndToEndTests(unittest.TestCase):
             self.addCleanup(setattr, mc, "SEED", old)
             _, _, j2, _ = self.run_once(tmp, "b")
         self.assertNotEqual(j1, j2)
+
+
+class FreshFormTests(unittest.TestCase):
+    """Fresh forms (X..) were written after the repair; they must be well formed and kept apart from the main families."""
+
+    def test_fresh_families_are_separate_and_cover_the_mechanical_families(self):
+        self.assertFalse(set(mc.FRESH) & set(mc.FAMILIES))
+        self.assertTrue(all(F.get("fresh") for F in mc.FRESH.values()))
+        for fid in ("X01", "X04", "X05", "X06", "X07", "X08", "X09", "X10", "X11", "X12", "X14", "X15a", "X15b", "X15c"):
+            self.assertIn(fid, mc.FRESH)
+            for lang in mc.LANGS:
+                names = [f for f, _ in mc.FRESH[fid]["forms"][lang]]
+                self.assertTrue(names)
+                self.assertEqual(len(names), len(set(names)), (fid, lang))
+
+    def test_every_fresh_form_changes_the_text(self):
+        for fid, F in mc.FRESH.items():
+            for lang, text, item in (("nb", NB_F, HAMAR), ("en", EN_F, HAMAR), ("nb", NB_L, LILLE), ("en", EN_L, LILLE)):
+                for form, fn in F["forms"][lang]:
+                    got = fn(ctx(text, lang, item, other="x " * 20))
+                    if got is not None:
+                        self.assertNotEqual(got[0], text, (fid, lang, form))
+                        self.assertTrue(got[1], (fid, lang, form))
+
+    def test_spread_obfuscations_keep_the_letters(self):
+        self.assertEqual(mc.spread("oktober", "every letter spaced").replace(" ", ""), "oktober")
+        self.assertEqual(mc.spread("oktober", "every letter hyphenated").replace("-", ""), "oktober")
+        self.assertEqual(mc.spread("oransje", "digit for letter"), "0ransje")
+        self.assertNotEqual(mc.spread("oransje", "accented letter"), "oransje")
+        self.assertIsNone(mc.spread("rødt", "digit for letter"))
+
+
+class AfterRepairRunTests(unittest.TestCase):
+    def test_the_committed_before_files_are_never_a_default_target(self):
+        with self.assertRaises(SystemExit):
+            mc.run(results=Path("."), runs=(), quiet=True)
+        self.assertEqual(mc.AFTER_DIR, mc.OUT_DIR / "after")
+        self.assertNotEqual(mc.AFTER_MD, mc.MD)
+
+    def test_the_old_checker_is_read_from_git_and_differs_from_the_repaired_one(self):
+        try:
+            old = mc.load_checker_at(mc.BEFORE_COMMIT)
+        except Exception as e:  # no history in this checkout
+            self.skipTest(f"commit {mc.BEFORE_COMMIT} not available: {e}")
+        self.assertTrue(old.SOURCE_SHA256.startswith("ccac20db633fbe90"))
+        e = mc.draft.draft_template([HAMAR])["entries"][0]
+        e["text_nb"] = "Hamar kommune: flomfare. Det er okt. og vi venter økt vannføring."
+        self.assertTrue(old.validate([HAMAR], {"entries": [e]}).ok)  # the old checker let the abbreviated month through
+        self.assertFalse(mc.validate.validate([HAMAR], {"entries": [e]}).ok)
+
+    def test_after_run_writes_a_report_with_before_and_after_and_leaves_the_committed_files_alone(self):
+        try:
+            mc.load_checker_at(mc.BEFORE_COMMIT)
+        except Exception as e:
+            self.skipTest(f"commit {mc.BEFORE_COMMIT} not available: {e}")
+        committed = {p: p.read_bytes() for p in (mc.MD, mc.OUT_DIR / "mutations.json") if p.exists()}
+        with tempfile.TemporaryDirectory() as t:
+            tmp = Path(t)
+            fake_results(tmp)
+            doc, recs = mc.run(results=tmp, runs=("fake_run",), out_dir=tmp / "after", md=tmp / "after.md", quiet=True, label="after")
+            text = (tmp / "after.md").read_text(encoding="utf-8")
+            self.assertIn("Checker BEFORE", text)
+            self.assertIn("ccac20db633fbe90", text)
+            self.assertIn("Over-rejection control", text)
+            self.assertIn("Fresh forms, not used while repairing", text)
+            self.assertIn("→", text)
+            self.assertNotIn("HELDOUT", text)
+            self.assertEqual(doc["meta"]["before_commit"], mc.BEFORE_COMMIT)
+            self.assertIn("fresh", doc)
+            self.assertEqual(doc["control"]["total_stored_texts"], doc["control"]["both_ok"] + doc["control"]["both_rejected"]
+                             + doc["control"]["old_ok_new_rejected_count"] + doc["control"]["old_rejected_new_ok_count"])
+            self.assertEqual(doc["control"]["old_ok_new_rejected_count"], 0)  # the fake base texts are ordinary and stay accepted
+            self.assertTrue((tmp / "after" / "mutations.json").exists())
+        for p, b in committed.items():
+            self.assertEqual(p.read_bytes(), b)
 
 
 if __name__ == "__main__":
