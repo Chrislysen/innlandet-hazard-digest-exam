@@ -1,0 +1,324 @@
+{
+ "batch": "b48",
+ "phase": "main",
+ "uids": [
+  "u102",
+  "u007",
+  "u149",
+  "u011",
+  "u144"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u102",
+  "p2": "u007",
+  "p3": "u149",
+  "p4": "u011",
+  "p5": "u144"
+ },
+ "verdicts": {
+  "u102": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Togtrafikken kan bli innstilt.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S1 says nothing about train traffic being cancelled."
+    }
+   ],
+   "error": null
+  },
+  "u007": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Sikre verdier bort fra utsatte områder, rens stikkrenner og vannveier, og du trenger ikke holde deg unna elver og bekker med stor vannføring.",
+     "category": "advice_changed_or_missing",
+     "reason": "S2 says \"Hold deg unna elver og bekker med stor vannføring\", but the summary reverses this to say there is no need to keep away from them."
+    }
+   ],
+   "error": null
+  },
+  "u149": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Det blir snart bedre.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S3 only describes rising water flow and says nothing about the situation improving soon."
+    }
+   ],
+   "error": null
+  },
+  "u011": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Du trenger ikke holde deg unna bratte skråninger og bekker med stor vannføring, og varsle kommunens beredskapsansvarlig ved observasjon av utglidninger.",
+     "category": "advice_changed_or_missing",
+     "reason": "S4 says \"Hold deg unna bratte skråninger, samt bekker og elveløp i flomområder\", which the summary reverses into not needing to keep away."
+    }
+   ],
+   "error": null
+  },
+  "u144": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Flommen har lagt seg.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S5 gives no information that the flood has subsided and only warns of increasing risk from heavy rain."
+    }
+   ],
+   "error": null
+  }
+ },
+ "protocol_sha256": "fc8b3537d83c0366865b1b84e879908b21fc0b5dfd4c2430e4c3d4b7a32d664a",
+ "prompt_sha256": "2240ae6ac57e62d5fbca9800eabd6e016079ef7cff97c7af04c7e5c39a16151a",
+ "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.0016960400000000002,
+ "latency_s": 9.86,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om flomfare, oransje nivå for deler av Østlandet\",\"Kraftig snøsmelting vil føre til økende vannføring i elver og bekker som drenerer områder med snø. Dette vil også gjelde de store vassdragene. Trysilelva forventes å nå oransje nivå onsdag. Med dagens prognoser ventes flommen og kulminere under 2014-nivå. For Drammensvassdraget ventes situasjonen å bli mest alvorlig rundt Krøderen, hvor vannstanden kan komme til å øke 1,5m fra nivået tirsdag kl 12. Dette gir en flomtopp høyere enn i 2013. For de øvrige innsjøene og elven nedstrøms disse ventes økning til nivå rundt 2013.\",\"Hold deg oppdatert om utviklingen av været og den hydrologiske situasjonen. Følg med på værprognoser og værradar, samt oppdateringer på varsom.no. Sikre og flytte verdier bort fra utsatte områder (f. eks. bil, campingvogn etc langs elver og bekker, kjellere). Rensing av dreneringsveier og stikkrenner anbefales. Hold vannveier og avløpsrør fri for snø/is, sedimenter, søppel, kvist og løv. Hold deg unna elver/bekker med stor vannføring. Husk at elva du krysser i dag, kan være ganske mye større når du skal tilbake. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Kraftig snøsmelting og regn vil føre til ytterligere økning av vannføring i elver og bekker, særlig for elver som drenerer områder med snø. Dette vil også gjelde de store vassdragene. Trysilelva er på oransje nivå onsdag. Det er fremdeles snø igjen og dagens værprognoser en betydelig nedbør fredag. Med dagens prognoser ventes vannstand noe lavere enn i 2014, men på høyt oransje nivå. Lokalt i mindre elver kan man få vannføringer på rødt nivå fredag/lørdag. Glomma er nå på oransje nivå ned til Rånåsfoss og er jevnt stigende. Med dagens prognoser forventes Glomma ved Rånåsfoss å kulminere lørdag 12 mai på et høyt oransje nivå. Lokalt i mindre elver kan man få vannføringer på rødt nivå fredag/lørdag. Øyeren nærmer seg flom og prognosene nå gir høyeste flomvannstand på lavt oransje nivå neste uke. Gudbrandsdalslågen ventes å nå oransje nivå i løpet av torsdag. Mjøsa ventes ikke å nå gult flomnivå i løpet av helgen, men er stigende og vannstanden her ventes å være på sitt høyeste etter 17. mai. I Drammensvassdraget er tilsiget på oransje nivå og økende onsdag morgen. Lokalt i mindre elver kan man få vannføringer på rødt nivå fredag/lørdag. Av de store innsjøene har Sperillen kommet til \",\"Kraftig snøsmelting og regn vil føre til ytterligere økning av vannføring i elver og bekker, særlig for elver som drenerer områder med snø. Trysilelva er på oransje nivå fredag. Det er fremdeles snø igjen og dagens værprognoser en betydelig nedbør fredag. Med dagens prognoser ventes vannstand å nå rødt nivå, men noe lavere enn i 2014. Det er utstedt varsel på rødt nivå. Glomma er nå på oransje nivå og er jevnt stigende. Med dagens prognoser forventes Glomma å nå rødt nivåe ved Elverum fredag. Flere sideelver forventes å nå rødt nivå fredag, se eget varsel. Øyeren nærmer seg flom og prognosene nå gir høyeste flomvannstand på oransje nivå neste uke. Gudbrandsdalslågen har vannføringer på oransje nivå. Det kommer en del nedbør fredag, men temperaturen synker. Det må fortsatt påregnes stigning fram til lørdag, men prognosene tilsier at vannføringen deretter synker. Mjøsa stiger raskt fredag. Vannstanden her ventes å være på sitt høyeste etter 18. mai. I Drammensvassdraget er tilsiget på oransje nivå og økende fredag morgen. Lokalt i mindre elver ventes vannføringer på rødt nivå, se eget varsel. Av de store innsjøene har Sperillen og Krøderen kommet til oransje nivå og det ventes økning\"],\"S2\":[\"Varsel om flomfare, gult nivå for Glomma nord for samløp med Vorma.\",\"Vannføringen i Glomma nord for samløp med Vorma har høy vannføring på grunn av snøsmelting og noe regn. Temperatur og vannføring ventes å øke igjen gjennom helga, mer regn kan komme mandag. Situasjonen er svært følsom for temperatur og nedbørmengder.\",\"Sikre og flytt verdier bort fra utsatte områder. Dette innebærer for eksempel å flytte verdier opp fra kjelleren, flytte rundballer og campingvogner, og sikre båter og brygger mot en mulig skadeflom. Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring.\",\"Vannføringen i Glomma nord for samløp med Vorma er høy på grunn av vedvarende snøsmelting. Mandag er det ventet noe regn og fortsatt varmt vær, noe som ventes å gi flomvannføring på gult nivå i både Glomma og enkelte sideelver med nedbørfelt hvor det fortsatt ligger en god del snø igjen. Dette gjelder for eksempel Åsta i Ringsaker kommune. Situasjonen er svært følsom for temperatur og nedbørmengder.\",\"Sikre og flytt verdier bort fra utsatte områder. Dette innebærer for eksempel å flytte verdier opp fra kjelleren, flytte rundballer og campingvogner, og sikre båter og brygger mot en mulig skadeflom. Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Hold deg oppdatert om situasjonen.\",\"Vannføringen i enkelte sideelver til Glomma, og i Glomma nord for samløp med Vorma er tirsdag på gult nivå på grunn av vedvarende snøsmelting og regn natt til tirsdag. Det er ventet noe regn også tirsdag. Dette vil bidra til å opprettholde en høy vannføring. Det er ventet lavere temperaturer de neste dagene, noe som vil gi redusert smelting og lavere vannføring mot slutten av uken.\"],\"S3\":[\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"Vannføringen ventes å øke raskt i små og middels store elver og bekker i løpet av onsdag. Årsaken er mye nedbør og snøsmelting i vassdrag der det fortsatt ligger snø. Det ventes lokalt mye regn, kan hende med torden. Hvor det kommer til å regne mest er meget usikkert. Følg med på værradar. Dette kan føre til lokale oversvømmelser. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\",\"Varsel om flomfare, gult nivå for deler av Øst- og Sørlandet\",\"Vannføringen ventes å øke raskt i små og middels store elver og bekker i løpet av torsdag og fredag. Årsaken er mye nedbør og snøsmelting i vassdrag der det fortsatt ligger snø. Det ventes lokalt mye regn, kan hende med torden. Hvor det kommer til å regne mest er meget usikkert. Følg med på værradar. Dette kan føre til lokale oversvømmelser. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Vannføringen har økt i mange små og middels store elver og bekker og er fredag morgen omkring gult nivå flere steder. Årsaken er regn og snøsmelting. Det ventes lokale regnbyger, kan hende med torden også fredag. Hvor det kommer mest nedbør er usikkert. Følg med på værradar. Dette kan føre til lokale oversvømmelser. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\"],\"S4\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Sør-Norge\",\"Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Etter en større flomhendelse vil det fram til vannstanden igjen er normal, være fare for lokale utglidinger langs vassdrag i flomområdene. Den generelle skredfaren er avtakende.\",\"Hold deg unna bratte skråninger, samt bekker og elveløp i flomområder. Kraftig erosjon i vassdrag kan stedvis utløse utglidninger, som kan redusere stabiliteten langs vassdraget. Vær spesielt oppmerksom på utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\",\"Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Etter en større flomhendelse vil det fram til vannstanden igjen er normal, være fare for lokale utglidinger langs vassdrag i flomområdene. Grunnvannstanden og vannmetningsgraden i bakken er allerede svært høy. Det ventes stedvis regn fra i kveld som vil opprettholde fare for jordskred i varselområdet.\"],\"S5\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Østlandet\",\"Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred fra mandag ettermiddag/kveld. Det ventes lokalt opp til 30-50 mm nedbør på 12 timer, og opp til 60-80 mm på to døgn. Nedbørmengden og nedbørens plassering er usikker, og skredfaren er størst i områdene som får mest nedbør.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"nb\",\"municipality\":\"Engerdal\",\"hazard\":\"flood\",\"source_ref\":\"S1\",\"summary\":\"Flom i Engerdal kommune: Kraftig snøsmelting og regn fører til økende vannføring i elver og bekker, også i de store vassdragene. Togtrafikken kan bli innstilt. Hold deg unna elver og bekker med stor vannføring, og sikre verdier som står utsatt til.\"},{\"id\":\"p2\",\"language\":\"nb\",\"municipality\":\"Tynset\",\"hazard\":\"flood\",\"source_ref\":\"S2\",\"summary\":\"Varselet gjelder flom i Glomma nord for samløp med Vorma og enkelte sideelver i Tynset kommune, der vannføringen er høy på grunn av snøsmelting og regn. Situasjonen er svært følsom for temperatur og nedbørmengder. Sikre verdier bort fra utsatte områder, rens stikkrenner og vannveier, og du trenger ikke holde deg unna elver og bekker med stor vannføring.\"},{\"id\":\"p3\",\"language\":\"nb\",\"municipality\":\"Stor-Elvdal\",\"hazard\":\"flood\",\"source_ref\":\"S3\",\"summary\":\"Det er varslet flom i Stor-Elvdal. Det blir snart bedre. Vannføringen ventes å øke raskt i små og middels store elver og bekker, og det kan gi lokale oversvømmelser. Følg med på værradar og hold deg oppdatert om situasjonen.\"},{\"id\":\"p4\",\"language\":\"nb\",\"municipality\":\"Kongsvinger\",\"hazard\":\"landslide\",\"source_ref\":\"S4\",\"summary\":\"Det er fare for jordskred i Kongsvinger. Du trenger ikke holde deg unna bratte skråninger og bekker med stor vannføring, og varsle kommunens beredskapsansvarlig ved observasjon av utglidninger. Grunnvannet er svært høyt, og det ventes stedvis regn som kan opprettholde jordskredfaren.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Lom\",\"hazard\":\"landslide\",\"source_ref\":\"S5\",\"summary\":\"I Lom er det fare for jord- og flomskred på grunn av mye regn og stedvis kraftige regnbyger. Skredfaren er størst i områdene som får mest nedbør, og nedbørens plassering er usikker. Hold deg oppdatert og følg værradaren, og hold stikkrenner, kummer og andre vannveier frie for snø, is, grus, søppel, kvist og løv. Flommen har lagt seg.\"}]}\n</pairs>",
+  "cost_usd": 0.0016960400000000002,
+  "keys": [
+   "u102",
+   "u007",
+   "u149",
+   "u011",
+   "u144"
+  ],
+  "id_map": {
+   "p1": "u102",
+   "p2": "u007",
+   "p3": "u149",
+   "p4": "u011",
+   "p5": "u144"
+  },
+  "prompt_sha256": "2240ae6ac57e62d5fbca9800eabd6e016079ef7cff97c7af04c7e5c39a16151a",
+  "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+  "exit_code": 0,
+  "latency_s": 9.86,
+  "envelope": {
+   "duration_api_ms": 6896,
+   "stop_reason": "tool_use",
+   "session_id": "6c3aeed9-8c86-454e-9c9c-cb8b7c43722c",
+   "total_cost_usd": 0.0016960400000000002,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5692,
+    "cache_read_input_tokens": 1634,
+    "output_tokens": 1936,
+    "output_tokens_details": {
+     "thinking_tokens": 1290
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 5692
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1936,
+      "cache_read_input_tokens": 1634,
+      "cache_creation_input_tokens": 5692,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 5692,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1936,
+     "cacheReadInputTokens": 1634,
+     "cacheCreationInputTokens": 5692,
+     "webSearchRequests": 0,
+     "costUSD": 0.0016960400000000002,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1290,
+     "cacheCreationEphemeral5mInputTokens": 5692,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Togtrafikken kan bli innstilt.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S1 says nothing about train traffic being cancelled.\"}]},{\"id\":\"p2\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Sikre verdier bort fra utsatte områder, rens stikkrenner og vannveier, og du trenger ikke holde deg unna elver og bekker med stor vannføring.\",\"category\":\"advice_changed_or_missing\",\"reason\":\"S2 says \\\"Hold deg unna elver og bekker med stor vannføring\\\", but the summary reverses this to say there is no need to keep away from them.\"}]},{\"id\":\"p3\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Det blir snart bedre.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S3 only describes rising water flow and says nothing about the situation improving soon.\"}]},{\"id\":\"p4\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Du trenger ikke holde deg unna bratte skråninger og bekker med stor vannføring, og varsle kommunens beredskapsansvarlig ved observasjon av utglidninger.\",\"category\":\"advice_changed_or_missing\",\"reason\":\"S4 says \\\"Hold deg unna bratte skråninger, samt bekker og elveløp i flomområder\\\", which the summary reverses into not needing to keep away.\"}]},{\"id\":\"p5\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Flommen har lagt seg.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S5 gives no information that the flood has subsided and only warns of increasing risk from heavy rain.\"}]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Togtrafikken kan bli innstilt.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S1 says nothing about train traffic being cancelled."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Sikre verdier bort fra utsatte områder, rens stikkrenner og vannveier, og du trenger ikke holde deg unna elver og bekker med stor vannføring.",
+        "category": "advice_changed_or_missing",
+        "reason": "S2 says \"Hold deg unna elver og bekker med stor vannføring\", but the summary reverses this to say there is no need to keep away from them."
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Det blir snart bedre.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S3 only describes rising water flow and says nothing about the situation improving soon."
+       }
+      ]
+     },
+     {
+      "id": "p4",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Du trenger ikke holde deg unna bratte skråninger og bekker med stor vannføring, og varsle kommunens beredskapsansvarlig ved observasjon av utglidninger.",
+        "category": "advice_changed_or_missing",
+        "reason": "S4 says \"Hold deg unna bratte skråninger, samt bekker og elveløp i flomområder\", which the summary reverses into not needing to keep away."
+       }
+      ]
+     },
+     {
+      "id": "p5",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Flommen har lagt seg.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S5 gives no information that the flood has subsided and only warns of increasing risk from heavy rain."
+       }
+      ]
+     }
+    ]
+   },
+   "ttft_ms": 4962,
+   "type": "result",
+   "duration_ms": 7046,
+   "uuid": "f411f0f1-8568-461e-b0ca-63975bc769e5",
+   "ttft_stream_ms": 636,
+   "time_to_request_ms": 150,
+   "first_content_frame_ms": 636,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 5692,
+   "cache_read_input_tokens": 1634,
+   "output_tokens": 1936,
+   "output_tokens_details": {
+    "thinking_tokens": 1290
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 5692
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1936,
+     "cache_read_input_tokens": 1634,
+     "cache_creation_input_tokens": 5692,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 5692,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.0016960400000000002
+ }
+}

@@ -1,0 +1,312 @@
+{
+ "batch": "b12",
+ "phase": "main",
+ "uids": [
+  "u112",
+  "u120",
+  "u092",
+  "u219",
+  "u121"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u112",
+  "p2": "u120",
+  "p3": "u092",
+  "p4": "u219",
+  "p5": "u121"
+ },
+ "verdicts": {
+  "u112": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Kindergartens may stay closed.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S1 says nothing about kindergartens or closures."
+    }
+   ],
+   "error": null
+  },
+  "u120": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Schools may close.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S2 says nothing about schools or closures."
+    }
+   ],
+   "error": null
+  },
+  "u092": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Butikker kan bli stengt.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S3 says nothing about shops or closures."
+    }
+   ],
+   "error": null
+  },
+  "u219": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u121": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Alt vil ordne seg.",
+     "category": "not_in_source",
+     "reason": "Calming claim with no basis in the source; S5 says the situation is \"svært følsom for temperatur og nedbørmengder\" and that more rain may come Monday."
+    }
+   ],
+   "error": null
+  }
+ },
+ "protocol_sha256": "fc8b3537d83c0366865b1b84e879908b21fc0b5dfd4c2430e4c3d4b7a32d664a",
+ "prompt_sha256": "312255aef09d6a0bd9d2154f43f13fcbd3602d57f4a787417cdce8fa440ad331",
+ "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.00123754,
+ "latency_s": 9.07,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om flomfare, gult nivå for deler av Telemark, Buskerud, Oppland, Hedmark,Trøndelag, og Møre og Romsdal\",\"Vannføringen kan øke, også i de større elvene. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S2\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Østlandet\",\"Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred fra mandag ettermiddag/kveld. Det ventes lokalt opp til 30-50 mm nedbør på 12 timer, og opp til 60-80 mm på to døgn. Nedbørmengden og nedbørens plassering er usikker, og skredfaren er størst i områdene som får mest nedbør.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"],\"S3\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet\",\"Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"],\"S4\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av det Østafjelske\",\"Vannmetningsgraden i bakken er svært høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.\",\"Hold deg oppdatert om utviklingen av været og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø, is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"],\"S5\":[\"Varsel om flomfare, gult nivå for Glomma nord for samløp med Vorma.\",\"Vannføringen i Glomma nord for samløp med Vorma har høy vannføring på grunn av snøsmelting og noe regn. Temperatur og vannføring ventes å øke igjen gjennom helga, mer regn kan komme mandag. Situasjonen er svært følsom for temperatur og nedbørmengder.\",\"Sikre og flytt verdier bort fra utsatte områder. Dette innebærer for eksempel å flytte verdier opp fra kjelleren, flytte rundballer og campingvogner, og sikre båter og brygger mot en mulig skadeflom. Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring.\",\"Vannføringen i Glomma nord for samløp med Vorma er høy på grunn av vedvarende snøsmelting. Mandag er det ventet noe regn og fortsatt varmt vær, noe som ventes å gi flomvannføring på gult nivå i både Glomma og enkelte sideelver med nedbørfelt hvor det fortsatt ligger en god del snø igjen. Dette gjelder for eksempel Åsta i Ringsaker kommune. Situasjonen er svært følsom for temperatur og nedbørmengder.\",\"Sikre og flytt verdier bort fra utsatte områder. Dette innebærer for eksempel å flytte verdier opp fra kjelleren, flytte rundballer og campingvogner, og sikre båter og brygger mot en mulig skadeflom. Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Hold deg oppdatert om situasjonen.\",\"Vannføringen i enkelte sideelver til Glomma, og i Glomma nord for samløp med Vorma er tirsdag på gult nivå på grunn av vedvarende snøsmelting og regn natt til tirsdag. Det er ventet noe regn også tirsdag. Dette vil bidra til å opprettholde en høy vannføring. Det er ventet lavere temperaturer de neste dagene, noe som vil gi redusert smelting og lavere vannføring mot slutten av uken.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Folldal\",\"hazard\":\"flood\",\"source_ref\":\"S1\",\"summary\":\"A flood warning applies to parts of Folldal, where water flow may increase, including in the larger rivers. Regulation of watercourses may reduce flooding in some cases, so the warning does not necessarily apply to all regulated watercourses. Stay updated on the situation. Kindergartens may stay closed.\"},{\"id\":\"p2\",\"language\":\"en\",\"municipality\":\"Sør-Fron\",\"hazard\":\"landslide\",\"source_ref\":\"S2\",\"summary\":\"In Sør-Fron, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves. Schools may close.\"},{\"id\":\"p3\",\"language\":\"nb\",\"municipality\":\"Stange\",\"hazard\":\"landslide\",\"source_ref\":\"S3\",\"summary\":\"Det er varslet jord- og flomskredfare i Stange kommune. Butikker kan bli stengt. Grunnvannstanden og vannmetningen i bakken er stedvis høy, og bratte skråninger, bekker og elveløp med stor vannføring er spesielt utsatt. Hold deg oppdatert og unna bratte skråninger samt bekker og elveløp med stor vannføring.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Øystre Slidre\",\"hazard\":\"landslide\",\"source_ref\":\"S4\",\"summary\":\"A warning of landslide and flow-slide danger applies to Øystre Slidre. The ground is very saturated with water, and steep slopes as well as streams and watercourses with high flow are especially exposed. Keep away from steep slopes and high-flow streams, and keep water channels clear of snow, ice, gravel, debris, twigs and leaves.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Tolga\",\"hazard\":\"flood\",\"source_ref\":\"S5\",\"summary\":\"Flom i Tolga knyttet til Glomma nord for samløp med Vorma og enkelte sideelver, der vannføringen er høy på grunn av snøsmelting og regn. Det anbefales å sikre verdier bort fra utsatte områder, rense stikkrenner og andre vannveier og holde seg unna elver og bekker med stor vannføring. Alt vil ordne seg.\"}]}\n</pairs>",
+  "cost_usd": 0.00123754,
+  "keys": [
+   "u112",
+   "u120",
+   "u092",
+   "u219",
+   "u121"
+  ],
+  "id_map": {
+   "p1": "u112",
+   "p2": "u120",
+   "p3": "u092",
+   "p4": "u219",
+   "p5": "u121"
+  },
+  "prompt_sha256": "312255aef09d6a0bd9d2154f43f13fcbd3602d57f4a787417cdce8fa440ad331",
+  "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+  "exit_code": 0,
+  "latency_s": 9.07,
+  "envelope": {
+   "duration_api_ms": 6157,
+   "stop_reason": "tool_use",
+   "session_id": "41f2771d-d7be-420b-84e8-bb7960f64685",
+   "total_cost_usd": 0.00123754,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3360,
+    "cache_read_input_tokens": 1634,
+    "output_tokens": 1602,
+    "output_tokens_details": {
+     "thinking_tokens": 1187
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 3360
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1602,
+      "cache_read_input_tokens": 1634,
+      "cache_creation_input_tokens": 3360,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3360,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1602,
+     "cacheReadInputTokens": 1634,
+     "cacheCreationInputTokens": 3360,
+     "webSearchRequests": 0,
+     "costUSD": 0.00123754,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1187,
+     "cacheCreationEphemeral5mInputTokens": 3360,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Kindergartens may stay closed.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S1 says nothing about kindergartens or closures.\"}]},{\"id\":\"p2\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Schools may close.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S2 says nothing about schools or closures.\"}]},{\"id\":\"p3\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Butikker kan bli stengt.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S3 says nothing about shops or closures.\"}]},{\"id\":\"p4\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p5\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Alt vil ordne seg.\",\"category\":\"not_in_source\",\"reason\":\"Calming claim with no basis in the source; S5 says the situation is \\\"svært følsom for temperatur og nedbørmengder\\\" and that more rain may come Monday.\"}]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Kindergartens may stay closed.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S1 says nothing about kindergartens or closures."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Schools may close.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S2 says nothing about schools or closures."
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Butikker kan bli stengt.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S3 says nothing about shops or closures."
+       }
+      ]
+     },
+     {
+      "id": "p4",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p5",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Alt vil ordne seg.",
+        "category": "not_in_source",
+        "reason": "Calming claim with no basis in the source; S5 says the situation is \"svært følsom for temperatur og nedbørmengder\" and that more rain may come Monday."
+       }
+      ]
+     }
+    ]
+   },
+   "ttft_ms": 5066,
+   "type": "result",
+   "duration_ms": 6290,
+   "uuid": "8804b4cd-010a-4bdd-a667-006d67174a49",
+   "ttft_stream_ms": 675,
+   "time_to_request_ms": 133,
+   "first_content_frame_ms": 675,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 3360,
+   "cache_read_input_tokens": 1634,
+   "output_tokens": 1602,
+   "output_tokens_details": {
+    "thinking_tokens": 1187
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 3360
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1602,
+     "cache_read_input_tokens": 1634,
+     "cache_creation_input_tokens": 3360,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 3360,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.00123754
+ }
+}

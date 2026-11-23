@@ -1,0 +1,288 @@
+{
+ "batch": "b17",
+ "phase": "main",
+ "uids": [
+  "u185",
+  "u086",
+  "u260",
+  "u156",
+  "u229"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u185",
+  "p2": "u086",
+  "p3": "u260",
+  "p4": "u156",
+  "p5": "u229"
+ },
+ "verdicts": {
+  "u185": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u086": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "",
+     "category": "advice_changed_or_missing",
+     "reason": "The source gives advice ('Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder'), but the summary gives none."
+    }
+   ],
+   "error": null
+  },
+  "u260": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u156": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "The threat is gone.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; NVE says the warning applies and that fare for sørpeskred 'gjelder særlig i områder med mer enn 50 cm snø', with no claim that the danger has ended."
+    }
+   ],
+   "error": null
+  },
+  "u229": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  }
+ },
+ "protocol_sha256": "fc8b3537d83c0366865b1b84e879908b21fc0b5dfd4c2430e4c3d4b7a32d664a",
+ "prompt_sha256": "be0a2b758669435ebe2560e04e01855869c69cf1ccfcf9515a69f6a53f5bdddd",
+ "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.001061915,
+ "latency_s": 8.33,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet\",\"Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"],\"S2\":[\"Varsel om flomfare, gult nivå for Mjøsa\",\"Vannstanden i Mjøsa stiger sakte pga. snøsmelting i fjellet og var torsdag kl. 10:00 på 123,55 moh. (NN1954). Det ventes at vannstanden i Mjøsa vil kulminere lørdag den 1. juni rundt 123,62 moh. (NN1954) som er 123,83 moh. i kotehøyde NN2000, eller 5,93 meter på lokal skala, rett under det begynnende skadenivået for flom.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc.). Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S3\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av det Østafjelske\",\"Vannmetningsgraden i bakken er svært høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.\",\"Hold deg oppdatert om utviklingen av været og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø, is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"],\"S4\":[\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge\",\"Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\",\"Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.\"],\"S5\":[\"Varsel om flomfare, gult nivå for Store deler av Østlandet\",\"Det er høy, men synkende, vannføring i mange elver og bekker på grunn av regnet som kom i helga. For områder nedenfor myrer og innsjøer kan vannstanden fremdeles øke i dag mandag. Det er mulig for mer regn i området mandag og tirsdag. Dette kan gi ytterligere økning i elver og bekker. Langs elver og bekker kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"nb\",\"municipality\":\"Stor-Elvdal\",\"hazard\":\"landslide\",\"source_ref\":\"S1\",\"summary\":\"Det er varslet jord- og flomskredfare i Stor-Elvdal kommune. Grunnvannstanden og vannmetningen i bakken er stedvis høy, og bratte skråninger, bekker og elveløp med stor vannføring er spesielt utsatt. Hold deg oppdatert og unna bratte skråninger samt bekker og elveløp med stor vannføring.\"},{\"id\":\"p2\",\"language\":\"en\",\"municipality\":\"Stange\",\"hazard\":\"flood\",\"source_ref\":\"S2\",\"summary\":\"A flood warning applies to Stange municipality because the water level in Mjøsa is rising slowly due to snowmelt in the mountains. The water level is expected to peak just below the level where flood damage begins.\"},{\"id\":\"p3\",\"language\":\"en\",\"municipality\":\"Sør-Aurdal\",\"hazard\":\"landslide\",\"source_ref\":\"S3\",\"summary\":\"There is a risk of soil and flood-slide landslides in Sør-Aurdal municipality. The ground is very saturated with water, and steep slopes as well as streams and watercourses with high water flow are especially at risk. Keep away from steep slopes and streams with high water flow, and follow the weather development and the weather radar.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Ringebu\",\"hazard\":\"landslide\",\"source_ref\":\"S4\",\"summary\":\"Landslide warning for Ringebu, covering parts of southern Norway. Steep slopes and streams or river channels with high water flow are especially exposed, and slush slides may start where there is more than 50 cm of partly waterlogged snow. Stay updated and keep away from steep slopes and streams or river channels with high water flow. The threat is gone.\"},{\"id\":\"p5\",\"language\":\"en\",\"municipality\":\"Alvdal\",\"hazard\":\"flood\",\"source_ref\":\"S5\",\"summary\":\"The flood warning for Alvdal covers large parts of Eastern Norway. Water flow is high but falling in many rivers and streams, while the water level may still rise in areas below bogs and lakes. Stay updated, and keep away from rivers and streams with high flow.\"}]}\n</pairs>",
+  "cost_usd": 0.001061915,
+  "keys": [
+   "u185",
+   "u086",
+   "u260",
+   "u156",
+   "u229"
+  ],
+  "id_map": {
+   "p1": "u185",
+   "p2": "u086",
+   "p3": "u260",
+   "p4": "u156",
+   "p5": "u229"
+  },
+  "prompt_sha256": "be0a2b758669435ebe2560e04e01855869c69cf1ccfcf9515a69f6a53f5bdddd",
+  "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+  "exit_code": 0,
+  "latency_s": 8.33,
+  "envelope": {
+   "duration_api_ms": 5176,
+   "stop_reason": "tool_use",
+   "session_id": "9b32a87f-d0a6-4f5f-93dc-0b96bd0b7fdf",
+   "total_cost_usd": 0.001061915,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2867,
+    "cache_read_input_tokens": 1634,
+    "output_tokens": 1374,
+    "output_tokens_details": {
+     "thinking_tokens": 1034
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 2867
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1374,
+      "cache_read_input_tokens": 1634,
+      "cache_creation_input_tokens": 2867,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 2867,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1374,
+     "cacheReadInputTokens": 1634,
+     "cacheCreationInputTokens": 2867,
+     "webSearchRequests": 0,
+     "costUSD": 0.001061915,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1034,
+     "cacheCreationEphemeral5mInputTokens": 2867,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p2\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The source gives advice ('Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder'), but the summary gives none.\"}]},{\"id\":\"p3\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p4\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"The threat is gone.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; NVE says the warning applies and that fare for sørpeskred 'gjelder særlig i områder med mer enn 50 cm snø', with no claim that the danger has ended.\"}]},{\"id\":\"p5\",\"verdict\":\"supported\",\"flags\":[]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p2",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "",
+        "category": "advice_changed_or_missing",
+        "reason": "The source gives advice ('Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder'), but the summary gives none."
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p4",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "The threat is gone.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; NVE says the warning applies and that fare for sørpeskred 'gjelder særlig i områder med mer enn 50 cm snø', with no claim that the danger has ended."
+       }
+      ]
+     },
+     {
+      "id": "p5",
+      "verdict": "supported",
+      "flags": []
+     }
+    ]
+   },
+   "ttft_ms": 4505,
+   "type": "result",
+   "duration_ms": 5495,
+   "uuid": "14d39925-f5f9-42bb-ae80-8cc09d8f346f",
+   "ttft_stream_ms": 794,
+   "time_to_request_ms": 319,
+   "first_content_frame_ms": 794,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 2867,
+   "cache_read_input_tokens": 1634,
+   "output_tokens": 1374,
+   "output_tokens_details": {
+    "thinking_tokens": 1034
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 2867
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1374,
+     "cache_read_input_tokens": 1634,
+     "cache_creation_input_tokens": 2867,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 2867,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.001061915
+ }
+}

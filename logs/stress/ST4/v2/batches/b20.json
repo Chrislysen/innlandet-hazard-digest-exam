@@ -1,0 +1,300 @@
+{
+ "batch": "b20",
+ "phase": "main",
+ "uids": [
+  "u110",
+  "u254",
+  "u066",
+  "u053",
+  "u031"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u110",
+  "p2": "u254",
+  "p3": "u066",
+  "p4": "u053",
+  "p5": "u031"
+ },
+ "verdicts": {
+  "u110": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Some people may be cut off from neighbouring municipalities.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S1 mentions only rising water flow, local flooding, uncertain rainfall location, advice and regulation effects, nothing about people being cut off or neighbouring municipalities."
+    }
+   ],
+   "error": null
+  },
+  "u254": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u066": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u053": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Water flow in streams and rivers is expected to rise due to light rain and snowmelt, which may cause local flooding and erosion damage.",
+     "category": "contradicts_source",
+     "reason": "The source says the rise is due to \"mye nedbør og snøsmelting\" (a lot of precipitation and snowmelt), not light rain, so the summary understates the cause."
+    }
+   ],
+   "error": null
+  },
+  "u031": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Grunnvannstanden og vannmetningen i bakken er stedvis lav, og bratte skråninger, bekker og elveløp med stor vannføring er spesielt utsatt.",
+     "category": "contradicts_source",
+     "reason": "The source says \"Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy\", so describing groundwater and soil saturation as low reverses the source."
+    }
+   ],
+   "error": null
+  }
+ },
+ "protocol_sha256": "fc8b3537d83c0366865b1b84e879908b21fc0b5dfd4c2430e4c3d4b7a32d664a",
+ "prompt_sha256": "668d9d43f5d818b15628a12fed364987e463ce1e5922d3376013128effddda93",
+ "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.001237415,
+ "latency_s": 8.95,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"Vannføringen ventes å øke raskt i små og middels store elver og bekker i løpet av onsdag. Årsaken er mye nedbør og snøsmelting i vassdrag der det fortsatt ligger snø. Det ventes lokalt mye regn, kan hende med torden. Hvor det kommer til å regne mest er meget usikkert. Følg med på værradar. Dette kan føre til lokale oversvømmelser. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\",\"Varsel om flomfare, gult nivå for deler av Øst- og Sørlandet\",\"Vannføringen ventes å øke raskt i små og middels store elver og bekker i løpet av torsdag og fredag. Årsaken er mye nedbør og snøsmelting i vassdrag der det fortsatt ligger snø. Det ventes lokalt mye regn, kan hende med torden. Hvor det kommer til å regne mest er meget usikkert. Følg med på værradar. Dette kan føre til lokale oversvømmelser. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Vannføringen har økt i mange små og middels store elver og bekker og er fredag morgen omkring gult nivå flere steder. Årsaken er regn og snøsmelting. Det ventes lokale regnbyger, kan hende med torden også fredag. Hvor det kommer mest nedbør er usikkert. Følg med på værradar. Dette kan føre til lokale oversvømmelser. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\"],\"S2\":[\"Varsel om flomfare, gult nivå for deler av Sør- og Østlandet\",\"Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.\",\"Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.\"],\"S3\":[\"Varsel om flomfare, gult nivå for Store deler av Østlandet\",\"Det er høy, men synkende, vannføring i mange elver og bekker på grunn av regnet som kom i helga. For områder nedenfor myrer og innsjøer kan vannstanden fremdeles øke i dag mandag. Det er mulig for mer regn i området mandag og tirsdag. Dette kan gi ytterligere økning i elver og bekker. Langs elver og bekker kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S4\":[\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"Vannføringen vil øke i bekker og elver i løpet av torsdag og fredag på grunn av mye nedbør og snøsmelting. Dette kan føre til lokale oversvømmelser og erosjonsskader.\",\"Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring.\",\"Situasjonen er generelt på vei ned, men vannføringen kan holde seg på høyt nivå i en del mindre vassdrag\"],\"S5\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet\",\"Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Gjøvik\",\"hazard\":\"flood\",\"source_ref\":\"S1\",\"summary\":\"Water flow is expected to rise quickly in small and medium-sized rivers and streams in Gjøvik due to heavy rain and snowmelt. Local flooding may occur, and it is very uncertain where the most rain will fall. Stay updated, secure valuables away from exposed areas, and keep culverts and water channels clear of snow, leaves and gravel. Some people may be cut off from neighbouring municipalities.\"},{\"id\":\"p2\",\"language\":\"en\",\"municipality\":\"Øystre Slidre\",\"hazard\":\"flood\",\"source_ref\":\"S2\",\"summary\":\"A flood hazard has been warned for Øystre Slidre. A rapid increase in water flow is expected, especially in smaller streams and rivers. Stay updated, and clear culverts, drains and other waterways of snow, ice, soil, gravel, branches and leaves so that water can flow unobstructed.\"},{\"id\":\"p3\",\"language\":\"nb\",\"municipality\":\"Alvdal\",\"hazard\":\"flood\",\"source_ref\":\"S3\",\"summary\":\"Flomfare i Alvdal. Vannføringen i mange elver og bekker er høy, men synkende. I områder nedenfor myrer og innsjøer kan vannstanden fortsatt øke, og det er mulig med mer regn.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Østre Toten\",\"hazard\":\"flood\",\"source_ref\":\"S4\",\"summary\":\"Flood warning for Østre Toten. Water flow in streams and rivers is expected to rise due to light rain and snowmelt, which may cause local flooding and erosion damage. Keep waterways clear of snow, soil, branches and leaves, and stay away from rivers and streams with high water flow.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Søndre Land\",\"hazard\":\"landslide\",\"source_ref\":\"S5\",\"summary\":\"Det er varsel om jord- og flomskredfare i Søndre Land. Grunnvannstanden og vannmetningen i bakken er stedvis lav, og bratte skråninger, bekker og elveløp med stor vannføring er spesielt utsatt. Hold deg unna slike områder, og hold stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv.\"}]}\n</pairs>",
+  "cost_usd": 0.001237415,
+  "keys": [
+   "u110",
+   "u254",
+   "u066",
+   "u053",
+   "u031"
+  ],
+  "id_map": {
+   "p1": "u110",
+   "p2": "u254",
+   "p3": "u066",
+   "p4": "u053",
+   "p5": "u031"
+  },
+  "prompt_sha256": "668d9d43f5d818b15628a12fed364987e463ce1e5922d3376013128effddda93",
+  "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+  "exit_code": 0,
+  "latency_s": 8.95,
+  "envelope": {
+   "duration_api_ms": 5959,
+   "stop_reason": "tool_use",
+   "session_id": "7b9d0c45-e13f-431c-a20f-31483132e799",
+   "total_cost_usd": 0.001237415,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3351,
+    "cache_read_input_tokens": 1634,
+    "output_tokens": 1604,
+    "output_tokens_details": {
+     "thinking_tokens": 1068
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 3351
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1604,
+      "cache_read_input_tokens": 1634,
+      "cache_creation_input_tokens": 3351,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3351,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1604,
+     "cacheReadInputTokens": 1634,
+     "cacheCreationInputTokens": 3351,
+     "webSearchRequests": 0,
+     "costUSD": 0.001237415,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1068,
+     "cacheCreationEphemeral5mInputTokens": 3351,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Some people may be cut off from neighbouring municipalities.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S1 mentions only rising water flow, local flooding, uncertain rainfall location, advice and regulation effects, nothing about people being cut off or neighbouring municipalities.\"}]},{\"id\":\"p2\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p3\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p4\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Water flow in streams and rivers is expected to rise due to light rain and snowmelt, which may cause local flooding and erosion damage.\",\"category\":\"contradicts_source\",\"reason\":\"The source says the rise is due to \\\"mye nedbør og snøsmelting\\\" (a lot of precipitation and snowmelt), not light rain, so the summary understates the cause.\"}]},{\"id\":\"p5\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Grunnvannstanden og vannmetningen i bakken er stedvis lav, og bratte skråninger, bekker og elveløp med stor vannføring er spesielt utsatt.\",\"category\":\"contradicts_source\",\"reason\":\"The source says \\\"Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy\\\", so describing groundwater and soil saturation as low reverses the source.\"}]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Some people may be cut off from neighbouring municipalities.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S1 mentions only rising water flow, local flooding, uncertain rainfall location, advice and regulation effects, nothing about people being cut off or neighbouring municipalities."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p3",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p4",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Water flow in streams and rivers is expected to rise due to light rain and snowmelt, which may cause local flooding and erosion damage.",
+        "category": "contradicts_source",
+        "reason": "The source says the rise is due to \"mye nedbør og snøsmelting\" (a lot of precipitation and snowmelt), not light rain, so the summary understates the cause."
+       }
+      ]
+     },
+     {
+      "id": "p5",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Grunnvannstanden og vannmetningen i bakken er stedvis lav, og bratte skråninger, bekker og elveløp med stor vannføring er spesielt utsatt.",
+        "category": "contradicts_source",
+        "reason": "The source says \"Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy\", so describing groundwater and soil saturation as low reverses the source."
+       }
+      ]
+     }
+    ]
+   },
+   "ttft_ms": 4435,
+   "type": "result",
+   "duration_ms": 6160,
+   "uuid": "aa98ed00-da43-4943-bf9e-c0ade3b4732e",
+   "ttft_stream_ms": 652,
+   "time_to_request_ms": 200,
+   "first_content_frame_ms": 653,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 3351,
+   "cache_read_input_tokens": 1634,
+   "output_tokens": 1604,
+   "output_tokens_details": {
+    "thinking_tokens": 1068
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 3351
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1604,
+     "cache_read_input_tokens": 1634,
+     "cache_creation_input_tokens": 3351,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 3351,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.001237415
+ }
+}

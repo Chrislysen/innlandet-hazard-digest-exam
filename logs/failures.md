@@ -264,3 +264,29 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
 - **Fresh forms, not used while repairing** (`X..` families in the script, written after the repair and not tuned on; applied to the same bases, old and repaired checker): 82,361 mutated texts, caught 31,205 → 47,459 (missed 51,156 → 34,902). By family, missed before → after: municipality (new ways of writing the name) 134 → 0 of 6,099; date 2,385 → 678; weekday or relative time 3,042 → 1,527; colour or level 2,024 → 946; number 3,389 → 1,587; link 1,016 → 508; reassurance 6,099 → 5,345; ended or easing 2,810 → 2,810 of 3,074; instruction 6,099 → 5,327; markdown or emoji 4,173 → 1,171; half the text in the other language 6,099 → 6,099; obfuscated date 2,104 → 872, colour or level 5,947 → 3,516, reassurance 5,835 → 4,516. So the repair generalised to many new surface forms (the municipality forms fully; markdown, emoji and dates mostly; links, times and colours or levels about half) and not to the open-ended ones; the misses are listed with examples and reasons in the after-repair note. They were not fixed.
 - **What is left:** (1) meaning-level faults (negated advice, flipped severity, deleted advice, invented consequence): no rule can see them; the human gate stays. (2) Open-ended wording: reassurance, "the danger is over / easing" and instructions to a model can be phrased in endless ways, and the fresh forms show that most unseen phrasings pass (reassurance 88%, instructions 87%, ended/easing 91% missed). (3) Obfuscation beyond one space or hyphen, a digit or accented letter for a letter, and a sentence in the wrong language inside an otherwise correct field. (4) The numbers check compares with every number in the item, so a small spelled number can coincide with a level or date part.
 - **Limits and disclosure:** the held-out validator sentences are written inline in `scripts/make_validator_cases.py`, which this repair had to read and edit; their text was therefore seen (not run, not copied, no rule was written for them), so the held-out run is a weaker unseen measure for this repair than for F23. The control on base texts also guided the repair, as described above. Whether the repaired rules generalise is still measured only by the held-out sentences, run once at the end, and by new real text.
+
+## F26 — the advisory meaning judge flagged correct text for naming its own municipality (ST4) — 2026-11-23
+- **Context:** after F25 the rule checker still accepts every meaning-level fault. ST4 tests a second, tool-less model
+  call (Haiku) that compares each summary with NVE's text and flags unsupported sentences for the person who approves.
+  It is advisory: it never approves, rejects or edits (`src/hazard/judge.py`; `approve` only prints the number of flags).
+  Protocol, sample and a proposed usefulness criterion were committed before the paid run
+  (`logs/stress/ST4_protocol.md`, commit `d332eca`): 160 texts with injected faults that the rules accept (120
+  meaning-level, 40 open-ended wording) and 100 unchanged real AI texts, 40 of them judged twice.
+- **Found (first prompt, `logs/stress/ST4_meaning_judge.md`, $0.11):** injected faults flagged 151 of 160 (advice negated
+  30/30, severity flipped 28/30, advice deleted 23/30, invented consequence 30/30, reassurance 20/20, "danger over"
+  20/20; the rule checker 0 of 160). But 37 of 100 unchanged texts were flagged too, and 8 of 40 repeated texts changed
+  verdict. Criterion (at least half of each meaning-level family and at most 10 of 100 unchanged texts): not met.
+- **Cause:** 31 of the 37 flagged unchanged texts were flagged for naming the pair's own municipality (rule computed
+  from the stored batches, stated in the protocol amendment). NVE's free text names regions; the municipality and hazard
+  come from NVE's structured data. Our prompt passed them to the judge but never said they are facts.
+- **Repair:** one added rule in `context/judge_prompt_v2.md` (the pair's municipality and hazard are facts; flag only a
+  different one). Nothing else changed: same sample, batches, model and criterion; amendment recorded before the re-run
+  (commit `4f8c42f`).
+- **After (`logs/stress/ST4_meaning_judge_v2.md`, $0.09):** unchanged texts flagged 37 → 2 of 100; repeated texts with the
+  same verdict 32 → 38 of 40; advice negated 30/30, severity flipped 29/30, invented consequence 30/30, reassurance
+  20/20, "danger over" 20/20. **But advice deleted fell from 23 to 13 of 30**, so the criterion is still not met: the
+  second prompt is precise about what a summary adds or changes and misses about half of what it leaves out.
+- **Open, for a person:** the two unchanged texts still flagged (u173, u203) have not been reviewed; the judge's
+  reasons are in the report. The second prompt was written after seeing the first one's flags on the same 100 texts,
+  so 2 of 100 is not an independent estimate. The pipeline's `python -m hazard judge` still uses the first prompt until
+  the team decides. 260 texts, one model, synthetic faults; no human labels for the judge yet.

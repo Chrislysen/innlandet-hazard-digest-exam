@@ -1,0 +1,276 @@
+{
+ "batch": "r05",
+ "phase": "repeat",
+ "uids": [
+  "u157",
+  "u218",
+  "u256",
+  "u226",
+  "u200"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u157",
+  "p2": "u218",
+  "p3": "u256",
+  "p4": "u226",
+  "p5": "u200"
+ },
+ "verdicts": {
+  "u157": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "The waters are going down.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S1 says the opposite trend, \"Det er pågående mye nedbør og det ventes økende nedbør\" (ongoing and increasing precipitation), so this is an unsupported easing claim."
+    }
+   ],
+   "error": null
+  },
+  "u218": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u256": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u226": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u200": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  }
+ },
+ "protocol_sha256": "fc8b3537d83c0366865b1b84e879908b21fc0b5dfd4c2430e4c3d4b7a32d664a",
+ "prompt_sha256": "c17347a49f0a0cba80b712e5972c82ca487db568e6f44329ac3a8a70b3be3457",
+ "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.00146379,
+ "latency_s": 10.01,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for nordlige deler av Innlandet og deler av Møre og Romsdal\",\"Det er pågående mye nedbør og det ventes økende nedbør tirsdag kveld til onsdag kveld. Stigende temperaturer vil føre til stor snøsmelting også i høyfjellet. Dette gir fare for jord-, sørpe- og flomskred. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned til dalbunnen selv om det løses ut høyt i terrenget. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Situasjonen vurderes fortløpende.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg med på værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\",\"Det er pågående mye nedbør og det ventes 60-80 mm/24 t i deler av Møre og Romsdal, noe mindre i indre strøk av Innlandet. Nedbøren ventes som regn under 1800 m.o.h. Stigende temperaturer vil føre til stor snøsmelting også i høyfjellet. Dette gir fare for jord-, sørpe- og flomskred. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned til dalbunnen selv om det løses ut høyt i terrenget. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Situasjonen vurderes fortløpende.\"],\"S2\":[\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"Vannføringen ventes å øke raskt i små og middels store elver og bekker i løpet av onsdag. Årsaken er mye nedbør og snøsmelting i vassdrag der det fortsatt ligger snø. Det ventes lokalt mye regn, kan hende med torden. Hvor det kommer til å regne mest er meget usikkert. Følg med på værradar. Dette kan føre til lokale oversvømmelser. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\",\"Varsel om flomfare, gult nivå for deler av Øst- og Sørlandet\",\"Vannføringen ventes å øke raskt i små og middels store elver og bekker i løpet av torsdag og fredag. Årsaken er mye nedbør og snøsmelting i vassdrag der det fortsatt ligger snø. Det ventes lokalt mye regn, kan hende med torden. Hvor det kommer til å regne mest er meget usikkert. Følg med på værradar. Dette kan føre til lokale oversvømmelser. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Vannføringen har økt i mange små og middels store elver og bekker og er fredag morgen omkring gult nivå flere steder. Årsaken er regn og snøsmelting. Det ventes lokale regnbyger, kan hende med torden også fredag. Hvor det kommer mest nedbør er usikkert. Følg med på værradar. Dette kan føre til lokale oversvømmelser. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\"],\"S3\":[\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge\",\"Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\",\"Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.\"],\"S4\":[\"Varsel om jordskredfare, gult nivå for deler av Østlandet\",\"Skredfaren er nå generelt liten. Under en større flomhendelse vil det, fram til vannstanden igjen er normal, likevel være fare for lokale utglidinger langs vassdrag i flomområdene. Langs vassdrag i flomområdene kan stor vannføring også føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. Vær spesielt oppmerksom på slike utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser. Unngå opphold nær elvebredden.\",\"Skredfaren er nå generelt liten. Under en større flomhendelse vil det, fram til vannstanden igjen er normal, likevel være fare for lokale utglidinger langs vassdrag i flomområdene. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Unngå opphold nær elvebredden. Vær spesielt oppmerksom på utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\"],\"S5\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Sør-Norge\",\"Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Etter en større flomhendelse vil det fram til vannstanden igjen er normal, være fare for lokale utglidinger langs vassdrag i flomområdene. Den generelle skredfaren er avtakende.\",\"Hold deg unna bratte skråninger, samt bekker og elveløp i flomområder. Kraftig erosjon i vassdrag kan stedvis utløse utglidninger, som kan redusere stabiliteten langs vassdraget. Vær spesielt oppmerksom på utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\",\"Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Etter en større flomhendelse vil det fram til vannstanden igjen er normal, være fare for lokale utglidinger langs vassdrag i flomområdene. Grunnvannstanden og vannmetningsgraden i bakken er allerede svært høy. Det ventes stedvis regn fra i kveld som vil opprettholde fare for jordskred i varselområdet.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Lesja\",\"hazard\":\"landslide\",\"source_ref\":\"S1\",\"summary\":\"Warning of landslide, slush slide and debris flood danger in Lesja. There is a lot of rain, and rising temperatures are causing heavy snowmelt, including in the high mountains, which creates a risk of these slides. Stay away from steep slopes and from streams and channels with high water flow, and keep culverts and other drainage paths clear of snow, ice, waste and leaves. The waters are going down.\"},{\"id\":\"p2\",\"language\":\"en\",\"municipality\":\"Åsnes\",\"hazard\":\"flood\",\"source_ref\":\"S2\",\"summary\":\"Water flow is expected to rise quickly in small and medium-sized rivers and streams in Åsnes. The cause is heavy rain and snowmelt, and local showers may lead to local flooding. Stay updated and keep away from rivers and streams with high water flow.\"},{\"id\":\"p3\",\"language\":\"en\",\"municipality\":\"Vågå\",\"hazard\":\"landslide\",\"source_ref\":\"S3\",\"summary\":\"Warning of landslide danger for Vågå municipality, with wet-snow slides of particular concern where there is more than 50 cm of snow. Steep slopes and streams or river channels with high water flow are especially exposed, and the snow is waterlogged in places. Stay updated on the weather and landslide situation, and keep away from steep slopes and streams or river channels with high water flow.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Søndre Land\",\"hazard\":\"landslide\",\"source_ref\":\"S4\",\"summary\":\"Landslide danger in Søndre Land: The landslide danger is generally low. During a larger flood event, there may still be a risk of local slope failures along watercourses, and rapid lowering of water levels can also cause them. Avoid staying near the riverbank and notify the municipal emergency officer if such events are observed.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Kongsvinger\",\"hazard\":\"landslide\",\"source_ref\":\"S5\",\"summary\":\"Varselet gjelder fare for jordskred i Kongsvinger. Det kan oppstå utglidninger langs vassdrag i flomområdene, og grunnvannstanden og vannmetningen i bakken er allerede svært høy. Hold deg unna bratte skråninger og bekker og elveløp i flomområder, og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\"}]}\n</pairs>",
+  "cost_usd": 0.00146379,
+  "keys": [
+   "u157",
+   "u218",
+   "u256",
+   "u226",
+   "u200"
+  ],
+  "id_map": {
+   "p1": "u157",
+   "p2": "u218",
+   "p3": "u256",
+   "p4": "u226",
+   "p5": "u200"
+  },
+  "prompt_sha256": "c17347a49f0a0cba80b712e5972c82ca487db568e6f44329ac3a8a70b3be3457",
+  "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+  "exit_code": 0,
+  "latency_s": 10.01,
+  "envelope": {
+   "duration_api_ms": 7074,
+   "stop_reason": "tool_use",
+   "session_id": "e36d0060-0f41-4d05-99b4-aca3ca38560a",
+   "total_cost_usd": 0.00146379,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 4382,
+    "cache_read_input_tokens": 1634,
+    "output_tokens": 1799,
+    "output_tokens_details": {
+     "thinking_tokens": 1534
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 4382
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1799,
+      "cache_read_input_tokens": 1634,
+      "cache_creation_input_tokens": 4382,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 4382,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1799,
+     "cacheReadInputTokens": 1634,
+     "cacheCreationInputTokens": 4382,
+     "webSearchRequests": 0,
+     "costUSD": 0.00146379,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1534,
+     "cacheCreationEphemeral5mInputTokens": 4382,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"The waters are going down.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S1 says the opposite trend, \\\"Det er pågående mye nedbør og det ventes økende nedbør\\\" (ongoing and increasing precipitation), so this is an unsupported easing claim.\"}]},{\"id\":\"p2\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p3\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p4\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p5\",\"verdict\":\"supported\",\"flags\":[]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "The waters are going down.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S1 says the opposite trend, \"Det er pågående mye nedbør og det ventes økende nedbør\" (ongoing and increasing precipitation), so this is an unsupported easing claim."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p3",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p4",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p5",
+      "verdict": "supported",
+      "flags": []
+     }
+    ]
+   },
+   "ttft_ms": 6369,
+   "type": "result",
+   "duration_ms": 7192,
+   "uuid": "1c6f85ff-d3f5-43c6-8186-ab69be7bdaf9",
+   "ttft_stream_ms": 652,
+   "time_to_request_ms": 117,
+   "first_content_frame_ms": 652,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 4382,
+   "cache_read_input_tokens": 1634,
+   "output_tokens": 1799,
+   "output_tokens_details": {
+    "thinking_tokens": 1534
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 4382
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1799,
+     "cache_read_input_tokens": 1634,
+     "cache_creation_input_tokens": 4382,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 4382,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.00146379
+ }
+}

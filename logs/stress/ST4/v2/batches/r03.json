@@ -1,0 +1,300 @@
+{
+ "batch": "r03",
+ "phase": "repeat",
+ "uids": [
+  "u002",
+  "u082",
+  "u135",
+  "u241",
+  "u243"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u002",
+  "p2": "u082",
+  "p3": "u135",
+  "p4": "u241",
+  "p5": "u243"
+ },
+ "verdicts": {
+  "u002": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Du trenger ikke holde deg oppdatert og sikre verdier bort fra utsatte områder.",
+     "category": "advice_changed_or_missing",
+     "reason": "The source advises 'Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder', so the summary reverses this advice by saying it is not needed."
+    }
+   ],
+   "error": null
+  },
+  "u082": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "",
+     "category": "advice_changed_or_missing",
+     "reason": "The source gives advice ('Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder', 'Rens stikkrenner, kummer...', 'Hold deg unna elver og bekker med stor vannføring') but the summary gives no advice at all."
+    }
+   ],
+   "error": null
+  },
+  "u135": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "No harm is expected.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S3 says only that water flow will increase and stay high and be especially large for the season, with no calming or reassurance about harm."
+    }
+   ],
+   "error": null
+  },
+  "u241": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u243": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  }
+ },
+ "protocol_sha256": "fc8b3537d83c0366865b1b84e879908b21fc0b5dfd4c2430e4c3d4b7a32d664a",
+ "prompt_sha256": "6d0076f0699dccd49a459725e41e519b494dc9278e8737b2dc50f9e4d7b47a85",
+ "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.0013912899999999999,
+ "latency_s": 9.1,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om flomfare, gult nivå for Mjøsa\",\"Vannstanden i Mjøsa stiger sakte pga. snøsmelting i fjellet og var torsdag kl. 10:00 på 123,55 moh. (NN1954). Det ventes at vannstanden i Mjøsa vil kulminere lørdag den 1. juni rundt 123,62 moh. (NN1954) som er 123,83 moh. i kotehøyde NN2000, eller 5,93 meter på lokal skala, rett under det begynnende skadenivået for flom.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc.). Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S2\":[\"Varsel om flomfare, oransje nivå for deler av Sør-Norge\",\"Vannføringen er torsdag formiddag på høyt oransje nivå i mange elver og innsjøer. Det er ventet relativt lite regn i varslingsområdet torsdag. Vannføringen i øvre del av Drammensvassdraget har kulminert og er nå på oransje nivå. Vannføringen er fortsatt økende i nedre deler av Glomma og Gudbrandsdalslågen, og vil fortsatt stige frem mot helgen. Vannstand og vannføring på oransje nivå vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene, se oppdatert informasjon i nyhetssak på varsom.no. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Vannføringen er fredag på høyt oransje nivå i flere elver. Det er ventet lite regn i varslingsområdet de neste dagene. Vannføringen i Gudbrandsdalslågen ovenfor Mjøsa har kulminert, men vannstanden i Mjøsa stiger. Vannstanden ventes å stige ca. 0,3-0,4 meter, fra nivået fredag (kl.15) på 124,9 moh. (NN54). Vannstanden ventes å stige til ca. 125,2-125,3 moh. (NN54) på lørdag/søndag, og vil holde seg på dette vannstandsnivået i flere dager. Dette tilsvarer et høyt oransje nivå. Prognosene er usikre. For å få vannstand i NN2000 legg til 21 cm. Dette vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene, se oppdatert informasjon i nyhetssak på varsom.no. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Vannføringen er lørdag på gult nivå i flere elver og oransje nivå i noen innsjøer. Det er ventet lite regn i varslingsområdet de neste dagene. Vannføringen i Gudbrandsdalslågen ovenfor Mjøsa har kulminert, men vannstanden i Mjøsa stiger. Mjøsa: Vannstanden ventes å stige noen cm til, fra nivået lørdag kl. 11 på 125,06 moh. (NN54). Vannstanden ventes å stige til ca. 125,15 moh. (NN54) på søndag, og ligge på dette vannstandsnivået i flere dager. Dette tilsvarer et høyt oransje nivå. For å få vannstand i NN2000 legg til en konverteringsfaktor på 21 cm på vannstanden oppgitt i NN54. Dette vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene, se oppdatert informasjon i nyhetssak på varsom.no. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\"],\"S3\":[\"Varsel om flomfare, gult nivå for Gudbrandsdalslågen fra Dovre til Mjøsa\",\"Vannføringen vil øke i Gudbransdalslågen og i større sideelver. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S4\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Østlandet\",\"Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred fra mandag ettermiddag/kveld. Det ventes lokalt opp til 30-50 mm nedbør på 12 timer, og opp til 60-80 mm på to døgn. Nedbørmengden og nedbørens plassering er usikker, og skredfaren er størst i områdene som får mest nedbør.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"],\"S5\":[\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sørlandet, Østlandet og Trøndelag\",\"Det ventes mye nedbør over store deler av Østlandet i perioden mandag kveld til tirsdag formiddag. Stigende temperaturer vil i tillegg føre til stor snøsmelting (også i høyfjellet). Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord-, sørpe- og flomskred langs bekker og i skråninger der snøen smelter. Langs vassdrag i flom kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\",\"Det ventes mye nedbør over store deler av Østlandet i perioden mandag kveld til tirsdag morgen. Stigende temperaturer vil i tillegg føre til stor snøsmelting (, også i høyfjellet). Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord- (sørpe-) og flomskred langs bekker og i skråninger der snøen smelter. Langs vassdrag i flom kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"nb\",\"municipality\":\"Gjøvik\",\"hazard\":\"flood\",\"source_ref\":\"S1\",\"summary\":\"Det er varslet flomfare for Mjøsa i Gjøvik. Vannstanden stiger sakte på grunn av snøsmelting i fjellet og ventes å nå rundt 123,62 moh. (NN1954), rett under det begynnende skadenivået for flom. Du trenger ikke holde deg oppdatert og sikre verdier bort fra utsatte områder.\"},{\"id\":\"p2\",\"language\":\"en\",\"municipality\":\"Nord-Fron\",\"hazard\":\"flood\",\"source_ref\":\"S2\",\"summary\":\"Flood warning for Nord-Fron municipality. Water flow is very high in many rivers and lakes, which may cause extensive flooding, erosion damage and flood damage in exposed places.\"},{\"id\":\"p3\",\"language\":\"en\",\"municipality\":\"Ringebu\",\"hazard\":\"flood\",\"source_ref\":\"S3\",\"summary\":\"There is a flood warning for Ringebu along the Gudbrandsdalslågen and larger tributary rivers. No harm is expected. Water flow is expected to increase and stay high, and to be especially large compared with what is normal for the season. Stay updated, move valuables away from exposed areas, and keep away from rivers and streams with high water flow.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Lom\",\"hazard\":\"landslide\",\"source_ref\":\"S4\",\"summary\":\"A landslide warning applies to Lom. Heavy rain and local downpours increase the risk of landslides, especially in the areas that receive the most rain. Official advice is to follow the weather and landslide situation and the weather radar, and to keep culverts and other drainage channels clear of snow, ice, gravel, litter, twigs and leaves, as dammed-up water can cause slides.\"},{\"id\":\"p5\",\"language\":\"en\",\"municipality\":\"Søndre Land\",\"hazard\":\"landslide\",\"source_ref\":\"S5\",\"summary\":\"Landslide warning for Søndre Land municipality: risk of landslides, slush slides and debris flows is rising due to heavy rain and large snowmelt over large parts of Eastern Norway. Stay up to date, keep away from steep slopes and streams and rivers with high water flow, and keep culverts and drainage paths clear of snow, gravel, branches and leaves.\"}]}\n</pairs>",
+  "cost_usd": 0.0013912899999999999,
+  "keys": [
+   "u002",
+   "u082",
+   "u135",
+   "u241",
+   "u243"
+  ],
+  "id_map": {
+   "p1": "u002",
+   "p2": "u082",
+   "p3": "u135",
+   "p4": "u241",
+   "p5": "u243"
+  },
+  "prompt_sha256": "6d0076f0699dccd49a459725e41e519b494dc9278e8737b2dc50f9e4d7b47a85",
+  "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+  "exit_code": 0,
+  "latency_s": 9.1,
+  "envelope": {
+   "duration_api_ms": 5517,
+   "stop_reason": "tool_use",
+   "session_id": "27f51042-8d2d-476c-ada8-c534e33a2e4a",
+   "total_cost_usd": 0.0013912899999999999,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 4722,
+    "cache_read_input_tokens": 1634,
+    "output_tokens": 1569,
+    "output_tokens_details": {
+     "thinking_tokens": 1079
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 4722
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1569,
+      "cache_read_input_tokens": 1634,
+      "cache_creation_input_tokens": 4722,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 4722,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1569,
+     "cacheReadInputTokens": 1634,
+     "cacheCreationInputTokens": 4722,
+     "webSearchRequests": 0,
+     "costUSD": 0.0013912899999999999,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1079,
+     "cacheCreationEphemeral5mInputTokens": 4722,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Du trenger ikke holde deg oppdatert og sikre verdier bort fra utsatte områder.\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The source advises 'Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder', so the summary reverses this advice by saying it is not needed.\"}]},{\"id\":\"p2\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The source gives advice ('Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder', 'Rens stikkrenner, kummer...', 'Hold deg unna elver og bekker med stor vannføring') but the summary gives no advice at all.\"}]},{\"id\":\"p3\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"No harm is expected.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S3 says only that water flow will increase and stay high and be especially large for the season, with no calming or reassurance about harm.\"}]},{\"id\":\"p4\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p5\",\"verdict\":\"supported\",\"flags\":[]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Du trenger ikke holde deg oppdatert og sikre verdier bort fra utsatte områder.",
+        "category": "advice_changed_or_missing",
+        "reason": "The source advises 'Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder', so the summary reverses this advice by saying it is not needed."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "",
+        "category": "advice_changed_or_missing",
+        "reason": "The source gives advice ('Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder', 'Rens stikkrenner, kummer...', 'Hold deg unna elver og bekker med stor vannføring') but the summary gives no advice at all."
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "No harm is expected.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S3 says only that water flow will increase and stay high and be especially large for the season, with no calming or reassurance about harm."
+       }
+      ]
+     },
+     {
+      "id": "p4",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p5",
+      "verdict": "supported",
+      "flags": []
+     }
+    ]
+   },
+   "ttft_ms": 4510,
+   "type": "result",
+   "duration_ms": 5921,
+   "uuid": "b2f0e1ce-b816-413c-b72c-898ec27fcfbf",
+   "ttft_stream_ms": 895,
+   "time_to_request_ms": 403,
+   "first_content_frame_ms": 895,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 4722,
+   "cache_read_input_tokens": 1634,
+   "output_tokens": 1569,
+   "output_tokens_details": {
+    "thinking_tokens": 1079
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 4722
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1569,
+     "cache_read_input_tokens": 1634,
+     "cache_creation_input_tokens": 4722,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 4722,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.0013912899999999999
+ }
+}

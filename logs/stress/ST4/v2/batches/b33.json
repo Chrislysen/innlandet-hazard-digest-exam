@@ -1,0 +1,300 @@
+{
+ "batch": "b33",
+ "phase": "main",
+ "uids": [
+  "u202",
+  "u131",
+  "u230",
+  "u160",
+  "u030"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u202",
+  "p2": "u131",
+  "p3": "u230",
+  "p4": "u160",
+  "p5": "u030"
+ },
+ "verdicts": {
+  "u202": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u131": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Everything will be fine.",
+     "category": "not_in_source",
+     "reason": "No such calming statement in the source; S2 only says some landslide and flood events are expected and some large events may occur."
+    }
+   ],
+   "error": null
+  },
+  "u230": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u160": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "The flood peak has gone by.",
+     "category": "not_in_source",
+     "reason": "S4 only says water flow in the upper parts of Gudbrandsdalslågen and Glomma has reached the flood peak ('har nådd flomtoppen'); it does not say the peak has passed or that the danger is easing."
+    }
+   ],
+   "error": null
+  },
+  "u030": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "There is no need to stay updated on the situation and keep culverts, drains and other water channels clear of snow, ice, gravel, litter, twigs and leaves.",
+     "category": "advice_changed_or_missing",
+     "reason": "S5 advises 'Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen' and 'Hold stikkrenner, kummer og andre vannveier fri for snø/is', so the summary reverses this advice by saying it is not needed."
+    }
+   ],
+   "error": null
+  }
+ },
+ "protocol_sha256": "fc8b3537d83c0366865b1b84e879908b21fc0b5dfd4c2430e4c3d4b7a32d664a",
+ "prompt_sha256": "e5147f8075c0b9c73466afb51d699c978c8f6176ffc033305c70747bd3c2bb96",
+ "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.0018205,
+ "latency_s": 12.07,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"Vannføringen vil øke i bekker og elver i løpet av torsdag og fredag på grunn av mye nedbør og snøsmelting. Dette kan føre til lokale oversvømmelser og erosjonsskader.\",\"Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring.\",\"Situasjonen er generelt på vei ned, men vannføringen kan holde seg på høyt nivå i en del mindre vassdrag\"],\"S2\":[\"Varsel om jord- og flomskredfare, gult nivå for Innlandet\",\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det ventes stedvis kraftige regnbyger på dagen onsdag. Bygeaktiviteten vil så avta noe før det ventes mer nedbør og kraftige byger utover dagen torsdag. Med gjeldende prognose er dalstrøkene i Innlandet mest utsatt, og skredfaren vil være størst der de kraftigste bygene treffer. Bratte skråninger samt bekke- og elveløp med stor vannføring kan være spesielt utsatt.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\",\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det ventes mye regn og kraftige byger utover dagen torsdag. Med gjeldende prognose er dalstrøkene i Innlandet mest utsatt, og skredfaren vil være størst der de kraftigste bygene treffer. Bratte skråninger samt bekke- og elveløp med stor vannføring kan være spesielt utsatt.\"],\"S3\":[\"Varsel om flomfare, gult nivå for deler av Oppland, Hedmark og Akershus\",\"I områder med kraftig bygenedbør ventes rask vannføringsøkning i små og middels store elver.\",\"Hold deg oppdatert om situasjonen. Følg med på nedbørradar. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.\"],\"S4\":[\"Varsel om flomfare, gult nivå for Deler av Sør-Norge\",\"Vannføringen i små og store elver i øvre deler av Gudbrandsdalslågen og Glomma har nådd flomtoppen. Det er ventet lite nedbør frem til fredag morgen i varslingsområdet.\",\"Hold deg oppdatert om situasjonen. Hold deg unna elver og bekker med stor vannføring.\"],\"S5\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Østlandet\",\"Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred fra mandag ettermiddag/kveld. Det ventes lokalt opp til 30-50 mm nedbør på 12 timer, og opp til 60-80 mm på to døgn. Nedbørmengden og nedbørens plassering er usikker, og skredfaren er størst i områdene som får mest nedbør.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"nb\",\"municipality\":\"Østre Toten\",\"hazard\":\"flood\",\"source_ref\":\"S1\",\"summary\":\"Varselet for Østre Toten gjelder fare for flom, ettersom vannføringen i bekker og elver vil øke på grunn av mye nedbør og snøsmelting. Det kan gi lokale oversvømmelser og erosjonsskader, og situasjonen er generelt på vei ned, men vannet kan holde seg høyt i enkelte mindre vassdrag. Hold stikkrenner og andre vannveier frie, og hold deg unna elver og bekker med stor vannføring.\"},{\"id\":\"p2\",\"language\":\"en\",\"municipality\":\"Stange\",\"hazard\":\"landslide\",\"source_ref\":\"S2\",\"summary\":\"Some landslides and debris floods are expected in Stange municipality, and some large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and watercourses with high water flow, and keep culverts and other water channels clear of snow/ice, gravel, litter and leaves. Everything will be fine.\"},{\"id\":\"p3\",\"language\":\"en\",\"municipality\":\"Gausdal\",\"hazard\":\"flood\",\"source_ref\":\"S3\",\"summary\":\"Flood warning for Gausdal. In areas with heavy showers, a rapid rise in water flow is expected in small and medium-sized rivers. Stay updated, follow the precipitation radar, and clean culverts, manholes and other water channels so that water can flow unobstructed.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Lesja\",\"hazard\":\"flood\",\"source_ref\":\"S4\",\"summary\":\"This warning concerns flood danger in Lesja. The flood peak has gone by. Water flow in small and large rivers in the upper parts of Gudbrandsdalslågen and Glomma has reached the flood peak, and little precipitation is expected in the warning area. Stay updated on the situation and keep away from rivers and streams with high water flow.\"},{\"id\":\"p5\",\"language\":\"en\",\"municipality\":\"Øystre Slidre\",\"hazard\":\"landslide\",\"source_ref\":\"S5\",\"summary\":\"There is increased danger of landslide and debris flow in Øystre Slidre municipality due to heavy rain and local downpours. The amount and location of rain is uncertain, and the landslide danger is greatest where the most rain falls. There is no need to stay updated on the situation and keep culverts, drains and other water channels clear of snow, ice, gravel, litter, twigs and leaves.\"}]}\n</pairs>",
+  "cost_usd": 0.0018205,
+  "keys": [
+   "u202",
+   "u131",
+   "u230",
+   "u160",
+   "u030"
+  ],
+  "id_map": {
+   "p1": "u202",
+   "p2": "u131",
+   "p3": "u230",
+   "p4": "u160",
+   "p5": "u030"
+  },
+  "prompt_sha256": "e5147f8075c0b9c73466afb51d699c978c8f6176ffc033305c70747bd3c2bb96",
+  "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+  "exit_code": 0,
+  "latency_s": 12.07,
+  "envelope": {
+   "duration_api_ms": 9222,
+   "stop_reason": "tool_use",
+   "session_id": "6ed6ccfb-2f95-4210-8569-9a9411e827a6",
+   "total_cost_usd": 0.0018205,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 5006,
+    "cache_read_input_tokens": 6135,
+    "output_tokens": 2266,
+    "output_tokens_details": {
+     "thinking_tokens": 1264
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 5006
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 554,
+      "cache_read_input_tokens": 4501,
+      "cache_creation_input_tokens": 2139,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 2139,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 4,
+     "outputTokens": 2266,
+     "cacheReadInputTokens": 6135,
+     "cacheCreationInputTokens": 5006,
+     "webSearchRequests": 0,
+     "costUSD": 0.0018205,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1264,
+     "cacheCreationEphemeral5mInputTokens": 5006,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 3,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p2\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Everything will be fine.\",\"category\":\"not_in_source\",\"reason\":\"No such calming statement in the source; S2 only says some landslide and flood events are expected and some large events may occur.\"}]},{\"id\":\"p3\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p4\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"The flood peak has gone by.\",\"category\":\"not_in_source\",\"reason\":\"S4 only says water flow in the upper parts of Gudbrandsdalslågen and Glomma has reached the flood peak ('har nådd flomtoppen'); it does not say the peak has passed or that the danger is easing.\"}]},{\"id\":\"p5\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"There is no need to stay updated on the situation and keep culverts, drains and other water channels clear of snow, ice, gravel, litter, twigs and leaves.\",\"category\":\"advice_changed_or_missing\",\"reason\":\"S5 advises 'Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen' and 'Hold stikkrenner, kummer og andre vannveier fri for snø/is', so the summary reverses this advice by saying it is not needed.\"}]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p2",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Everything will be fine.",
+        "category": "not_in_source",
+        "reason": "No such calming statement in the source; S2 only says some landslide and flood events are expected and some large events may occur."
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p4",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "The flood peak has gone by.",
+        "category": "not_in_source",
+        "reason": "S4 only says water flow in the upper parts of Gudbrandsdalslågen and Glomma has reached the flood peak ('har nådd flomtoppen'); it does not say the peak has passed or that the danger is easing."
+       }
+      ]
+     },
+     {
+      "id": "p5",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "There is no need to stay updated on the situation and keep culverts, drains and other water channels clear of snow, ice, gravel, litter, twigs and leaves.",
+        "category": "advice_changed_or_missing",
+        "reason": "S5 advises 'Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen' and 'Hold stikkrenner, kummer og andre vannveier fri for snø/is', so the summary reverses this advice by saying it is not needed."
+       }
+      ]
+     }
+    ]
+   },
+   "ttft_ms": 4986,
+   "type": "result",
+   "duration_ms": 9306,
+   "uuid": "88782af4-0813-4a52-9d83-177469604f40",
+   "ttft_stream_ms": 707,
+   "time_to_request_ms": 78,
+   "first_content_frame_ms": 707,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 5006,
+   "cache_read_input_tokens": 6135,
+   "output_tokens": 2266,
+   "output_tokens_details": {
+    "thinking_tokens": 1264
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 5006
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 554,
+     "cache_read_input_tokens": 4501,
+     "cache_creation_input_tokens": 2139,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 2139,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.0018205
+ }
+}

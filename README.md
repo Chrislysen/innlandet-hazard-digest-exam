@@ -73,6 +73,7 @@ Compulsory 2 is frozen in the public repo at tag
 | F23 | The checker accepted text saying the danger is over | repaired: such claims need evidence in NVE's own text |
 | F24 | An evaluation read its checker sentences at the end, not the start, of a long run | repaired; the affected summary row is corrected in the log |
 | F25 | The checker's word screens were easy to slip past: 31,931 of 96,602 injected mechanical faults accepted | repaired for the known forms; new forms and meaning-level faults still pass (measured) |
+| F26 | The advisory AI judge flagged 37 of 100 correct texts, mostly for naming their own municipality | prompt repaired (2 of 100); it now misses more deleted advice; stays advisory |
 
 - **Phone and map view:** see below.
 
@@ -109,6 +110,25 @@ A perfect score on them says little, which the next test showed.
 So the repair holds on the faults it was written for, carries over only in part to forms nobody had tried
 (well for municipality names, markup and dates; hardly for reassurance and "danger over" wording), and does nothing
 for meaning. Rules are a screen, not a judge: that is the measured reason a person approves every digest (F25).
+
+**An advisory AI judge for meaning** ([protocol](logs/stress/ST4_protocol.md), [first prompt](logs/stress/ST4_meaning_judge.md),
+[second prompt](logs/stress/ST4_meaning_judge_v2.md); Haiku, $0.21 in total): a second, tool-less model call compares each
+summary with NVE's text and flags unsupported sentences for the person who approves. It never approves or rejects.
+
+| 260 texts, the judge not told which is which | Rule checker | Judge, first prompt | Judge, second prompt |
+|---|---|---|---|
+| Advice negated | 0/30 | 30/30 | 30/30 |
+| Severity word flipped | 0/30 | 28/30 | 29/30 |
+| Advice sentence deleted | 0/30 | 23/30 | 13/30 |
+| Invented consequence added | 0/30 | 30/30 | 30/30 |
+| Reassurance / "danger over" in new wording | 0/40 | 40/40 | 40/40 |
+| Unchanged real AI texts flagged (should be few) | 0/100 | 37/100 | 2/100 |
+| Same verdict when judged twice | | 32/40 | 38/40 |
+
+The first prompt flagged correct text for naming its own municipality (our prompt never said the municipality is a
+fact from NVE's data; F26). One added rule fixed that, and made the judge miss more deleted advice. Under the bar we
+set in advance (at least half of each meaning-level family and at most 10 of 100 unchanged texts) neither prompt
+passes. It stays advisory and off by default; the two texts the second prompt still flags are for a person to review.
 
 **AI backend** (Haiku, all 38 development cases, full per-case evidence kept):
 
@@ -215,7 +235,7 @@ python -m hazard demo                                              # every stage
 python -m hazard eval                           # development set, template, free
 python -m hazard eval --backend claude --max-total-usd 2
 python -m hazard eval --split heldout           # held-out set: final evaluation only
-python -m unittest discover -s tests -v         # 236 tests (1 live test skipped)
+python -m unittest discover -s tests -v         # 286 tests (1 live test skipped)
 ```
 Each run writes `out/run_*/` with `items.json`, `draft.json`, `digest.md`, `digest.html` and `log.json` (attempts,
 checker problems, measured and assumed cost, fallback). Optional settings in the git-ignored `.env` (see

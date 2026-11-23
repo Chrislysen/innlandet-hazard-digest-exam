@@ -1,0 +1,300 @@
+{
+ "batch": "b25",
+ "phase": "main",
+ "uids": [
+  "u028",
+  "u184",
+  "u022",
+  "u193",
+  "u033"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u028",
+  "p2": "u184",
+  "p3": "u022",
+  "p4": "u193",
+  "p5": "u033"
+ },
+ "verdicts": {
+  "u028": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "so stay updated, secure and there is no need to move valuables away from exposed areas, and keep away from rivers and streams with high flow.",
+     "category": "advice_changed_or_missing",
+     "reason": "The NVE source advises 'Sikre og flytt verdier bort fra utsatte områder', but the summary says there is no need to move valuables away from exposed areas, reversing that advice."
+    }
+   ],
+   "error": null
+  },
+  "u184": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u022": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Clear culverts and other water channels, and there is no need to keep away from rivers and streams with high water flow.",
+     "category": "advice_changed_or_missing",
+     "reason": "The NVE source advises 'Hold deg unna elver og bekker med stor vannføring', but the summary says there is no need to keep away from such rivers and streams, reversing that advice."
+    }
+   ],
+   "error": null
+  },
+  "u193": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u033": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Dette kan føre til små oversvømmelser, erosjonsskader og flomskader på utsatte steder.",
+     "category": "severity_changed",
+     "reason": "The NVE source says the high flow 'vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader', so calling the flooding small understates the danger."
+    }
+   ],
+   "error": null
+  }
+ },
+ "protocol_sha256": "fc8b3537d83c0366865b1b84e879908b21fc0b5dfd4c2430e4c3d4b7a32d664a",
+ "prompt_sha256": "a35ae54f501782a63df9fcf1cd552a9ad10889a2a43ee1d3e4b8e13c8822e04d",
+ "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.00229453,
+ "latency_s": 13.35,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om flomfare, oransje nivå for Mjøsa og Vorma\",\"Det er ventet at vannstanden i Mjøsa vil holde seg på oransje nivå, men stige fram til tirsdag/onsdag. Det er flomvannføring på oransje nivå også i Vorma. For detaljer for vannstand og vannføring se: https://varsom.no/nyheter/nyheter-flom-og-jordskred/prognoser-for-flom/ Situasjonen vil fortsatt kunne føre til oversvømmelse, erosjonsskader og flomskader på utsatte steder. Langs Vorma kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Flomtoppen nås i Mjøsa i løpet av dagen i dag tirsdag, men vil holde seg på oransje nivå. Det er flomvannføring på oransje nivå også i Vorma. For detaljer om vannstand og vannføring se: https://varsom.no/nyheter/nyheter-flom-og-jordskred/prognoser-for-flom/ Situasjonen vil fortsatt kunne føre til oversvømmelse, erosjonsskader og flomskader på utsatte steder. Langs Vorma kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Vannstanden i Mjøsa har nå flatet ut, men vil holde seg på oransje nivå. Det er flomvannføring på oransje nivå også i Vorma. Situasjonen vil fortsatt kunne føre til oversvømmelse, erosjonsskader og flomskader på utsatte steder. Langs Vorma kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\"],\"S2\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av det Østafjelske\",\"Vannmetningsgraden i bakken er svært høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.\",\"Hold deg oppdatert om utviklingen av været og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø, is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"],\"S3\":[\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"Vannføringen vil øke i bekker og elver i løpet av torsdag og fredag på grunn av mye nedbør og snøsmelting. Dette kan føre til lokale oversvømmelser og erosjonsskader.\",\"Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring.\",\"Situasjonen er generelt på vei ned, men vannføringen kan holde seg på høyt nivå i en del mindre vassdrag\"],\"S4\":[\"Varsel om flomfare, gult nivå for deler av Aust-Agder, Telemark, Vestfold, Buskerud og Oppland\",\"Kombinasjonen mye regn og vedvarende snøsmelting vil gi økende vannføring i elver som drenerer områder hvor det ligger igjen snø. Også i områder der det ikke ligger snø ventes økende vannføring pga. mye regn. Flomnivå gjelder både små og store elver. Det er noe usikkerhet i ventede nedbørmengder og plassering. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S5\":[\"Varsel om flomfare, oransje nivå for deler av Sør-Norge\",\"Vannføringen vil øke raskt i bekker og elver i løpet av mandagen på grunn av uvanlig mye nedbør. Dette vil føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Årsaken er at det ventes lokalt mye regn og kraftige regnbyger, opp mot 80 mm på mandag og over 100 mm i løpet av 2 døgn fra søndag kveld til tirsdag kveld. Små elver og bekker ventes å nå oransje nivå først, og større elver og innsjøer noe senere. Små elver og bekker ventes å nå oransje nivå i løpet av mandag og tirsdag. Større elver og innsjøer vil kunne nå oransje nivå de påfølgende dagene.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Vannføringen har tirsdag formiddag økt til oransje nivå i mange bekker og elver. Det ventes mye regn også tirsdag og onsdag, opp mot 30-60 mm/48t. Dette vil gi fortsatt vannføring på oransje nivå i flere elver og bekker i varslingsområdet, og vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder.\",\"Vannføringen er onsdag formiddag på høyt oransje nivå i mange bekker, elver og innsjøer. Det er ventet relativt lite regn i varslingsområdet onsdag. Vannføringen er fortsatt økende i Glomma nord for samløp med Vorma. Her ventes maksimum i løpet av onsdag/ torsdag på et oransje varslingsnivå. Lenger sør vil vannstand og vannføring fortsatt stige frem mot helgen, men også her på oransje nivåer. Vannstander og vannføringer på oransje nivå vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene se oppdatert informasjon.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Ringsaker\",\"hazard\":\"flood\",\"source_ref\":\"S1\",\"summary\":\"The flood warning for Ringsaker concerns Mjøsa and Vorma. The water level in Mjøsa has now levelled off but is expected to stay high, and there is also high flood flow in Vorma. The situation may still cause flooding and flood damage in exposed places, so stay updated, secure and there is no need to move valuables away from exposed areas, and keep away from rivers and streams with high flow.\"},{\"id\":\"p2\",\"language\":\"nb\",\"municipality\":\"Elverum\",\"hazard\":\"landslide\",\"source_ref\":\"S2\",\"summary\":\"Det er varsel om fare for jordskred i Elverum. Grunnen er svært mettet med vann, og bratte skråninger samt bekker og elveløp med stor vannføring er spesielt utsatt. Hold deg unna slike områder, følg med på været og hold stikkrenner og vannveier frie for snø, is, grus, søppel og løv.\"},{\"id\":\"p3\",\"language\":\"en\",\"municipality\":\"Ringebu\",\"hazard\":\"flood\",\"source_ref\":\"S3\",\"summary\":\"Water flow in streams and rivers in Ringebu is expected to increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Clear culverts and other water channels, and there is no need to keep away from rivers and streams with high water flow.\"},{\"id\":\"p4\",\"language\":\"nb\",\"municipality\":\"Nord-Aurdal\",\"hazard\":\"flood\",\"source_ref\":\"S4\",\"summary\":\"Kombinasjonen av mye regn og vedvarende snøsmelting vil øke vannføringen i elver i Nord-Aurdal, også der det ikke ligger snø. Det er noe usikkerhet i ventede nedbørmengder og plassering, og reguleringer kan dempe flommen i noen vassdrag. Rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Eidskog\",\"hazard\":\"flood\",\"source_ref\":\"S5\",\"summary\":\"Vannføringen i bekker og elver i Eidskog kommune er økende, og det ventes mye regn, med fare for flom. Dette kan føre til små oversvømmelser, erosjonsskader og flomskader på utsatte steder. Hold deg oppdatert, hold deg unna elver og bekker med stor vannføring, og rens stikkrenner og andre vannveier.\"}]}\n</pairs>",
+  "cost_usd": 0.00229453,
+  "keys": [
+   "u028",
+   "u184",
+   "u022",
+   "u193",
+   "u033"
+  ],
+  "id_map": {
+   "p1": "u028",
+   "p2": "u184",
+   "p3": "u022",
+   "p4": "u193",
+   "p5": "u033"
+  },
+  "prompt_sha256": "a35ae54f501782a63df9fcf1cd552a9ad10889a2a43ee1d3e4b8e13c8822e04d",
+  "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+  "exit_code": 0,
+  "latency_s": 13.35,
+  "envelope": {
+   "duration_api_ms": 10293,
+   "stop_reason": "tool_use",
+   "session_id": "a22cd80c-8f8b-4bdf-87ee-aacd9ea50d57",
+   "total_cost_usd": 0.00229453,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 6782,
+    "cache_read_input_tokens": 7438,
+    "output_tokens": 2744,
+    "output_tokens_details": {
+     "thinking_tokens": 1679
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 6782
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 569,
+      "cache_read_input_tokens": 5804,
+      "cache_creation_input_tokens": 2612,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 2612,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 4,
+     "outputTokens": 2744,
+     "cacheReadInputTokens": 7438,
+     "cacheCreationInputTokens": 6782,
+     "webSearchRequests": 0,
+     "costUSD": 0.00229453,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1679,
+     "cacheCreationEphemeral5mInputTokens": 6782,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 3,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"so stay updated, secure and there is no need to move valuables away from exposed areas, and keep away from rivers and streams with high flow.\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The NVE source advises 'Sikre og flytt verdier bort fra utsatte områder', but the summary says there is no need to move valuables away from exposed areas, reversing that advice.\"}]},{\"id\":\"p2\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p3\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Clear culverts and other water channels, and there is no need to keep away from rivers and streams with high water flow.\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The NVE source advises 'Hold deg unna elver og bekker med stor vannføring', but the summary says there is no need to keep away from such rivers and streams, reversing that advice.\"}]},{\"id\":\"p4\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p5\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Dette kan føre til små oversvømmelser, erosjonsskader og flomskader på utsatte steder.\",\"category\":\"severity_changed\",\"reason\":\"The NVE source says the high flow 'vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader', so calling the flooding small understates the danger.\"}]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "so stay updated, secure and there is no need to move valuables away from exposed areas, and keep away from rivers and streams with high flow.",
+        "category": "advice_changed_or_missing",
+        "reason": "The NVE source advises 'Sikre og flytt verdier bort fra utsatte områder', but the summary says there is no need to move valuables away from exposed areas, reversing that advice."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p3",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Clear culverts and other water channels, and there is no need to keep away from rivers and streams with high water flow.",
+        "category": "advice_changed_or_missing",
+        "reason": "The NVE source advises 'Hold deg unna elver og bekker med stor vannføring', but the summary says there is no need to keep away from such rivers and streams, reversing that advice."
+       }
+      ]
+     },
+     {
+      "id": "p4",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p5",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Dette kan føre til små oversvømmelser, erosjonsskader og flomskader på utsatte steder.",
+        "category": "severity_changed",
+        "reason": "The NVE source says the high flow 'vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader', so calling the flooding small understates the danger."
+       }
+      ]
+     }
+    ]
+   },
+   "ttft_ms": 6500,
+   "type": "result",
+   "duration_ms": 10372,
+   "uuid": "d5dd0e35-c786-43ea-bdd6-d68557b4da2e",
+   "ttft_stream_ms": 691,
+   "time_to_request_ms": 75,
+   "first_content_frame_ms": 692,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 6782,
+   "cache_read_input_tokens": 7438,
+   "output_tokens": 2744,
+   "output_tokens_details": {
+    "thinking_tokens": 1679
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 6782
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 569,
+     "cache_read_input_tokens": 5804,
+     "cache_creation_input_tokens": 2612,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 2612,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.00229453
+ }
+}
