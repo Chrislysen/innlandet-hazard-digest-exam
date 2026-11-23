@@ -1,6 +1,6 @@
 # Innlandet Hazard Digest: exam version
 
-KIUA-2003 (University of Inland Norway, autumn 2026) · Christian Lysentsoen and Sindre Gotaas
+KIUA-2003 (University of Inland Norway, autumn 2026) · Christian Lysenstøen and Sindre Gotaas
 
 Official NVE flood and landslide warnings for the 46 municipalities of Innlandet, turned into a short
 Norwegian + English digest and shown in a map view for desktop and phone. An AI agent writes the plain-language explanation,
