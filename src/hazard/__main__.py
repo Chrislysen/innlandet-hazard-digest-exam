@@ -14,6 +14,11 @@ def main(argv=None) -> int:
     a = sub.add_parser("approve", help="human gate: publish a validated run")
     a.add_argument("run_dir", type=Path)
     a.add_argument("--allow-flagged", action="store_true", help="publish although official text was withheld/flagged")
+    j = sub.add_parser("judge", help="advisory meaning judge: flags for the approver, written to <run>/judge.json (paid call)")
+    j.add_argument("run_dir", type=Path)
+    j.add_argument("--batch-size", type=int, default=5, help="(item, summary) pairs per model call")
+    j.add_argument("--max-total-usd", type=float, default=config.MAX_BUDGET_USD, help="hard cap for all judge calls of this command")
+    j.add_argument("--rerun", action="store_true", help="judge again although judge.json exists")
     dm = sub.add_parser("demo", help="build out/demo.html (all stages, all fixtures) and open it")
     dm.add_argument("--backend", choices=["template", "claude"], default="template")
     dm.add_argument("--no-open", action="store_true")
@@ -35,6 +40,11 @@ def main(argv=None) -> int:
         if args.cmd == "run":
             d = pipeline.run(args.backend, args.source_dir)
             print(f"OK  {d}\n    review {d / 'digest.md'} then: python -m hazard approve {d}")
+        elif args.cmd == "judge":
+            from . import judge
+            doc = judge.judge_run(args.run_dir, args.batch_size, args.max_total_usd, rerun=args.rerun)
+            print(judge.format_report(doc) + f"\nWROTE {args.run_dir / 'judge.json'}" if doc else
+                  "nothing to judge: no model-written text in this run (template wording or all clear)")
         elif args.cmd == "demo":
             from . import demo
             path = demo.build(args.backend)

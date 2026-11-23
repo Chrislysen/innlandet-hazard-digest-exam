@@ -6,7 +6,7 @@ import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from . import config, fetch, normalize, draft as draft_mod, validate as validate_mod
+from . import config, fetch, normalize, draft as draft_mod, judge as judge_mod, validate as validate_mod
 
 FOOTER_NB = "Kilde: NVE/Varsom, {src}. Varselet er veiledende. Ved fare for liv og helse, ring 110/112."
 FOOTER_EN = "Source: NVE/Varsom, {src}. Advisory only. In an emergency call 110/112."
@@ -378,6 +378,8 @@ def approve(run_dir: Path, allow_flagged: bool = False) -> Path:
         raise Halted("run is not approvable (failed validation or already handled)")
     if log.get("flags") and not allow_flagged:
         raise Halted(f"run has flagged official text for {sorted(log['flags'])}; read the source, then use --allow-flagged")
+    if note := judge_mod.note_for(run_dir):  # advisory only: never gates, never part of the hashes
+        print(note)
     verify_run(run_dir, log)
     pub = config.OUT_DIR / "published"
     pub.mkdir(parents=True, exist_ok=True)

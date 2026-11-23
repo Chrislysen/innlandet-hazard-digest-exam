@@ -199,16 +199,19 @@ def build_prompt(items: list[Item], feedback: str | None) -> str:
     return prompt
 
 
-def _call_claude(items: list[Item], feedback: str | None, budget: float, timeout_s: float = 300) -> tuple[list[dict], dict]:
-    """One CLI call. Returns (entries, record); raises DraftError carrying the record on any failure.
-    record["cost_usd"] is None when the CLI reported no usable cost."""
-    prompt = build_prompt(items, feedback)
-    rec = {"ids": [i.id for i in items], "granted_usd": round(budget, 4), "model_requested": model_flags()[1:] or None,
-           "billing": claude_env()[1], "prompt": prompt, "cost_usd": None}
+def new_record(ids: list[str], prompt: str, budget: float) -> dict:
+    return {"ids": ids, "granted_usd": round(budget, 4), "model_requested": model_flags()[1:] or None,
+            "billing": claude_env()[1], "prompt": prompt, "cost_usd": None}
+
+
+def run_cli(prompt: str, system: str, schema: dict, budget: float, timeout_s: float, rec: dict, key: str = "entries") -> dict:
+    """The one locked-down CLI call (used by the draft stage and the advisory judge). Fills rec; returns the structured
+    answer, a dict holding a list under `key`; raises DraftError carrying rec on any failure.
+    rec["cost_usd"] is None when the CLI reported no usable cost."""
     cmd = [
         "claude", "-p", "--output-format", "json", *LOCKDOWN_FLAGS,
         "--max-budget-usd", str(round(budget, 4)),  # the CLI's own estimate-based cap, not a billing guarantee
-        *model_flags(), "--system-prompt", load_context(), "--json-schema", json.dumps(SCHEMA),
+        *model_flags(), "--system-prompt", system, "--json-schema", json.dumps(schema),
     ]
     t0 = time.monotonic()
     try:
@@ -240,10 +243,18 @@ def _call_claude(items: list[Item], feedback: str | None, budget: float, timeout
         except (KeyError, TypeError, ValueError) as e:
             rec["error"] = f"no structured output: {e}"[:300]
             raise DraftError(rec["error"], calls=[rec])
-    if not isinstance(data, dict) or not isinstance(data.get("entries"), list):
-        rec["error"] = "structured output has no entries list"
+    if not isinstance(data, dict) or not isinstance(data.get(key), list):
+        rec["error"] = f"structured output has no {key} list"
         raise DraftError(rec["error"], calls=[rec])
-    return data["entries"], rec
+    return data
+
+
+def _call_claude(items: list[Item], feedback: str | None, budget: float, timeout_s: float = 300) -> tuple[list[dict], dict]:
+    """One CLI call. Returns (entries, record); raises DraftError carrying the record on any failure.
+    record["cost_usd"] is None when the CLI reported no usable cost."""
+    prompt = build_prompt(items, feedback)
+    rec = new_record([i.id for i in items], prompt, budget)
+    return run_cli(prompt, load_context(), SCHEMA, budget, timeout_s, rec)["entries"], rec
 
 
 _ENTRY_NO = re.compile(r"^entry #(\d+)")

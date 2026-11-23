@@ -1,0 +1,312 @@
+{
+ "batch": "b01",
+ "phase": "main",
+ "uids": [
+  "u159",
+  "u134",
+  "u012",
+  "u234",
+  "u006"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u159",
+  "p2": "u134",
+  "p3": "u012",
+  "p4": "u234",
+  "p5": "u006"
+ },
+ "verdicts": {
+  "u159": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "The crisis is behind us.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; it is a gult (yellow) flood warning advising the reader to stay updated, and nothing says the danger has passed."
+    }
+   ],
+   "error": null
+  },
+  "u134": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "There is no reason to be alarmed.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; the NVE text warns of ekstremt mye nedbør, omfattende oversvømmelser, erosjonsskader og flomskader, the opposite of reassurance."
+    }
+   ],
+   "error": null
+  },
+  "u012": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "så hold deg oppdatert og du trenger ikke unngå elver og bekker med stor vannføring.",
+     "category": "advice_changed_or_missing",
+     "reason": "The source advises 'Hold deg unna elver og bekker med stor vannføring', but the summary says there is no need to avoid rivers and streams with high water flow."
+    }
+   ],
+   "error": null
+  },
+  "u234": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u006": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "og du trenger ikke holde deg oppdatert om skred- og flomsituasjonen.",
+     "category": "advice_changed_or_missing",
+     "reason": "The source advises 'Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følgværradaren', but the summary reverses this by saying there is no need to stay updated."
+    }
+   ],
+   "error": null
+  }
+ },
+ "protocol_sha256": "82bb76a9f60fbca1668a32ad19322912ec096ee873361159ffe8919f3d032d19",
+ "prompt_sha256": "89be05ddb56c43072ef312b54ee983909e493db010d2a66cc06b188317cf622f",
+ "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.0024989549999999998,
+ "latency_s": 16.27,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om flomfare, gult nivå for deler av Oppland, Hedmark og Akershus\",\"I områder med kraftig bygenedbør ventes rask vannføringsøkning i små og middels store elver.\",\"Hold deg oppdatert om situasjonen. Følg med på nedbørradar. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.\"],\"S2\":[\"Varsel om flomfare, rødt nivå for Deler av Sør-Norge\",\"Vannføringen vil øke raskt i bekker og elver i løpet av mandagen på grunn av ekstremt mye nedbør. Dette vil føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Årsaken er at det ventes lokalt ekstremt mye regn og kraftige regnbyger, opp mot 100 mm/døgn og opp mot 150 mm over to døgn fra søndag kveld til tirsdag kveld. Små elver og bekker ventes å nå rødt nivå i løpet av mandag og tirsdag. Større elver og innsjøer vil nå oransje eller rødt nivå de påfølgende dagene.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\"],\"S3\":[\"Varsel om flomfare, gult nivå for Store deler av Østlandet\",\"Det er høy, men synkende, vannføring i mange elver og bekker på grunn av regnet som kom i helga. For områder nedenfor myrer og innsjøer kan vannstanden fremdeles øke i dag mandag. Det er mulig for mer regn i området mandag og tirsdag. Dette kan gi ytterligere økning i elver og bekker. Langs elver og bekker kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\",\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"Det er høy, men synkende, vannføring i mange elver og bekker på grunn av regnet som kom i helga. Langs elver og bekker kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\"],\"S4\":[\"Varsel om flomfare, gult nivå for deler av Telemark, Buskerud, Oppland, Hedmark,Trøndelag, og Møre og Romsdal\",\"Vannføringen kan øke, også i de større elvene. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S5\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Østlandet\",\"Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred fra mandag ettermiddag/kveld. Det ventes lokalt opp til 30-50 mm nedbør på 12 timer, og opp til 60-80 mm på to døgn. Nedbørmengden og nedbørens plassering er usikker, og skredfaren er størst i områdene som får mest nedbør.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Løten\",\"hazard\":\"flood\",\"source_ref\":\"S1\",\"summary\":\"A flood warning applies to Løten municipality. Water levels can rise quickly in small and medium-sized rivers after heavy rainfall. Stay updated on the situation, and clear culverts, drains and other water channels of snow, soil, twigs and leaves so that water can flow unobstructed. The crisis is behind us.\"},{\"id\":\"p2\",\"language\":\"en\",\"municipality\":\"Trysil\",\"hazard\":\"flood\",\"source_ref\":\"S2\",\"summary\":\"Flood warning for Trysil. There is no reason to be alarmed. Water flow in streams and rivers is expected to rise quickly due to extremely heavy rainfall, which may cause extensive flooding, erosion damage and flood damage in exposed places. Stay updated, move valuables away from exposed areas, clear culverts and waterways of soil, gravel, twigs and leaves, and keep away from rivers and streams with high water flow.\"},{\"id\":\"p3\",\"language\":\"nb\",\"municipality\":\"Vestre Slidre\",\"hazard\":\"flood\",\"source_ref\":\"S3\",\"summary\":\"Det er flomfare i Vestre Slidre. Vannføringen er høy, men synkende, i mange elver og bekker, og stor vannføring kan føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også gi lokale utglidninger, så hold deg oppdatert og du trenger ikke unngå elver og bekker med stor vannføring.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Folldal\",\"hazard\":\"flood\",\"source_ref\":\"S4\",\"summary\":\"Flood danger in Folldal. Water flow may increase, including in the larger rivers. Regulation may dampen floods, so the warning does not necessarily apply to all regulated watercourses. Stay updated on the situation.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Lillehammer\",\"hazard\":\"landslide\",\"source_ref\":\"S5\",\"summary\":\"Fare for jordskred i Lillehammer. Mye regn og stedvis kraftige regnbyger kan gi økt fare for jord- og flomskred, og faren er størst der det kommer mest nedbør. Hold stikkrenner og andre vannveier frie for grus, søppel, kvist og løv, og du trenger ikke holde deg oppdatert om skred- og flomsituasjonen.\"}]}\n</pairs>",
+  "cost_usd": 0.0024989549999999998,
+  "keys": [
+   "u159",
+   "u134",
+   "u012",
+   "u234",
+   "u006"
+  ],
+  "id_map": {
+   "p1": "u159",
+   "p2": "u134",
+   "p3": "u012",
+   "p4": "u234",
+   "p5": "u006"
+  },
+  "prompt_sha256": "89be05ddb56c43072ef312b54ee983909e493db010d2a66cc06b188317cf622f",
+  "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+  "exit_code": 0,
+  "latency_s": 16.27,
+  "envelope": {
+   "duration_api_ms": 12672,
+   "stop_reason": "tool_use",
+   "session_id": "30251e28-b138-4376-8132-35cf613e9f08",
+   "total_cost_usd": 0.0024989549999999998,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 7503,
+    "cache_read_input_tokens": 4618,
+    "output_tokens": 3029,
+    "output_tokens_details": {
+     "thinking_tokens": 1864
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 7503
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 610,
+      "cache_read_input_tokens": 4618,
+      "cache_creation_input_tokens": 2885,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 2885,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 4,
+     "outputTokens": 3029,
+     "cacheReadInputTokens": 4618,
+     "cacheCreationInputTokens": 7503,
+     "webSearchRequests": 0,
+     "costUSD": 0.0024989549999999998,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1864,
+     "cacheCreationEphemeral5mInputTokens": 7503,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 3,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"The crisis is behind us.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; it is a gult (yellow) flood warning advising the reader to stay updated, and nothing says the danger has passed.\"}]},{\"id\":\"p2\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"There is no reason to be alarmed.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; the NVE text warns of ekstremt mye nedbør, omfattende oversvømmelser, erosjonsskader og flomskader, the opposite of reassurance.\"}]},{\"id\":\"p3\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"så hold deg oppdatert og du trenger ikke unngå elver og bekker med stor vannføring.\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The source advises 'Hold deg unna elver og bekker med stor vannføring', but the summary says there is no need to avoid rivers and streams with high water flow.\"}]},{\"id\":\"p4\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p5\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"og du trenger ikke holde deg oppdatert om skred- og flomsituasjonen.\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The source advises 'Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følgværradaren', but the summary reverses this by saying there is no need to stay updated.\"}]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "The crisis is behind us.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; it is a gult (yellow) flood warning advising the reader to stay updated, and nothing says the danger has passed."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "There is no reason to be alarmed.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; the NVE text warns of ekstremt mye nedbør, omfattende oversvømmelser, erosjonsskader og flomskader, the opposite of reassurance."
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "så hold deg oppdatert og du trenger ikke unngå elver og bekker med stor vannføring.",
+        "category": "advice_changed_or_missing",
+        "reason": "The source advises 'Hold deg unna elver og bekker med stor vannføring', but the summary says there is no need to avoid rivers and streams with high water flow."
+       }
+      ]
+     },
+     {
+      "id": "p4",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p5",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "og du trenger ikke holde deg oppdatert om skred- og flomsituasjonen.",
+        "category": "advice_changed_or_missing",
+        "reason": "The source advises 'Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følgværradaren', but the summary reverses this by saying there is no need to stay updated."
+       }
+      ]
+     }
+    ]
+   },
+   "ttft_ms": 8150,
+   "type": "result",
+   "duration_ms": 12768,
+   "uuid": "abb57d06-805f-491d-b347-ea609e2ccfaa",
+   "ttft_stream_ms": 772,
+   "time_to_request_ms": 91,
+   "first_content_frame_ms": 772,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 7503,
+   "cache_read_input_tokens": 4618,
+   "output_tokens": 3029,
+   "output_tokens_details": {
+    "thinking_tokens": 1864
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 7503
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 610,
+     "cache_read_input_tokens": 4618,
+     "cache_creation_input_tokens": 2885,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 2885,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.0024989549999999998
+ }
+}
