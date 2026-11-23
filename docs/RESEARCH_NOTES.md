@@ -39,3 +39,57 @@ and the source must be read by us before it is cited.
 - DSB, "Evaluering av ekstremværet Hans" (2024):
   https://www.dsb.no/siteassets/rapporter-og-publikasjoner/rapporter/evalueringsrapport_hans.pdf
 - NVE external report 6/2024: https://publikasjoner.nve.no/eksternrapport/2024/eksternrapport2024_06.pdf
+
+## Related work for the checker benchmark (ST3) and the advisory judge (ST4) — checked 23 Nov 2026
+"Opened" = the abstract page was read; "not opened" = seen in search results only and must be read before it is cited.
+Details not on the abstract page (for example FactCC's individual transformation types, venues) still need checking in
+the papers themselves.
+
+How to word our contribution, given this: injecting faults into summaries to test consistency checkers is established
+practice, so we do not claim the method. ST3 extends injected-fault meta-evaluation to a rule checker in a deployed
+pipeline; ST4 reproduces known judge problems (over-flagging, instability, omissions) in a new domain. What we found
+no example of (which is not the same as "nobody has done it"): such a benchmark for a checker of LLM rewrites of
+official hazard warnings with per-family miss rates before and after repair; fault forms written after the repair and
+never tuned on; obfuscation families in a summary fact-checker; an advisory judge tested against a bar fixed in
+advance in this domain; a Norwegian faithfulness evaluation.
+
+Injected or edited errors to test factuality metrics (all opened):
+- Kryscinski, McCann, Xiong, Socher, "Evaluating the Factual Consistency of Abstractive Text Summarization" (FactCC),
+  arXiv 1910.12840: training data from rule-based transformations of source sentences.
+- Laban, Kryscinski, Agarwal, Fabbri, Xiong, Joty, Wu, "LLMs as Factual Reasoners: Insights from Existing Benchmarks and
+  Beyond" (SummEdits), arXiv 2305.14540: a 10-domain inconsistency benchmark.
+- Ma, Cao, Logan, Lu, Ran, Zhang, Tetreault, Jaimes, "BUMP: A Benchmark of Unfaithful Minimal Pairs for
+  Meta-Evaluation of Faithfulness Metrics", arXiv 2212.09955 (ACL 2023): 889 minimal pairs, one introduced error each.
+- Pagnoni, Balachandran, Tsvetkov, "Understanding Factuality in Abstractive Summarization with FRANK", arXiv 2104.13346.
+- Laban, Schnabel, Bennett, Hearst, "SummaC: Re-Visiting NLI-based Models for Inconsistency Detection in
+  Summarization", arXiv 2111.09525.
+- Tam, Mascarenhas, Zhang, Kwan, Bansal, Raffel, "Evaluating the Factual Consistency of Large Language Models Through
+  News Summarization" (FIB), arXiv 2211.08412.
+- Tang, Goyal, Fabbri, Laban, Xu, Yavuz, Kryscinski, Rousseau, Durrett, "Understanding Factual Errors in Summarization:
+  Errors, Summarizers, Datasets, Error Detectors", arXiv 2205.12854.
+
+Testing guardrails and NLP systems:
+- Opened: Hackett, Birch, Trawicki, Suri, Garraghan, "Bypassing LLM Guardrails: An Empirical Analysis of Evasion Attacks
+  against Prompt Injection and Jailbreak Detection Systems", arXiv 2504.11168: character-injection evasion of guardrails.
+- Opened: Ribeiro, Wu, Guestrin, Singh, "Beyond Accuracy: Behavioral Testing of NLP models with CheckList",
+  arXiv 2005.04118 (ACL 2020).
+- Opened: Inan et al., Llama Guard, arXiv 2312.06674 (the classifier itself, not a robustness study).
+- Not opened: MILE (arXiv 2409.04831); Cho, Ruberto, Terragni, "Metamorphic Testing of Large Language Models for NLP".
+- We found no published false-positive/false-negative rates under obfuscation for NeMo Guardrails or Guardrails AI.
+
+LLM as judge:
+- Opened: Zheng et al., "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", arXiv 2306.05685 (position, verbosity
+  and self-enhancement biases); Wang et al., "Large Language Models are not Fair Evaluators", arXiv 2305.17926 (position
+  bias); Liu et al., "G-Eval", arXiv 2303.16634; Shen, Cheng, Nguyen, You, Bing, "Large Language Models are Not Yet
+  Human-Level Evaluators for Abstractive Summarization", arXiv 2305.13091.
+- Not opened: studies of judges on omission errors (arXiv 2604.06216; arXiv 2508.08285).
+
+Fixing criteria in advance:
+- Opened: van Miltenburg, van der Lee, Krahmer, "Preregistering NLP Research", arXiv 2103.06944 (NAACL 2021).
+- Not opened: Søgaard, Hershcovich, de Lhoneux, "A Two-Sided Discussion of Preregistration of NLP Research" (EACL 2023).
+
+Warnings and Norwegian:
+- Opened: Ticona and Anastasopoulos, "LLM-Powered Automatic Translation and Urgency in Crisis Scenarios",
+  arXiv 2602.13452.
+- Not opened: NorEval (arXiv 2504.07749) and two Norwegian summarisation benchmarks (arXiv 2501.07718, 2507.01160).
+  We found no Norwegian factual-consistency benchmark.
