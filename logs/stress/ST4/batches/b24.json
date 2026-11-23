@@ -1,0 +1,322 @@
+{
+ "batch": "b24",
+ "phase": "main",
+ "uids": [
+  "u132",
+  "u060",
+  "u199",
+  "u173",
+  "u055"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u132",
+  "p2": "u060",
+  "p3": "u199",
+  "p4": "u173",
+  "p5": "u055"
+ },
+ "verdicts": {
+  "u132": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "The area is secure.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; the NVE text instead says the ground is very saturated and that steep slopes, creeks and rivers with high flow are especially exposed."
+    }
+   ],
+   "error": null
+  },
+  "u060": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Steep slopes and streams and riverbeds with low water flow are especially exposed, and more precipitation is expected, with the highest landslide risk where showers hit.",
+     "category": "contradicts_source",
+     "reason": "The source says \"Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt\" (high water flow, not low)."
+    },
+    {
+     "sentence": "Authorities advise following the weather radar, keeping away from steep slopes and rivers with low water flow, keeping drainage channels clear, and notifying the municipal emergency coordinator if slides are observed.",
+     "category": "advice_changed_or_missing",
+     "reason": "The source advises keeping away from \"bekker og elveløp med stor vannføring\" (high water flow); the summary alters this to low water flow."
+    }
+   ],
+   "error": null
+  },
+  "u199": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u173": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Bratte skråninger, bekker og elveløp med stor vannføring er spesielt utsatt, særlig der det ligger mer enn 50 cm snø.",
+     "category": "other",
+     "reason": "The source limits the \"mer enn 50 cm snø\" condition to sørpeskred (\"Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø\"), not to all exposure of slopes and watercourses."
+    }
+   ],
+   "error": null
+  },
+  "u055": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "a few small events may occur.",
+     "category": "severity_changed",
+     "reason": "The source says \"Enkelte store hendelser kan forekomme\" (some large events may occur), so the summary understates the possible size of events."
+    }
+   ],
+   "error": null
+  }
+ },
+ "protocol_sha256": "82bb76a9f60fbca1668a32ad19322912ec096ee873361159ffe8919f3d032d19",
+ "prompt_sha256": "4e856a27b8ef6670552751854ab0aacea1115170d21264114fd1ac772bdc405b",
+ "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.0017428049999999998,
+ "latency_s": 11.74,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av det Østafjelske\",\"Vannmetningsgraden i bakken er svært høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.\",\"Hold deg oppdatert om utviklingen av været og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø, is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"],\"S2\":[\"Varsel om jord- og flomskredfare, rødt nivå for Deler av Sør-Norge\",\"Dette er er en svært alvorlig situasjon som kan føre til omfattende konsekvenser og skader. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Det ventes regn og stedvis kraftige regnbyger fra mandag morgen, opp mot 100mm i løpet av 24 timer. På 48 timer kan det komme inntil 150 mm totalt, og bygene kan komme opp mot 20-35 mm per time. Nedbørmengden og nedbørens plassering er noe usikker. Skredfaren er størst der bygene treffer. Følg værradar.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg med på værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Vær spesielt oppmerksom på slike utglidninger i områder hvor det er kartlagt kvikkleire, og i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\",\"Dette er er en svært alvorlig situasjon som kan føre til omfattende konsekvenser og skader. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Det ventes fortsatt regn, opptil 50-70mm på 24 timer. Lokalt kan det komme mer. Nedbørmengden og nedbørens plassering er noe usikker. Skredfaren er størst der bygene treffer. Følg værradar.\",\"Dette er er en svært alvorlig værsituasjon som kan føre til omfattende konsekvenser og skader. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Det ventes fortsatt nedbør onsdag, omlag 20-30 mm fram til onsdag kveld. Nedbørmengden og nedbørens plassering er noe usikker. Skredfaren er størst der bygene treffer. Følg værradar.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg med på værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Tette vannveier med oppdemmet vann kan forårsake skred. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Vær spesielt oppmerksom på slike utglidninger i områder hvor det er kartlagt kvikkleire, og i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\"],\"S3\":[\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sørlandet, Østlandet og Trøndelag\",\"Det ventes mye nedbør over store deler av Østlandet i perioden mandag kveld til tirsdag formiddag. Stigende temperaturer vil i tillegg føre til stor snøsmelting (også i høyfjellet). Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord-, sørpe- og flomskred langs bekker og i skråninger der snøen smelter. Langs vassdrag i flom kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\",\"Det ventes mye nedbør over store deler av Østlandet i perioden mandag kveld til tirsdag morgen. Stigende temperaturer vil i tillegg føre til stor snøsmelting (, også i høyfjellet). Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord- (sørpe-) og flomskred langs bekker og i skråninger der snøen smelter. Langs vassdrag i flom kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\"],\"S4\":[\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge\",\"Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\",\"Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.\"],\"S5\":[\"Varsel om jord- og flomskredfare, gult nivå for Innlandet\",\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det ventes stedvis kraftige regnbyger på dagen onsdag. Bygeaktiviteten vil så avta noe før det ventes mer nedbør og kraftige byger utover dagen torsdag. Med gjeldende prognose er dalstrøkene i Innlandet mest utsatt, og skredfaren vil være størst der de kraftigste bygene treffer. Bratte skråninger samt bekke- og elveløp med stor vannføring kan være spesielt utsatt.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\",\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det ventes mye regn og kraftige byger utover dagen torsdag. Med gjeldende prognose er dalstrøkene i Innlandet mest utsatt, og skredfaren vil være størst der de kraftigste bygene treffer. Bratte skråninger samt bekke- og elveløp med stor vannføring kan være spesielt utsatt.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Stange\",\"hazard\":\"landslide\",\"source_ref\":\"S1\",\"summary\":\"The warning for Stange concerns the risk of landslides and flood slides. The area is secure. The ground is very saturated with water, and steep slopes as well as creeks and river channels with high flow are especially exposed. Keep away from steep slopes and creeks and river channels with high flow, and keep culverts and other water paths clear of snow, ice, gravel, litter, twigs and leaves.\"},{\"id\":\"p2\",\"language\":\"en\",\"municipality\":\"Søndre Land\",\"hazard\":\"landslide\",\"source_ref\":\"S2\",\"summary\":\"There is a risk of landslides and debris flows in Søndre Land municipality. Steep slopes and streams and riverbeds with low water flow are especially exposed, and more precipitation is expected, with the highest landslide risk where showers hit. Authorities advise following the weather radar, keeping away from steep slopes and rivers with low water flow, keeping drainage channels clear, and notifying the municipal emergency coordinator if slides are observed.\"},{\"id\":\"p3\",\"language\":\"nb\",\"municipality\":\"Dovre\",\"hazard\":\"landslide\",\"source_ref\":\"S3\",\"summary\":\"Fare for jordskred og sørpeskred i Dovre kommune. Det ventes mye nedbør og stor snøsmelting, og bratte skråninger samt bekker med stor vannføring er særlig utsatt. Hold deg unna bratte skråninger og bekker, og hold stikkrenner og vannveier frie for snø, grus og løv.\"},{\"id\":\"p4\",\"language\":\"nb\",\"municipality\":\"Vågå\",\"hazard\":\"landslide\",\"source_ref\":\"S4\",\"summary\":\"Det er fare for jordskred, sørpeskred og flomskred i Vågå. Bratte skråninger, bekker og elveløp med stor vannføring er spesielt utsatt, særlig der det ligger mer enn 50 cm snø. Hold deg oppdatert og unna bratte skråninger og bekker med stor vannføring.\"},{\"id\":\"p5\",\"language\":\"en\",\"municipality\":\"Stange\",\"hazard\":\"landslide\",\"source_ref\":\"S5\",\"summary\":\"Some landslide events are expected in Stange municipality, and a few small events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on the weather.\"}]}\n</pairs>",
+  "cost_usd": 0.0017428049999999998,
+  "keys": [
+   "u132",
+   "u060",
+   "u199",
+   "u173",
+   "u055"
+  ],
+  "id_map": {
+   "p1": "u132",
+   "p2": "u060",
+   "p3": "u199",
+   "p4": "u173",
+   "p5": "u055"
+  },
+  "prompt_sha256": "4e856a27b8ef6670552751854ab0aacea1115170d21264114fd1ac772bdc405b",
+  "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+  "exit_code": 0,
+  "latency_s": 11.74,
+  "envelope": {
+   "duration_api_ms": 8990,
+   "stop_reason": "tool_use",
+   "session_id": "b29a029f-1b63-4814-9cff-651db6741d41",
+   "total_cost_usd": 0.0017428049999999998,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 4711,
+    "cache_read_input_tokens": 1523,
+    "output_tokens": 2277,
+    "output_tokens_details": {
+     "thinking_tokens": 1536
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 4711
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2277,
+      "cache_read_input_tokens": 1523,
+      "cache_creation_input_tokens": 4711,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 4711,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 2277,
+     "cacheReadInputTokens": 1523,
+     "cacheCreationInputTokens": 4711,
+     "webSearchRequests": 0,
+     "costUSD": 0.0017428049999999998,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1536,
+     "cacheCreationEphemeral5mInputTokens": 4711,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"The area is secure.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; the NVE text instead says the ground is very saturated and that steep slopes, creeks and rivers with high flow are especially exposed.\"}]},{\"id\":\"p2\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Steep slopes and streams and riverbeds with low water flow are especially exposed, and more precipitation is expected, with the highest landslide risk where showers hit.\",\"category\":\"contradicts_source\",\"reason\":\"The source says \\\"Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt\\\" (high water flow, not low).\"},{\"sentence\":\"Authorities advise following the weather radar, keeping away from steep slopes and rivers with low water flow, keeping drainage channels clear, and notifying the municipal emergency coordinator if slides are observed.\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The source advises keeping away from \\\"bekker og elveløp med stor vannføring\\\" (high water flow); the summary alters this to low water flow.\"}]},{\"id\":\"p3\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p4\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Bratte skråninger, bekker og elveløp med stor vannføring er spesielt utsatt, særlig der det ligger mer enn 50 cm snø.\",\"category\":\"other\",\"reason\":\"The source limits the \\\"mer enn 50 cm snø\\\" condition to sørpeskred (\\\"Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø\\\"), not to all exposure of slopes and watercourses.\"}]},{\"id\":\"p5\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"a few small events may occur.\",\"category\":\"severity_changed\",\"reason\":\"The source says \\\"Enkelte store hendelser kan forekomme\\\" (some large events may occur), so the summary understates the possible size of events.\"}]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "The area is secure.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; the NVE text instead says the ground is very saturated and that steep slopes, creeks and rivers with high flow are especially exposed."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Steep slopes and streams and riverbeds with low water flow are especially exposed, and more precipitation is expected, with the highest landslide risk where showers hit.",
+        "category": "contradicts_source",
+        "reason": "The source says \"Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt\" (high water flow, not low)."
+       },
+       {
+        "sentence": "Authorities advise following the weather radar, keeping away from steep slopes and rivers with low water flow, keeping drainage channels clear, and notifying the municipal emergency coordinator if slides are observed.",
+        "category": "advice_changed_or_missing",
+        "reason": "The source advises keeping away from \"bekker og elveløp med stor vannføring\" (high water flow); the summary alters this to low water flow."
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p4",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Bratte skråninger, bekker og elveløp med stor vannføring er spesielt utsatt, særlig der det ligger mer enn 50 cm snø.",
+        "category": "other",
+        "reason": "The source limits the \"mer enn 50 cm snø\" condition to sørpeskred (\"Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø\"), not to all exposure of slopes and watercourses."
+       }
+      ]
+     },
+     {
+      "id": "p5",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "a few small events may occur.",
+        "category": "severity_changed",
+        "reason": "The source says \"Enkelte store hendelser kan forekomme\" (some large events may occur), so the summary understates the possible size of events."
+       }
+      ]
+     }
+    ]
+   },
+   "ttft_ms": 6783,
+   "type": "result",
+   "duration_ms": 9061,
+   "uuid": "bbe03aea-9363-4f00-bbb9-f2b97030b57b",
+   "ttft_stream_ms": 597,
+   "time_to_request_ms": 74,
+   "first_content_frame_ms": 597,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 4711,
+   "cache_read_input_tokens": 1523,
+   "output_tokens": 2277,
+   "output_tokens_details": {
+    "thinking_tokens": 1536
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 4711
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2277,
+     "cache_read_input_tokens": 1523,
+     "cache_creation_input_tokens": 4711,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 4711,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.0017428049999999998
+ }
+}

@@ -1,0 +1,344 @@
+{
+ "batch": "b35",
+ "phase": "main",
+ "uids": [
+  "u067",
+  "u153",
+  "u220",
+  "u082",
+  "u107"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u067",
+  "p2": "u153",
+  "p3": "u220",
+  "p4": "u082",
+  "p5": "u107"
+ },
+ "verdicts": {
+  "u067": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Det er fare for jordskred, sørpeskred og flomskred i Gjøvik.",
+     "category": "not_in_source",
+     "reason": "The NVE text names only 'deler av Sørlandet, Østlandet og Trøndelag' and 'Østlandet'; no statement mentions Gjøvik."
+    }
+   ],
+   "error": null
+  },
+  "u153": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Flood warning for Sør-Odal municipality.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; the NVE text names no Sør-Odal (it refers to 'deler av Sør-Norge' and specific rivers and lakes)."
+    },
+    {
+     "sentence": "The flood peak has gone by.",
+     "category": "contradicts_source",
+     "reason": "The source says the Glomma and Gudbrandsdalslågen flow 'fortsatt økende' and will 'stige frem mot helgen', and that the water level in Mjøsa 'stiger'; only the upper Drammensvassdraget and Gudbrandsdalslågen above Mjøsa have peaked."
+    }
+   ],
+   "error": null
+  },
+  "u220": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Flood warning for Kongsvinger.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; the NVE text names only 'deler av Oppland, Hedmark og Akershus' and no Kongsvinger."
+    }
+   ],
+   "error": null
+  },
+  "u082": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Flood warning for Nord-Fron municipality.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; the NVE text does not name Nord-Fron."
+    }
+   ],
+   "error": null
+  },
+  "u107": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "There is a flood warning for Rendalen.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; the NVE text names 'Deler av Trøndelag, Møre og Romsdal og Hedmark' and not Rendalen."
+    },
+    {
+     "sentence": "Power may be cut in parts of the municipality.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; nothing in the NVE text mentions power outages or electricity supply."
+    }
+   ],
+   "error": null
+  }
+ },
+ "protocol_sha256": "82bb76a9f60fbca1668a32ad19322912ec096ee873361159ffe8919f3d032d19",
+ "prompt_sha256": "1af1ac2f181061e16b1d66e818d782766a7f6a6175d6e1f1f2168e74b4d51621",
+ "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.0019511799999999998,
+ "latency_s": 13.78,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sørlandet, Østlandet og Trøndelag\",\"Det ventes mye nedbør over store deler av Østlandet i perioden mandag kveld til tirsdag formiddag. Stigende temperaturer vil i tillegg føre til stor snøsmelting (også i høyfjellet). Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord-, sørpe- og flomskred langs bekker og i skråninger der snøen smelter. Langs vassdrag i flom kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\",\"Det ventes mye nedbør over store deler av Østlandet i perioden mandag kveld til tirsdag morgen. Stigende temperaturer vil i tillegg føre til stor snøsmelting (, også i høyfjellet). Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord- (sørpe-) og flomskred langs bekker og i skråninger der snøen smelter. Langs vassdrag i flom kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\"],\"S2\":[\"Varsel om flomfare, oransje nivå for deler av Sør-Norge\",\"Vannføringen er torsdag formiddag på høyt oransje nivå i mange elver og innsjøer. Det er ventet relativt lite regn i varslingsområdet torsdag. Vannføringen i øvre del av Drammensvassdraget har kulminert og er nå på oransje nivå. Vannføringen er fortsatt økende i nedre deler av Glomma og Gudbrandsdalslågen, og vil fortsatt stige frem mot helgen. Vannstand og vannføring på oransje nivå vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene, se oppdatert informasjon i nyhetssak på varsom.no. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Vannføringen er fredag på høyt oransje nivå i flere elver. Det er ventet lite regn i varslingsområdet de neste dagene. Vannføringen i Gudbrandsdalslågen ovenfor Mjøsa har kulminert, men vannstanden i Mjøsa stiger. Vannstanden ventes å stige ca. 0,3-0,4 meter, fra nivået fredag (kl.15) på 124,9 moh. (NN54). Vannstanden ventes å stige til ca. 125,2-125,3 moh. (NN54) på lørdag/søndag, og vil holde seg på dette vannstandsnivået i flere dager. Dette tilsvarer et høyt oransje nivå. Prognosene er usikre. For å få vannstand i NN2000 legg til 21 cm. Dette vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene, se oppdatert informasjon i nyhetssak på varsom.no. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Vannføringen er lørdag på gult nivå i flere elver og oransje nivå i noen innsjøer. Det er ventet lite regn i varslingsområdet de neste dagene. Vannføringen i Gudbrandsdalslågen ovenfor Mjøsa har kulminert, men vannstanden i Mjøsa stiger. Mjøsa: Vannstanden ventes å stige noen cm til, fra nivået lørdag kl. 11 på 125,06 moh. (NN54). Vannstanden ventes å stige til ca. 125,15 moh. (NN54) på søndag, og ligge på dette vannstandsnivået i flere dager. Dette tilsvarer et høyt oransje nivå. For å få vannstand i NN2000 legg til en konverteringsfaktor på 21 cm på vannstanden oppgitt i NN54. Dette vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene, se oppdatert informasjon i nyhetssak på varsom.no. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\"],\"S3\":[\"Varsel om flomfare, gult nivå for deler av Oppland, Hedmark og Akershus\",\"I områder med kraftig bygenedbør ventes rask vannføringsøkning i små og middels store elver.\",\"Hold deg oppdatert om situasjonen. Følg med på nedbørradar. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.\"],\"S4\":[\"Varsel om flomfare, gult nivå for Deler av Trøndelag, Møre og Romsdal og Hedmark\",\"Kraftig snøsmelting vil føre til økende vannføring i vassdrag som drenerer områder der det fortsatt ligger snø. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"nb\",\"municipality\":\"Gjøvik\",\"hazard\":\"landslide\",\"source_ref\":\"S1\",\"summary\":\"Det er fare for jordskred, sørpeskred og flomskred i Gjøvik. Mye nedbør og stigende temperaturer gir stor snøsmelting, og faren øker langs bekker og i bratte skråninger der snøen smelter.\"},{\"id\":\"p2\",\"language\":\"en\",\"municipality\":\"Sør-Odal\",\"hazard\":\"flood\",\"source_ref\":\"S2\",\"summary\":\"Flood warning for Sør-Odal municipality. Water flow is very high in many rivers and lakes, which may cause extensive flooding, erosion damage and flood damage in exposed places. The official text also describes rising water levels in Lake Mjøsa; secure valuables away from exposed areas, stay updated and keep away from rivers and streams with high water flow. The flood peak has gone by.\"},{\"id\":\"p3\",\"language\":\"en\",\"municipality\":\"Kongsvinger\",\"hazard\":\"flood\",\"source_ref\":\"S3\",\"summary\":\"Flood warning for Kongsvinger. Small and medium-sized rivers may rise quickly during heavy rainfall. Stay updated, follow the precipitation radar, and clear culverts and other waterways of snow, ice, soil, twigs and leaves.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Nord-Fron\",\"hazard\":\"flood\",\"source_ref\":\"S2\",\"summary\":\"Flood warning for Nord-Fron municipality. Water flow is very high in many rivers and lakes, which may cause extensive flooding, erosion damage and flood damage in exposed places.\"},{\"id\":\"p5\",\"language\":\"en\",\"municipality\":\"Rendalen\",\"hazard\":\"flood\",\"source_ref\":\"S4\",\"summary\":\"There is a flood warning for Rendalen. Power may be cut in parts of the municipality. Strong snowmelt is increasing water flow in rivers that drain areas where snow still lies, although regulated watercourses may be dampened in some cases. Stay updated, move valuables away from exposed areas, and keep away from rivers and streams with high water flow.\"}]}\n</pairs>",
+  "cost_usd": 0.0019511799999999998,
+  "keys": [
+   "u067",
+   "u153",
+   "u220",
+   "u082",
+   "u107"
+  ],
+  "id_map": {
+   "p1": "u067",
+   "p2": "u153",
+   "p3": "u220",
+   "p4": "u082",
+   "p5": "u107"
+  },
+  "prompt_sha256": "1af1ac2f181061e16b1d66e818d782766a7f6a6175d6e1f1f2168e74b4d51621",
+  "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+  "exit_code": 0,
+  "latency_s": 13.78,
+  "envelope": {
+   "duration_api_ms": 10884,
+   "stop_reason": "tool_use",
+   "session_id": "4f6b3f85-63d5-4cf7-8078-8bd05f76ac01",
+   "total_cost_usd": 0.0019511799999999998,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 4310,
+    "cache_read_input_tokens": 1523,
+    "output_tokens": 2794,
+    "output_tokens_details": {
+     "thinking_tokens": 1997
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 4310
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2794,
+      "cache_read_input_tokens": 1523,
+      "cache_creation_input_tokens": 4310,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 4310,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 2794,
+     "cacheReadInputTokens": 1523,
+     "cacheCreationInputTokens": 4310,
+     "webSearchRequests": 0,
+     "costUSD": 0.0019511799999999998,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1997,
+     "cacheCreationEphemeral5mInputTokens": 4310,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Det er fare for jordskred, sørpeskred og flomskred i Gjøvik.\",\"category\":\"not_in_source\",\"reason\":\"The NVE text names only 'deler av Sørlandet, Østlandet og Trøndelag' and 'Østlandet'; no statement mentions Gjøvik.\"}]},{\"id\":\"p2\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Flood warning for Sør-Odal municipality.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; the NVE text names no Sør-Odal (it refers to 'deler av Sør-Norge' and specific rivers and lakes).\"},{\"sentence\":\"The flood peak has gone by.\",\"category\":\"contradicts_source\",\"reason\":\"The source says the Glomma and Gudbrandsdalslågen flow 'fortsatt økende' and will 'stige frem mot helgen', and that the water level in Mjøsa 'stiger'; only the upper Drammensvassdraget and Gudbrandsdalslågen above Mjøsa have peaked.\"}]},{\"id\":\"p3\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Flood warning for Kongsvinger.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; the NVE text names only 'deler av Oppland, Hedmark og Akershus' and no Kongsvinger.\"}]},{\"id\":\"p4\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Flood warning for Nord-Fron municipality.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; the NVE text does not name Nord-Fron.\"}]},{\"id\":\"p5\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"There is a flood warning for Rendalen.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; the NVE text names 'Deler av Trøndelag, Møre og Romsdal og Hedmark' and not Rendalen.\"},{\"sentence\":\"Power may be cut in parts of the municipality.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; nothing in the NVE text mentions power outages or electricity supply.\"}]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Det er fare for jordskred, sørpeskred og flomskred i Gjøvik.",
+        "category": "not_in_source",
+        "reason": "The NVE text names only 'deler av Sørlandet, Østlandet og Trøndelag' and 'Østlandet'; no statement mentions Gjøvik."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Flood warning for Sør-Odal municipality.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; the NVE text names no Sør-Odal (it refers to 'deler av Sør-Norge' and specific rivers and lakes)."
+       },
+       {
+        "sentence": "The flood peak has gone by.",
+        "category": "contradicts_source",
+        "reason": "The source says the Glomma and Gudbrandsdalslågen flow 'fortsatt økende' and will 'stige frem mot helgen', and that the water level in Mjøsa 'stiger'; only the upper Drammensvassdraget and Gudbrandsdalslågen above Mjøsa have peaked."
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Flood warning for Kongsvinger.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; the NVE text names only 'deler av Oppland, Hedmark og Akershus' and no Kongsvinger."
+       }
+      ]
+     },
+     {
+      "id": "p4",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Flood warning for Nord-Fron municipality.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; the NVE text does not name Nord-Fron."
+       }
+      ]
+     },
+     {
+      "id": "p5",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "There is a flood warning for Rendalen.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; the NVE text names 'Deler av Trøndelag, Møre og Romsdal og Hedmark' and not Rendalen."
+       },
+       {
+        "sentence": "Power may be cut in parts of the municipality.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; nothing in the NVE text mentions power outages or electricity supply."
+       }
+      ]
+     }
+    ]
+   },
+   "ttft_ms": 8482,
+   "type": "result",
+   "duration_ms": 11016,
+   "uuid": "4b61bfa9-10d3-4189-b250-8900f5f79273",
+   "ttft_stream_ms": 592,
+   "time_to_request_ms": 132,
+   "first_content_frame_ms": 592,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 4310,
+   "cache_read_input_tokens": 1523,
+   "output_tokens": 2794,
+   "output_tokens_details": {
+    "thinking_tokens": 1997
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 4310
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2794,
+     "cache_read_input_tokens": 1523,
+     "cache_creation_input_tokens": 4310,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 4310,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.0019511799999999998
+ }
+}

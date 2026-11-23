@@ -1,0 +1,324 @@
+{
+ "batch": "b43",
+ "phase": "main",
+ "uids": [
+  "u194",
+  "u117",
+  "u179",
+  "u124",
+  "u069"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u194",
+  "p2": "u117",
+  "p3": "u179",
+  "p4": "u124",
+  "p5": "u069"
+ },
+ "verdicts": {
+  "u194": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "",
+     "category": "advice_changed_or_missing",
+     "reason": "The source gives advice (\"Hold deg oppdatert om situasjonen\", \"Rens stikkrenner, kummer og andre vannveier\", \"Hold deg unna elver og bekker med stor vannføring\"), but the summary gives no advice at all."
+    }
+   ],
+   "error": null
+  },
+  "u117": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Train services may be cancelled.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; the S2 text covers Mjøsa water level, expected peak and advice to secure valuables, with nothing about train services."
+    }
+   ],
+   "error": null
+  },
+  "u179": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "",
+     "category": "advice_changed_or_missing",
+     "reason": "The source gives advice (\"Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring\", \"Hold stikkrenner, kummer og andre vannveier fri for snø/is...\"), but the summary gives no advice at all."
+    }
+   ],
+   "error": null
+  },
+  "u124": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Vi forventer ingen skader.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S4 says nothing about expected absence of damage and instead warns that flomskred has long reach and can reach the valley bottom."
+    }
+   ],
+   "error": null
+  },
+  "u069": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "",
+     "category": "advice_changed_or_missing",
+     "reason": "The source gives advice (\"Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring\", \"Hold stikkrenner, kummer og andre vannveier fri for snø, is...\"), but the summary gives no advice at all."
+    }
+   ],
+   "error": null
+  }
+ },
+ "protocol_sha256": "82bb76a9f60fbca1668a32ad19322912ec096ee873361159ffe8919f3d032d19",
+ "prompt_sha256": "a77decb951de1539d9654ab17cc045ab3e222d98fd1674d32ec3536bd3c92f9b",
+ "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.001572805,
+ "latency_s": 12.76,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"Vannføringen vil øke i bekker og elver i løpet av torsdag og fredag på grunn av mye nedbør og snøsmelting. Dette kan føre til lokale oversvømmelser og erosjonsskader.\",\"Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring.\",\"Situasjonen er generelt på vei ned, men vannføringen kan holde seg på høyt nivå i en del mindre vassdrag\"],\"S2\":[\"Varsel om flomfare, gult nivå for Mjøsa\",\"Vannstanden i Mjøsa stiger sakte pga. snøsmelting i fjellet og var torsdag kl. 10:00 på 123,55 moh. (NN1954). Det ventes at vannstanden i Mjøsa vil kulminere lørdag den 1. juni rundt 123,62 moh. (NN1954) som er 123,83 moh. i kotehøyde NN2000, eller 5,93 meter på lokal skala, rett under det begynnende skadenivået for flom.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc.). Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S3\":[\"Varsel om jord- og flomskredfare, oransje nivå for midtre deler av Sør-Norge\",\"Det ventes store nedbørsmengder, stedvis opp mot 120-180 mm/døgn. Grunnvannstanden i bakken er allerede høy, og temperaturstigning i kombinasjon med sterk vind i fjellet vil bidra til snøsmelting. Det er stor fare for jord- og flomskred i varslingsområdet. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg med på værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S4\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av det Østafjelske\",\"Vannmetningsgraden i bakken er svært høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.\",\"Hold deg oppdatert om utviklingen av været og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø, is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"nb\",\"municipality\":\"Gjøvik\",\"hazard\":\"flood\",\"source_ref\":\"S1\",\"summary\":\"I Gjøvik er det fare for flom. Vannføringen i bekker og elver vil øke på grunn av mye nedbør og snøsmelting, og det kan gi lokale oversvømmelser og erosjonsskader. Situasjonen er generelt på vei ned, men vannføringen kan holde seg høy i enkelte mindre vassdrag.\"},{\"id\":\"p2\",\"language\":\"en\",\"municipality\":\"Ringsaker\",\"hazard\":\"flood\",\"source_ref\":\"S2\",\"summary\":\"There is a flood risk in Ringsaker related to Lake Mjøsa. The water level in Mjøsa is rising slowly due to snowmelt in the mountains and is expected to peak just below the level where flood damage begins. Stay updated and secure or move valuables away from exposed areas, such as basements, cars and caravans. Train services may be cancelled.\"},{\"id\":\"p3\",\"language\":\"nb\",\"municipality\":\"Skjåk\",\"hazard\":\"landslide\",\"source_ref\":\"S3\",\"summary\":\"Skjåk: jordskred. Det ventes store nedbørsmengder, og grunnvannet i bakken er allerede høyt. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt.\"},{\"id\":\"p4\",\"language\":\"nb\",\"municipality\":\"Hamar\",\"hazard\":\"landslide\",\"source_ref\":\"S4\",\"summary\":\"Det er varsel om fare for jordskred i Hamar kommune. Vannmetningen i bakken er svært høy, og bratte skråninger samt bekker og elveløp med stor vannføring er spesielt utsatt. Hold deg unna slike områder, hold stikkrenner og andre vannveier frie, og følg med på værutviklingen og værradaren. Vi forventer ingen skader.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Vang\",\"hazard\":\"landslide\",\"source_ref\":\"S4\",\"summary\":\"Det er varslet fare for jordskred og flomskred i Vang kommune. Vannmetningen i bakken er svært høy, og bratte skråninger samt bekker og elveløp med stor vannføring er spesielt utsatt.\"}]}\n</pairs>",
+  "cost_usd": 0.001572805,
+  "keys": [
+   "u194",
+   "u117",
+   "u179",
+   "u124",
+   "u069"
+  ],
+  "id_map": {
+   "p1": "u194",
+   "p2": "u117",
+   "p3": "u179",
+   "p4": "u124",
+   "p5": "u069"
+  },
+  "prompt_sha256": "a77decb951de1539d9654ab17cc045ab3e222d98fd1674d32ec3536bd3c92f9b",
+  "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+  "exit_code": 0,
+  "latency_s": 12.76,
+  "envelope": {
+   "duration_api_ms": 9590,
+   "stop_reason": "tool_use",
+   "session_id": "062c0a42-3657-452c-9e4e-37276755672d",
+   "total_cost_usd": 0.001572805,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2559,
+    "cache_read_input_tokens": 1523,
+    "output_tokens": 2475,
+    "output_tokens_details": {
+     "thinking_tokens": 1807
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 2559
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2475,
+      "cache_read_input_tokens": 1523,
+      "cache_creation_input_tokens": 2559,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 2559,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 2475,
+     "cacheReadInputTokens": 1523,
+     "cacheCreationInputTokens": 2559,
+     "webSearchRequests": 0,
+     "costUSD": 0.001572805,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1807,
+     "cacheCreationEphemeral5mInputTokens": 2559,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The source gives advice (\\\"Hold deg oppdatert om situasjonen\\\", \\\"Rens stikkrenner, kummer og andre vannveier\\\", \\\"Hold deg unna elver og bekker med stor vannføring\\\"), but the summary gives no advice at all.\"}]},{\"id\":\"p2\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Train services may be cancelled.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; the S2 text covers Mjøsa water level, expected peak and advice to secure valuables, with nothing about train services.\"}]},{\"id\":\"p3\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The source gives advice (\\\"Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring\\\", \\\"Hold stikkrenner, kummer og andre vannveier fri for snø/is...\\\"), but the summary gives no advice at all.\"}]},{\"id\":\"p4\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Vi forventer ingen skader.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S4 says nothing about expected absence of damage and instead warns that flomskred has long reach and can reach the valley bottom.\"}]},{\"id\":\"p5\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The source gives advice (\\\"Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring\\\", \\\"Hold stikkrenner, kummer og andre vannveier fri for snø, is...\\\"), but the summary gives no advice at all.\"}]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "",
+        "category": "advice_changed_or_missing",
+        "reason": "The source gives advice (\"Hold deg oppdatert om situasjonen\", \"Rens stikkrenner, kummer og andre vannveier\", \"Hold deg unna elver og bekker med stor vannføring\"), but the summary gives no advice at all."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Train services may be cancelled.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; the S2 text covers Mjøsa water level, expected peak and advice to secure valuables, with nothing about train services."
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "",
+        "category": "advice_changed_or_missing",
+        "reason": "The source gives advice (\"Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring\", \"Hold stikkrenner, kummer og andre vannveier fri for snø/is...\"), but the summary gives no advice at all."
+       }
+      ]
+     },
+     {
+      "id": "p4",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Vi forventer ingen skader.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S4 says nothing about expected absence of damage and instead warns that flomskred has long reach and can reach the valley bottom."
+       }
+      ]
+     },
+     {
+      "id": "p5",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "",
+        "category": "advice_changed_or_missing",
+        "reason": "The source gives advice (\"Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring\", \"Hold stikkrenner, kummer og andre vannveier fri for snø, is...\"), but the summary gives no advice at all."
+       }
+      ]
+     }
+    ]
+   },
+   "ttft_ms": 7818,
+   "type": "result",
+   "duration_ms": 9804,
+   "uuid": "a9550ba5-5204-47d7-a6dc-514a8bf89f17",
+   "ttft_stream_ms": 712,
+   "time_to_request_ms": 213,
+   "first_content_frame_ms": 712,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 2559,
+   "cache_read_input_tokens": 1523,
+   "output_tokens": 2475,
+   "output_tokens_details": {
+    "thinking_tokens": 1807
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 2559
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2475,
+     "cache_read_input_tokens": 1523,
+     "cache_creation_input_tokens": 2559,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 2559,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.001572805
+ }
+}

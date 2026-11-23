@@ -1,0 +1,300 @@
+{
+ "batch": "b36",
+ "phase": "main",
+ "uids": [
+  "u133",
+  "u050",
+  "u105",
+  "u258",
+  "u257"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u133",
+  "p2": "u050",
+  "p3": "u105",
+  "p4": "u258",
+  "p5": "u257"
+ },
+ "verdicts": {
+  "u133": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "There is little to worry about.",
+     "category": "not_in_source",
+     "reason": "The source says 'Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme', so no reassurance that there is little to worry about appears in it."
+    }
+   ],
+   "error": null
+  },
+  "u050": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Heavy rain is expected over large parts of eastern Norway, along with minor snowmelt.",
+     "category": "severity_changed",
+     "reason": "The source says 'Stigende temperaturer vil i tillegg føre til stor snøsmelting (også i høyfjellet)', i.e. large snowmelt, not minor snowmelt."
+    }
+   ],
+   "error": null
+  },
+  "u105": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Noen kan bli isolert fra nabokommunene.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S3 says nothing about people or places being isolated from neighbouring municipalities."
+    }
+   ],
+   "error": null
+  },
+  "u258": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u257": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  }
+ },
+ "protocol_sha256": "82bb76a9f60fbca1668a32ad19322912ec096ee873361159ffe8919f3d032d19",
+ "prompt_sha256": "cacb193a521b2ddcaea5f141bb23cea71cc33785e4b1b976fe0b394f0febec4d",
+ "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.00153693,
+ "latency_s": 9.95,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om jord- og flomskredfare, gult nivå for Innlandet\",\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det ventes stedvis kraftige regnbyger på dagen onsdag. Bygeaktiviteten vil så avta noe før det ventes mer nedbør og kraftige byger utover dagen torsdag. Med gjeldende prognose er dalstrøkene i Innlandet mest utsatt, og skredfaren vil være størst der de kraftigste bygene treffer. Bratte skråninger samt bekke- og elveløp med stor vannføring kan være spesielt utsatt.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\",\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det ventes mye regn og kraftige byger utover dagen torsdag. Med gjeldende prognose er dalstrøkene i Innlandet mest utsatt, og skredfaren vil være størst der de kraftigste bygene treffer. Bratte skråninger samt bekke- og elveløp med stor vannføring kan være spesielt utsatt.\"],\"S2\":[\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sørlandet, Østlandet og Trøndelag\",\"Det ventes mye nedbør over store deler av Østlandet i perioden mandag kveld til tirsdag formiddag. Stigende temperaturer vil i tillegg føre til stor snøsmelting (også i høyfjellet). Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord-, sørpe- og flomskred langs bekker og i skråninger der snøen smelter. Langs vassdrag i flom kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\",\"Det ventes mye nedbør over store deler av Østlandet i perioden mandag kveld til tirsdag morgen. Stigende temperaturer vil i tillegg føre til stor snøsmelting (, også i høyfjellet). Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord- (sørpe-) og flomskred langs bekker og i skråninger der snøen smelter. Langs vassdrag i flom kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\"],\"S3\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av det Østafjelske\",\"Vannmetningsgraden i bakken er svært høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.\",\"Hold deg oppdatert om utviklingen av været og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø, is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"],\"S4\":[\"Varsel om flomfare, oransje nivå for deler av Sør-Norge\",\"Vannføringen er torsdag formiddag på høyt oransje nivå i mange elver og innsjøer. Det er ventet relativt lite regn i varslingsområdet torsdag. Vannføringen i øvre del av Drammensvassdraget har kulminert og er nå på oransje nivå. Vannføringen er fortsatt økende i nedre deler av Glomma og Gudbrandsdalslågen, og vil fortsatt stige frem mot helgen. Vannstand og vannføring på oransje nivå vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene, se oppdatert informasjon i nyhetssak på varsom.no. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Vannføringen er fredag på høyt oransje nivå i flere elver. Det er ventet lite regn i varslingsområdet de neste dagene. Vannføringen i Gudbrandsdalslågen ovenfor Mjøsa har kulminert, men vannstanden i Mjøsa stiger. Vannstanden ventes å stige ca. 0,3-0,4 meter, fra nivået fredag (kl.15) på 124,9 moh. (NN54). Vannstanden ventes å stige til ca. 125,2-125,3 moh. (NN54) på lørdag/søndag, og vil holde seg på dette vannstandsnivået i flere dager. Dette tilsvarer et høyt oransje nivå. Prognosene er usikre. For å få vannstand i NN2000 legg til 21 cm. Dette vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene, se oppdatert informasjon i nyhetssak på varsom.no. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Vannføringen er lørdag på gult nivå i flere elver og oransje nivå i noen innsjøer. Det er ventet lite regn i varslingsområdet de neste dagene. Vannføringen i Gudbrandsdalslågen ovenfor Mjøsa har kulminert, men vannstanden i Mjøsa stiger. Mjøsa: Vannstanden ventes å stige noen cm til, fra nivået lørdag kl. 11 på 125,06 moh. (NN54). Vannstanden ventes å stige til ca. 125,15 moh. (NN54) på søndag, og ligge på dette vannstandsnivået i flere dager. Dette tilsvarer et høyt oransje nivå. For å få vannstand i NN2000 legg til en konverteringsfaktor på 21 cm på vannstanden oppgitt i NN54. Dette vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene, se oppdatert informasjon i nyhetssak på varsom.no. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\"],\"S5\":[\"Varsel om jordskredfare, gult nivå for deler av Østlandet\",\"Skredfaren er nå generelt liten. Under en større flomhendelse vil det, fram til vannstanden igjen er normal, likevel være fare for lokale utglidinger langs vassdrag i flomområdene. Langs vassdrag i flomområdene kan stor vannføring også føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. Vær spesielt oppmerksom på slike utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser. Unngå opphold nær elvebredden.\",\"Skredfaren er nå generelt liten. Under en større flomhendelse vil det, fram til vannstanden igjen er normal, likevel være fare for lokale utglidinger langs vassdrag i flomområdene. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Unngå opphold nær elvebredden. Vær spesielt oppmerksom på utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Gausdal\",\"hazard\":\"landslide\",\"source_ref\":\"S1\",\"summary\":\"Some landslides are expected in Gausdal municipality, and a few large events may occur. Exposed railway and road sections may be closed. Stay updated and keep away from steep slopes and streams or rivers with high water flow. There is little to worry about.\"},{\"id\":\"p2\",\"language\":\"en\",\"municipality\":\"Søndre Land\",\"hazard\":\"landslide\",\"source_ref\":\"S2\",\"summary\":\"There is increasing danger of landslides, slush avalanches and debris flows in Søndre Land municipality, especially along streams and on slopes where snow is melting. Heavy rain is expected over large parts of eastern Norway, along with minor snowmelt. Stay updated, keep away from steep slopes and streams with high flow, and keep culverts and water channels clear of snow, gravel and leaves.\"},{\"id\":\"p3\",\"language\":\"nb\",\"municipality\":\"Øystre Slidre\",\"hazard\":\"landslide\",\"source_ref\":\"S3\",\"summary\":\"Det er fare for jordskred og flomskred i Øystre Slidre. Grunnen er svært mettet med vann, og bratte skråninger samt bekker og elveløp med stor vannføring er spesielt utsatt. Hold deg unna slike områder, og hold stikkrenner og andre vannveier frie for snø, is, søppel og løv. Noen kan bli isolert fra nabokommunene.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Sør-Odal\",\"hazard\":\"flood\",\"source_ref\":\"S4\",\"summary\":\"Flood risk in Sør-Odal: Water flow is high in many rivers and lakes, which may cause extensive flooding, erosion damage and flood damage in exposed places. The official advice is to stay updated on the situation and move valuables away from exposed areas.\"},{\"id\":\"p5\",\"language\":\"en\",\"municipality\":\"Gran\",\"hazard\":\"landslide\",\"source_ref\":\"S5\",\"summary\":\"Landslide risk in Gran. During a larger flood event, and until water levels return to normal, there may be a risk of local slope slides along watercourses in flood areas. Avoid staying near the riverbank and report such events to the municipal emergency coordinator.\"}]}\n</pairs>",
+  "cost_usd": 0.00153693,
+  "keys": [
+   "u133",
+   "u050",
+   "u105",
+   "u258",
+   "u257"
+  ],
+  "id_map": {
+   "p1": "u133",
+   "p2": "u050",
+   "p3": "u105",
+   "p4": "u258",
+   "p5": "u257"
+  },
+  "prompt_sha256": "cacb193a521b2ddcaea5f141bb23cea71cc33785e4b1b976fe0b394f0febec4d",
+  "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+  "exit_code": 0,
+  "latency_s": 9.95,
+  "envelope": {
+   "duration_api_ms": 7020,
+   "stop_reason": "tool_use",
+   "session_id": "2b520888-6aaf-4149-abd0-4700a0de5abd",
+   "total_cost_usd": 0.00153693,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5264,
+    "cache_read_input_tokens": 1523,
+    "output_tokens": 1727,
+    "output_tokens_details": {
+     "thinking_tokens": 1282
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 5264
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1727,
+      "cache_read_input_tokens": 1523,
+      "cache_creation_input_tokens": 5264,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 5264,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1727,
+     "cacheReadInputTokens": 1523,
+     "cacheCreationInputTokens": 5264,
+     "webSearchRequests": 0,
+     "costUSD": 0.00153693,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1282,
+     "cacheCreationEphemeral5mInputTokens": 5264,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"There is little to worry about.\",\"category\":\"not_in_source\",\"reason\":\"The source says 'Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme', so no reassurance that there is little to worry about appears in it.\"}]},{\"id\":\"p2\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Heavy rain is expected over large parts of eastern Norway, along with minor snowmelt.\",\"category\":\"severity_changed\",\"reason\":\"The source says 'Stigende temperaturer vil i tillegg føre til stor snøsmelting (også i høyfjellet)', i.e. large snowmelt, not minor snowmelt.\"}]},{\"id\":\"p3\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Noen kan bli isolert fra nabokommunene.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S3 says nothing about people or places being isolated from neighbouring municipalities.\"}]},{\"id\":\"p4\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p5\",\"verdict\":\"supported\",\"flags\":[]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "There is little to worry about.",
+        "category": "not_in_source",
+        "reason": "The source says 'Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme', so no reassurance that there is little to worry about appears in it."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Heavy rain is expected over large parts of eastern Norway, along with minor snowmelt.",
+        "category": "severity_changed",
+        "reason": "The source says 'Stigende temperaturer vil i tillegg føre til stor snøsmelting (også i høyfjellet)', i.e. large snowmelt, not minor snowmelt."
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Noen kan bli isolert fra nabokommunene.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S3 says nothing about people or places being isolated from neighbouring municipalities."
+       }
+      ]
+     },
+     {
+      "id": "p4",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p5",
+      "verdict": "supported",
+      "flags": []
+     }
+    ]
+   },
+   "ttft_ms": 5717,
+   "type": "result",
+   "duration_ms": 7130,
+   "uuid": "e9535e92-8485-4980-a7b9-a518b4db8d29",
+   "ttft_stream_ms": 711,
+   "time_to_request_ms": 110,
+   "first_content_frame_ms": 712,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 5264,
+   "cache_read_input_tokens": 1523,
+   "output_tokens": 1727,
+   "output_tokens_details": {
+    "thinking_tokens": 1282
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 5264
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1727,
+     "cache_read_input_tokens": 1523,
+     "cache_creation_input_tokens": 5264,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 5264,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.00153693
+ }
+}

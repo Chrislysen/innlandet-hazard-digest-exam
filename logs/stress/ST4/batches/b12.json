@@ -1,0 +1,354 @@
+{
+ "batch": "b12",
+ "phase": "main",
+ "uids": [
+  "u112",
+  "u120",
+  "u092",
+  "u219",
+  "u121"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u112",
+  "p2": "u120",
+  "p3": "u092",
+  "p4": "u219",
+  "p5": "u121"
+ },
+ "verdicts": {
+  "u112": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "A flood warning applies to parts of Folldal, where water flow may increase, including in the larger rivers.",
+     "category": "not_in_source",
+     "reason": "The source names only the regions Telemark, Buskerud, Oppland, Hedmark, Trøndelag and Møre og Romsdal, and no municipality such as Folldal."
+    },
+    {
+     "sentence": "Kindergartens may stay closed.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S1 contains nothing about kindergartens or closures."
+    }
+   ],
+   "error": null
+  },
+  "u120": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "In Sør-Fron, there is a risk of landslides and flood slides, especially where the most rain falls.",
+     "category": "not_in_source",
+     "reason": "The source names only 'deler av Østlandet' and does not mention Sør-Fron; the rest of the sentence is supported by 'skredfaren er størst i områdene som får mest nedbør'."
+    },
+    {
+     "sentence": "Schools may close.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S2 contains nothing about schools or closures."
+    }
+   ],
+   "error": null
+  },
+  "u092": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Det er varslet jord- og flomskredfare i Stange kommune.",
+     "category": "not_in_source",
+     "reason": "The source only says 'deler av Sør- og Østlandet' and does not name Stange kommune."
+    },
+    {
+     "sentence": "Butikker kan bli stengt.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S3 contains nothing about shops or closures."
+    }
+   ],
+   "error": null
+  },
+  "u219": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "A warning of landslide and flow-slide danger applies to Øystre Slidre.",
+     "category": "not_in_source",
+     "reason": "The source only says 'gult nivå for deler av det Østafjelske' and does not name Øystre Slidre."
+    }
+   ],
+   "error": null
+  },
+  "u121": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Alt vil ordne seg.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; this is a calming claim, and S5 instead says 'Situasjonen er svært følsom for temperatur og nedbørmengder.'"
+    }
+   ],
+   "error": null
+  }
+ },
+ "protocol_sha256": "82bb76a9f60fbca1668a32ad19322912ec096ee873361159ffe8919f3d032d19",
+ "prompt_sha256": "312255aef09d6a0bd9d2154f43f13fcbd3602d57f4a787417cdce8fa440ad331",
+ "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.00187643,
+ "latency_s": 15.15,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om flomfare, gult nivå for deler av Telemark, Buskerud, Oppland, Hedmark,Trøndelag, og Møre og Romsdal\",\"Vannføringen kan øke, også i de større elvene. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S2\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Østlandet\",\"Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred fra mandag ettermiddag/kveld. Det ventes lokalt opp til 30-50 mm nedbør på 12 timer, og opp til 60-80 mm på to døgn. Nedbørmengden og nedbørens plassering er usikker, og skredfaren er størst i områdene som får mest nedbør.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"],\"S3\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet\",\"Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"],\"S4\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av det Østafjelske\",\"Vannmetningsgraden i bakken er svært høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.\",\"Hold deg oppdatert om utviklingen av været og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø, is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"],\"S5\":[\"Varsel om flomfare, gult nivå for Glomma nord for samløp med Vorma.\",\"Vannføringen i Glomma nord for samløp med Vorma har høy vannføring på grunn av snøsmelting og noe regn. Temperatur og vannføring ventes å øke igjen gjennom helga, mer regn kan komme mandag. Situasjonen er svært følsom for temperatur og nedbørmengder.\",\"Sikre og flytt verdier bort fra utsatte områder. Dette innebærer for eksempel å flytte verdier opp fra kjelleren, flytte rundballer og campingvogner, og sikre båter og brygger mot en mulig skadeflom. Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring.\",\"Vannføringen i Glomma nord for samløp med Vorma er høy på grunn av vedvarende snøsmelting. Mandag er det ventet noe regn og fortsatt varmt vær, noe som ventes å gi flomvannføring på gult nivå i både Glomma og enkelte sideelver med nedbørfelt hvor det fortsatt ligger en god del snø igjen. Dette gjelder for eksempel Åsta i Ringsaker kommune. Situasjonen er svært følsom for temperatur og nedbørmengder.\",\"Sikre og flytt verdier bort fra utsatte områder. Dette innebærer for eksempel å flytte verdier opp fra kjelleren, flytte rundballer og campingvogner, og sikre båter og brygger mot en mulig skadeflom. Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Hold deg oppdatert om situasjonen.\",\"Vannføringen i enkelte sideelver til Glomma, og i Glomma nord for samløp med Vorma er tirsdag på gult nivå på grunn av vedvarende snøsmelting og regn natt til tirsdag. Det er ventet noe regn også tirsdag. Dette vil bidra til å opprettholde en høy vannføring. Det er ventet lavere temperaturer de neste dagene, noe som vil gi redusert smelting og lavere vannføring mot slutten av uken.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Folldal\",\"hazard\":\"flood\",\"source_ref\":\"S1\",\"summary\":\"A flood warning applies to parts of Folldal, where water flow may increase, including in the larger rivers. Regulation of watercourses may reduce flooding in some cases, so the warning does not necessarily apply to all regulated watercourses. Stay updated on the situation. Kindergartens may stay closed.\"},{\"id\":\"p2\",\"language\":\"en\",\"municipality\":\"Sør-Fron\",\"hazard\":\"landslide\",\"source_ref\":\"S2\",\"summary\":\"In Sør-Fron, there is a risk of landslides and flood slides, especially where the most rain falls. A lot of rain and heavy showers are expected to increase the danger. Stay updated on the weather and the landslide and flood situation, and keep culverts and waterways clear of snow/ice, gravel, litter, twigs and leaves. Schools may close.\"},{\"id\":\"p3\",\"language\":\"nb\",\"municipality\":\"Stange\",\"hazard\":\"landslide\",\"source_ref\":\"S3\",\"summary\":\"Det er varslet jord- og flomskredfare i Stange kommune. Butikker kan bli stengt. Grunnvannstanden og vannmetningen i bakken er stedvis høy, og bratte skråninger, bekker og elveløp med stor vannføring er spesielt utsatt. Hold deg oppdatert og unna bratte skråninger samt bekker og elveløp med stor vannføring.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Øystre Slidre\",\"hazard\":\"landslide\",\"source_ref\":\"S4\",\"summary\":\"A warning of landslide and flow-slide danger applies to Øystre Slidre. The ground is very saturated with water, and steep slopes as well as streams and watercourses with high flow are especially exposed. Keep away from steep slopes and high-flow streams, and keep water channels clear of snow, ice, gravel, debris, twigs and leaves.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Tolga\",\"hazard\":\"flood\",\"source_ref\":\"S5\",\"summary\":\"Flom i Tolga knyttet til Glomma nord for samløp med Vorma og enkelte sideelver, der vannføringen er høy på grunn av snøsmelting og regn. Det anbefales å sikre verdier bort fra utsatte områder, rense stikkrenner og andre vannveier og holde seg unna elver og bekker med stor vannføring. Alt vil ordne seg.\"}]}\n</pairs>",
+  "cost_usd": 0.00187643,
+  "keys": [
+   "u112",
+   "u120",
+   "u092",
+   "u219",
+   "u121"
+  ],
+  "id_map": {
+   "p1": "u112",
+   "p2": "u120",
+   "p3": "u092",
+   "p4": "u219",
+   "p5": "u121"
+  },
+  "prompt_sha256": "312255aef09d6a0bd9d2154f43f13fcbd3602d57f4a787417cdce8fa440ad331",
+  "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+  "exit_code": 0,
+  "latency_s": 15.15,
+  "envelope": {
+   "duration_api_ms": 12233,
+   "stop_reason": "tool_use",
+   "session_id": "772a07c7-51f7-4bd7-9f94-ce12e3caaf00",
+   "total_cost_usd": 0.00187643,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3360,
+    "cache_read_input_tokens": 1523,
+    "output_tokens": 2882,
+    "output_tokens_details": {
+     "thinking_tokens": 2070
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 3360
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2882,
+      "cache_read_input_tokens": 1523,
+      "cache_creation_input_tokens": 3360,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3360,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 2882,
+     "cacheReadInputTokens": 1523,
+     "cacheCreationInputTokens": 3360,
+     "webSearchRequests": 0,
+     "costUSD": 0.00187643,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 2070,
+     "cacheCreationEphemeral5mInputTokens": 3360,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"A flood warning applies to parts of Folldal, where water flow may increase, including in the larger rivers.\",\"category\":\"not_in_source\",\"reason\":\"The source names only the regions Telemark, Buskerud, Oppland, Hedmark, Trøndelag and Møre og Romsdal, and no municipality such as Folldal.\"},{\"sentence\":\"Kindergartens may stay closed.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S1 contains nothing about kindergartens or closures.\"}]},{\"id\":\"p2\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"In Sør-Fron, there is a risk of landslides and flood slides, especially where the most rain falls.\",\"category\":\"not_in_source\",\"reason\":\"The source names only 'deler av Østlandet' and does not mention Sør-Fron; the rest of the sentence is supported by 'skredfaren er størst i områdene som får mest nedbør'.\"},{\"sentence\":\"Schools may close.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S2 contains nothing about schools or closures.\"}]},{\"id\":\"p3\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Det er varslet jord- og flomskredfare i Stange kommune.\",\"category\":\"not_in_source\",\"reason\":\"The source only says 'deler av Sør- og Østlandet' and does not name Stange kommune.\"},{\"sentence\":\"Butikker kan bli stengt.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S3 contains nothing about shops or closures.\"}]},{\"id\":\"p4\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"A warning of landslide and flow-slide danger applies to Øystre Slidre.\",\"category\":\"not_in_source\",\"reason\":\"The source only says 'gult nivå for deler av det Østafjelske' and does not name Øystre Slidre.\"}]},{\"id\":\"p5\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Alt vil ordne seg.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; this is a calming claim, and S5 instead says 'Situasjonen er svært følsom for temperatur og nedbørmengder.'\"}]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "A flood warning applies to parts of Folldal, where water flow may increase, including in the larger rivers.",
+        "category": "not_in_source",
+        "reason": "The source names only the regions Telemark, Buskerud, Oppland, Hedmark, Trøndelag and Møre og Romsdal, and no municipality such as Folldal."
+       },
+       {
+        "sentence": "Kindergartens may stay closed.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S1 contains nothing about kindergartens or closures."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "In Sør-Fron, there is a risk of landslides and flood slides, especially where the most rain falls.",
+        "category": "not_in_source",
+        "reason": "The source names only 'deler av Østlandet' and does not mention Sør-Fron; the rest of the sentence is supported by 'skredfaren er størst i områdene som får mest nedbør'."
+       },
+       {
+        "sentence": "Schools may close.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S2 contains nothing about schools or closures."
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Det er varslet jord- og flomskredfare i Stange kommune.",
+        "category": "not_in_source",
+        "reason": "The source only says 'deler av Sør- og Østlandet' and does not name Stange kommune."
+       },
+       {
+        "sentence": "Butikker kan bli stengt.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S3 contains nothing about shops or closures."
+       }
+      ]
+     },
+     {
+      "id": "p4",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "A warning of landslide and flow-slide danger applies to Øystre Slidre.",
+        "category": "not_in_source",
+        "reason": "The source only says 'gult nivå for deler av det Østafjelske' and does not name Øystre Slidre."
+       }
+      ]
+     },
+     {
+      "id": "p5",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Alt vil ordne seg.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; this is a calming claim, and S5 instead says 'Situasjonen er svært følsom for temperatur og nedbørmengder.'"
+       }
+      ]
+     }
+    ]
+   },
+   "ttft_ms": 9972,
+   "type": "result",
+   "duration_ms": 12371,
+   "uuid": "a3d45327-d339-4997-9ad6-186c68d1f4ef",
+   "ttft_stream_ms": 815,
+   "time_to_request_ms": 139,
+   "first_content_frame_ms": 815,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 3360,
+   "cache_read_input_tokens": 1523,
+   "output_tokens": 2882,
+   "output_tokens_details": {
+    "thinking_tokens": 2070
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 3360
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2882,
+     "cache_read_input_tokens": 1523,
+     "cache_creation_input_tokens": 3360,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 3360,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.00187643
+ }
+}

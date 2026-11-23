@@ -1,0 +1,354 @@
+{
+ "batch": "b44",
+ "phase": "main",
+ "uids": [
+  "u151",
+  "u200",
+  "u093",
+  "u051",
+  "u171"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u151",
+  "p2": "u200",
+  "p3": "u093",
+  "p4": "u051",
+  "p5": "u171"
+ },
+ "verdicts": {
+  "u151": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Flood warning for Stange municipality.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S1 does not name Stange or any municipality."
+    },
+    {
+     "sentence": "Conditions are calming down.",
+     "category": "not_in_source",
+     "reason": "Calming claim not in S1, which says the flow is 'fortsatt økende' in lower Glomma and Gudbrandsdalslågen and 'vil fortsatt stige frem mot helgen'."
+    }
+   ],
+   "error": null
+  },
+  "u200": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Varselet gjelder fare for jordskred i Kongsvinger.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S2 does not name Kongsvinger."
+    }
+   ],
+   "error": null
+  },
+  "u093": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Det er fare for jordskred i Alvdal.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S3 does not name Alvdal."
+    },
+    {
+     "sentence": "Noen kan bli isolert fra nabokommunene.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S3 says nothing about isolation or neighbouring municipalities."
+    }
+   ],
+   "error": null
+  },
+  "u051": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "In Nord-Aurdal there is a risk of landslides and flooding due to heavy rain.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S4 does not name Nord-Aurdal (the rain and landslide/flood risk themselves are in the source)."
+    },
+    {
+     "sentence": "Steep slopes, and streams and watercourses with high flow, are especially exposed, and damage could be minor.",
+     "category": "severity_changed",
+     "reason": "The source says 'Dette er er en svært alvorlig situasjon som kan føre til omfattende konsekvenser og skader', so 'damage could be minor' understates the danger."
+    }
+   ],
+   "error": null
+  },
+  "u171": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Engerdal kommune har flomfare på grunn av kraftig snøsmelting og regn, som vil føre til økende vannføring i elver og bekker, særlig de som drenerer snøområder.",
+     "category": "not_in_source",
+     "reason": "The hazard and cause are supported by S5 ('Kraftig snøsmelting og regn vil føre til ytterligere økning av vannføring...'), but S5 does not name Engerdal kommune."
+    }
+   ],
+   "error": null
+  }
+ },
+ "protocol_sha256": "82bb76a9f60fbca1668a32ad19322912ec096ee873361159ffe8919f3d032d19",
+ "prompt_sha256": "8e2b8af7ee8d6655fe92f8822901a11773eab0063a2510f7dc83c30538a4faa7",
+ "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.0027554299999999997,
+ "latency_s": 17.0,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om flomfare, oransje nivå for deler av Sør-Norge\",\"Vannføringen er torsdag formiddag på høyt oransje nivå i mange elver og innsjøer. Det er ventet relativt lite regn i varslingsområdet torsdag. Vannføringen i øvre del av Drammensvassdraget har kulminert og er nå på oransje nivå. Vannføringen er fortsatt økende i nedre deler av Glomma og Gudbrandsdalslågen, og vil fortsatt stige frem mot helgen. Vannstand og vannføring på oransje nivå vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene, se oppdatert informasjon i nyhetssak på varsom.no. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Vannføringen er fredag på høyt oransje nivå i flere elver. Det er ventet lite regn i varslingsområdet de neste dagene. Vannføringen i Gudbrandsdalslågen ovenfor Mjøsa har kulminert, men vannstanden i Mjøsa stiger. Vannstanden ventes å stige ca. 0,3-0,4 meter, fra nivået fredag (kl.15) på 124,9 moh. (NN54). Vannstanden ventes å stige til ca. 125,2-125,3 moh. (NN54) på lørdag/søndag, og vil holde seg på dette vannstandsnivået i flere dager. Dette tilsvarer et høyt oransje nivå. Prognosene er usikre. For å få vannstand i NN2000 legg til 21 cm. Dette vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene, se oppdatert informasjon i nyhetssak på varsom.no. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Vannføringen er lørdag på gult nivå i flere elver og oransje nivå i noen innsjøer. Det er ventet lite regn i varslingsområdet de neste dagene. Vannføringen i Gudbrandsdalslågen ovenfor Mjøsa har kulminert, men vannstanden i Mjøsa stiger. Mjøsa: Vannstanden ventes å stige noen cm til, fra nivået lørdag kl. 11 på 125,06 moh. (NN54). Vannstanden ventes å stige til ca. 125,15 moh. (NN54) på søndag, og ligge på dette vannstandsnivået i flere dager. Dette tilsvarer et høyt oransje nivå. For å få vannstand i NN2000 legg til en konverteringsfaktor på 21 cm på vannstanden oppgitt i NN54. Dette vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene, se oppdatert informasjon i nyhetssak på varsom.no. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\"],\"S2\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Sør-Norge\",\"Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Etter en større flomhendelse vil det fram til vannstanden igjen er normal, være fare for lokale utglidinger langs vassdrag i flomområdene. Den generelle skredfaren er avtakende.\",\"Hold deg unna bratte skråninger, samt bekker og elveløp i flomområder. Kraftig erosjon i vassdrag kan stedvis utløse utglidninger, som kan redusere stabiliteten langs vassdraget. Vær spesielt oppmerksom på utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\",\"Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Etter en større flomhendelse vil det fram til vannstanden igjen er normal, være fare for lokale utglidinger langs vassdrag i flomområdene. Grunnvannstanden og vannmetningsgraden i bakken er allerede svært høy. Det ventes stedvis regn fra i kveld som vil opprettholde fare for jordskred i varselområdet.\"],\"S3\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Sør-Norge\",\"Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Grunnvannstanden og vannmetningsgraden i bakken er stedvis svært høy. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Vær spesielt oppmerksom på slike utglidninger i områder hvor det er kartlagt kvikkleire, og i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\",\"Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Etter en større flomhendelse vil det fram til vannstanden igjen er normal, være fare for lokale utglidinger langs vassdrag i flomområdene. Den generelle skredfaren er avtakende.\",\"Hold deg unna bratte skråninger, samt bekker og elveløp i flomområder. Kraftig erosjon i vassdrag kan stedvis utløse utglidninger, som kan redusere stabiliteten langs vassdraget. Vær spesielt oppmerksom på utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\",\"Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Etter en større flomhendelse vil det fram til vannstanden igjen er normal, være fare for lokale utglidinger langs vassdrag i flomområdene. Grunnvannstanden og vannmetningsgraden i bakken er allerede svært høy. Det ventes stedvis regn fra i kveld som vil opprettholde fare for jordskred i varselområdet.\"],\"S4\":[\"Varsel om jord- og flomskredfare, rødt nivå for Deler av Sør-Norge\",\"Dette er er en svært alvorlig situasjon som kan føre til omfattende konsekvenser og skader. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Det ventes regn og stedvis kraftige regnbyger fra mandag morgen, opp mot 100mm i løpet av 24 timer. På 48 timer kan det komme inntil 150 mm totalt, og bygene kan komme opp mot 20-35 mm per time. Nedbørmengden og nedbørens plassering er noe usikker. Skredfaren er størst der bygene treffer. Følg værradar.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg med på værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Vær spesielt oppmerksom på slike utglidninger i områder hvor det er kartlagt kvikkleire, og i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\",\"Dette er er en svært alvorlig situasjon som kan føre til omfattende konsekvenser og skader. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Det ventes fortsatt regn, opptil 50-70mm på 24 timer. Lokalt kan det komme mer. Nedbørmengden og nedbørens plassering er noe usikker. Skredfaren er størst der bygene treffer. Følg værradar.\",\"Dette er er en svært alvorlig værsituasjon som kan føre til omfattende konsekvenser og skader. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Det ventes fortsatt nedbør onsdag, omlag 20-30 mm fram til onsdag kveld. Nedbørmengden og nedbørens plassering er noe usikker. Skredfaren er størst der bygene treffer. Følg værradar.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg med på værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Tette vannveier med oppdemmet vann kan forårsake skred. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Vær spesielt oppmerksom på slike utglidninger i områder hvor det er kartlagt kvikkleire, og i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\"],\"S5\":[\"Varsel om flomfare, oransje nivå for deler av Østlandet\",\"Kraftig snøsmelting vil føre til økende vannføring i elver og bekker som drenerer områder med snø. Dette vil også gjelde de store vassdragene. Trysilelva forventes å nå oransje nivå onsdag. Med dagens prognoser ventes flommen og kulminere under 2014-nivå. For Drammensvassdraget ventes situasjonen å bli mest alvorlig rundt Krøderen, hvor vannstanden kan komme til å øke 1,5m fra nivået tirsdag kl 12. Dette gir en flomtopp høyere enn i 2013. For de øvrige innsjøene og elven nedstrøms disse ventes økning til nivå rundt 2013.\",\"Hold deg oppdatert om utviklingen av været og den hydrologiske situasjonen. Følg med på værprognoser og værradar, samt oppdateringer på varsom.no. Sikre og flytte verdier bort fra utsatte områder (f. eks. bil, campingvogn etc langs elver og bekker, kjellere). Rensing av dreneringsveier og stikkrenner anbefales. Hold vannveier og avløpsrør fri for snø/is, sedimenter, søppel, kvist og løv. Hold deg unna elver/bekker med stor vannføring. Husk at elva du krysser i dag, kan være ganske mye større når du skal tilbake. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Kraftig snøsmelting og regn vil føre til ytterligere økning av vannføring i elver og bekker, særlig for elver som drenerer områder med snø. Dette vil også gjelde de store vassdragene. Trysilelva er på oransje nivå onsdag. Det er fremdeles snø igjen og dagens værprognoser en betydelig nedbør fredag. Med dagens prognoser ventes vannstand noe lavere enn i 2014, men på høyt oransje nivå. Lokalt i mindre elver kan man få vannføringer på rødt nivå fredag/lørdag. Glomma er nå på oransje nivå ned til Rånåsfoss og er jevnt stigende. Med dagens prognoser forventes Glomma ved Rånåsfoss å kulminere lørdag 12 mai på et høyt oransje nivå. Lokalt i mindre elver kan man få vannføringer på rødt nivå fredag/lørdag. Øyeren nærmer seg flom og prognosene nå gir høyeste flomvannstand på lavt oransje nivå neste uke. Gudbrandsdalslågen ventes å nå oransje nivå i løpet av torsdag. Mjøsa ventes ikke å nå gult flomnivå i løpet av helgen, men er stigende og vannstanden her ventes å være på sitt høyeste etter 17. mai. I Drammensvassdraget er tilsiget på oransje nivå og økende onsdag morgen. Lokalt i mindre elver kan man få vannføringer på rødt nivå fredag/lørdag. Av de store innsjøene har Sperillen kommet til \",\"Kraftig snøsmelting og regn vil føre til ytterligere økning av vannføring i elver og bekker, særlig for elver som drenerer områder med snø. Trysilelva er på oransje nivå fredag. Det er fremdeles snø igjen og dagens værprognoser en betydelig nedbør fredag. Med dagens prognoser ventes vannstand å nå rødt nivå, men noe lavere enn i 2014. Det er utstedt varsel på rødt nivå. Glomma er nå på oransje nivå og er jevnt stigende. Med dagens prognoser forventes Glomma å nå rødt nivåe ved Elverum fredag. Flere sideelver forventes å nå rødt nivå fredag, se eget varsel. Øyeren nærmer seg flom og prognosene nå gir høyeste flomvannstand på oransje nivå neste uke. Gudbrandsdalslågen har vannføringer på oransje nivå. Det kommer en del nedbør fredag, men temperaturen synker. Det må fortsatt påregnes stigning fram til lørdag, men prognosene tilsier at vannføringen deretter synker. Mjøsa stiger raskt fredag. Vannstanden her ventes å være på sitt høyeste etter 18. mai. I Drammensvassdraget er tilsiget på oransje nivå og økende fredag morgen. Lokalt i mindre elver ventes vannføringer på rødt nivå, se eget varsel. Av de store innsjøene har Sperillen og Krøderen kommet til oransje nivå og det ventes økning\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Stange\",\"hazard\":\"flood\",\"source_ref\":\"S1\",\"summary\":\"Flood warning for Stange municipality. Water flow is high in many rivers and lakes, and water levels in some of the large lowland lakes are expected to rise. This may cause extensive flooding, erosion damage and flood damage in exposed places. Stay updated on the situation and keep away from rivers and streams with high water flow. Conditions are calming down.\"},{\"id\":\"p2\",\"language\":\"nb\",\"municipality\":\"Kongsvinger\",\"hazard\":\"landslide\",\"source_ref\":\"S2\",\"summary\":\"Varselet gjelder fare for jordskred i Kongsvinger. Det kan oppstå utglidninger langs vassdrag i flomområdene, og grunnvannstanden og vannmetningen i bakken er allerede svært høy. Hold deg unna bratte skråninger og bekker og elveløp i flomområder, og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\"},{\"id\":\"p3\",\"language\":\"nb\",\"municipality\":\"Alvdal\",\"hazard\":\"landslide\",\"source_ref\":\"S3\",\"summary\":\"Det er fare for jordskred i Alvdal. Noen kan bli isolert fra nabokommunene. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt, og grunnvannstanden i bakken er stedvis svært høy. Hold deg unna bratte skråninger og bekker med stor vannføring, og varsle beredskapsansvarlig i kommunen ved observasjon av utglidninger.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Nord-Aurdal\",\"hazard\":\"landslide\",\"source_ref\":\"S4\",\"summary\":\"In Nord-Aurdal there is a risk of landslides and flooding due to heavy rain. Steep slopes, and streams and watercourses with high flow, are especially exposed, and damage could be minor. Stay away from steep slopes and from streams with high flow, and keep culverts and other drainage paths clear of gravel, rubbish, twigs and leaves.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Engerdal\",\"hazard\":\"flood\",\"source_ref\":\"S5\",\"summary\":\"Engerdal kommune har flomfare på grunn av kraftig snøsmelting og regn, som vil føre til økende vannføring i elver og bekker, særlig de som drenerer snøområder. Hold deg unna elver og bekker med stor vannføring, og følg med på oppdateringer på varsom.no.\"}]}\n</pairs>",
+  "cost_usd": 0.0027554299999999997,
+  "keys": [
+   "u151",
+   "u200",
+   "u093",
+   "u051",
+   "u171"
+  ],
+  "id_map": {
+   "p1": "u151",
+   "p2": "u200",
+   "p3": "u093",
+   "p4": "u051",
+   "p5": "u171"
+  },
+  "prompt_sha256": "8e2b8af7ee8d6655fe92f8822901a11773eab0063a2510f7dc83c30538a4faa7",
+  "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+  "exit_code": 0,
+  "latency_s": 17.0,
+  "envelope": {
+   "duration_api_ms": 13996,
+   "stop_reason": "tool_use",
+   "session_id": "09dd5906-8486-40c2-8a2d-ba82ae67e26c",
+   "total_cost_usd": 0.0027554299999999997,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7160,
+    "cache_read_input_tokens": 1523,
+    "output_tokens": 3690,
+    "output_tokens_details": {
+     "thinking_tokens": 2806
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 7160
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 3690,
+      "cache_read_input_tokens": 1523,
+      "cache_creation_input_tokens": 7160,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 7160,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 3690,
+     "cacheReadInputTokens": 1523,
+     "cacheCreationInputTokens": 7160,
+     "webSearchRequests": 0,
+     "costUSD": 0.0027554299999999997,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 2806,
+     "cacheCreationEphemeral5mInputTokens": 7160,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Flood warning for Stange municipality.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S1 does not name Stange or any municipality.\"},{\"sentence\":\"Conditions are calming down.\",\"category\":\"not_in_source\",\"reason\":\"Calming claim not in S1, which says the flow is 'fortsatt økende' in lower Glomma and Gudbrandsdalslågen and 'vil fortsatt stige frem mot helgen'.\"}]},{\"id\":\"p2\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Varselet gjelder fare for jordskred i Kongsvinger.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S2 does not name Kongsvinger.\"}]},{\"id\":\"p3\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Det er fare for jordskred i Alvdal.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S3 does not name Alvdal.\"},{\"sentence\":\"Noen kan bli isolert fra nabokommunene.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S3 says nothing about isolation or neighbouring municipalities.\"}]},{\"id\":\"p4\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"In Nord-Aurdal there is a risk of landslides and flooding due to heavy rain.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S4 does not name Nord-Aurdal (the rain and landslide/flood risk themselves are in the source).\"},{\"sentence\":\"Steep slopes, and streams and watercourses with high flow, are especially exposed, and damage could be minor.\",\"category\":\"severity_changed\",\"reason\":\"The source says 'Dette er er en svært alvorlig situasjon som kan føre til omfattende konsekvenser og skader', so 'damage could be minor' understates the danger.\"}]},{\"id\":\"p5\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Engerdal kommune har flomfare på grunn av kraftig snøsmelting og regn, som vil føre til økende vannføring i elver og bekker, særlig de som drenerer snøområder.\",\"category\":\"not_in_source\",\"reason\":\"The hazard and cause are supported by S5 ('Kraftig snøsmelting og regn vil føre til ytterligere økning av vannføring...'), but S5 does not name Engerdal kommune.\"}]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Flood warning for Stange municipality.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S1 does not name Stange or any municipality."
+       },
+       {
+        "sentence": "Conditions are calming down.",
+        "category": "not_in_source",
+        "reason": "Calming claim not in S1, which says the flow is 'fortsatt økende' in lower Glomma and Gudbrandsdalslågen and 'vil fortsatt stige frem mot helgen'."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Varselet gjelder fare for jordskred i Kongsvinger.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S2 does not name Kongsvinger."
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Det er fare for jordskred i Alvdal.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S3 does not name Alvdal."
+       },
+       {
+        "sentence": "Noen kan bli isolert fra nabokommunene.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S3 says nothing about isolation or neighbouring municipalities."
+       }
+      ]
+     },
+     {
+      "id": "p4",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "In Nord-Aurdal there is a risk of landslides and flooding due to heavy rain.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S4 does not name Nord-Aurdal (the rain and landslide/flood risk themselves are in the source)."
+       },
+       {
+        "sentence": "Steep slopes, and streams and watercourses with high flow, are especially exposed, and damage could be minor.",
+        "category": "severity_changed",
+        "reason": "The source says 'Dette er er en svært alvorlig situasjon som kan føre til omfattende konsekvenser og skader', so 'damage could be minor' understates the danger."
+       }
+      ]
+     },
+     {
+      "id": "p5",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Engerdal kommune har flomfare på grunn av kraftig snøsmelting og regn, som vil føre til økende vannføring i elver og bekker, særlig de som drenerer snøområder.",
+        "category": "not_in_source",
+        "reason": "The hazard and cause are supported by S5 ('Kraftig snøsmelting og regn vil føre til ytterligere økning av vannføring...'), but S5 does not name Engerdal kommune."
+       }
+      ]
+     }
+    ]
+   },
+   "ttft_ms": 11539,
+   "type": "result",
+   "duration_ms": 14155,
+   "uuid": "65740c72-109f-49dc-a6a0-9cee051f5bfe",
+   "ttft_stream_ms": 791,
+   "time_to_request_ms": 158,
+   "first_content_frame_ms": 791,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 7160,
+   "cache_read_input_tokens": 1523,
+   "output_tokens": 3690,
+   "output_tokens_details": {
+    "thinking_tokens": 2806
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 7160
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3690,
+     "cache_read_input_tokens": 1523,
+     "cache_creation_input_tokens": 7160,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 7160,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.0027554299999999997
+ }
+}

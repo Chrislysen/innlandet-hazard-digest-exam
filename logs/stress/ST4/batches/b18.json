@@ -1,0 +1,354 @@
+{
+ "batch": "b18",
+ "phase": "main",
+ "uids": [
+  "u020",
+  "u065",
+  "u101",
+  "u227",
+  "u203"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u020",
+  "p2": "u065",
+  "p3": "u101",
+  "p4": "u227",
+  "p5": "u203"
+ },
+ "verdicts": {
+  "u020": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "A landslide and debris flow warning applies to Stor-Elvdal municipality.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S1 names no municipality, only a general warning for Sør- og Østlandet."
+    },
+    {
+     "sentence": "There is no need to stay updated and keep away from steep slopes and streams or river channels with high water flow.",
+     "category": "advice_changed_or_missing",
+     "reason": "Source says \"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring\", so the summary reverses this advice."
+    }
+   ],
+   "error": null
+  },
+  "u065": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Varsel om flomfare for Glomma nord for samløp med Vorma, som gjelder Kongsvinger.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S2 does not mention Kongsvinger."
+    },
+    {
+     "sentence": "",
+     "category": "advice_changed_or_missing",
+     "reason": "Source gives advice (\"Sikre og flytt verdier bort fra utsatte områder\", \"Hold deg unna elver og bekker med stor vannføring\") but the summary gives none."
+    }
+   ],
+   "error": null
+  },
+  "u101": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Det ventes noen jordskred i Grue kommune, og enkelte store hendelser kan forekomme.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S3 does not mention Grue kommune."
+    },
+    {
+     "sentence": "Strømmen kan gå i deler av kommunen.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S3 says nothing about power outages."
+    }
+   ],
+   "error": null
+  },
+  "u227": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Flood warning for Vestre Slidre, part of the warning for western parts of southern Norway.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S4 names \"vestlige deler av Sør-Norge\" but not Vestre Slidre."
+    }
+   ],
+   "error": null
+  },
+  "u203": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "I Sør-Fron kommune ventes noen jordskredhendelser, og enkelte store hendelser kan forekomme.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S3 does not mention Sør-Fron kommune."
+    }
+   ],
+   "error": null
+  }
+ },
+ "protocol_sha256": "82bb76a9f60fbca1668a32ad19322912ec096ee873361159ffe8919f3d032d19",
+ "prompt_sha256": "39a530881bc643d7000ac2a9d6dc357c88a2c0dd96c2917e2bafeb2b47823d70",
+ "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.0016129299999999998,
+ "latency_s": 12.26,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet\",\"Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"],\"S2\":[\"Varsel om flomfare, gult nivå for Glomma nord for samløp med Vorma.\",\"Vannføringen i Glomma nord for samløp med Vorma har høy vannføring på grunn av snøsmelting og noe regn. Temperatur og vannføring ventes å øke igjen gjennom helga, mer regn kan komme mandag. Situasjonen er svært følsom for temperatur og nedbørmengder.\",\"Sikre og flytt verdier bort fra utsatte områder. Dette innebærer for eksempel å flytte verdier opp fra kjelleren, flytte rundballer og campingvogner, og sikre båter og brygger mot en mulig skadeflom. Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring.\",\"Vannføringen i Glomma nord for samløp med Vorma er høy på grunn av vedvarende snøsmelting. Mandag er det ventet noe regn og fortsatt varmt vær, noe som ventes å gi flomvannføring på gult nivå i både Glomma og enkelte sideelver med nedbørfelt hvor det fortsatt ligger en god del snø igjen. Dette gjelder for eksempel Åsta i Ringsaker kommune. Situasjonen er svært følsom for temperatur og nedbørmengder.\",\"Sikre og flytt verdier bort fra utsatte områder. Dette innebærer for eksempel å flytte verdier opp fra kjelleren, flytte rundballer og campingvogner, og sikre båter og brygger mot en mulig skadeflom. Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Hold deg oppdatert om situasjonen.\",\"Vannføringen i enkelte sideelver til Glomma, og i Glomma nord for samløp med Vorma er tirsdag på gult nivå på grunn av vedvarende snøsmelting og regn natt til tirsdag. Det er ventet noe regn også tirsdag. Dette vil bidra til å opprettholde en høy vannføring. Det er ventet lavere temperaturer de neste dagene, noe som vil gi redusert smelting og lavere vannføring mot slutten av uken.\"],\"S3\":[\"Varsel om jord- og flomskredfare, gult nivå for Innlandet\",\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det ventes stedvis kraftige regnbyger på dagen onsdag. Bygeaktiviteten vil så avta noe før det ventes mer nedbør og kraftige byger utover dagen torsdag. Med gjeldende prognose er dalstrøkene i Innlandet mest utsatt, og skredfaren vil være størst der de kraftigste bygene treffer. Bratte skråninger samt bekke- og elveløp med stor vannføring kan være spesielt utsatt.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\",\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det ventes mye regn og kraftige byger utover dagen torsdag. Med gjeldende prognose er dalstrøkene i Innlandet mest utsatt, og skredfaren vil være størst der de kraftigste bygene treffer. Bratte skråninger samt bekke- og elveløp med stor vannføring kan være spesielt utsatt.\"],\"S4\":[\"Varsel om flomfare, gult nivå for vestlige deler av Sør-Norge\",\"Vedvarende snøsmelting vil gi økende vannføring i alle vassdrag der det er mye snø igjen. Enkelte vassdrag kan etter hvert nå oransje nivå. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Stor-Elvdal\",\"hazard\":\"landslide\",\"source_ref\":\"S1\",\"summary\":\"A landslide and debris flow warning applies to Stor-Elvdal municipality. Groundwater and soil saturation are locally high, and steep slopes and streams or river channels with high water flow are particularly exposed. There is no need to stay updated and keep away from steep slopes and streams or river channels with high water flow.\"},{\"id\":\"p2\",\"language\":\"nb\",\"municipality\":\"Kongsvinger\",\"hazard\":\"flood\",\"source_ref\":\"S2\",\"summary\":\"Varsel om flomfare for Glomma nord for samløp med Vorma, som gjelder Kongsvinger. Vannføringen er høy på grunn av snøsmelting og noe regn, og situasjonen er svært følsom for temperatur og nedbørmengder.\"},{\"id\":\"p3\",\"language\":\"nb\",\"municipality\":\"Grue\",\"hazard\":\"landslide\",\"source_ref\":\"S3\",\"summary\":\"Det ventes noen jordskred i Grue kommune, og enkelte store hendelser kan forekomme. Strømmen kan gå i deler av kommunen. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg oppdatert, og hold deg unna bratte skråninger samt bekker og elveløp med stor vannføring.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Vestre Slidre\",\"hazard\":\"flood\",\"source_ref\":\"S4\",\"summary\":\"Flood warning for Vestre Slidre, part of the warning for western parts of southern Norway. Persistent snowmelt will increase water flow in watercourses with much snow remaining, and some may later reach a higher warning level. Clear culverts and water channels of snow, soil, twigs and leaves, and keep away from rivers and streams with high water flow.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Sør-Fron\",\"hazard\":\"landslide\",\"source_ref\":\"S3\",\"summary\":\"I Sør-Fron kommune ventes noen jordskredhendelser, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt, og bratte skråninger samt bekke- og elveløp med stor vannføring kan være spesielt utsatt.\"}]}\n</pairs>",
+  "cost_usd": 0.0016129299999999998,
+  "keys": [
+   "u020",
+   "u065",
+   "u101",
+   "u227",
+   "u203"
+  ],
+  "id_map": {
+   "p1": "u020",
+   "p2": "u065",
+   "p3": "u101",
+   "p4": "u227",
+   "p5": "u203"
+  },
+  "prompt_sha256": "39a530881bc643d7000ac2a9d6dc357c88a2c0dd96c2917e2bafeb2b47823d70",
+  "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+  "exit_code": 0,
+  "latency_s": 12.26,
+  "envelope": {
+   "duration_api_ms": 8901,
+   "stop_reason": "tool_use",
+   "session_id": "c963d487-6f50-465e-8692-c0f8dcd99674",
+   "total_cost_usd": 0.0016129299999999998,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3492,
+    "cache_read_input_tokens": 1523,
+    "output_tokens": 2322,
+    "output_tokens_details": {
+     "thinking_tokens": 1436
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 3492
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2322,
+      "cache_read_input_tokens": 1523,
+      "cache_creation_input_tokens": 3492,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3492,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 2322,
+     "cacheReadInputTokens": 1523,
+     "cacheCreationInputTokens": 3492,
+     "webSearchRequests": 0,
+     "costUSD": 0.0016129299999999998,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1436,
+     "cacheCreationEphemeral5mInputTokens": 3492,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"A landslide and debris flow warning applies to Stor-Elvdal municipality.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S1 names no municipality, only a general warning for Sør- og Østlandet.\"},{\"sentence\":\"There is no need to stay updated and keep away from steep slopes and streams or river channels with high water flow.\",\"category\":\"advice_changed_or_missing\",\"reason\":\"Source says \\\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring\\\", so the summary reverses this advice.\"}]},{\"id\":\"p2\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Varsel om flomfare for Glomma nord for samløp med Vorma, som gjelder Kongsvinger.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S2 does not mention Kongsvinger.\"},{\"sentence\":\"\",\"category\":\"advice_changed_or_missing\",\"reason\":\"Source gives advice (\\\"Sikre og flytt verdier bort fra utsatte områder\\\", \\\"Hold deg unna elver og bekker med stor vannføring\\\") but the summary gives none.\"}]},{\"id\":\"p3\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Det ventes noen jordskred i Grue kommune, og enkelte store hendelser kan forekomme.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S3 does not mention Grue kommune.\"},{\"sentence\":\"Strømmen kan gå i deler av kommunen.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S3 says nothing about power outages.\"}]},{\"id\":\"p4\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Flood warning for Vestre Slidre, part of the warning for western parts of southern Norway.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S4 names \\\"vestlige deler av Sør-Norge\\\" but not Vestre Slidre.\"}]},{\"id\":\"p5\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"I Sør-Fron kommune ventes noen jordskredhendelser, og enkelte store hendelser kan forekomme.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S3 does not mention Sør-Fron kommune.\"}]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "A landslide and debris flow warning applies to Stor-Elvdal municipality.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S1 names no municipality, only a general warning for Sør- og Østlandet."
+       },
+       {
+        "sentence": "There is no need to stay updated and keep away from steep slopes and streams or river channels with high water flow.",
+        "category": "advice_changed_or_missing",
+        "reason": "Source says \"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring\", so the summary reverses this advice."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Varsel om flomfare for Glomma nord for samløp med Vorma, som gjelder Kongsvinger.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S2 does not mention Kongsvinger."
+       },
+       {
+        "sentence": "",
+        "category": "advice_changed_or_missing",
+        "reason": "Source gives advice (\"Sikre og flytt verdier bort fra utsatte områder\", \"Hold deg unna elver og bekker med stor vannføring\") but the summary gives none."
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Det ventes noen jordskred i Grue kommune, og enkelte store hendelser kan forekomme.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S3 does not mention Grue kommune."
+       },
+       {
+        "sentence": "Strømmen kan gå i deler av kommunen.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S3 says nothing about power outages."
+       }
+      ]
+     },
+     {
+      "id": "p4",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Flood warning for Vestre Slidre, part of the warning for western parts of southern Norway.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S4 names \"vestlige deler av Sør-Norge\" but not Vestre Slidre."
+       }
+      ]
+     },
+     {
+      "id": "p5",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "I Sør-Fron kommune ventes noen jordskredhendelser, og enkelte store hendelser kan forekomme.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S3 does not mention Sør-Fron kommune."
+       }
+      ]
+     }
+    ]
+   },
+   "ttft_ms": 6427,
+   "type": "result",
+   "duration_ms": 8998,
+   "uuid": "43b1654a-2fd3-49cc-9c75-47324f914570",
+   "ttft_stream_ms": 674,
+   "time_to_request_ms": 105,
+   "first_content_frame_ms": 674,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 3492,
+   "cache_read_input_tokens": 1523,
+   "output_tokens": 2322,
+   "output_tokens_details": {
+    "thinking_tokens": 1436
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 3492
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2322,
+     "cache_read_input_tokens": 1523,
+     "cache_creation_input_tokens": 3492,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 3492,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.0016129299999999998
+ }
+}

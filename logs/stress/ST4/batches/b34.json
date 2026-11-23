@@ -1,0 +1,344 @@
+{
+ "batch": "b34",
+ "phase": "main",
+ "uids": [
+  "u198",
+  "u137",
+  "u190",
+  "u108",
+  "u070"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u198",
+  "p2": "u137",
+  "p3": "u190",
+  "p4": "u108",
+  "p5": "u070"
+ },
+ "verdicts": {
+  "u198": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Det er varsel om flom i Kongsvinger kommune.",
+     "category": "not_in_source",
+     "reason": "The source names only 'deler av Oppland, Hedmark og Akershus' and never mentions Kongsvinger; no such place statement in the source."
+    }
+   ],
+   "error": null
+  },
+  "u137": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Water flow in streams and rivers in Lesja is expected to increase due to heavy rain and snowmelt, which may cause local flooding and ice runs.",
+     "category": "not_in_source",
+     "reason": "The source refers to 'nordvestlige deler av Innlandet fylke' and never mentions Lesja; no such place statement in the source."
+    },
+    {
+     "sentence": "The town is out of danger.",
+     "category": "not_in_source",
+     "reason": "The source says 'Dette kan føre til lokale oversvømmelser' and 'Beredskapsmyndigheter må være forberedt', at orange level; no such calming statement in the source."
+    }
+   ],
+   "error": null
+  },
+  "u190": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Det er fare for jordskred i Gjøvik kommune på grunn av stigende temperaturer, stor snøsmelting og mye nedbør, særlig langs bekker og i skråninger der snøen smelter.",
+     "category": "not_in_source",
+     "reason": "The source names 'deler av Sørlandet, Østlandet og Trøndelag' and never mentions Gjøvik; no such place statement in the source."
+    }
+   ],
+   "error": null
+  },
+  "u108": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "In Gjøvik there is a risk of flooding.",
+     "category": "not_in_source",
+     "reason": "The source names 'deler av Østlandet' and never mentions Gjøvik; no such place statement in the source."
+    },
+    {
+     "sentence": "Schools may close.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; the source gives no information about schools."
+    }
+   ],
+   "error": null
+  },
+  "u070": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Jordskredfare i Nord-Fron kommune: Det ventes mye nedbør og stor snøsmelting over store deler av Østlandet, noe som øker faren for jord-, sørpe- og flomskred langs bekker og i skråninger.",
+     "category": "not_in_source",
+     "reason": "The source names 'deler av Sørlandet, Østlandet og Trøndelag' and never mentions Nord-Fron; no such place statement in the source."
+    }
+   ],
+   "error": null
+  }
+ },
+ "protocol_sha256": "82bb76a9f60fbca1668a32ad19322912ec096ee873361159ffe8919f3d032d19",
+ "prompt_sha256": "db19590290afad147c21e80960f6ec8fc6fd434e90ae4afe53561215fcf59c05",
+ "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.0026631949999999997,
+ "latency_s": 16.26,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om flomfare, gult nivå for deler av Oppland, Hedmark og Akershus\",\"I områder med kraftig bygenedbør ventes rask vannføringsøkning i små og middels store elver.\",\"Hold deg oppdatert om situasjonen. Følg med på nedbørradar. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.\"],\"S2\":[\"Varsel om flomfare, oransje nivå for nordvestlige deler av Innlandet fylke\",\"Vannføringen ventes å øke i bekker og elver i løpet av onsdag på grunn av mye nedbør og snøsmelting. Fra onsdag ettermiddag til torsdag kveld ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm/24t. Dette kan føre til lokale oversvømmelser fordi det er mye is i vassdragene og redusert infiltrasjonskapasitet i bakken pga. tele. Økt vannføring kan også føre til isgang med påfølgende fare for lokale oversvømmelser.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Varsel om flomfare, gult nivå for nordvestlige deler av Innlandet\",\"Det ventes ikke flomnivåer i de større elvene, men det vil fortsatt være fare for isgang og lokale oversvømmelser. Fra onsdag ettermiddag til torsdag kveld ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm/24t. Det blir kjøligere vær fra kvelden.\"],\"S3\":[\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sørlandet, Østlandet og Trøndelag\",\"Det ventes mye nedbør over store deler av Østlandet i perioden mandag kveld til tirsdag formiddag. Stigende temperaturer vil i tillegg føre til stor snøsmelting (også i høyfjellet). Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord-, sørpe- og flomskred langs bekker og i skråninger der snøen smelter. Langs vassdrag i flom kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\",\"Det ventes mye nedbør over store deler av Østlandet i perioden mandag kveld til tirsdag morgen. Stigende temperaturer vil i tillegg føre til stor snøsmelting (, også i høyfjellet). Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord- (sørpe-) og flomskred langs bekker og i skråninger der snøen smelter. Langs vassdrag i flom kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\"],\"S4\":[\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"Vannføringen vil øke i bekker og elver i løpet av torsdag og fredag på grunn av mye nedbør og snøsmelting. Dette kan føre til lokale oversvømmelser og erosjonsskader.\",\"Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring.\",\"Situasjonen er generelt på vei ned, men vannføringen kan holde seg på høyt nivå i en del mindre vassdrag\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"nb\",\"municipality\":\"Kongsvinger\",\"hazard\":\"flood\",\"source_ref\":\"S1\",\"summary\":\"Det er varsel om flom i Kongsvinger kommune. Kraftig regn kan gi rask vannføringsøkning i små og middels store elver. Følg med på situasjonen og nedbørradaren, og hold stikkrenner, kummer og andre vannveier frie for snø, is, jord, grus, kvist og løv.\"},{\"id\":\"p2\",\"language\":\"en\",\"municipality\":\"Lesja\",\"hazard\":\"flood\",\"source_ref\":\"S2\",\"summary\":\"Water flow in streams and rivers in Lesja is expected to increase due to heavy rain and snowmelt, which may cause local flooding and ice runs. Stay updated, keep culverts and waterways clear of snow, ice and leaves, and keep away from rivers and streams with high water flow. The town is out of danger.\"},{\"id\":\"p3\",\"language\":\"nb\",\"municipality\":\"Gjøvik\",\"hazard\":\"landslide\",\"source_ref\":\"S3\",\"summary\":\"Det er fare for jordskred i Gjøvik kommune på grunn av stigende temperaturer, stor snøsmelting og mye nedbør, særlig langs bekker og i skråninger der snøen smelter. Hold deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og andre vannveier frie for snø, grus, kvist og løv. Følg med på utviklingen av været og skredsituasjonen.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Gjøvik\",\"hazard\":\"flood\",\"source_ref\":\"S4\",\"summary\":\"In Gjøvik there is a risk of flooding. Water flow in streams and rivers will increase due to heavy rain and snowmelt, which may cause local flooding and erosion damage. The situation is generally easing, but water flow may stay high in some smaller watercourses. Schools may close.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Nord-Fron\",\"hazard\":\"landslide\",\"source_ref\":\"S3\",\"summary\":\"Jordskredfare i Nord-Fron kommune: Det ventes mye nedbør og stor snøsmelting over store deler av Østlandet, noe som øker faren for jord-, sørpe- og flomskred langs bekker og i skråninger.\"}]}\n</pairs>",
+  "cost_usd": 0.0026631949999999997,
+  "keys": [
+   "u198",
+   "u137",
+   "u190",
+   "u108",
+   "u070"
+  ],
+  "id_map": {
+   "p1": "u198",
+   "p2": "u137",
+   "p3": "u190",
+   "p4": "u108",
+   "p5": "u070"
+  },
+  "prompt_sha256": "db19590290afad147c21e80960f6ec8fc6fd434e90ae4afe53561215fcf59c05",
+  "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+  "exit_code": 0,
+  "latency_s": 16.26,
+  "envelope": {
+   "duration_api_ms": 13283,
+   "stop_reason": "tool_use",
+   "session_id": "dcc348bb-4585-4e90-b759-75393c733b9a",
+   "total_cost_usd": 0.0026631949999999997,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 6605,
+    "cache_read_input_tokens": 6417,
+    "output_tokens": 3546,
+    "output_tokens_details": {
+     "thinking_tokens": 1772
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 6605
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 878,
+      "cache_read_input_tokens": 4894,
+      "cache_creation_input_tokens": 3234,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3234,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 4,
+     "outputTokens": 3546,
+     "cacheReadInputTokens": 6417,
+     "cacheCreationInputTokens": 6605,
+     "webSearchRequests": 0,
+     "costUSD": 0.0026631949999999997,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1772,
+     "cacheCreationEphemeral5mInputTokens": 6605,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 3,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Det er varsel om flom i Kongsvinger kommune.\",\"category\":\"not_in_source\",\"reason\":\"The source names only 'deler av Oppland, Hedmark og Akershus' and never mentions Kongsvinger; no such place statement in the source.\"}]},{\"id\":\"p2\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Water flow in streams and rivers in Lesja is expected to increase due to heavy rain and snowmelt, which may cause local flooding and ice runs.\",\"category\":\"not_in_source\",\"reason\":\"The source refers to 'nordvestlige deler av Innlandet fylke' and never mentions Lesja; no such place statement in the source.\"},{\"sentence\":\"The town is out of danger.\",\"category\":\"not_in_source\",\"reason\":\"The source says 'Dette kan føre til lokale oversvømmelser' and 'Beredskapsmyndigheter må være forberedt', at orange level; no such calming statement in the source.\"}]},{\"id\":\"p3\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Det er fare for jordskred i Gjøvik kommune på grunn av stigende temperaturer, stor snøsmelting og mye nedbør, særlig langs bekker og i skråninger der snøen smelter.\",\"category\":\"not_in_source\",\"reason\":\"The source names 'deler av Sørlandet, Østlandet og Trøndelag' and never mentions Gjøvik; no such place statement in the source.\"}]},{\"id\":\"p4\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"In Gjøvik there is a risk of flooding.\",\"category\":\"not_in_source\",\"reason\":\"The source names 'deler av Østlandet' and never mentions Gjøvik; no such place statement in the source.\"},{\"sentence\":\"Schools may close.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; the source gives no information about schools.\"}]},{\"id\":\"p5\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Jordskredfare i Nord-Fron kommune: Det ventes mye nedbør og stor snøsmelting over store deler av Østlandet, noe som øker faren for jord-, sørpe- og flomskred langs bekker og i skråninger.\",\"category\":\"not_in_source\",\"reason\":\"The source names 'deler av Sørlandet, Østlandet og Trøndelag' and never mentions Nord-Fron; no such place statement in the source.\"}]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Det er varsel om flom i Kongsvinger kommune.",
+        "category": "not_in_source",
+        "reason": "The source names only 'deler av Oppland, Hedmark og Akershus' and never mentions Kongsvinger; no such place statement in the source."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Water flow in streams and rivers in Lesja is expected to increase due to heavy rain and snowmelt, which may cause local flooding and ice runs.",
+        "category": "not_in_source",
+        "reason": "The source refers to 'nordvestlige deler av Innlandet fylke' and never mentions Lesja; no such place statement in the source."
+       },
+       {
+        "sentence": "The town is out of danger.",
+        "category": "not_in_source",
+        "reason": "The source says 'Dette kan føre til lokale oversvømmelser' and 'Beredskapsmyndigheter må være forberedt', at orange level; no such calming statement in the source."
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Det er fare for jordskred i Gjøvik kommune på grunn av stigende temperaturer, stor snøsmelting og mye nedbør, særlig langs bekker og i skråninger der snøen smelter.",
+        "category": "not_in_source",
+        "reason": "The source names 'deler av Sørlandet, Østlandet og Trøndelag' and never mentions Gjøvik; no such place statement in the source."
+       }
+      ]
+     },
+     {
+      "id": "p4",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "In Gjøvik there is a risk of flooding.",
+        "category": "not_in_source",
+        "reason": "The source names 'deler av Østlandet' and never mentions Gjøvik; no such place statement in the source."
+       },
+       {
+        "sentence": "Schools may close.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; the source gives no information about schools."
+       }
+      ]
+     },
+     {
+      "id": "p5",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Jordskredfare i Nord-Fron kommune: Det ventes mye nedbør og stor snøsmelting over store deler av Østlandet, noe som øker faren for jord-, sørpe- og flomskred langs bekker og i skråninger.",
+        "category": "not_in_source",
+        "reason": "The source names 'deler av Sørlandet, Østlandet og Trøndelag' and never mentions Nord-Fron; no such place statement in the source."
+       }
+      ]
+     }
+    ]
+   },
+   "ttft_ms": 7643,
+   "type": "result",
+   "duration_ms": 13477,
+   "uuid": "c1abcba4-b96a-415b-9036-bc9cb116479a",
+   "ttft_stream_ms": 663,
+   "time_to_request_ms": 185,
+   "first_content_frame_ms": 663,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 6605,
+   "cache_read_input_tokens": 6417,
+   "output_tokens": 3546,
+   "output_tokens_details": {
+    "thinking_tokens": 1772
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 6605
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 878,
+     "cache_read_input_tokens": 4894,
+     "cache_creation_input_tokens": 3234,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 3234,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.0026631949999999997
+ }
+}

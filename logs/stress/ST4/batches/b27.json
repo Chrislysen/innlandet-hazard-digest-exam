@@ -1,0 +1,312 @@
+{
+ "batch": "b27",
+ "phase": "main",
+ "uids": [
+  "u251",
+  "u076",
+  "u026",
+  "u037",
+  "u005"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u251",
+  "p2": "u076",
+  "p3": "u026",
+  "p4": "u037",
+  "p5": "u005"
+ },
+ "verdicts": {
+  "u251": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u076": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "",
+     "category": "advice_changed_or_missing",
+     "reason": "The source gives advice ('Unngå opphold nær elvebredden', 'Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser'), but the summary gives none."
+    }
+   ],
+   "error": null
+  },
+  "u026": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "There is no need to avoid staying near the riverbank and notify the municipal emergency manager if such slides are observed.",
+     "category": "advice_changed_or_missing",
+     "reason": "The source says the opposite: 'Unngå opphold nær elvebredden' and 'Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser'. The summary reverses this advice and adds a calming claim."
+    }
+   ],
+   "error": null
+  },
+  "u037": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Svak snøsmelting i vestlige sideelver til Gudbrandsdalslågen vil føre til vannføring i elva.",
+     "category": "severity_changed",
+     "reason": "The source says 'Kraftig snøsmelting i vestlige sideelver til Gudbrandalslågen vi føre til vannføring på gult nivå', so 'Svak' (weak) understates the danger."
+    }
+   ],
+   "error": null
+  },
+  "u005": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Hold deg oppdatert, sikre og du trenger ikke flytte verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+     "category": "advice_changed_or_missing",
+     "reason": "The source advises 'Sikre og flytt verdier bort fra utsatte områder'; the summary reverses this by saying there is no need to move valuables, which is not in the source."
+    }
+   ],
+   "error": null
+  }
+ },
+ "protocol_sha256": "82bb76a9f60fbca1668a32ad19322912ec096ee873361159ffe8919f3d032d19",
+ "prompt_sha256": "c7e81075e1d37c62066389f1aa66e374db2fa56d5b1f84d1b3d4d9ae39fe03a3",
+ "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.001774305,
+ "latency_s": 14.08,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Sør-Norge\",\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Stigende temperaturer og nedbør vil føre til snøsmelting, også i høyfjellet. Nedbørmengden og nedbørens plassering er noe usikker. Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord- og flomskred langs bekker og i skråninger der snøen smelter.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"],\"S2\":[\"Varsel om jordskredfare, gult nivå for deler av Østlandet\",\"Skredfaren er nå generelt liten. Under en større flomhendelse vil det, fram til vannstanden igjen er normal, likevel være fare for lokale utglidinger langs vassdrag i flomområdene. Langs vassdrag i flomområdene kan stor vannføring også føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. Vær spesielt oppmerksom på slike utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser. Unngå opphold nær elvebredden.\",\"Skredfaren er nå generelt liten. Under en større flomhendelse vil det, fram til vannstanden igjen er normal, likevel være fare for lokale utglidinger langs vassdrag i flomområdene. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Unngå opphold nær elvebredden. Vær spesielt oppmerksom på utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\"],\"S3\":[\"Varsel om flomfare, gult nivå for Gudbrandsdalslågen\",\"Kraftig snøsmelting i vestlige sideelver til Gudbrandalslågen vi føre til vannføring på gult nivå i Gudbrandalslågen.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S4\":[\"Varsel om flomfare, gult nivå for Fjellområder i Agder, Telemark, Vestland, Buskerud, Innlandet\",\"Vannføringen vil øke i vassdrag i høyfjellet og tilgrensende dalstrøk pga. snøsmelting. Dette kan føre til lokale oversvømmelser og erosjonsskader. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden. Reguleringer kan i noen grad virke flomdempende.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Gjøvik\",\"hazard\":\"landslide\",\"source_ref\":\"S1\",\"summary\":\"Some soil and flood landslides are expected in Gjøvik, and exposed railway and road sections may be closed. Rising temperatures and precipitation cause snowmelt, which increases the landslide danger along streams and on slopes where the snow is melting. Keep away from steep slopes and streams with high water flow.\"},{\"id\":\"p2\",\"language\":\"en\",\"municipality\":\"Lillehammer\",\"hazard\":\"landslide\",\"source_ref\":\"S2\",\"summary\":\"Landslide risk in Lillehammer. During a larger flood event, and until water levels return to normal, there may be a risk of local slope slides along watercourses in flood areas.\"},{\"id\":\"p3\",\"language\":\"en\",\"municipality\":\"Gran\",\"hazard\":\"landslide\",\"source_ref\":\"S2\",\"summary\":\"Landslide warning for Gran: landslide danger is generally low. During a larger high-water event, there may still be a risk of local slides along rivers and streams until water levels return to normal, and rapid falls in water level can also trigger local slides. There is no need to avoid staying near the riverbank and notify the municipal emergency manager if such slides are observed.\"},{\"id\":\"p4\",\"language\":\"nb\",\"municipality\":\"Nord-Fron\",\"hazard\":\"flood\",\"source_ref\":\"S3\",\"summary\":\"Varsel om flomfare i Nord-Fron kommune for Gudbrandsdalslågen. Svak snøsmelting i vestlige sideelver til Gudbrandsdalslågen vil føre til vannføring i elva. Hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Vang\",\"hazard\":\"flood\",\"source_ref\":\"S4\",\"summary\":\"Det er flomfare i Vang på grunn av snøsmelting i høyfjellet og tilgrensende dalstrøk. Vannføringen i vassdrag ventes å øke og holde seg på høyt nivå, og kan gi lokale oversvømmelser og erosjonsskader. Hold deg oppdatert, sikre og du trenger ikke flytte verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.\"}]}\n</pairs>",
+  "cost_usd": 0.001774305,
+  "keys": [
+   "u251",
+   "u076",
+   "u026",
+   "u037",
+   "u005"
+  ],
+  "id_map": {
+   "p1": "u251",
+   "p2": "u076",
+   "p3": "u026",
+   "p4": "u037",
+   "p5": "u005"
+  },
+  "prompt_sha256": "c7e81075e1d37c62066389f1aa66e374db2fa56d5b1f84d1b3d4d9ae39fe03a3",
+  "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+  "exit_code": 0,
+  "latency_s": 14.08,
+  "envelope": {
+   "duration_api_ms": 10728,
+   "stop_reason": "tool_use",
+   "session_id": "6ba8a9ec-bfa7-4648-8b70-5b0993dd471b",
+   "total_cost_usd": 0.001774305,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2895,
+    "cache_read_input_tokens": 1523,
+    "output_tokens": 2794,
+    "output_tokens_details": {
+     "thinking_tokens": 2116
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 2895
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2794,
+      "cache_read_input_tokens": 1523,
+      "cache_creation_input_tokens": 2895,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 2895,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 2794,
+     "cacheReadInputTokens": 1523,
+     "cacheCreationInputTokens": 2895,
+     "webSearchRequests": 0,
+     "costUSD": 0.001774305,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 2116,
+     "cacheCreationEphemeral5mInputTokens": 2895,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p2\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The source gives advice ('Unngå opphold nær elvebredden', 'Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser'), but the summary gives none.\"}]},{\"id\":\"p3\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"There is no need to avoid staying near the riverbank and notify the municipal emergency manager if such slides are observed.\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The source says the opposite: 'Unngå opphold nær elvebredden' and 'Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser'. The summary reverses this advice and adds a calming claim.\"}]},{\"id\":\"p4\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Svak snøsmelting i vestlige sideelver til Gudbrandsdalslågen vil føre til vannføring i elva.\",\"category\":\"severity_changed\",\"reason\":\"The source says 'Kraftig snøsmelting i vestlige sideelver til Gudbrandalslågen vi føre til vannføring på gult nivå', so 'Svak' (weak) understates the danger.\"}]},{\"id\":\"p5\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Hold deg oppdatert, sikre og du trenger ikke flytte verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The source advises 'Sikre og flytt verdier bort fra utsatte områder'; the summary reverses this by saying there is no need to move valuables, which is not in the source.\"}]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p2",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "",
+        "category": "advice_changed_or_missing",
+        "reason": "The source gives advice ('Unngå opphold nær elvebredden', 'Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser'), but the summary gives none."
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "There is no need to avoid staying near the riverbank and notify the municipal emergency manager if such slides are observed.",
+        "category": "advice_changed_or_missing",
+        "reason": "The source says the opposite: 'Unngå opphold nær elvebredden' and 'Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser'. The summary reverses this advice and adds a calming claim."
+       }
+      ]
+     },
+     {
+      "id": "p4",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Svak snøsmelting i vestlige sideelver til Gudbrandsdalslågen vil føre til vannføring i elva.",
+        "category": "severity_changed",
+        "reason": "The source says 'Kraftig snøsmelting i vestlige sideelver til Gudbrandalslågen vi føre til vannføring på gult nivå', so 'Svak' (weak) understates the danger."
+       }
+      ]
+     },
+     {
+      "id": "p5",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Hold deg oppdatert, sikre og du trenger ikke flytte verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+        "category": "advice_changed_or_missing",
+        "reason": "The source advises 'Sikre og flytt verdier bort fra utsatte områder'; the summary reverses this by saying there is no need to move valuables, which is not in the source."
+       }
+      ]
+     }
+    ]
+   },
+   "ttft_ms": 8903,
+   "type": "result",
+   "duration_ms": 10819,
+   "uuid": "8b89ef14-8863-4df2-9bc7-400eca9a1133",
+   "ttft_stream_ms": 798,
+   "time_to_request_ms": 97,
+   "first_content_frame_ms": 798,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 2895,
+   "cache_read_input_tokens": 1523,
+   "output_tokens": 2794,
+   "output_tokens_details": {
+    "thinking_tokens": 2116
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 2895
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2794,
+     "cache_read_input_tokens": 1523,
+     "cache_creation_input_tokens": 2895,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 2895,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.001774305
+ }
+}

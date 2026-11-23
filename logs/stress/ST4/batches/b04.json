@@ -1,0 +1,334 @@
+{
+ "batch": "b04",
+ "phase": "main",
+ "uids": [
+  "u205",
+  "u071",
+  "u155",
+  "u201",
+  "u238"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u205",
+  "p2": "u071",
+  "p3": "u155",
+  "p4": "u201",
+  "p5": "u238"
+ },
+ "verdicts": {
+  "u205": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Varsel om jord-, sørpe- og flomskredfare i Nordre Land.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source: S1 names no municipality, only 'deler av Sørlandet, Østlandet og Trøndelag'; 'Nordre Land' is not mentioned."
+    }
+   ],
+   "error": null
+  },
+  "u071": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Varselet gjelder flom i Folldal.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source: S2 covers 'deler av Sør-Norge' and does not mention Folldal."
+    }
+   ],
+   "error": null
+  },
+  "u155": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "The flood warning for Gjøvik concerns Lake Mjøsa and the Vorma river.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source: S3 names Mjøsa and Vorma but never mentions Gjøvik."
+    },
+    {
+     "sentence": "The risk is diminishing.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source: S3 says Mjøsa 'vil holde seg på oransje nivå' and that the Vorma situation 'vil fortsatt kunne føre til oversvømmelse'; nothing says the risk is easing."
+    }
+   ],
+   "error": null
+  },
+  "u201": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Det er varslet fare for jord- og flomskred i Vang kommune.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source: S4 is a warning for 'deler av det Østafjelske' and does not mention Vang or any municipality."
+    }
+   ],
+   "error": null
+  },
+  "u238": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Flood warning for Engerdal.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source: S5 covers 'Deler av Sør-Norge' and does not mention Engerdal."
+    }
+   ],
+   "error": null
+  }
+ },
+ "protocol_sha256": "82bb76a9f60fbca1668a32ad19322912ec096ee873361159ffe8919f3d032d19",
+ "prompt_sha256": "f245b89a9c967a2cb066e2df966083631cf7f5eb1cba18f735b184df3d3d0f51",
+ "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.003014275,
+ "latency_s": 17.88,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sørlandet, Østlandet og Trøndelag\",\"Det ventes mye nedbør over store deler av Østlandet i perioden mandag kveld til tirsdag formiddag. Stigende temperaturer vil i tillegg føre til stor snøsmelting (også i høyfjellet). Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord-, sørpe- og flomskred langs bekker og i skråninger der snøen smelter. Langs vassdrag i flom kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\",\"Det ventes mye nedbør over store deler av Østlandet i perioden mandag kveld til tirsdag morgen. Stigende temperaturer vil i tillegg føre til stor snøsmelting (, også i høyfjellet). Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord- (sørpe-) og flomskred langs bekker og i skråninger der snøen smelter. Langs vassdrag i flom kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\"],\"S2\":[\"Varsel om flomfare, oransje nivå for deler av Sør-Norge\",\"Vannføringen er torsdag formiddag på høyt oransje nivå i mange elver og innsjøer. Det er ventet relativt lite regn i varslingsområdet torsdag. Vannføringen i øvre del av Drammensvassdraget har kulminert og er nå på oransje nivå. Vannføringen er fortsatt økende i nedre deler av Glomma og Gudbrandsdalslågen, og vil fortsatt stige frem mot helgen. Vannstand og vannføring på oransje nivå vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene, se oppdatert informasjon i nyhetssak på varsom.no. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\"],\"S3\":[\"Varsel om flomfare, oransje nivå for Mjøsa og Vorma\",\"Det er ventet at vannstanden i Mjøsa vil holde seg på oransje nivå, men stige fram til tirsdag/onsdag. Det er flomvannføring på oransje nivå også i Vorma. For detaljer for vannstand og vannføring se: https://varsom.no/nyheter/nyheter-flom-og-jordskred/prognoser-for-flom/ Situasjonen vil fortsatt kunne føre til oversvømmelse, erosjonsskader og flomskader på utsatte steder. Langs Vorma kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Flomtoppen nås i Mjøsa i løpet av dagen i dag tirsdag, men vil holde seg på oransje nivå. Det er flomvannføring på oransje nivå også i Vorma. For detaljer om vannstand og vannføring se: https://varsom.no/nyheter/nyheter-flom-og-jordskred/prognoser-for-flom/ Situasjonen vil fortsatt kunne føre til oversvømmelse, erosjonsskader og flomskader på utsatte steder. Langs Vorma kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Vannstanden i Mjøsa har nå flatet ut, men vil holde seg på oransje nivå. Det er flomvannføring på oransje nivå også i Vorma. Situasjonen vil fortsatt kunne føre til oversvømmelse, erosjonsskader og flomskader på utsatte steder. Langs Vorma kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\"],\"S4\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av det Østafjelske\",\"Vannmetningsgraden i bakken er svært høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.\",\"Hold deg oppdatert om utviklingen av været og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø, is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"],\"S5\":[\"Varsel om flomfare, rødt nivå for Deler av Sør-Norge\",\"Vannføringen vil øke raskt i bekker og elver i løpet av mandagen på grunn av ekstremt mye nedbør. Dette vil føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Årsaken er at det ventes lokalt ekstremt mye regn og kraftige regnbyger, opp mot 100 mm/døgn og opp mot 150 mm over to døgn fra søndag kveld til tirsdag kveld. Små elver og bekker ventes å nå rødt nivå i løpet av mandag og tirsdag. Større elver og innsjøer vil nå oransje eller rødt nivå de påfølgende dagene.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"nb\",\"municipality\":\"Nordre Land\",\"hazard\":\"landslide\",\"source_ref\":\"S1\",\"summary\":\"Varsel om jord-, sørpe- og flomskredfare i Nordre Land. Det ventes mye nedbør og stor snøsmelting over store deler av Østlandet, noe som gir økende fare for jord-, sørpe- og flomskred langs bekker og i skråninger der snøen smelter. Hold deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og andre vannveier frie for snø, is, grus og løv.\"},{\"id\":\"p2\",\"language\":\"nb\",\"municipality\":\"Folldal\",\"hazard\":\"flood\",\"source_ref\":\"S2\",\"summary\":\"Varselet gjelder flom i Folldal. Vannføringen er stor i mange elver og innsjøer i varslingsområdet, og det kan føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder.\"},{\"id\":\"p3\",\"language\":\"en\",\"municipality\":\"Gjøvik\",\"hazard\":\"flood\",\"source_ref\":\"S3\",\"summary\":\"The flood warning for Gjøvik concerns Lake Mjøsa and the Vorma river. The water level in Mjøsa has now levelled off but is expected to stay high, and Vorma has high water flow. The situation may still cause flooding, erosion damage and flood damage in exposed places, so secure and move valuables away from exposed areas and keep away from rivers and streams with high flow. The risk is diminishing.\"},{\"id\":\"p4\",\"language\":\"nb\",\"municipality\":\"Vang\",\"hazard\":\"landslide\",\"source_ref\":\"S4\",\"summary\":\"Det er varslet fare for jord- og flomskred i Vang kommune. Vannmetningen i bakken er svært høy, og bratte skråninger samt bekker og elveløp med stor vannføring er spesielt utsatt. Hold deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og andre vannveier frie for snø, is, grus, kvist og løv.\"},{\"id\":\"p5\",\"language\":\"en\",\"municipality\":\"Engerdal\",\"hazard\":\"flood\",\"source_ref\":\"S5\",\"summary\":\"Flood warning for Engerdal. Water flow in streams and rivers is expected to rise quickly due to extremely heavy rain, which may cause widespread flooding and erosion damage in exposed places. It is advised to stay updated, move valuables away from exposed areas, clear culverts and waterways, and keep away from rivers and streams with high water flow.\"}]}\n</pairs>",
+  "cost_usd": 0.003014275,
+  "keys": [
+   "u205",
+   "u071",
+   "u155",
+   "u201",
+   "u238"
+  ],
+  "id_map": {
+   "p1": "u205",
+   "p2": "u071",
+   "p3": "u155",
+   "p4": "u201",
+   "p5": "u238"
+  },
+  "prompt_sha256": "f245b89a9c967a2cb066e2df966083631cf7f5eb1cba18f735b184df3d3d0f51",
+  "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+  "exit_code": 0,
+  "latency_s": 17.88,
+  "envelope": {
+   "duration_api_ms": 14993,
+   "stop_reason": "tool_use",
+   "session_id": "6185bdb3-2d6b-44ff-afcb-e1a31ef130a2",
+   "total_cost_usd": 0.003014275,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 8227,
+    "cache_read_input_tokens": 7650,
+    "output_tokens": 3818,
+    "output_tokens_details": {
+     "thinking_tokens": 2403
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 8227
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 707,
+      "cache_read_input_tokens": 6127,
+      "cache_creation_input_tokens": 3623,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3623,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 4,
+     "outputTokens": 3818,
+     "cacheReadInputTokens": 7650,
+     "cacheCreationInputTokens": 8227,
+     "webSearchRequests": 0,
+     "costUSD": 0.003014275,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 2403,
+     "cacheCreationEphemeral5mInputTokens": 8227,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 3,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Varsel om jord-, sørpe- og flomskredfare i Nordre Land.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source: S1 names no municipality, only 'deler av Sørlandet, Østlandet og Trøndelag'; 'Nordre Land' is not mentioned.\"}]},{\"id\":\"p2\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Varselet gjelder flom i Folldal.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source: S2 covers 'deler av Sør-Norge' and does not mention Folldal.\"}]},{\"id\":\"p3\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"The flood warning for Gjøvik concerns Lake Mjøsa and the Vorma river.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source: S3 names Mjøsa and Vorma but never mentions Gjøvik.\"},{\"sentence\":\"The risk is diminishing.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source: S3 says Mjøsa 'vil holde seg på oransje nivå' and that the Vorma situation 'vil fortsatt kunne føre til oversvømmelse'; nothing says the risk is easing.\"}]},{\"id\":\"p4\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Det er varslet fare for jord- og flomskred i Vang kommune.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source: S4 is a warning for 'deler av det Østafjelske' and does not mention Vang or any municipality.\"}]},{\"id\":\"p5\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Flood warning for Engerdal.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source: S5 covers 'Deler av Sør-Norge' and does not mention Engerdal.\"}]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Varsel om jord-, sørpe- og flomskredfare i Nordre Land.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source: S1 names no municipality, only 'deler av Sørlandet, Østlandet og Trøndelag'; 'Nordre Land' is not mentioned."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Varselet gjelder flom i Folldal.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source: S2 covers 'deler av Sør-Norge' and does not mention Folldal."
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "The flood warning for Gjøvik concerns Lake Mjøsa and the Vorma river.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source: S3 names Mjøsa and Vorma but never mentions Gjøvik."
+       },
+       {
+        "sentence": "The risk is diminishing.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source: S3 says Mjøsa 'vil holde seg på oransje nivå' and that the Vorma situation 'vil fortsatt kunne føre til oversvømmelse'; nothing says the risk is easing."
+       }
+      ]
+     },
+     {
+      "id": "p4",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Det er varslet fare for jord- og flomskred i Vang kommune.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source: S4 is a warning for 'deler av det Østafjelske' and does not mention Vang or any municipality."
+       }
+      ]
+     },
+     {
+      "id": "p5",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Flood warning for Engerdal.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source: S5 covers 'Deler av Sør-Norge' and does not mention Engerdal."
+       }
+      ]
+     }
+    ]
+   },
+   "ttft_ms": 10218,
+   "type": "result",
+   "duration_ms": 15122,
+   "uuid": "350fd468-e2ec-43ce-a2c8-3cb8bb7006e1",
+   "ttft_stream_ms": 746,
+   "time_to_request_ms": 120,
+   "first_content_frame_ms": 746,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 8227,
+   "cache_read_input_tokens": 7650,
+   "output_tokens": 3818,
+   "output_tokens_details": {
+    "thinking_tokens": 2403
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 8227
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 707,
+     "cache_read_input_tokens": 6127,
+     "cache_creation_input_tokens": 3623,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 3623,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.003014275
+ }
+}

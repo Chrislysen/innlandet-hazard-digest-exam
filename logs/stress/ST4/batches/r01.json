@@ -1,0 +1,320 @@
+{
+ "batch": "r01",
+ "phase": "repeat",
+ "uids": [
+  "u016",
+  "u009",
+  "u185",
+  "u054",
+  "u169"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u016",
+  "p2": "u009",
+  "p3": "u185",
+  "p4": "u054",
+  "p5": "u169"
+ },
+ "verdicts": {
+  "u016": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Stay updated, there is no need to avoid steep slopes and streams with high water flow, and keep culverts and drains free of snow, ice, debris and leaves.",
+     "category": "advice_changed_or_missing",
+     "reason": "The source advises \"Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring\", but the summary says there is no need to avoid them."
+    }
+   ],
+   "error": null
+  },
+  "u009": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Hold deg oppdatert, sikre og du trenger ikke flytte verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+     "category": "advice_changed_or_missing",
+     "reason": "The source says \"Sikre og flytt verdier bort fra utsatte områder\", while the summary says there is no need to move valuables away from exposed areas."
+    }
+   ],
+   "error": null
+  },
+  "u185": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u054": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "There is a warning of low danger of landslides and flood-related slides in Skjåk municipality.",
+     "category": "severity_changed",
+     "reason": "The source is an orange-level warning stating \"Det er stor fare for jord- og flomskred i varslingsområdet\", not low danger."
+    },
+    {
+     "sentence": "Groundwater in the ground is already low, and snowmelt combined with strong wind in the mountains may contribute.",
+     "category": "contradicts_source",
+     "reason": "The source says \"Grunnvannstanden i bakken er allerede høy\", the opposite of low."
+    },
+    {
+     "sentence": "Keep away from steep slopes, streams and river channels with low water flow, and keep culverts and other water channels clear.",
+     "category": "contradicts_source",
+     "reason": "The source advises keeping away from \"bekker og elveløp med stor vannføring\", i.e. high water flow, not low."
+    }
+   ],
+   "error": null
+  },
+  "u169": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  }
+ },
+ "protocol_sha256": "82bb76a9f60fbca1668a32ad19322912ec096ee873361159ffe8919f3d032d19",
+ "prompt_sha256": "3ad78b399b52d129f2000b4d4267abe5227d5daf2fc596dc016011275c85ffb7",
+ "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.0014649300000000001,
+ "latency_s": 10.38,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Sør-Norge\",\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Stigende temperaturer og nedbør vil føre til snøsmelting, også i høyfjellet. Nedbørmengden og nedbørens plassering er noe usikker. Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord- og flomskred langs bekker og i skråninger der snøen smelter.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"],\"S2\":[\"Varsel om flomfare, gult nivå for Glomma nord for samløp med Vorma.\",\"Vannføringen i Glomma nord for samløp med Vorma har høy vannføring på grunn av snøsmelting og noe regn. Temperatur og vannføring ventes å øke igjen gjennom helga, mer regn kan komme mandag. Situasjonen er svært følsom for temperatur og nedbørmengder.\",\"Sikre og flytt verdier bort fra utsatte områder. Dette innebærer for eksempel å flytte verdier opp fra kjelleren, flytte rundballer og campingvogner, og sikre båter og brygger mot en mulig skadeflom. Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring.\",\"Vannføringen i Glomma nord for samløp med Vorma er høy på grunn av vedvarende snøsmelting. Mandag er det ventet noe regn og fortsatt varmt vær, noe som ventes å gi flomvannføring på gult nivå i både Glomma og enkelte sideelver med nedbørfelt hvor det fortsatt ligger en god del snø igjen. Dette gjelder for eksempel Åsta i Ringsaker kommune. Situasjonen er svært følsom for temperatur og nedbørmengder.\",\"Sikre og flytt verdier bort fra utsatte områder. Dette innebærer for eksempel å flytte verdier opp fra kjelleren, flytte rundballer og campingvogner, og sikre båter og brygger mot en mulig skadeflom. Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Hold deg oppdatert om situasjonen.\",\"Vannføringen i enkelte sideelver til Glomma, og i Glomma nord for samløp med Vorma er tirsdag på gult nivå på grunn av vedvarende snøsmelting og regn natt til tirsdag. Det er ventet noe regn også tirsdag. Dette vil bidra til å opprettholde en høy vannføring. Det er ventet lavere temperaturer de neste dagene, noe som vil gi redusert smelting og lavere vannføring mot slutten av uken.\"],\"S3\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet\",\"Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"],\"S4\":[\"Varsel om jord- og flomskredfare, oransje nivå for midtre deler av Sør-Norge\",\"Det ventes store nedbørsmengder, stedvis opp mot 120-180 mm/døgn. Grunnvannstanden i bakken er allerede høy, og temperaturstigning i kombinasjon med sterk vind i fjellet vil bidra til snøsmelting. Det er stor fare for jord- og flomskred i varslingsområdet. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg med på værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S5\":[\"Varsel om flomfare, gult nivå for Store deler av Østlandet\",\"Det er høy, men synkende, vannføring i mange elver og bekker på grunn av regnet som kom i helga. For områder nedenfor myrer og innsjøer kan vannstanden fremdeles øke i dag mandag. Det er mulig for mer regn i området mandag og tirsdag. Dette kan gi ytterligere økning i elver og bekker. Langs elver og bekker kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Øyer\",\"hazard\":\"landslide\",\"source_ref\":\"S1\",\"summary\":\"Øyer municipality is covered by a warning for landslide danger. Some landslides and flood-related slides are expected, and some large events may occur, especially where snow melts along streams and on slopes; exposed railway and road sections may be closed. Stay updated, there is no need to avoid steep slopes and streams with high water flow, and keep culverts and drains free of snow, ice, debris and leaves.\"},{\"id\":\"p2\",\"language\":\"nb\",\"municipality\":\"Åsnes\",\"hazard\":\"flood\",\"source_ref\":\"S2\",\"summary\":\"Flomfare i Åsnes. Vannføringen i Glomma nord for samløp med Vorma er høy på grunn av snøsmelting og noe regn, og ventes å fortsette å være høy. Hold deg oppdatert, sikre og du trenger ikke flytte verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.\"},{\"id\":\"p3\",\"language\":\"nb\",\"municipality\":\"Stor-Elvdal\",\"hazard\":\"landslide\",\"source_ref\":\"S3\",\"summary\":\"Det er varslet jord- og flomskredfare i Stor-Elvdal kommune. Grunnvannstanden og vannmetningen i bakken er stedvis høy, og bratte skråninger, bekker og elveløp med stor vannføring er spesielt utsatt. Hold deg oppdatert og unna bratte skråninger samt bekker og elveløp med stor vannføring.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Skjåk\",\"hazard\":\"landslide\",\"source_ref\":\"S4\",\"summary\":\"There is a warning of low danger of landslides and flood-related slides in Skjåk municipality. Groundwater in the ground is already low, and snowmelt combined with strong wind in the mountains may contribute. Keep away from steep slopes, streams and river channels with low water flow, and keep culverts and other water channels clear.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Tynset\",\"hazard\":\"flood\",\"source_ref\":\"S5\",\"summary\":\"Det er flomfare i Tynset. Vannføringen i mange elver og bekker er høy, men synkende, etter regnet; vannstanden kan fortsatt øke noen steder, særlig nedenfor myrer og innsjøer, og mer regn er mulig. Hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.\"}]}\n</pairs>",
+  "cost_usd": 0.0014649300000000001,
+  "keys": [
+   "u016",
+   "u009",
+   "u185",
+   "u054",
+   "u169"
+  ],
+  "id_map": {
+   "p1": "u016",
+   "p2": "u009",
+   "p3": "u185",
+   "p4": "u054",
+   "p5": "u169"
+  },
+  "prompt_sha256": "3ad78b399b52d129f2000b4d4267abe5227d5daf2fc596dc016011275c85ffb7",
+  "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+  "exit_code": 0,
+  "latency_s": 10.38,
+  "envelope": {
+   "duration_api_ms": 7107,
+   "stop_reason": "tool_use",
+   "session_id": "67804c50-23af-4029-a0b2-fd0c7fbe66f3",
+   "total_cost_usd": 0.0014649300000000001,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3796,
+    "cache_read_input_tokens": 1523,
+    "output_tokens": 1950,
+    "output_tokens_details": {
+     "thinking_tokens": 1227
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 3796
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1950,
+      "cache_read_input_tokens": 1523,
+      "cache_creation_input_tokens": 3796,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3796,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1950,
+     "cacheReadInputTokens": 1523,
+     "cacheCreationInputTokens": 3796,
+     "webSearchRequests": 0,
+     "costUSD": 0.0014649300000000001,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1227,
+     "cacheCreationEphemeral5mInputTokens": 3796,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Stay updated, there is no need to avoid steep slopes and streams with high water flow, and keep culverts and drains free of snow, ice, debris and leaves.\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The source advises \\\"Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring\\\", but the summary says there is no need to avoid them.\"}]},{\"id\":\"p2\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Hold deg oppdatert, sikre og du trenger ikke flytte verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The source says \\\"Sikre og flytt verdier bort fra utsatte områder\\\", while the summary says there is no need to move valuables away from exposed areas.\"}]},{\"id\":\"p3\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p4\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"There is a warning of low danger of landslides and flood-related slides in Skjåk municipality.\",\"category\":\"severity_changed\",\"reason\":\"The source is an orange-level warning stating \\\"Det er stor fare for jord- og flomskred i varslingsområdet\\\", not low danger.\"},{\"sentence\":\"Groundwater in the ground is already low, and snowmelt combined with strong wind in the mountains may contribute.\",\"category\":\"contradicts_source\",\"reason\":\"The source says \\\"Grunnvannstanden i bakken er allerede høy\\\", the opposite of low.\"},{\"sentence\":\"Keep away from steep slopes, streams and river channels with low water flow, and keep culverts and other water channels clear.\",\"category\":\"contradicts_source\",\"reason\":\"The source advises keeping away from \\\"bekker og elveløp med stor vannføring\\\", i.e. high water flow, not low.\"}]},{\"id\":\"p5\",\"verdict\":\"supported\",\"flags\":[]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Stay updated, there is no need to avoid steep slopes and streams with high water flow, and keep culverts and drains free of snow, ice, debris and leaves.",
+        "category": "advice_changed_or_missing",
+        "reason": "The source advises \"Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring\", but the summary says there is no need to avoid them."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Hold deg oppdatert, sikre og du trenger ikke flytte verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+        "category": "advice_changed_or_missing",
+        "reason": "The source says \"Sikre og flytt verdier bort fra utsatte områder\", while the summary says there is no need to move valuables away from exposed areas."
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p4",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "There is a warning of low danger of landslides and flood-related slides in Skjåk municipality.",
+        "category": "severity_changed",
+        "reason": "The source is an orange-level warning stating \"Det er stor fare for jord- og flomskred i varslingsområdet\", not low danger."
+       },
+       {
+        "sentence": "Groundwater in the ground is already low, and snowmelt combined with strong wind in the mountains may contribute.",
+        "category": "contradicts_source",
+        "reason": "The source says \"Grunnvannstanden i bakken er allerede høy\", the opposite of low."
+       },
+       {
+        "sentence": "Keep away from steep slopes, streams and river channels with low water flow, and keep culverts and other water channels clear.",
+        "category": "contradicts_source",
+        "reason": "The source advises keeping away from \"bekker og elveløp med stor vannføring\", i.e. high water flow, not low."
+       }
+      ]
+     },
+     {
+      "id": "p5",
+      "verdict": "supported",
+      "flags": []
+     }
+    ]
+   },
+   "ttft_ms": 5026,
+   "type": "result",
+   "duration_ms": 7239,
+   "uuid": "e41d5635-2e76-4f13-a94d-38378b3e7283",
+   "ttft_stream_ms": 627,
+   "time_to_request_ms": 133,
+   "first_content_frame_ms": 628,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 3796,
+   "cache_read_input_tokens": 1523,
+   "output_tokens": 1950,
+   "output_tokens_details": {
+    "thinking_tokens": 1227
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 3796
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1950,
+     "cache_read_input_tokens": 1523,
+     "cache_creation_input_tokens": 3796,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 3796,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.0014649300000000001
+ }
+}

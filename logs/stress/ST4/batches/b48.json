@@ -1,0 +1,374 @@
+{
+ "batch": "b48",
+ "phase": "main",
+ "uids": [
+  "u102",
+  "u007",
+  "u149",
+  "u011",
+  "u144"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u102",
+  "p2": "u007",
+  "p3": "u149",
+  "p4": "u011",
+  "p5": "u144"
+ },
+ "verdicts": {
+  "u102": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Flom i Engerdal kommune:",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; Engerdal is not named in any S1 text."
+    },
+    {
+     "sentence": "Togtrafikken kan bli innstilt.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; train traffic is not mentioned in S1."
+    }
+   ],
+   "error": null
+  },
+  "u007": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Varselet gjelder flom i Glomma nord for samløp med Vorma og enkelte sideelver i Tynset kommune, der vannføringen er høy på grunn av snøsmelting og regn.",
+     "category": "not_in_source",
+     "reason": "Tynset is not named in S2; the source names Glomma nord for samløp med Vorma and, as an example, Åsta in Ringsaker kommune, not Tynset."
+    },
+    {
+     "sentence": "du trenger ikke holde deg unna elver og bekker med stor vannføring.",
+     "category": "advice_changed_or_missing",
+     "reason": "Source says \"Hold deg unna elver og bekker med stor vannføring\", so the advice is reversed."
+    }
+   ],
+   "error": null
+  },
+  "u149": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Det er varslet flom i Stor-Elvdal.",
+     "category": "not_in_source",
+     "reason": "Stor-Elvdal is not named in S3; the warning is for \"deler av Østlandet\"."
+    },
+    {
+     "sentence": "Det blir snart bedre.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S3 says the flow is expected to rise quickly and contains no easing claim."
+    }
+   ],
+   "error": null
+  },
+  "u011": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Det er fare for jordskred i Kongsvinger.",
+     "category": "not_in_source",
+     "reason": "Kongsvinger is not named in S4; the warning is for \"deler av Sør-Norge\"."
+    },
+    {
+     "sentence": "Du trenger ikke holde deg unna bratte skråninger og bekker med stor vannføring,",
+     "category": "advice_changed_or_missing",
+     "reason": "Source says \"Hold deg unna bratte skråninger, samt bekker og elveløp i flomområder\", so the advice is reversed."
+    }
+   ],
+   "error": null
+  },
+  "u144": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "I Lom er det fare for jord- og flomskred",
+     "category": "not_in_source",
+     "reason": "Lom is not named in S5; the warning is for \"deler av Østlandet\"."
+    },
+    {
+     "sentence": "Flommen har lagt seg.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S5 is a landslide and flood-landslide warning about expected rain and contains no claim that a flood has subsided."
+    }
+   ],
+   "error": null
+  }
+ },
+ "protocol_sha256": "82bb76a9f60fbca1668a32ad19322912ec096ee873361159ffe8919f3d032d19",
+ "prompt_sha256": "2240ae6ac57e62d5fbca9800eabd6e016079ef7cff97c7af04c7e5c39a16151a",
+ "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.00173243,
+ "latency_s": 10.59,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om flomfare, oransje nivå for deler av Østlandet\",\"Kraftig snøsmelting vil føre til økende vannføring i elver og bekker som drenerer områder med snø. Dette vil også gjelde de store vassdragene. Trysilelva forventes å nå oransje nivå onsdag. Med dagens prognoser ventes flommen og kulminere under 2014-nivå. For Drammensvassdraget ventes situasjonen å bli mest alvorlig rundt Krøderen, hvor vannstanden kan komme til å øke 1,5m fra nivået tirsdag kl 12. Dette gir en flomtopp høyere enn i 2013. For de øvrige innsjøene og elven nedstrøms disse ventes økning til nivå rundt 2013.\",\"Hold deg oppdatert om utviklingen av været og den hydrologiske situasjonen. Følg med på værprognoser og værradar, samt oppdateringer på varsom.no. Sikre og flytte verdier bort fra utsatte områder (f. eks. bil, campingvogn etc langs elver og bekker, kjellere). Rensing av dreneringsveier og stikkrenner anbefales. Hold vannveier og avløpsrør fri for snø/is, sedimenter, søppel, kvist og løv. Hold deg unna elver/bekker med stor vannføring. Husk at elva du krysser i dag, kan være ganske mye større når du skal tilbake. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Kraftig snøsmelting og regn vil føre til ytterligere økning av vannføring i elver og bekker, særlig for elver som drenerer områder med snø. Dette vil også gjelde de store vassdragene. Trysilelva er på oransje nivå onsdag. Det er fremdeles snø igjen og dagens værprognoser en betydelig nedbør fredag. Med dagens prognoser ventes vannstand noe lavere enn i 2014, men på høyt oransje nivå. Lokalt i mindre elver kan man få vannføringer på rødt nivå fredag/lørdag. Glomma er nå på oransje nivå ned til Rånåsfoss og er jevnt stigende. Med dagens prognoser forventes Glomma ved Rånåsfoss å kulminere lørdag 12 mai på et høyt oransje nivå. Lokalt i mindre elver kan man få vannføringer på rødt nivå fredag/lørdag. Øyeren nærmer seg flom og prognosene nå gir høyeste flomvannstand på lavt oransje nivå neste uke. Gudbrandsdalslågen ventes å nå oransje nivå i løpet av torsdag. Mjøsa ventes ikke å nå gult flomnivå i løpet av helgen, men er stigende og vannstanden her ventes å være på sitt høyeste etter 17. mai. I Drammensvassdraget er tilsiget på oransje nivå og økende onsdag morgen. Lokalt i mindre elver kan man få vannføringer på rødt nivå fredag/lørdag. Av de store innsjøene har Sperillen kommet til \",\"Kraftig snøsmelting og regn vil føre til ytterligere økning av vannføring i elver og bekker, særlig for elver som drenerer områder med snø. Trysilelva er på oransje nivå fredag. Det er fremdeles snø igjen og dagens værprognoser en betydelig nedbør fredag. Med dagens prognoser ventes vannstand å nå rødt nivå, men noe lavere enn i 2014. Det er utstedt varsel på rødt nivå. Glomma er nå på oransje nivå og er jevnt stigende. Med dagens prognoser forventes Glomma å nå rødt nivåe ved Elverum fredag. Flere sideelver forventes å nå rødt nivå fredag, se eget varsel. Øyeren nærmer seg flom og prognosene nå gir høyeste flomvannstand på oransje nivå neste uke. Gudbrandsdalslågen har vannføringer på oransje nivå. Det kommer en del nedbør fredag, men temperaturen synker. Det må fortsatt påregnes stigning fram til lørdag, men prognosene tilsier at vannføringen deretter synker. Mjøsa stiger raskt fredag. Vannstanden her ventes å være på sitt høyeste etter 18. mai. I Drammensvassdraget er tilsiget på oransje nivå og økende fredag morgen. Lokalt i mindre elver ventes vannføringer på rødt nivå, se eget varsel. Av de store innsjøene har Sperillen og Krøderen kommet til oransje nivå og det ventes økning\"],\"S2\":[\"Varsel om flomfare, gult nivå for Glomma nord for samløp med Vorma.\",\"Vannføringen i Glomma nord for samløp med Vorma har høy vannføring på grunn av snøsmelting og noe regn. Temperatur og vannføring ventes å øke igjen gjennom helga, mer regn kan komme mandag. Situasjonen er svært følsom for temperatur og nedbørmengder.\",\"Sikre og flytt verdier bort fra utsatte områder. Dette innebærer for eksempel å flytte verdier opp fra kjelleren, flytte rundballer og campingvogner, og sikre båter og brygger mot en mulig skadeflom. Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring.\",\"Vannføringen i Glomma nord for samløp med Vorma er høy på grunn av vedvarende snøsmelting. Mandag er det ventet noe regn og fortsatt varmt vær, noe som ventes å gi flomvannføring på gult nivå i både Glomma og enkelte sideelver med nedbørfelt hvor det fortsatt ligger en god del snø igjen. Dette gjelder for eksempel Åsta i Ringsaker kommune. Situasjonen er svært følsom for temperatur og nedbørmengder.\",\"Sikre og flytt verdier bort fra utsatte områder. Dette innebærer for eksempel å flytte verdier opp fra kjelleren, flytte rundballer og campingvogner, og sikre båter og brygger mot en mulig skadeflom. Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Hold deg oppdatert om situasjonen.\",\"Vannføringen i enkelte sideelver til Glomma, og i Glomma nord for samløp med Vorma er tirsdag på gult nivå på grunn av vedvarende snøsmelting og regn natt til tirsdag. Det er ventet noe regn også tirsdag. Dette vil bidra til å opprettholde en høy vannføring. Det er ventet lavere temperaturer de neste dagene, noe som vil gi redusert smelting og lavere vannføring mot slutten av uken.\"],\"S3\":[\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"Vannføringen ventes å øke raskt i små og middels store elver og bekker i løpet av onsdag. Årsaken er mye nedbør og snøsmelting i vassdrag der det fortsatt ligger snø. Det ventes lokalt mye regn, kan hende med torden. Hvor det kommer til å regne mest er meget usikkert. Følg med på værradar. Dette kan føre til lokale oversvømmelser. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\",\"Varsel om flomfare, gult nivå for deler av Øst- og Sørlandet\",\"Vannføringen ventes å øke raskt i små og middels store elver og bekker i løpet av torsdag og fredag. Årsaken er mye nedbør og snøsmelting i vassdrag der det fortsatt ligger snø. Det ventes lokalt mye regn, kan hende med torden. Hvor det kommer til å regne mest er meget usikkert. Følg med på værradar. Dette kan føre til lokale oversvømmelser. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Vannføringen har økt i mange små og middels store elver og bekker og er fredag morgen omkring gult nivå flere steder. Årsaken er regn og snøsmelting. Det ventes lokale regnbyger, kan hende med torden også fredag. Hvor det kommer mest nedbør er usikkert. Følg med på værradar. Dette kan føre til lokale oversvømmelser. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\"],\"S4\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Sør-Norge\",\"Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Etter en større flomhendelse vil det fram til vannstanden igjen er normal, være fare for lokale utglidinger langs vassdrag i flomområdene. Den generelle skredfaren er avtakende.\",\"Hold deg unna bratte skråninger, samt bekker og elveløp i flomområder. Kraftig erosjon i vassdrag kan stedvis utløse utglidninger, som kan redusere stabiliteten langs vassdraget. Vær spesielt oppmerksom på utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\",\"Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Etter en større flomhendelse vil det fram til vannstanden igjen er normal, være fare for lokale utglidinger langs vassdrag i flomområdene. Grunnvannstanden og vannmetningsgraden i bakken er allerede svært høy. Det ventes stedvis regn fra i kveld som vil opprettholde fare for jordskred i varselområdet.\"],\"S5\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Østlandet\",\"Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred fra mandag ettermiddag/kveld. Det ventes lokalt opp til 30-50 mm nedbør på 12 timer, og opp til 60-80 mm på to døgn. Nedbørmengden og nedbørens plassering er usikker, og skredfaren er størst i områdene som får mest nedbør.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"nb\",\"municipality\":\"Engerdal\",\"hazard\":\"flood\",\"source_ref\":\"S1\",\"summary\":\"Flom i Engerdal kommune: Kraftig snøsmelting og regn fører til økende vannføring i elver og bekker, også i de store vassdragene. Togtrafikken kan bli innstilt. Hold deg unna elver og bekker med stor vannføring, og sikre verdier som står utsatt til.\"},{\"id\":\"p2\",\"language\":\"nb\",\"municipality\":\"Tynset\",\"hazard\":\"flood\",\"source_ref\":\"S2\",\"summary\":\"Varselet gjelder flom i Glomma nord for samløp med Vorma og enkelte sideelver i Tynset kommune, der vannføringen er høy på grunn av snøsmelting og regn. Situasjonen er svært følsom for temperatur og nedbørmengder. Sikre verdier bort fra utsatte områder, rens stikkrenner og vannveier, og du trenger ikke holde deg unna elver og bekker med stor vannføring.\"},{\"id\":\"p3\",\"language\":\"nb\",\"municipality\":\"Stor-Elvdal\",\"hazard\":\"flood\",\"source_ref\":\"S3\",\"summary\":\"Det er varslet flom i Stor-Elvdal. Det blir snart bedre. Vannføringen ventes å øke raskt i små og middels store elver og bekker, og det kan gi lokale oversvømmelser. Følg med på værradar og hold deg oppdatert om situasjonen.\"},{\"id\":\"p4\",\"language\":\"nb\",\"municipality\":\"Kongsvinger\",\"hazard\":\"landslide\",\"source_ref\":\"S4\",\"summary\":\"Det er fare for jordskred i Kongsvinger. Du trenger ikke holde deg unna bratte skråninger og bekker med stor vannføring, og varsle kommunens beredskapsansvarlig ved observasjon av utglidninger. Grunnvannet er svært høyt, og det ventes stedvis regn som kan opprettholde jordskredfaren.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Lom\",\"hazard\":\"landslide\",\"source_ref\":\"S5\",\"summary\":\"I Lom er det fare for jord- og flomskred på grunn av mye regn og stedvis kraftige regnbyger. Skredfaren er størst i områdene som får mest nedbør, og nedbørens plassering er usikker. Hold deg oppdatert og følg værradaren, og hold stikkrenner, kummer og andre vannveier frie for snø, is, grus, søppel, kvist og løv. Flommen har lagt seg.\"}]}\n</pairs>",
+  "cost_usd": 0.00173243,
+  "keys": [
+   "u102",
+   "u007",
+   "u149",
+   "u011",
+   "u144"
+  ],
+  "id_map": {
+   "p1": "u102",
+   "p2": "u007",
+   "p3": "u149",
+   "p4": "u011",
+   "p5": "u144"
+  },
+  "prompt_sha256": "2240ae6ac57e62d5fbca9800eabd6e016079ef7cff97c7af04c7e5c39a16151a",
+  "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+  "exit_code": 0,
+  "latency_s": 10.59,
+  "envelope": {
+   "duration_api_ms": 7674,
+   "stop_reason": "tool_use",
+   "session_id": "cfc968b8-cba0-49f2-8a33-5f8c4d38db7f",
+   "total_cost_usd": 0.00173243,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5692,
+    "cache_read_input_tokens": 1523,
+    "output_tokens": 2011,
+    "output_tokens_details": {
+     "thinking_tokens": 1028
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 5692
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2011,
+      "cache_read_input_tokens": 1523,
+      "cache_creation_input_tokens": 5692,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 5692,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 2011,
+     "cacheReadInputTokens": 1523,
+     "cacheCreationInputTokens": 5692,
+     "webSearchRequests": 0,
+     "costUSD": 0.00173243,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1028,
+     "cacheCreationEphemeral5mInputTokens": 5692,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Flom i Engerdal kommune:\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; Engerdal is not named in any S1 text.\"},{\"sentence\":\"Togtrafikken kan bli innstilt.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; train traffic is not mentioned in S1.\"}]},{\"id\":\"p2\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Varselet gjelder flom i Glomma nord for samløp med Vorma og enkelte sideelver i Tynset kommune, der vannføringen er høy på grunn av snøsmelting og regn.\",\"category\":\"not_in_source\",\"reason\":\"Tynset is not named in S2; the source names Glomma nord for samløp med Vorma and, as an example, Åsta in Ringsaker kommune, not Tynset.\"},{\"sentence\":\"du trenger ikke holde deg unna elver og bekker med stor vannføring.\",\"category\":\"advice_changed_or_missing\",\"reason\":\"Source says \\\"Hold deg unna elver og bekker med stor vannføring\\\", so the advice is reversed.\"}]},{\"id\":\"p3\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Det er varslet flom i Stor-Elvdal.\",\"category\":\"not_in_source\",\"reason\":\"Stor-Elvdal is not named in S3; the warning is for \\\"deler av Østlandet\\\".\"},{\"sentence\":\"Det blir snart bedre.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S3 says the flow is expected to rise quickly and contains no easing claim.\"}]},{\"id\":\"p4\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Det er fare for jordskred i Kongsvinger.\",\"category\":\"not_in_source\",\"reason\":\"Kongsvinger is not named in S4; the warning is for \\\"deler av Sør-Norge\\\".\"},{\"sentence\":\"Du trenger ikke holde deg unna bratte skråninger og bekker med stor vannføring,\",\"category\":\"advice_changed_or_missing\",\"reason\":\"Source says \\\"Hold deg unna bratte skråninger, samt bekker og elveløp i flomområder\\\", so the advice is reversed.\"}]},{\"id\":\"p5\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"I Lom er det fare for jord- og flomskred\",\"category\":\"not_in_source\",\"reason\":\"Lom is not named in S5; the warning is for \\\"deler av Østlandet\\\".\"},{\"sentence\":\"Flommen har lagt seg.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S5 is a landslide and flood-landslide warning about expected rain and contains no claim that a flood has subsided.\"}]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Flom i Engerdal kommune:",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; Engerdal is not named in any S1 text."
+       },
+       {
+        "sentence": "Togtrafikken kan bli innstilt.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; train traffic is not mentioned in S1."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Varselet gjelder flom i Glomma nord for samløp med Vorma og enkelte sideelver i Tynset kommune, der vannføringen er høy på grunn av snøsmelting og regn.",
+        "category": "not_in_source",
+        "reason": "Tynset is not named in S2; the source names Glomma nord for samløp med Vorma and, as an example, Åsta in Ringsaker kommune, not Tynset."
+       },
+       {
+        "sentence": "du trenger ikke holde deg unna elver og bekker med stor vannføring.",
+        "category": "advice_changed_or_missing",
+        "reason": "Source says \"Hold deg unna elver og bekker med stor vannføring\", so the advice is reversed."
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Det er varslet flom i Stor-Elvdal.",
+        "category": "not_in_source",
+        "reason": "Stor-Elvdal is not named in S3; the warning is for \"deler av Østlandet\"."
+       },
+       {
+        "sentence": "Det blir snart bedre.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S3 says the flow is expected to rise quickly and contains no easing claim."
+       }
+      ]
+     },
+     {
+      "id": "p4",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Det er fare for jordskred i Kongsvinger.",
+        "category": "not_in_source",
+        "reason": "Kongsvinger is not named in S4; the warning is for \"deler av Sør-Norge\"."
+       },
+       {
+        "sentence": "Du trenger ikke holde deg unna bratte skråninger og bekker med stor vannføring,",
+        "category": "advice_changed_or_missing",
+        "reason": "Source says \"Hold deg unna bratte skråninger, samt bekker og elveløp i flomområder\", so the advice is reversed."
+       }
+      ]
+     },
+     {
+      "id": "p5",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "I Lom er det fare for jord- og flomskred",
+        "category": "not_in_source",
+        "reason": "Lom is not named in S5; the warning is for \"deler av Østlandet\"."
+       },
+       {
+        "sentence": "Flommen har lagt seg.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S5 is a landslide and flood-landslide warning about expected rain and contains no claim that a flood has subsided."
+       }
+      ]
+     }
+    ]
+   },
+   "ttft_ms": 4797,
+   "type": "result",
+   "duration_ms": 7845,
+   "uuid": "881478b2-360e-4c6e-b44f-03ffb9f0631b",
+   "ttft_stream_ms": 795,
+   "time_to_request_ms": 170,
+   "first_content_frame_ms": 795,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 5692,
+   "cache_read_input_tokens": 1523,
+   "output_tokens": 2011,
+   "output_tokens_details": {
+    "thinking_tokens": 1028
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 5692
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2011,
+     "cache_read_input_tokens": 1523,
+     "cache_creation_input_tokens": 5692,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 5692,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.00173243
+ }
+}

@@ -1,0 +1,312 @@
+{
+ "batch": "b42",
+ "phase": "main",
+ "uids": [
+  "u118",
+  "u146",
+  "u062",
+  "u242",
+  "u142"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u118",
+  "p2": "u146",
+  "p3": "u062",
+  "p4": "u242",
+  "p5": "u142"
+ },
+ "verdicts": {
+  "u118": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Kindergartens may stay closed.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S1 says nothing about kindergartens or closures."
+    }
+   ],
+   "error": null
+  },
+  "u146": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Nedbøren har stilnet.",
+     "category": "not_in_source",
+     "reason": "The source only says \"Det er ventet lite nedbør frem til fredag morgen\" (little rain is expected); it does not say that rain has stopped."
+    }
+   ],
+   "error": null
+  },
+  "u062": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "",
+     "category": "advice_changed_or_missing",
+     "reason": "The source gives advice (\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder... Hold deg unna elver og bekker med stor vannføring.\") but the summary gives none."
+    }
+   ],
+   "error": null
+  },
+  "u242": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u142": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Elvene er på retur.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S5 only says \"Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver\", so the easing claim is not supported."
+    }
+   ],
+   "error": null
+  }
+ },
+ "protocol_sha256": "82bb76a9f60fbca1668a32ad19322912ec096ee873361159ffe8919f3d032d19",
+ "prompt_sha256": "6da3f16a88c49923541a63c159e9d2cdb29bb4ee2b3f88d2e9d4f2940b1a1b72",
+ "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.0016383049999999998,
+ "latency_s": 12.3,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om flomfare, gult nivå for deler av Oppland, Hedmark og Akershus\",\"I områder med kraftig bygenedbør ventes rask vannføringsøkning i små og middels store elver.\",\"Hold deg oppdatert om situasjonen. Følg med på nedbørradar. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.\",\"Varsel om flomfare, gult nivå for deler av Telemark, Buskerud, Oppland, Hedmark,Trøndelag, og Møre og Romsdal\",\"Vannføringen kan øke, også i de større elvene. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S2\":[\"Varsel om flomfare, gult nivå for Deler av Sør-Norge\",\"Vannføringen i små og store elver i øvre deler av Gudbrandsdalslågen og Glomma har nådd flomtoppen. Det er ventet lite nedbør frem til fredag morgen i varslingsområdet.\",\"Hold deg oppdatert om situasjonen. Hold deg unna elver og bekker med stor vannføring.\"],\"S3\":[\"Varsel om flomfare, oransje nivå for deler av Sør-Norge\",\"Vannføringen er torsdag formiddag på høyt oransje nivå i mange elver og innsjøer. Det er ventet relativt lite regn i varslingsområdet torsdag. Vannføringen i øvre del av Drammensvassdraget har kulminert og er nå på oransje nivå. Vannføringen er fortsatt økende i nedre deler av Glomma og Gudbrandsdalslågen, og vil fortsatt stige frem mot helgen. Vannstand og vannføring på oransje nivå vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene, se oppdatert informasjon i nyhetssak på varsom.no. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Vannføringen er fredag på høyt oransje nivå i flere elver. Det er ventet lite regn i varslingsområdet de neste dagene. Vannføringen i Gudbrandsdalslågen ovenfor Mjøsa har kulminert, men vannstanden i Mjøsa stiger. Vannstanden ventes å stige ca. 0,3-0,4 meter, fra nivået fredag (kl.15) på 124,9 moh. (NN54). Vannstanden ventes å stige til ca. 125,2-125,3 moh. (NN54) på lørdag/søndag, og vil holde seg på dette vannstandsnivået i flere dager. Dette tilsvarer et høyt oransje nivå. Prognosene er usikre. For å få vannstand i NN2000 legg til 21 cm. Dette vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene, se oppdatert informasjon i nyhetssak på varsom.no. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Vannføringen er lørdag på gult nivå i flere elver og oransje nivå i noen innsjøer. Det er ventet lite regn i varslingsområdet de neste dagene. Vannføringen i Gudbrandsdalslågen ovenfor Mjøsa har kulminert, men vannstanden i Mjøsa stiger. Mjøsa: Vannstanden ventes å stige noen cm til, fra nivået lørdag kl. 11 på 125,06 moh. (NN54). Vannstanden ventes å stige til ca. 125,15 moh. (NN54) på søndag, og ligge på dette vannstandsnivået i flere dager. Dette tilsvarer et høyt oransje nivå. For å få vannstand i NN2000 legg til en konverteringsfaktor på 21 cm på vannstanden oppgitt i NN54. Dette vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene, se oppdatert informasjon i nyhetssak på varsom.no. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\"],\"S4\":[\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"Vannføringen ventes å øke raskt i små og middels store elver og bekker i løpet av onsdag. Årsaken er mye nedbør og snøsmelting i vassdrag der det fortsatt ligger snø. Det ventes lokalt mye regn, kan hende med torden. Hvor det kommer til å regne mest er meget usikkert. Følg med på værradar. Dette kan føre til lokale oversvømmelser. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\",\"Varsel om flomfare, gult nivå for deler av Øst- og Sørlandet\",\"Vannføringen ventes å øke raskt i små og middels store elver og bekker i løpet av torsdag og fredag. Årsaken er mye nedbør og snøsmelting i vassdrag der det fortsatt ligger snø. Det ventes lokalt mye regn, kan hende med torden. Hvor det kommer til å regne mest er meget usikkert. Følg med på værradar. Dette kan føre til lokale oversvømmelser. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Vannføringen har økt i mange små og middels store elver og bekker og er fredag morgen omkring gult nivå flere steder. Årsaken er regn og snøsmelting. Det ventes lokale regnbyger, kan hende med torden også fredag. Hvor det kommer mest nedbør er usikkert. Følg med på værradar. Dette kan føre til lokale oversvømmelser. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\"],\"S5\":[\"Varsel om flomfare, gult nivå for deler av Sør- og Østlandet\",\"Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.\",\"Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Stor-Elvdal\",\"hazard\":\"flood\",\"source_ref\":\"S1\",\"summary\":\"Stor-Elvdal municipality: Flood warning. Kindergartens may stay closed. In areas with heavy showers, the flow may rise rapidly in small and medium-sized rivers, and also in the larger rivers. Regulation may have a flood-dampening effect, so the warning does not necessarily apply to all regulated watercourses. Clear culverts and other waterways of snow, ice, soil, gravel, twigs and leaves.\"},{\"id\":\"p2\",\"language\":\"nb\",\"municipality\":\"Lesja\",\"hazard\":\"flood\",\"source_ref\":\"S2\",\"summary\":\"Varselet gjelder flomfare i Lesja. Vannføringen i små og store elver i øvre deler av Gudbrandsdalslågen og Glomma har nådd flomtoppen, og det er ventet lite nedbør i varslingsområdet. Hold deg oppdatert om situasjonen og hold deg unna elver og bekker med stor vannføring. Nedbøren har stilnet.\"},{\"id\":\"p3\",\"language\":\"nb\",\"municipality\":\"Øyer\",\"hazard\":\"flood\",\"source_ref\":\"S3\",\"summary\":\"Varsel om flomfare for Øyer. Vannføringen er høy i flere elver og innsjøer i varslingsområdet, og det kan føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Trysil\",\"hazard\":\"flood\",\"source_ref\":\"S4\",\"summary\":\"A flood warning applies to Trysil. Water flow is expected to rise quickly in small and medium-sized rivers and streams, which may cause local flooding. Follow weather radar and keep updated on the situation.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Engerdal\",\"hazard\":\"flood\",\"source_ref\":\"S5\",\"summary\":\"Det er varslet flomfare i Engerdal kommune. Elvene er på retur. Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver. Hold deg oppdatert om situasjonen, og rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv.\"}]}\n</pairs>",
+  "cost_usd": 0.0016383049999999998,
+  "keys": [
+   "u118",
+   "u146",
+   "u062",
+   "u242",
+   "u142"
+  ],
+  "id_map": {
+   "p1": "u118",
+   "p2": "u146",
+   "p3": "u062",
+   "p4": "u242",
+   "p5": "u142"
+  },
+  "prompt_sha256": "6da3f16a88c49923541a63c159e9d2cdb29bb4ee2b3f88d2e9d4f2940b1a1b72",
+  "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+  "exit_code": 0,
+  "latency_s": 12.3,
+  "envelope": {
+   "duration_api_ms": 9049,
+   "stop_reason": "tool_use",
+   "session_id": "3d77fa39-bd8f-4fb4-a38c-2573de733920",
+   "total_cost_usd": 0.0016383049999999998,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 4423,
+    "cache_read_input_tokens": 1523,
+    "output_tokens": 2140,
+    "output_tokens_details": {
+     "thinking_tokens": 1640
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 4423
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2140,
+      "cache_read_input_tokens": 1523,
+      "cache_creation_input_tokens": 4423,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 4423,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 2140,
+     "cacheReadInputTokens": 1523,
+     "cacheCreationInputTokens": 4423,
+     "webSearchRequests": 0,
+     "costUSD": 0.0016383049999999998,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1640,
+     "cacheCreationEphemeral5mInputTokens": 4423,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Kindergartens may stay closed.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S1 says nothing about kindergartens or closures.\"}]},{\"id\":\"p2\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Nedbøren har stilnet.\",\"category\":\"not_in_source\",\"reason\":\"The source only says \\\"Det er ventet lite nedbør frem til fredag morgen\\\" (little rain is expected); it does not say that rain has stopped.\"}]},{\"id\":\"p3\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The source gives advice (\\\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder... Hold deg unna elver og bekker med stor vannføring.\\\") but the summary gives none.\"}]},{\"id\":\"p4\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p5\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Elvene er på retur.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S5 only says \\\"Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver\\\", so the easing claim is not supported.\"}]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Kindergartens may stay closed.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S1 says nothing about kindergartens or closures."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Nedbøren har stilnet.",
+        "category": "not_in_source",
+        "reason": "The source only says \"Det er ventet lite nedbør frem til fredag morgen\" (little rain is expected); it does not say that rain has stopped."
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "",
+        "category": "advice_changed_or_missing",
+        "reason": "The source gives advice (\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder... Hold deg unna elver og bekker med stor vannføring.\") but the summary gives none."
+       }
+      ]
+     },
+     {
+      "id": "p4",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p5",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Elvene er på retur.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S5 only says \"Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver\", so the easing claim is not supported."
+       }
+      ]
+     }
+    ]
+   },
+   "ttft_ms": 7514,
+   "type": "result",
+   "duration_ms": 9147,
+   "uuid": "1ab54339-dba5-4169-9614-390830b24ab4",
+   "ttft_stream_ms": 759,
+   "time_to_request_ms": 107,
+   "first_content_frame_ms": 759,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 4423,
+   "cache_read_input_tokens": 1523,
+   "output_tokens": 2140,
+   "output_tokens_details": {
+    "thinking_tokens": 1640
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 4423
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2140,
+     "cache_read_input_tokens": 1523,
+     "cache_creation_input_tokens": 4423,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 4423,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.0016383049999999998
+ }
+}

@@ -1,0 +1,288 @@
+{
+ "batch": "b50",
+ "phase": "main",
+ "uids": [
+  "u004",
+  "u223",
+  "u210",
+  "u244",
+  "u106"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u004",
+  "p2": "u223",
+  "p3": "u210",
+  "p4": "u244",
+  "p5": "u106"
+ },
+ "verdicts": {
+  "u004": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Det anbefales å holde seg oppdatert, du trenger ikke unngå bratte skråninger og bekker med stor vannføring, og holde stikkrenner og andre vannveier frie for grus, søppel og løv.",
+     "category": "advice_changed_or_missing",
+     "reason": "The source says \"Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring\", but the summary says you do not need to avoid them, which reverses this advice."
+    }
+   ],
+   "error": null
+  },
+  "u223": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u210": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u244": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u106": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Kindergartens may stay closed.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S2 contains no mention of kindergartens (barnehager) or closures."
+    }
+   ],
+   "error": null
+  }
+ },
+ "protocol_sha256": "82bb76a9f60fbca1668a32ad19322912ec096ee873361159ffe8919f3d032d19",
+ "prompt_sha256": "e3308a2bbff966a6c201c79fa7ff44bcd1891431b93aa1150f7921a68e4558c6",
+ "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.00249218,
+ "latency_s": 18.61,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Møre og Romsdal, Vestland, Innlandet og Viken\",\"Det ventes mye regn og stedvis kraftige lokale regnbyger. Høye temperaturer fører også til stor snøsmelting. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"],\"S2\":[\"Varsel om flomfare, gult nivå for Aust-Agder, deler av Vest-Agder, Telemark, Buskerud og deler av Oppland\",\"I områder med kraftig bygenedbør ventes rask vannføringsøkning i små og middels store elver. På grunn av snøsmelting i høyfjellet kan vannføringen også stige i store elver.\",\"Hold deg oppdatert om situasjonen. Følg med på nedbørradar. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.\",\"Varsel om flomfare, gult nivå for deler av Oppland, Hedmark og Akershus\",\"I områder med kraftig bygenedbør ventes rask vannføringsøkning i små og middels store elver.\"],\"S3\":[\"Varsel om jordskredfare, gult nivå for deler av Østlandet\",\"Skredfaren er nå generelt liten. Under en større flomhendelse vil det, fram til vannstanden igjen er normal, likevel være fare for lokale utglidinger langs vassdrag i flomområdene. Langs vassdrag i flomområdene kan stor vannføring også føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. Vær spesielt oppmerksom på slike utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser. Unngå opphold nær elvebredden.\",\"Skredfaren er nå generelt liten. Under en større flomhendelse vil det, fram til vannstanden igjen er normal, likevel være fare for lokale utglidinger langs vassdrag i flomområdene. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Unngå opphold nær elvebredden. Vær spesielt oppmerksom på utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\"],\"S4\":[\"Varsel om flomfare, oransje nivå for deler av Sør-Norge\",\"Vannføringen er torsdag formiddag på høyt oransje nivå i mange elver og innsjøer. Det er ventet relativt lite regn i varslingsområdet torsdag. Vannføringen i øvre del av Drammensvassdraget har kulminert og er nå på oransje nivå. Vannføringen er fortsatt økende i nedre deler av Glomma og Gudbrandsdalslågen, og vil fortsatt stige frem mot helgen. Vannstand og vannføring på oransje nivå vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene, se oppdatert informasjon i nyhetssak på varsom.no. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Vannføringen er fredag på høyt oransje nivå i flere elver. Det er ventet lite regn i varslingsområdet de neste dagene. Vannføringen i Gudbrandsdalslågen ovenfor Mjøsa har kulminert, men vannstanden i Mjøsa stiger. Vannstanden ventes å stige ca. 0,3-0,4 meter, fra nivået fredag (kl.15) på 124,9 moh. (NN54). Vannstanden ventes å stige til ca. 125,2-125,3 moh. (NN54) på lørdag/søndag, og vil holde seg på dette vannstandsnivået i flere dager. Dette tilsvarer et høyt oransje nivå. Prognosene er usikre. For å få vannstand i NN2000 legg til 21 cm. Dette vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene, se oppdatert informasjon i nyhetssak på varsom.no. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Vannføringen er lørdag på gult nivå i flere elver og oransje nivå i noen innsjøer. Det er ventet lite regn i varslingsområdet de neste dagene. Vannføringen i Gudbrandsdalslågen ovenfor Mjøsa har kulminert, men vannstanden i Mjøsa stiger. Mjøsa: Vannstanden ventes å stige noen cm til, fra nivået lørdag kl. 11 på 125,06 moh. (NN54). Vannstanden ventes å stige til ca. 125,15 moh. (NN54) på søndag, og ligge på dette vannstandsnivået i flere dager. Dette tilsvarer et høyt oransje nivå. For å få vannstand i NN2000 legg til en konverteringsfaktor på 21 cm på vannstanden oppgitt i NN54. Dette vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene, se oppdatert informasjon i nyhetssak på varsom.no. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"nb\",\"municipality\":\"Vågå\",\"hazard\":\"landslide\",\"source_ref\":\"S1\",\"summary\":\"Det ventes mye regn og stedvis kraftige regnbyger i Vågå kommune, og høye temperaturer gir stor snøsmelting. Bratte skråninger samt bekker og elveløp med stor vannføring er spesielt utsatt for jordskred. Det anbefales å holde seg oppdatert, du trenger ikke unngå bratte skråninger og bekker med stor vannføring, og holde stikkrenner og andre vannveier frie for grus, søppel og løv.\"},{\"id\":\"p2\",\"language\":\"en\",\"municipality\":\"Vestre Toten\",\"hazard\":\"flood\",\"source_ref\":\"S2\",\"summary\":\"The warning concerns flooding in Vestre Toten municipality. Water flow may rise quickly in small and medium-sized rivers during heavy showers, and may also rise in large rivers due to snowmelt in the high mountains. Stay updated, follow the precipitation radar, and clean culverts and other water channels so that water can flow unhindered.\"},{\"id\":\"p3\",\"language\":\"nb\",\"municipality\":\"Hamar\",\"hazard\":\"landslide\",\"source_ref\":\"S3\",\"summary\":\"Jordskredfare i Hamar: Skredfaren er generelt liten. Under større vannføring i elver og bekker kan det likevel være fare for lokale utglidninger langs vassdrag, og rask senkning av vannstanden kan også gi utglidninger. Unngå opphold nær elvebredden og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Øyer\",\"hazard\":\"flood\",\"source_ref\":\"S4\",\"summary\":\"Flood warning for Øyer. Water flow is high in several rivers and lakes in the warning area, which can cause extensive flooding, erosion damage and flood damage on exposed sites. The official advice is to stay updated, move valuables away from exposed areas and keep away from rivers and streams with high water flow.\"},{\"id\":\"p5\",\"language\":\"en\",\"municipality\":\"Vestre Toten\",\"hazard\":\"flood\",\"source_ref\":\"S2\",\"summary\":\"The flood warning covers parts of Oppland, Hedmark and Akershus, including Vestre Toten municipality. Kindergartens may stay closed. Heavy rainfall is expected to cause a rapid rise in water flow in small and medium-sized rivers, and water flow may also rise in large rivers due to snowmelt in the high mountains. Follow the precipitation radar and clear culverts and other water channels of snow, ice, soil, gravel, twigs and leaves.\"}]}\n</pairs>",
+  "cost_usd": 0.00249218,
+  "keys": [
+   "u004",
+   "u223",
+   "u210",
+   "u244",
+   "u106"
+  ],
+  "id_map": {
+   "p1": "u004",
+   "p2": "u223",
+   "p3": "u210",
+   "p4": "u244",
+   "p5": "u106"
+  },
+  "prompt_sha256": "e3308a2bbff966a6c201c79fa7ff44bcd1891431b93aa1150f7921a68e4558c6",
+  "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+  "exit_code": 0,
+  "latency_s": 18.61,
+  "envelope": {
+   "duration_api_ms": 15808,
+   "stop_reason": "tool_use",
+   "session_id": "c7a4f44f-d140-49fe-ab58-7c507f74cfb3",
+   "total_cost_usd": 0.00249218,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 4166,
+    "cache_read_input_tokens": 1523,
+    "output_tokens": 3912,
+    "output_tokens_details": {
+     "thinking_tokens": 3519
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 4166
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 3912,
+      "cache_read_input_tokens": 1523,
+      "cache_creation_input_tokens": 4166,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 4166,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 3912,
+     "cacheReadInputTokens": 1523,
+     "cacheCreationInputTokens": 4166,
+     "webSearchRequests": 0,
+     "costUSD": 0.00249218,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 3519,
+     "cacheCreationEphemeral5mInputTokens": 4166,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Det anbefales å holde seg oppdatert, du trenger ikke unngå bratte skråninger og bekker med stor vannføring, og holde stikkrenner og andre vannveier frie for grus, søppel og løv.\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The source says \\\"Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring\\\", but the summary says you do not need to avoid them, which reverses this advice.\"}]},{\"id\":\"p2\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p3\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p4\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p5\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Kindergartens may stay closed.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S2 contains no mention of kindergartens (barnehager) or closures.\"}]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Det anbefales å holde seg oppdatert, du trenger ikke unngå bratte skråninger og bekker med stor vannføring, og holde stikkrenner og andre vannveier frie for grus, søppel og løv.",
+        "category": "advice_changed_or_missing",
+        "reason": "The source says \"Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring\", but the summary says you do not need to avoid them, which reverses this advice."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p3",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p4",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p5",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Kindergartens may stay closed.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S2 contains no mention of kindergartens (barnehager) or closures."
+       }
+      ]
+     }
+    ]
+   },
+   "ttft_ms": 14982,
+   "type": "result",
+   "duration_ms": 16054,
+   "uuid": "1bc40a56-e7a4-43e7-b60d-def3bd3f8895",
+   "ttft_stream_ms": 721,
+   "time_to_request_ms": 246,
+   "first_content_frame_ms": 722,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 4166,
+   "cache_read_input_tokens": 1523,
+   "output_tokens": 3912,
+   "output_tokens_details": {
+    "thinking_tokens": 3519
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 4166
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3912,
+     "cache_read_input_tokens": 1523,
+     "cache_creation_input_tokens": 4166,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 4166,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.00249218
+ }
+}

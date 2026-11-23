@@ -1,0 +1,300 @@
+{
+ "batch": "b23",
+ "phase": "main",
+ "uids": [
+  "u049",
+  "u204",
+  "u119",
+  "u041",
+  "u094"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u049",
+  "p2": "u204",
+  "p3": "u119",
+  "p4": "u041",
+  "p5": "u094"
+ },
+ "verdicts": {
+  "u049": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u204": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u119": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Power may be cut in parts of the municipality.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S3 covers slopes, watercourses, erosion, slides and quick clay only."
+    }
+   ],
+   "error": null
+  },
+  "u041": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis svært lav, og det ventes stedvis regn som kan opprettholde faren.",
+     "category": "contradicts_source",
+     "reason": "NVE says \"Grunnvannstanden og vannmetningsgraden i bakken er stedvis svært høy\" and \"allerede svært høy\", not very low."
+    }
+   ],
+   "error": null
+  },
+  "u094": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Skoler kan bli stengt.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S4 says nothing about schools being closed."
+    }
+   ],
+   "error": null
+  }
+ },
+ "protocol_sha256": "82bb76a9f60fbca1668a32ad19322912ec096ee873361159ffe8919f3d032d19",
+ "prompt_sha256": "adb1de76becb236cdbd36eafe2e833184736e84ba1b89d1ffdf5c2c5df4b1df4",
+ "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.001798805,
+ "latency_s": 12.02,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om flomfare, gult nivå for Østlandet\",\"Kraftig snøsmelting vil føre til økende vannføring i elver og bekker som drenerer områder med snø. Dette vil også gjelde de store vassdragene.\",\"Hold deg oppdatert om utviklingen av været og den hydrologiske situasjonen. Følg med på værprognoser og værradar, samt oppdateringer på varsom.no. Sikre og flytte verdier bort fra utsatte områder (f. eks. bil, campingvogn etc langs elver og bekker, kjellere). Rensing av dreneringsveier og stikkrenner anbefales. Hold vannveier og avløpsrør fri for snø/is, sedimenter, søppel, kvist og løv. Hold deg unna elver/bekker med stor vannføring. Husk at elva du krysser i dag, kan være ganske mye større når du skal tilbake.\",\"Varsel om flomfare, oransje nivå for deler av Østlandet\",\"Kraftig snøsmelting og regn vil føre til ytterligere økning av vannføring i elver og bekker, særlig for elver som drenerer områder med snø. Dette vil også gjelde de store vassdragene. Trysilelva er på oransje nivå onsdag. Det er fremdeles snø igjen og dagens værprognoser en betydelig nedbør fredag. Med dagens prognoser ventes vannstand noe lavere enn i 2014, men på høyt oransje nivå. Lokalt i mindre elver kan man få vannføringer på rødt nivå fredag/lørdag. Glomma er nå på oransje nivå ned til Rånåsfoss og er jevnt stigende. Med dagens prognoser forventes Glomma ved Rånåsfoss å kulminere lørdag 12 mai på et høyt oransje nivå. Lokalt i mindre elver kan man få vannføringer på rødt nivå fredag/lørdag. Øyeren nærmer seg flom og prognosene nå gir høyeste flomvannstand på lavt oransje nivå neste uke. Gudbrandsdalslågen ventes å nå oransje nivå i løpet av torsdag. Mjøsa ventes ikke å nå gult flomnivå i løpet av helgen, men er stigende og vannstanden her ventes å være på sitt høyeste etter 17. mai. I Drammensvassdraget er tilsiget på oransje nivå og økende onsdag morgen. Lokalt i mindre elver kan man få vannføringer på rødt nivå fredag/lørdag. Av de store innsjøene har Sperillen kommet til \",\"Hold deg oppdatert om utviklingen av været og den hydrologiske situasjonen. Følg med på værprognoser og værradar, samt oppdateringer på varsom.no. Sikre og flytte verdier bort fra utsatte områder (f. eks. bil, campingvogn etc langs elver og bekker, kjellere). Rensing av dreneringsveier og stikkrenner anbefales. Hold vannveier og avløpsrør fri for snø/is, sedimenter, søppel, kvist og løv. Hold deg unna elver/bekker med stor vannføring. Husk at elva du krysser i dag, kan være ganske mye større når du skal tilbake. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Kraftig snøsmelting og regn vil føre til ytterligere økning av vannføring i elver og bekker, særlig for elver som drenerer områder med snø. Trysilelva er på oransje nivå fredag. Det er fremdeles snø igjen og dagens værprognoser en betydelig nedbør fredag. Med dagens prognoser ventes vannstand å nå rødt nivå, men noe lavere enn i 2014. Det er utstedt varsel på rødt nivå. Glomma er nå på oransje nivå og er jevnt stigende. Med dagens prognoser forventes Glomma å nå rødt nivåe ved Elverum fredag. Flere sideelver forventes å nå rødt nivå fredag, se eget varsel. Øyeren nærmer seg flom og prognosene nå gir høyeste flomvannstand på oransje nivå neste uke. Gudbrandsdalslågen har vannføringer på oransje nivå. Det kommer en del nedbør fredag, men temperaturen synker. Det må fortsatt påregnes stigning fram til lørdag, men prognosene tilsier at vannføringen deretter synker. Mjøsa stiger raskt fredag. Vannstanden her ventes å være på sitt høyeste etter 18. mai. I Drammensvassdraget er tilsiget på oransje nivå og økende fredag morgen. Lokalt i mindre elver ventes vannføringer på rødt nivå, se eget varsel. Av de store innsjøene har Sperillen og Krøderen kommet til oransje nivå og det ventes økning\"],\"S2\":[\"Varsel om flomfare, gult nivå for deler av Telemark, Buskerud, Oppland, Hedmark,Trøndelag, og Møre og Romsdal\",\"Vannføringen kan øke, også i de større elvene. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S3\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Sør-Norge\",\"Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Grunnvannstanden og vannmetningsgraden i bakken er stedvis svært høy. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Vær spesielt oppmerksom på slike utglidninger i områder hvor det er kartlagt kvikkleire, og i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\",\"Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Etter en større flomhendelse vil det fram til vannstanden igjen er normal, være fare for lokale utglidinger langs vassdrag i flomområdene. Den generelle skredfaren er avtakende.\",\"Hold deg unna bratte skråninger, samt bekker og elveløp i flomområder. Kraftig erosjon i vassdrag kan stedvis utløse utglidninger, som kan redusere stabiliteten langs vassdraget. Vær spesielt oppmerksom på utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\",\"Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Etter en større flomhendelse vil det fram til vannstanden igjen er normal, være fare for lokale utglidinger langs vassdrag i flomområdene. Grunnvannstanden og vannmetningsgraden i bakken er allerede svært høy. Det ventes stedvis regn fra i kveld som vil opprettholde fare for jordskred i varselområdet.\"],\"S4\":[\"Varsel om flomfare, oransje nivå for Deler av Innlandet og Viken\",\"Vannføringen er høy, men synkende for alle mindre elver og bekker. Vannstanden stiger i Krøderen og elva nedenfor. Det er mulig, men lite sannsynlig, for mer regn i området mandag og tirsdag. Dette kan gi ny stigning i mindre elver og bekker. Langs vassdrag kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Varsel om flomfare, gult nivå for Deler av Innlandet og Viken\",\"Det er høy, men synkende, vannføring i mange elver og bekker på grunn av regnet som kom i helga. For områder nedenfor myrer og innsjøer kan vannstanden fremdeles være høy. Langs elver og bekker kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Vågå\",\"hazard\":\"flood\",\"source_ref\":\"S1\",\"summary\":\"Vågå has a flood warning. Heavy snowmelt is increasing water flow in rivers and streams that drain snow-covered areas, and the small watercourses are also expected to rise. Keep away from rivers and streams with high water flow, and secure valuables away from exposed areas.\"},{\"id\":\"p2\",\"language\":\"nb\",\"municipality\":\"Folldal\",\"hazard\":\"flood\",\"source_ref\":\"S2\",\"summary\":\"Det er varsel om flomfare i deler av Folldal, der vannføringen kan øke, også i de større elvene. Reguleringer kan virke flomdempende i noen tilfeller, så varselet gjelder ikke nødvendigvis alle regulerte vassdrag. Hold deg oppdatert om situasjonen.\"},{\"id\":\"p3\",\"language\":\"en\",\"municipality\":\"Sel\",\"hazard\":\"landslide\",\"source_ref\":\"S3\",\"summary\":\"There is a landslide risk in Sel. The general landslide danger is decreasing, but steep slopes and streams and watercourses with high water flow are especially exposed, so stay away from them. Report observed slides to the municipal emergency manager, especially in areas mapped for quick clay. Power may be cut in parts of the municipality.\"},{\"id\":\"p4\",\"language\":\"nb\",\"municipality\":\"Østre Toten\",\"hazard\":\"landslide\",\"source_ref\":\"S3\",\"summary\":\"Det er varslet fare for jordskred i Østre Toten kommune. Grunnvannstanden og vannmetningsgraden i bakken er stedvis svært lav, og det ventes stedvis regn som kan opprettholde faren. Hold deg unna bratte skråninger, bekker og elveløp, og vær spesielt oppmerksom på utglidninger der det er kartlagt kvikkleire. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Nord-Aurdal\",\"hazard\":\"flood\",\"source_ref\":\"S4\",\"summary\":\"Varselet om flom i Nord-Aurdal gjelder området der vannføringen i mindre elver og bekker er høy, men synkende, mens vannstanden stiger i Krøderen og elva nedenfor. Mer regn er mulig, men lite sannsynlig. Sikre verdier, rens stikkrenner og andre vannveier for jord, grus, kvist og løv, og hold deg unna elver og bekker med stor vannføring. Skoler kan bli stengt.\"}]}\n</pairs>",
+  "cost_usd": 0.001798805,
+  "keys": [
+   "u049",
+   "u204",
+   "u119",
+   "u041",
+   "u094"
+  ],
+  "id_map": {
+   "p1": "u049",
+   "p2": "u204",
+   "p3": "u119",
+   "p4": "u041",
+   "p5": "u094"
+  },
+  "prompt_sha256": "adb1de76becb236cdbd36eafe2e833184736e84ba1b89d1ffdf5c2c5df4b1df4",
+  "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+  "exit_code": 0,
+  "latency_s": 12.02,
+  "envelope": {
+   "duration_api_ms": 9026,
+   "stop_reason": "tool_use",
+   "session_id": "bc0833ae-4958-4ba4-a1d5-405291e7ab17",
+   "total_cost_usd": 0.001798805,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5051,
+    "cache_read_input_tokens": 1523,
+    "output_tokens": 2304,
+    "output_tokens_details": {
+     "thinking_tokens": 1879
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 5051
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2304,
+      "cache_read_input_tokens": 1523,
+      "cache_creation_input_tokens": 5051,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 5051,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 2304,
+     "cacheReadInputTokens": 1523,
+     "cacheCreationInputTokens": 5051,
+     "webSearchRequests": 0,
+     "costUSD": 0.001798805,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1879,
+     "cacheCreationEphemeral5mInputTokens": 5051,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p2\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p3\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Power may be cut in parts of the municipality.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S3 covers slopes, watercourses, erosion, slides and quick clay only.\"}]},{\"id\":\"p4\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Grunnvannstanden og vannmetningsgraden i bakken er stedvis svært lav, og det ventes stedvis regn som kan opprettholde faren.\",\"category\":\"contradicts_source\",\"reason\":\"NVE says \\\"Grunnvannstanden og vannmetningsgraden i bakken er stedvis svært høy\\\" and \\\"allerede svært høy\\\", not very low.\"}]},{\"id\":\"p5\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Skoler kan bli stengt.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S4 says nothing about schools being closed.\"}]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p2",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p3",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Power may be cut in parts of the municipality.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S3 covers slopes, watercourses, erosion, slides and quick clay only."
+       }
+      ]
+     },
+     {
+      "id": "p4",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Grunnvannstanden og vannmetningsgraden i bakken er stedvis svært lav, og det ventes stedvis regn som kan opprettholde faren.",
+        "category": "contradicts_source",
+        "reason": "NVE says \"Grunnvannstanden og vannmetningsgraden i bakken er stedvis svært høy\" and \"allerede svært høy\", not very low."
+       }
+      ]
+     },
+     {
+      "id": "p5",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Skoler kan bli stengt.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S4 says nothing about schools being closed."
+       }
+      ]
+     }
+    ]
+   },
+   "ttft_ms": 7808,
+   "type": "result",
+   "duration_ms": 9095,
+   "uuid": "78c6d93e-73e9-4b6a-85e3-32b5f62c6b9e",
+   "ttft_stream_ms": 653,
+   "time_to_request_ms": 73,
+   "first_content_frame_ms": 654,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 5051,
+   "cache_read_input_tokens": 1523,
+   "output_tokens": 2304,
+   "output_tokens_details": {
+    "thinking_tokens": 1879
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 5051
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2304,
+     "cache_read_input_tokens": 1523,
+     "cache_creation_input_tokens": 5051,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 5051,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.001798805
+ }
+}

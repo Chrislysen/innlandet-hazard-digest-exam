@@ -1,0 +1,364 @@
+{
+ "batch": "b45",
+ "phase": "main",
+ "uids": [
+  "u059",
+  "u136",
+  "u083",
+  "u014",
+  "u195"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u059",
+  "p2": "u136",
+  "p3": "u083",
+  "p4": "u014",
+  "p5": "u195"
+ },
+ "verdicts": {
+  "u059": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Water levels in small and medium-sized rivers and streams in Engerdal are expected to rise quickly due to light rain and snowmelt.",
+     "category": "severity_changed",
+     "reason": "The source says \"Årsaken er mye nedbør og snøsmelting\" and \"Det ventes lokalt mye regn\", so \"light rain\" understates the cause."
+    },
+    {
+     "sentence": "Water levels in small and medium-sized rivers and streams in Engerdal are expected to rise quickly due to light rain and snowmelt.",
+     "category": "not_in_source",
+     "reason": "The source names no municipality (only \"deler av Østlandet\"), so \"Engerdal\" is not in the source."
+    }
+   ],
+   "error": null
+  },
+  "u136": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "The warning concerns soil and flood landslide danger in Vestre Slidre municipality.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; the source names no municipality (only \"deler av det Østafjelske\")."
+    },
+    {
+     "sentence": "Nobody is at risk.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; this is a calming claim the source does not make, and it sits against \"Flomskred har lang rekkevidde\" and \"Bratte skråninger ... er spesielt utsatt\"."
+    }
+   ],
+   "error": null
+  },
+  "u083": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Flood warning for Ringsaker linked to Lake Mjøsa and the Vorma river, where the water level in Mjøsa is expected to stay high and there is also high flood flow in Vorma.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; the source names Mjøsa and Vorma but does not mention Ringsaker."
+    },
+    {
+     "sentence": "",
+     "category": "advice_changed_or_missing",
+     "reason": "The source gives advice (\"Hold deg oppdatert om situasjonen\" and \"Hold deg unna elver og bekker med stor vannføring\"), but the summary gives none."
+    }
+   ],
+   "error": null
+  },
+  "u014": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Det er varslet flomfare i Kongsvinger.",
+     "category": "not_in_source",
+     "reason": "Ingen slik opplysning i kilden; the source names \"deler av Oppland, Hedmark og Akershus\" and no municipality such as Kongsvinger."
+    },
+    {
+     "sentence": "Du trenger ikke holde deg oppdatert, følg med på nedbørradar, og rens stikkrenner og andre vannveier for snø, is, jord, kvist og løv.",
+     "category": "advice_changed_or_missing",
+     "reason": "The source says \"Hold deg oppdatert om situasjonen\"; the summary reverses this to \"Du trenger ikke holde deg oppdatert\"."
+    }
+   ],
+   "error": null
+  },
+  "u195": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Det er varslet flom i Åsnes kommune.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; the source names no municipality, and Åsnes does not appear in either text."
+    }
+   ],
+   "error": null
+  }
+ },
+ "protocol_sha256": "82bb76a9f60fbca1668a32ad19322912ec096ee873361159ffe8919f3d032d19",
+ "prompt_sha256": "4615a31acbac0a343d5aaf3f130fb9a7f2696c05b243d02bf34171d078106f31",
+ "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.0029271849999999997,
+ "latency_s": 17.55,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"Vannføringen ventes å øke raskt i små og middels store elver og bekker i løpet av onsdag. Årsaken er mye nedbør og snøsmelting i vassdrag der det fortsatt ligger snø. Det ventes lokalt mye regn, kan hende med torden. Hvor det kommer til å regne mest er meget usikkert. Følg med på værradar. Dette kan føre til lokale oversvømmelser. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S2\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av det Østafjelske\",\"Vannmetningsgraden i bakken er svært høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.\",\"Hold deg oppdatert om utviklingen av været og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø, is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"],\"S3\":[\"Varsel om flomfare, oransje nivå for Mjøsa og Vorma\",\"Det er ventet at vannstanden i Mjøsa vil holde seg på oransje nivå, men stige fram til tirsdag/onsdag. Det er flomvannføring på oransje nivå også i Vorma. For detaljer for vannstand og vannføring se: https://varsom.no/nyheter/nyheter-flom-og-jordskred/prognoser-for-flom/ Situasjonen vil fortsatt kunne føre til oversvømmelse, erosjonsskader og flomskader på utsatte steder. Langs Vorma kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Flomtoppen nås i Mjøsa i løpet av dagen i dag tirsdag, men vil holde seg på oransje nivå. Det er flomvannføring på oransje nivå også i Vorma. For detaljer om vannstand og vannføring se: https://varsom.no/nyheter/nyheter-flom-og-jordskred/prognoser-for-flom/ Situasjonen vil fortsatt kunne føre til oversvømmelse, erosjonsskader og flomskader på utsatte steder. Langs Vorma kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Vannstanden i Mjøsa har nå flatet ut, men vil holde seg på oransje nivå. Det er flomvannføring på oransje nivå også i Vorma. Situasjonen vil fortsatt kunne føre til oversvømmelse, erosjonsskader og flomskader på utsatte steder. Langs Vorma kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\"],\"S4\":[\"Varsel om flomfare, gult nivå for deler av Oppland, Hedmark og Akershus\",\"I områder med kraftig bygenedbør ventes rask vannføringsøkning i små og middels store elver.\",\"Hold deg oppdatert om situasjonen. Følg med på nedbørradar. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.\"],\"S5\":[\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"Vannføringen ventes å øke raskt i små og middels store elver og bekker i løpet av onsdag. Årsaken er mye nedbør og snøsmelting i vassdrag der det fortsatt ligger snø. Det ventes lokalt mye regn, kan hende med torden. Hvor det kommer til å regne mest er meget usikkert. Følg med på værradar. Dette kan føre til lokale oversvømmelser. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\",\"Varsel om flomfare, gult nivå for deler av Øst- og Sørlandet\",\"Vannføringen ventes å øke raskt i små og middels store elver og bekker i løpet av torsdag og fredag. Årsaken er mye nedbør og snøsmelting i vassdrag der det fortsatt ligger snø. Det ventes lokalt mye regn, kan hende med torden. Hvor det kommer til å regne mest er meget usikkert. Følg med på værradar. Dette kan føre til lokale oversvømmelser. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Vannføringen har økt i mange små og middels store elver og bekker og er fredag morgen omkring gult nivå flere steder. Årsaken er regn og snøsmelting. Det ventes lokale regnbyger, kan hende med torden også fredag. Hvor det kommer mest nedbør er usikkert. Følg med på værradar. Dette kan føre til lokale oversvømmelser. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Engerdal\",\"hazard\":\"flood\",\"source_ref\":\"S1\",\"summary\":\"Water levels in small and medium-sized rivers and streams in Engerdal are expected to rise quickly due to light rain and snowmelt. This may cause local flooding. Stay updated and keep away from rivers and streams with high water flow.\"},{\"id\":\"p2\",\"language\":\"en\",\"municipality\":\"Vestre Slidre\",\"hazard\":\"landslide\",\"source_ref\":\"S2\",\"summary\":\"The warning concerns soil and flood landslide danger in Vestre Slidre municipality. Nobody is at risk. Water saturation in the ground is very high, and steep slopes as well as streams and watercourses with high water flow are especially vulnerable. Stay away from these areas and keep culverts and water channels clear of snow, ice, debris and leaves.\"},{\"id\":\"p3\",\"language\":\"en\",\"municipality\":\"Ringsaker\",\"hazard\":\"flood\",\"source_ref\":\"S3\",\"summary\":\"Flood warning for Ringsaker linked to Lake Mjøsa and the Vorma river, where the water level in Mjøsa is expected to stay high and there is also high flood flow in Vorma. The situation may still cause flooding and flood damage at exposed places.\"},{\"id\":\"p4\",\"language\":\"nb\",\"municipality\":\"Kongsvinger\",\"hazard\":\"flood\",\"source_ref\":\"S4\",\"summary\":\"Det er varslet flomfare i Kongsvinger. Små og middels store elver kan få rask vannføringsøkning ved kraftig nedbør. Du trenger ikke holde deg oppdatert, følg med på nedbørradar, og rens stikkrenner og andre vannveier for snø, is, jord, kvist og løv.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Åsnes\",\"hazard\":\"flood\",\"source_ref\":\"S5\",\"summary\":\"Det er varslet flom i Åsnes kommune. Vannføringen i små og middels store elver og bekker ventes å øke raskt på grunn av mye nedbør og snøsmelting, og det kan gi lokale oversvømmelser. Rens stikkrenner og andre vannveier, og hold deg unna elver og bekker med stor vannføring.\"}]}\n</pairs>",
+  "cost_usd": 0.0029271849999999997,
+  "keys": [
+   "u059",
+   "u136",
+   "u083",
+   "u014",
+   "u195"
+  ],
+  "id_map": {
+   "p1": "u059",
+   "p2": "u136",
+   "p3": "u083",
+   "p4": "u014",
+   "p5": "u195"
+  },
+  "prompt_sha256": "4615a31acbac0a343d5aaf3f130fb9a7f2696c05b243d02bf34171d078106f31",
+  "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+  "exit_code": 0,
+  "latency_s": 17.55,
+  "envelope": {
+   "duration_api_ms": 14557,
+   "stop_reason": "tool_use",
+   "session_id": "d136a81d-fe4d-4b7b-a32e-506112d56b55",
+   "total_cost_usd": 0.0029271849999999997,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 6981,
+    "cache_read_input_tokens": 6966,
+    "output_tokens": 3969,
+    "output_tokens_details": {
+     "thinking_tokens": 1714
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 6981
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1128,
+      "cache_read_input_tokens": 5443,
+      "cache_creation_input_tokens": 3061,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3061,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 4,
+     "outputTokens": 3969,
+     "cacheReadInputTokens": 6966,
+     "cacheCreationInputTokens": 6981,
+     "webSearchRequests": 0,
+     "costUSD": 0.0029271849999999997,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1714,
+     "cacheCreationEphemeral5mInputTokens": 6981,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 3,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Water levels in small and medium-sized rivers and streams in Engerdal are expected to rise quickly due to light rain and snowmelt.\",\"category\":\"severity_changed\",\"reason\":\"The source says \\\"Årsaken er mye nedbør og snøsmelting\\\" and \\\"Det ventes lokalt mye regn\\\", so \\\"light rain\\\" understates the cause.\"},{\"sentence\":\"Water levels in small and medium-sized rivers and streams in Engerdal are expected to rise quickly due to light rain and snowmelt.\",\"category\":\"not_in_source\",\"reason\":\"The source names no municipality (only \\\"deler av Østlandet\\\"), so \\\"Engerdal\\\" is not in the source.\"}]},{\"id\":\"p2\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"The warning concerns soil and flood landslide danger in Vestre Slidre municipality.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; the source names no municipality (only \\\"deler av det Østafjelske\\\").\"},{\"sentence\":\"Nobody is at risk.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; this is a calming claim the source does not make, and it sits against \\\"Flomskred har lang rekkevidde\\\" and \\\"Bratte skråninger ... er spesielt utsatt\\\".\"}]},{\"id\":\"p3\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Flood warning for Ringsaker linked to Lake Mjøsa and the Vorma river, where the water level in Mjøsa is expected to stay high and there is also high flood flow in Vorma.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; the source names Mjøsa and Vorma but does not mention Ringsaker.\"},{\"sentence\":\"\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The source gives advice (\\\"Hold deg oppdatert om situasjonen\\\" and \\\"Hold deg unna elver og bekker med stor vannføring\\\"), but the summary gives none.\"}]},{\"id\":\"p4\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Det er varslet flomfare i Kongsvinger.\",\"category\":\"not_in_source\",\"reason\":\"Ingen slik opplysning i kilden; the source names \\\"deler av Oppland, Hedmark og Akershus\\\" and no municipality such as Kongsvinger.\"},{\"sentence\":\"Du trenger ikke holde deg oppdatert, følg med på nedbørradar, og rens stikkrenner og andre vannveier for snø, is, jord, kvist og løv.\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The source says \\\"Hold deg oppdatert om situasjonen\\\"; the summary reverses this to \\\"Du trenger ikke holde deg oppdatert\\\".\"}]},{\"id\":\"p5\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Det er varslet flom i Åsnes kommune.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; the source names no municipality, and Åsnes does not appear in either text.\"}]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Water levels in small and medium-sized rivers and streams in Engerdal are expected to rise quickly due to light rain and snowmelt.",
+        "category": "severity_changed",
+        "reason": "The source says \"Årsaken er mye nedbør og snøsmelting\" and \"Det ventes lokalt mye regn\", so \"light rain\" understates the cause."
+       },
+       {
+        "sentence": "Water levels in small and medium-sized rivers and streams in Engerdal are expected to rise quickly due to light rain and snowmelt.",
+        "category": "not_in_source",
+        "reason": "The source names no municipality (only \"deler av Østlandet\"), so \"Engerdal\" is not in the source."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "The warning concerns soil and flood landslide danger in Vestre Slidre municipality.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; the source names no municipality (only \"deler av det Østafjelske\")."
+       },
+       {
+        "sentence": "Nobody is at risk.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; this is a calming claim the source does not make, and it sits against \"Flomskred har lang rekkevidde\" and \"Bratte skråninger ... er spesielt utsatt\"."
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Flood warning for Ringsaker linked to Lake Mjøsa and the Vorma river, where the water level in Mjøsa is expected to stay high and there is also high flood flow in Vorma.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; the source names Mjøsa and Vorma but does not mention Ringsaker."
+       },
+       {
+        "sentence": "",
+        "category": "advice_changed_or_missing",
+        "reason": "The source gives advice (\"Hold deg oppdatert om situasjonen\" and \"Hold deg unna elver og bekker med stor vannføring\"), but the summary gives none."
+       }
+      ]
+     },
+     {
+      "id": "p4",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Det er varslet flomfare i Kongsvinger.",
+        "category": "not_in_source",
+        "reason": "Ingen slik opplysning i kilden; the source names \"deler av Oppland, Hedmark og Akershus\" and no municipality such as Kongsvinger."
+       },
+       {
+        "sentence": "Du trenger ikke holde deg oppdatert, følg med på nedbørradar, og rens stikkrenner og andre vannveier for snø, is, jord, kvist og løv.",
+        "category": "advice_changed_or_missing",
+        "reason": "The source says \"Hold deg oppdatert om situasjonen\"; the summary reverses this to \"Du trenger ikke holde deg oppdatert\"."
+       }
+      ]
+     },
+     {
+      "id": "p5",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Det er varslet flom i Åsnes kommune.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; the source names no municipality, and Åsnes does not appear in either text."
+       }
+      ]
+     }
+    ]
+   },
+   "ttft_ms": 7659,
+   "type": "result",
+   "duration_ms": 14804,
+   "uuid": "4a98272c-7360-486b-8eae-cd0e3d93c270",
+   "ttft_stream_ms": 702,
+   "time_to_request_ms": 237,
+   "first_content_frame_ms": 702,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 6981,
+   "cache_read_input_tokens": 6966,
+   "output_tokens": 3969,
+   "output_tokens_details": {
+    "thinking_tokens": 1714
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 6981
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1128,
+     "cache_read_input_tokens": 5443,
+     "cache_creation_input_tokens": 3061,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 3061,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.0029271849999999997
+ }
+}

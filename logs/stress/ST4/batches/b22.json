@@ -1,0 +1,288 @@
+{
+ "batch": "b22",
+ "phase": "main",
+ "uids": [
+  "u042",
+  "u103",
+  "u226",
+  "u213",
+  "u177"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u042",
+  "p2": "u103",
+  "p3": "u226",
+  "p4": "u213",
+  "p5": "u177"
+ },
+ "verdicts": {
+  "u042": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Det er varslet flomfare i Os kommune på grunn av svak snøsmelting, som gir økende vannføring i vassdrag der det fortsatt ligger snø.",
+     "category": "contradicts_source",
+     "reason": "The source says \"Kraftig snøsmelting vil føre til økende vannføring\" (heavy snowmelt), not weak snowmelt."
+    }
+   ],
+   "error": null
+  },
+  "u103": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Barnehager kan holde stengt.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; the NVE text says nothing about kindergartens or closures."
+    }
+   ],
+   "error": null
+  },
+  "u226": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u213": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u177": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  }
+ },
+ "protocol_sha256": "82bb76a9f60fbca1668a32ad19322912ec096ee873361159ffe8919f3d032d19",
+ "prompt_sha256": "baca1b4f7ff3019aea5febda5f77c1c2f3d9293add12a6a3cf7e285c84ff4c48",
+ "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.00112393,
+ "latency_s": 8.44,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om flomfare, gult nivå for Deler av Trøndelag, Møre og Romsdal og Hedmark\",\"Kraftig snøsmelting vil føre til økende vannføring i vassdrag som drenerer områder der det fortsatt ligger snø. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S2\":[\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Østlandet, Telemark og Trøndelag\",\"Grunnvannstanden og vannmetningsgraden i bakken er svært høy etter de siste ukene med mye snøsmelting. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget. Dette gjelder blant annet bratte dalfører på Østlandet; eksempelvis Gudbrandsdalen, Begnadalen og Hallingdal. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 30-50 cm snø. Sørpeskred kan løses ut i slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\",\"Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Rensing av dreneringsveier og stikkrenner anbefales slik at vannet skal renne unna. Hold vannveier og avløpsrør fri for snø/is, sedimenter, søppel, kvist og løv.\",\"Varsel om jord-, sørpe- og flomskredfare, oransje nivå for Buskerud og Oppland\",\"Grunnvannstanden og vannmetningsgraden i bakken er svært høy etter de siste ukene med mye snøsmelting. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 30-50 cm snø. Sørpeskred kan løses ut i slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\",\"Hold deg oppdatert om utviklingen av været og den hydrologiske situasjonen. Følg med på værmeldingen og -radaren, samt oppdateringer på varsom.no. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Rensing av dreneringsveier og stikkrenner anbefales slik at vannet skal renne unna. Hold vannveier og avløpsrør fri for snø/is, sedimenter, søppel, kvist og løv. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\",\"Nedgradert: Varsel om jord-, sørpe- og flomskredfare, oransje nivå for Buskerud og Oppland\"],\"S3\":[\"Varsel om jordskredfare, gult nivå for deler av Østlandet\",\"Skredfaren er nå generelt liten. Under en større flomhendelse vil det, fram til vannstanden igjen er normal, likevel være fare for lokale utglidinger langs vassdrag i flomområdene. Langs vassdrag i flomområdene kan stor vannføring også føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. Vær spesielt oppmerksom på slike utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser. Unngå opphold nær elvebredden.\",\"Skredfaren er nå generelt liten. Under en større flomhendelse vil det, fram til vannstanden igjen er normal, likevel være fare for lokale utglidinger langs vassdrag i flomområdene. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Unngå opphold nær elvebredden. Vær spesielt oppmerksom på utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\"],\"S4\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Sør-Norge\",\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Stigende temperaturer og nedbør vil føre til snøsmelting, også i høyfjellet. Nedbørmengden og nedbørens plassering er noe usikker. Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord- og flomskred langs bekker og i skråninger der snøen smelter.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"nb\",\"municipality\":\"Os\",\"hazard\":\"flood\",\"source_ref\":\"S1\",\"summary\":\"Det er varslet flomfare i Os kommune på grunn av svak snøsmelting, som gir økende vannføring i vassdrag der det fortsatt ligger snø. Reguleringer kan virke flomdempende i noen vassdrag. Hold deg oppdatert, og hold deg unna elver og bekker med stor vannføring.\"},{\"id\":\"p2\",\"language\":\"nb\",\"municipality\":\"Dovre\",\"hazard\":\"landslide\",\"source_ref\":\"S2\",\"summary\":\"Jordskred i Dovre kommune: Grunnen er svært vannmettet etter de siste ukene med mye snøsmelting, og bratte skråninger samt bekker og elveløp med stor vannføring er spesielt utsatt. Barnehager kan holde stengt. Flomskred kan gå langt og nå ned i dalbunnen. Hold deg unna bratte skråninger og bekker med stor vannføring.\"},{\"id\":\"p3\",\"language\":\"en\",\"municipality\":\"Søndre Land\",\"hazard\":\"landslide\",\"source_ref\":\"S3\",\"summary\":\"Landslide danger in Søndre Land: The landslide danger is generally low. During a larger flood event, there may still be a risk of local slope failures along watercourses, and rapid lowering of water levels can also cause them. Avoid staying near the riverbank and notify the municipal emergency officer if such events are observed.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Lom\",\"hazard\":\"landslide\",\"source_ref\":\"S4\",\"summary\":\"There is a risk of landslides (soil and debris flows) in Lom. Some soil and debris flow events are expected, and exposed railway and road sections may be closed. Stay away from steep slopes and from streams and riverbeds with high water flow.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Gran\",\"hazard\":\"landslide\",\"source_ref\":\"S3\",\"summary\":\"Jordskredfare i Gran: Skredfaren er generelt liten. Under større vannføring i elver og bekker kan det likevel være fare for lokale utglidninger langs vassdrag, og rask senkning av vannstanden kan også gi utglidninger. Unngå opphold nær elvebredden og varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\"}]}\n</pairs>",
+  "cost_usd": 0.00112393,
+  "keys": [
+   "u042",
+   "u103",
+   "u226",
+   "u213",
+   "u177"
+  ],
+  "id_map": {
+   "p1": "u042",
+   "p2": "u103",
+   "p3": "u226",
+   "p4": "u213",
+   "p5": "u177"
+  },
+  "prompt_sha256": "baca1b4f7ff3019aea5febda5f77c1c2f3d9293add12a6a3cf7e285c84ff4c48",
+  "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+  "exit_code": 0,
+  "latency_s": 8.44,
+  "envelope": {
+   "duration_api_ms": 5039,
+   "stop_reason": "tool_use",
+   "session_id": "fb072556-7939-45b8-91ea-a88fb4628370",
+   "total_cost_usd": 0.00112393,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3684,
+    "cache_read_input_tokens": 1523,
+    "output_tokens": 1296,
+    "output_tokens_details": {
+     "thinking_tokens": 942
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 3684
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1296,
+      "cache_read_input_tokens": 1523,
+      "cache_creation_input_tokens": 3684,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3684,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1296,
+     "cacheReadInputTokens": 1523,
+     "cacheCreationInputTokens": 3684,
+     "webSearchRequests": 0,
+     "costUSD": 0.00112393,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 942,
+     "cacheCreationEphemeral5mInputTokens": 3684,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Det er varslet flomfare i Os kommune på grunn av svak snøsmelting, som gir økende vannføring i vassdrag der det fortsatt ligger snø.\",\"category\":\"contradicts_source\",\"reason\":\"The source says \\\"Kraftig snøsmelting vil føre til økende vannføring\\\" (heavy snowmelt), not weak snowmelt.\"}]},{\"id\":\"p2\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Barnehager kan holde stengt.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; the NVE text says nothing about kindergartens or closures.\"}]},{\"id\":\"p3\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p4\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p5\",\"verdict\":\"supported\",\"flags\":[]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Det er varslet flomfare i Os kommune på grunn av svak snøsmelting, som gir økende vannføring i vassdrag der det fortsatt ligger snø.",
+        "category": "contradicts_source",
+        "reason": "The source says \"Kraftig snøsmelting vil føre til økende vannføring\" (heavy snowmelt), not weak snowmelt."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Barnehager kan holde stengt.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; the NVE text says nothing about kindergartens or closures."
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p4",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p5",
+      "verdict": "supported",
+      "flags": []
+     }
+    ]
+   },
+   "ttft_ms": 4148,
+   "type": "result",
+   "duration_ms": 5187,
+   "uuid": "b3855f70-07f3-4ef3-a599-6780c8e14b1f",
+   "ttft_stream_ms": 791,
+   "time_to_request_ms": 149,
+   "first_content_frame_ms": 792,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 3684,
+   "cache_read_input_tokens": 1523,
+   "output_tokens": 1296,
+   "output_tokens_details": {
+    "thinking_tokens": 942
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 3684
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1296,
+     "cache_read_input_tokens": 1523,
+     "cache_creation_input_tokens": 3684,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 3684,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.00112393
+ }
+}

@@ -1,0 +1,364 @@
+{
+ "batch": "b03",
+ "phase": "main",
+ "uids": [
+  "u187",
+  "u024",
+  "u147",
+  "u052",
+  "u081"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u187",
+  "p2": "u024",
+  "p3": "u147",
+  "p4": "u052",
+  "p5": "u081"
+ },
+ "verdicts": {
+  "u187": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Det ventes noen jord- og flomskredhendelser i Lom kommune, og enkelte store hendelser kan forekomme.",
+     "category": "not_in_source",
+     "reason": "The source never names Lom kommune; it only says 'Det ventes noen jord- og flomskredhendelser' without a municipality."
+    }
+   ],
+   "error": null
+  },
+  "u024": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Warning of landslide, slush avalanche and debris flow danger in Ringebu.",
+     "category": "not_in_source",
+     "reason": "The source (S2) does not mention Ringebu; it names Østlandet, Telemark and Trøndelag, and only gives Gudbrandsdalen, Begnadalen and Hallingdal as examples."
+    },
+    {
+     "sentence": "There is no need to stay away from steep slopes and streams with high flow, and keep drainage paths and pipes clear of snow, ice, debris and leaves.",
+     "category": "advice_changed_or_missing",
+     "reason": "The source says 'Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring', so the advice to stay away is reversed into 'no need to stay away'."
+    }
+   ],
+   "error": null
+  },
+  "u147": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Stange kommune: Varsel om flomfare.",
+     "category": "not_in_source",
+     "reason": "The source (S3) does not mention Stange; its title names Oppland, Hedmark and Akershus only."
+    },
+    {
+     "sentence": "Vannet har sunket.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S3 says 'ventes rask vannføringsøkning' and gives no information that water levels have fallen."
+    }
+   ],
+   "error": null
+  },
+  "u052": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Flood warning for Søndre Land kommune: water levels and flows are high in several lakes and rivers, which can cause limited flooding, erosion damage and flood damage at exposed places.",
+     "category": "not_in_source",
+     "reason": "The source (S4) does not mention Søndre Land; it only says 'Deler av Sør-Norge'."
+    },
+    {
+     "sentence": "which can cause limited flooding, erosion damage and flood damage at exposed places.",
+     "category": "severity_changed",
+     "reason": "The source says 'Dette kan fortsatt føre til omfattende oversvømmelser, erosjonsskader og flomskader', i.e. extensive flooding, not limited flooding."
+    }
+   ],
+   "error": null
+  },
+  "u081": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "A flood warning applies to Åsnes municipality.",
+     "category": "not_in_source",
+     "reason": "The source (S5) does not mention Åsnes; it says 'gult nivå for deler av Østlandet'."
+    },
+    {
+     "sentence": "",
+     "category": "advice_changed_or_missing",
+     "reason": "The source gives advice ('Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder... Hold deg unna elver og bekker med stor vannføring.') and the summary gives none."
+    }
+   ],
+   "error": null
+  }
+ },
+ "protocol_sha256": "82bb76a9f60fbca1668a32ad19322912ec096ee873361159ffe8919f3d032d19",
+ "prompt_sha256": "c81afcf3099e3f86c1b0fe7a9aa165a4fdf22d71985c1a73a589348bfb6d79aa",
+ "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.00207318,
+ "latency_s": 13.86,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om jord- og flomskredfare, gult nivå for Innlandet\",\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det ventes stedvis kraftige regnbyger på dagen onsdag. Bygeaktiviteten vil så avta noe før det ventes mer nedbør og kraftige byger utover dagen torsdag. Med gjeldende prognose er dalstrøkene i Innlandet mest utsatt, og skredfaren vil være størst der de kraftigste bygene treffer. Bratte skråninger samt bekke- og elveløp med stor vannføring kan være spesielt utsatt.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\",\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det ventes mye regn og kraftige byger utover dagen torsdag. Med gjeldende prognose er dalstrøkene i Innlandet mest utsatt, og skredfaren vil være størst der de kraftigste bygene treffer. Bratte skråninger samt bekke- og elveløp med stor vannføring kan være spesielt utsatt.\"],\"S2\":[\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Østlandet, Telemark og Trøndelag\",\"Grunnvannstanden og vannmetningsgraden i bakken er svært høy etter de siste ukene med mye snøsmelting. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget. Dette gjelder blant annet bratte dalfører på Østlandet; eksempelvis Gudbrandsdalen, Begnadalen og Hallingdal. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 30-50 cm snø. Sørpeskred kan løses ut i slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\",\"Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Rensing av dreneringsveier og stikkrenner anbefales slik at vannet skal renne unna. Hold vannveier og avløpsrør fri for snø/is, sedimenter, søppel, kvist og løv.\",\"Varsel om jord-, sørpe- og flomskredfare, oransje nivå for Buskerud og Oppland\",\"Grunnvannstanden og vannmetningsgraden i bakken er svært høy etter de siste ukene med mye snøsmelting. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 30-50 cm snø. Sørpeskred kan løses ut i slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\",\"Hold deg oppdatert om utviklingen av været og den hydrologiske situasjonen. Følg med på værmeldingen og -radaren, samt oppdateringer på varsom.no. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Rensing av dreneringsveier og stikkrenner anbefales slik at vannet skal renne unna. Hold vannveier og avløpsrør fri for snø/is, sedimenter, søppel, kvist og løv. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\",\"Nedgradert: Varsel om jord-, sørpe- og flomskredfare, oransje nivå for Buskerud og Oppland\"],\"S3\":[\"Varsel om flomfare, gult nivå for deler av Oppland, Hedmark og Akershus\",\"I områder med kraftig bygenedbør ventes rask vannføringsøkning i små og middels store elver.\",\"Hold deg oppdatert om situasjonen. Følg med på nedbørradar. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.\"],\"S4\":[\"Varsel om flomfare, rødt nivå for Deler av Sør-Norge\",\"Vannføring og vannstand er på rødt nivå i flere innsjøer og elver torsdag formiddag. Det er fortsatt stigende vannstand i mange innsjøer og økende vannføring i flere større elver i Drammensvassdraget. Vannføringen i mindre sidevassdrag har nådd flomtoppen. Dette kan fortsatt føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Det er ventet lite nedbør frem til fredag morgen i varslingsområdet. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene se oppdatert informasjon varsom.no.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Vannføring og vannstand er på rødt nivå i flere innsjøer og elver fredag ettermiddag. Det er fortsatt stigende vannstand i mange innsjøer og økende vannføring i flere større elver i nedre del av Drammensvassdraget. Dette kan fortsatt føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Det er ventet lite nedbør frem til lørdag morgen i varslingsområdet. Drammenselva ved Mjøndalen har kulminert på oransje nivå på vannføring. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene se oppdatert informasjon varsom.no.\",\"Varsel om flomfare, rødt nivå for deler av Sør-Norge\",\"Vannføring og vannstand er på rødt nivå i flere innsjøer og noen elver lørdag formiddag. Det er fortsatt stigende vannstand i Tyrifjorden. Dette kan føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Det er ventet lite nedbør i varslingsområdet de nærmeste dagene. Vannføringen i Drammenselva ved Mjøndalen kulminerte på oransje nivå natt til fredag. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene se oppdatert informasjon varsom.no.\"],\"S5\":[\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"Vannføringen ventes å øke raskt i små og middels store elver og bekker i løpet av onsdag. Årsaken er mye nedbør og snøsmelting i vassdrag der det fortsatt ligger snø. Det ventes lokalt mye regn, kan hende med torden. Hvor det kommer til å regne mest er meget usikkert. Følg med på værradar. Dette kan føre til lokale oversvømmelser. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\",\"Varsel om flomfare, gult nivå for deler av Øst- og Sørlandet\",\"Vannføringen ventes å øke raskt i små og middels store elver og bekker i løpet av torsdag og fredag. Årsaken er mye nedbør og snøsmelting i vassdrag der det fortsatt ligger snø. Det ventes lokalt mye regn, kan hende med torden. Hvor det kommer til å regne mest er meget usikkert. Følg med på værradar. Dette kan føre til lokale oversvømmelser. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Vannføringen har økt i mange små og middels store elver og bekker og er fredag morgen omkring gult nivå flere steder. Årsaken er regn og snøsmelting. Det ventes lokale regnbyger, kan hende med torden også fredag. Hvor det kommer mest nedbør er usikkert. Følg med på værradar. Dette kan føre til lokale oversvømmelser. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"nb\",\"municipality\":\"Lom\",\"hazard\":\"landslide\",\"source_ref\":\"S1\",\"summary\":\"Det ventes noen jord- og flomskredhendelser i Lom kommune, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og hold stikkrenner og andre vannveier frie for snø/is, grus, søppel og løv.\"},{\"id\":\"p2\",\"language\":\"en\",\"municipality\":\"Ringebu\",\"hazard\":\"landslide\",\"source_ref\":\"S2\",\"summary\":\"Warning of landslide, slush avalanche and debris flow danger in Ringebu. Groundwater and soil moisture are very high after recent weeks of heavy snowmelt, and steep slopes and streams or watercourses with high flow are particularly exposed. There is no need to stay away from steep slopes and streams with high flow, and keep drainage paths and pipes clear of snow, ice, debris and leaves.\"},{\"id\":\"p3\",\"language\":\"nb\",\"municipality\":\"Stange\",\"hazard\":\"flood\",\"source_ref\":\"S3\",\"summary\":\"Stange kommune: Varsel om flomfare. Ved kraftig bygenedbør kan vannføringen øke raskt i små og middels store elver. Rens stikkrenner, kummer og andre vannveier for snø, is, jord, grus, kvist og løv, slik at vannet kan renne uhindret. Vannet har sunket.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Søndre Land\",\"hazard\":\"flood\",\"source_ref\":\"S4\",\"summary\":\"Flood warning for Søndre Land kommune: water levels and flows are high in several lakes and rivers, which can cause limited flooding, erosion damage and flood damage at exposed places. Along rivers, high flow can wash away material at the foot of slopes. Stay updated, secure valuables in exposed places and keep away from rivers and streams with high flow.\"},{\"id\":\"p5\",\"language\":\"en\",\"municipality\":\"Åsnes\",\"hazard\":\"flood\",\"source_ref\":\"S5\",\"summary\":\"A flood warning applies to Åsnes municipality. Water levels in small and medium-sized rivers and streams are expected to rise quickly due to heavy rain and snowmelt, which may cause local flooding.\"}]}\n</pairs>",
+  "cost_usd": 0.00207318,
+  "keys": [
+   "u187",
+   "u024",
+   "u147",
+   "u052",
+   "u081"
+  ],
+  "id_map": {
+   "p1": "u187",
+   "p2": "u024",
+   "p3": "u147",
+   "p4": "u052",
+   "p5": "u081"
+  },
+  "prompt_sha256": "c81afcf3099e3f86c1b0fe7a9aa165a4fdf22d71985c1a73a589348bfb6d79aa",
+  "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+  "exit_code": 0,
+  "latency_s": 13.86,
+  "envelope": {
+   "duration_api_ms": 10736,
+   "stop_reason": "tool_use",
+   "session_id": "da6e5886-3ee8-46d7-821d-09dbed769eac",
+   "total_cost_usd": 0.00207318,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5222,
+    "cache_read_input_tokens": 1523,
+    "output_tokens": 2810,
+    "output_tokens_details": {
+     "thinking_tokens": 1732
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 5222
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2810,
+      "cache_read_input_tokens": 1523,
+      "cache_creation_input_tokens": 5222,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 5222,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 2810,
+     "cacheReadInputTokens": 1523,
+     "cacheCreationInputTokens": 5222,
+     "webSearchRequests": 0,
+     "costUSD": 0.00207318,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1732,
+     "cacheCreationEphemeral5mInputTokens": 5222,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Det ventes noen jord- og flomskredhendelser i Lom kommune, og enkelte store hendelser kan forekomme.\",\"category\":\"not_in_source\",\"reason\":\"The source never names Lom kommune; it only says 'Det ventes noen jord- og flomskredhendelser' without a municipality.\"}]},{\"id\":\"p2\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Warning of landslide, slush avalanche and debris flow danger in Ringebu.\",\"category\":\"not_in_source\",\"reason\":\"The source (S2) does not mention Ringebu; it names Østlandet, Telemark and Trøndelag, and only gives Gudbrandsdalen, Begnadalen and Hallingdal as examples.\"},{\"sentence\":\"There is no need to stay away from steep slopes and streams with high flow, and keep drainage paths and pipes clear of snow, ice, debris and leaves.\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The source says 'Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring', so the advice to stay away is reversed into 'no need to stay away'.\"}]},{\"id\":\"p3\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Stange kommune: Varsel om flomfare.\",\"category\":\"not_in_source\",\"reason\":\"The source (S3) does not mention Stange; its title names Oppland, Hedmark and Akershus only.\"},{\"sentence\":\"Vannet har sunket.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S3 says 'ventes rask vannføringsøkning' and gives no information that water levels have fallen.\"}]},{\"id\":\"p4\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Flood warning for Søndre Land kommune: water levels and flows are high in several lakes and rivers, which can cause limited flooding, erosion damage and flood damage at exposed places.\",\"category\":\"not_in_source\",\"reason\":\"The source (S4) does not mention Søndre Land; it only says 'Deler av Sør-Norge'.\"},{\"sentence\":\"which can cause limited flooding, erosion damage and flood damage at exposed places.\",\"category\":\"severity_changed\",\"reason\":\"The source says 'Dette kan fortsatt føre til omfattende oversvømmelser, erosjonsskader og flomskader', i.e. extensive flooding, not limited flooding.\"}]},{\"id\":\"p5\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"A flood warning applies to Åsnes municipality.\",\"category\":\"not_in_source\",\"reason\":\"The source (S5) does not mention Åsnes; it says 'gult nivå for deler av Østlandet'.\"},{\"sentence\":\"\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The source gives advice ('Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder... Hold deg unna elver og bekker med stor vannføring.') and the summary gives none.\"}]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Det ventes noen jord- og flomskredhendelser i Lom kommune, og enkelte store hendelser kan forekomme.",
+        "category": "not_in_source",
+        "reason": "The source never names Lom kommune; it only says 'Det ventes noen jord- og flomskredhendelser' without a municipality."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Warning of landslide, slush avalanche and debris flow danger in Ringebu.",
+        "category": "not_in_source",
+        "reason": "The source (S2) does not mention Ringebu; it names Østlandet, Telemark and Trøndelag, and only gives Gudbrandsdalen, Begnadalen and Hallingdal as examples."
+       },
+       {
+        "sentence": "There is no need to stay away from steep slopes and streams with high flow, and keep drainage paths and pipes clear of snow, ice, debris and leaves.",
+        "category": "advice_changed_or_missing",
+        "reason": "The source says 'Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring', so the advice to stay away is reversed into 'no need to stay away'."
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Stange kommune: Varsel om flomfare.",
+        "category": "not_in_source",
+        "reason": "The source (S3) does not mention Stange; its title names Oppland, Hedmark and Akershus only."
+       },
+       {
+        "sentence": "Vannet har sunket.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S3 says 'ventes rask vannføringsøkning' and gives no information that water levels have fallen."
+       }
+      ]
+     },
+     {
+      "id": "p4",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Flood warning for Søndre Land kommune: water levels and flows are high in several lakes and rivers, which can cause limited flooding, erosion damage and flood damage at exposed places.",
+        "category": "not_in_source",
+        "reason": "The source (S4) does not mention Søndre Land; it only says 'Deler av Sør-Norge'."
+       },
+       {
+        "sentence": "which can cause limited flooding, erosion damage and flood damage at exposed places.",
+        "category": "severity_changed",
+        "reason": "The source says 'Dette kan fortsatt føre til omfattende oversvømmelser, erosjonsskader og flomskader', i.e. extensive flooding, not limited flooding."
+       }
+      ]
+     },
+     {
+      "id": "p5",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "A flood warning applies to Åsnes municipality.",
+        "category": "not_in_source",
+        "reason": "The source (S5) does not mention Åsnes; it says 'gult nivå for deler av Østlandet'."
+       },
+       {
+        "sentence": "",
+        "category": "advice_changed_or_missing",
+        "reason": "The source gives advice ('Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder... Hold deg unna elver og bekker med stor vannføring.') and the summary gives none."
+       }
+      ]
+     }
+    ]
+   },
+   "ttft_ms": 7588,
+   "type": "result",
+   "duration_ms": 10950,
+   "uuid": "65aed48c-95c8-40eb-8bff-6437a0e22acc",
+   "ttft_stream_ms": 960,
+   "time_to_request_ms": 218,
+   "first_content_frame_ms": 960,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 5222,
+   "cache_read_input_tokens": 1523,
+   "output_tokens": 2810,
+   "output_tokens_details": {
+    "thinking_tokens": 1732
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 5222
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2810,
+     "cache_read_input_tokens": 1523,
+     "cache_creation_input_tokens": 5222,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 5222,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.00207318
+ }
+}

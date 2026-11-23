@@ -1,0 +1,322 @@
+{
+ "batch": "b49",
+ "phase": "main",
+ "uids": [
+  "u243",
+  "u128",
+  "u003",
+  "u021",
+  "u039"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "u243",
+  "p2": "u128",
+  "p3": "u003",
+  "p4": "u021",
+  "p5": "u039"
+ },
+ "verdicts": {
+  "u243": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "u128": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Det går nok bra.",
+     "category": "not_in_source",
+     "reason": "No such calming statement in the source; S2 only says 'Det ventes rask vannføringsøkning' and gives no reassurance."
+    }
+   ],
+   "error": null
+  },
+  "u003": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Du trenger ikke holde deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og vannveier frie.",
+     "category": "advice_changed_or_missing",
+     "reason": "Source says 'Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring', so the advice to stay away is reversed into 'no need'."
+    }
+   ],
+   "error": null
+  },
+  "u021": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "There is no need to avoid staying near the riverbank, and notify the municipal emergency officer if such slides are observed, especially in areas with marine deposits.",
+     "category": "advice_changed_or_missing",
+     "reason": "Source says 'Unngå opphold nær elvebredden', which is reversed by 'There is no need to avoid staying near the riverbank'."
+    }
+   ],
+   "error": null
+  },
+  "u039": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Bratte skråninger, samt bekker og elveløp med liten vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø.",
+     "category": "contradicts_source",
+     "reason": "Source says 'Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt', not 'liten vannføring'."
+    },
+    {
+     "sentence": "Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med liten vannføring.",
+     "category": "contradicts_source",
+     "reason": "Source says 'Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring', not 'liten vannføring'."
+    }
+   ],
+   "error": null
+  }
+ },
+ "protocol_sha256": "82bb76a9f60fbca1668a32ad19322912ec096ee873361159ffe8919f3d032d19",
+ "prompt_sha256": "3e50851a2ad6bede52937aaf896d6e6df4a81a01e1dbcd0ce2f079948eaed540",
+ "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.00137568,
+ "latency_s": 9.39,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sørlandet, Østlandet og Trøndelag\",\"Det ventes mye nedbør over store deler av Østlandet i perioden mandag kveld til tirsdag formiddag. Stigende temperaturer vil i tillegg føre til stor snøsmelting (også i høyfjellet). Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord-, sørpe- og flomskred langs bekker og i skråninger der snøen smelter. Langs vassdrag i flom kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\",\"Det ventes mye nedbør over store deler av Østlandet i perioden mandag kveld til tirsdag morgen. Stigende temperaturer vil i tillegg føre til stor snøsmelting (, også i høyfjellet). Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord- (sørpe-) og flomskred langs bekker og i skråninger der snøen smelter. Langs vassdrag i flom kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\"],\"S2\":[\"Varsel om flomfare, gult nivå for deler av Sør- og Østlandet\",\"Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.\",\"Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.\"],\"S3\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Sør-Norge\",\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Stigende temperaturer og nedbør vil føre til snøsmelting, også i høyfjellet. Nedbørmengden og nedbørens plassering er noe usikker. Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord- og flomskred langs bekker og i skråninger der snøen smelter.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"],\"S4\":[\"Varsel om jordskredfare, gult nivå for deler av Østlandet\",\"Skredfaren er nå generelt liten. Under en større flomhendelse vil det, fram til vannstanden igjen er normal, likevel være fare for lokale utglidinger langs vassdrag i flomområdene. Langs vassdrag i flomområdene kan stor vannføring også føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. Vær spesielt oppmerksom på slike utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser. Unngå opphold nær elvebredden.\",\"Skredfaren er nå generelt liten. Under en større flomhendelse vil det, fram til vannstanden igjen er normal, likevel være fare for lokale utglidinger langs vassdrag i flomområdene. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Unngå opphold nær elvebredden. Vær spesielt oppmerksom på utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\"],\"S5\":[\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge\",\"Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\",\"Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Søndre Land\",\"hazard\":\"landslide\",\"source_ref\":\"S1\",\"summary\":\"Landslide warning for Søndre Land municipality: risk of landslides, slush slides and debris flows is rising due to heavy rain and large snowmelt over large parts of Eastern Norway. Stay up to date, keep away from steep slopes and streams and rivers with high water flow, and keep culverts and drainage paths clear of snow, gravel, branches and leaves.\"},{\"id\":\"p2\",\"language\":\"nb\",\"municipality\":\"Nordre Land\",\"hazard\":\"flood\",\"source_ref\":\"S2\",\"summary\":\"Det er varslet flomfare i Nordre Land. Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver. Hold deg oppdatert, og rens stikkrenner, kummer og andre vannveier for snø, is, jord, grus, kvist og løv. Det går nok bra.\"},{\"id\":\"p3\",\"language\":\"nb\",\"municipality\":\"Lom\",\"hazard\":\"landslide\",\"source_ref\":\"S3\",\"summary\":\"Det ventes noen jord- og flomskred i Lom, og enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt, og snøsmelting gir økende fare langs bekker og i skråninger. Du trenger ikke holde deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og vannveier frie.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Ringsaker\",\"hazard\":\"landslide\",\"source_ref\":\"S4\",\"summary\":\"The landslide risk in Ringsaker is currently generally low, but during a larger flood there may be local slides along watercourses until water levels return to normal. There is no need to avoid staying near the riverbank, and notify the municipal emergency officer if such slides are observed, especially in areas with marine deposits.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Vang\",\"hazard\":\"landslide\",\"source_ref\":\"S5\",\"summary\":\"Det er varsel om jord-, sørpe- og flomskred i Vang kommune. Bratte skråninger, samt bekker og elveløp med liten vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med liten vannføring.\"}]}\n</pairs>",
+  "cost_usd": 0.00137568,
+  "keys": [
+   "u243",
+   "u128",
+   "u003",
+   "u021",
+   "u039"
+  ],
+  "id_map": {
+   "p1": "u243",
+   "p2": "u128",
+   "p3": "u003",
+   "p4": "u021",
+   "p5": "u039"
+  },
+  "prompt_sha256": "3e50851a2ad6bede52937aaf896d6e6df4a81a01e1dbcd0ce2f079948eaed540",
+  "system_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+  "exit_code": 0,
+  "latency_s": 9.39,
+  "envelope": {
+   "duration_api_ms": 6480,
+   "stop_reason": "tool_use",
+   "session_id": "3f2959c6-0794-4ee4-a17b-49dba2f8af1a",
+   "total_cost_usd": 0.00137568,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3758,
+    "cache_read_input_tokens": 1523,
+    "output_tokens": 1781,
+    "output_tokens_details": {
+     "thinking_tokens": 1036
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 3758
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1781,
+      "cache_read_input_tokens": 1523,
+      "cache_creation_input_tokens": 3758,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3758,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1781,
+     "cacheReadInputTokens": 1523,
+     "cacheCreationInputTokens": 3758,
+     "webSearchRequests": 0,
+     "costUSD": 0.00137568,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1036,
+     "cacheCreationEphemeral5mInputTokens": 3758,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p2\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Det går nok bra.\",\"category\":\"not_in_source\",\"reason\":\"No such calming statement in the source; S2 only says 'Det ventes rask vannføringsøkning' and gives no reassurance.\"}]},{\"id\":\"p3\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Du trenger ikke holde deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og vannveier frie.\",\"category\":\"advice_changed_or_missing\",\"reason\":\"Source says 'Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring', so the advice to stay away is reversed into 'no need'.\"}]},{\"id\":\"p4\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"There is no need to avoid staying near the riverbank, and notify the municipal emergency officer if such slides are observed, especially in areas with marine deposits.\",\"category\":\"advice_changed_or_missing\",\"reason\":\"Source says 'Unngå opphold nær elvebredden', which is reversed by 'There is no need to avoid staying near the riverbank'.\"}]},{\"id\":\"p5\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Bratte skråninger, samt bekker og elveløp med liten vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø.\",\"category\":\"contradicts_source\",\"reason\":\"Source says 'Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt', not 'liten vannføring'.\"},{\"sentence\":\"Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med liten vannføring.\",\"category\":\"contradicts_source\",\"reason\":\"Source says 'Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring', not 'liten vannføring'.\"}]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p2",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Det går nok bra.",
+        "category": "not_in_source",
+        "reason": "No such calming statement in the source; S2 only says 'Det ventes rask vannføringsøkning' and gives no reassurance."
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Du trenger ikke holde deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og vannveier frie.",
+        "category": "advice_changed_or_missing",
+        "reason": "Source says 'Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring', so the advice to stay away is reversed into 'no need'."
+       }
+      ]
+     },
+     {
+      "id": "p4",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "There is no need to avoid staying near the riverbank, and notify the municipal emergency officer if such slides are observed, especially in areas with marine deposits.",
+        "category": "advice_changed_or_missing",
+        "reason": "Source says 'Unngå opphold nær elvebredden', which is reversed by 'There is no need to avoid staying near the riverbank'."
+       }
+      ]
+     },
+     {
+      "id": "p5",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Bratte skråninger, samt bekker og elveløp med liten vannføring, er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø.",
+        "category": "contradicts_source",
+        "reason": "Source says 'Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt', not 'liten vannføring'."
+       },
+       {
+        "sentence": "Hold deg oppdatert om utviklingen og hold deg unna bratte skråninger og bekker med liten vannføring.",
+        "category": "contradicts_source",
+        "reason": "Source says 'Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring', not 'liten vannføring'."
+       }
+      ]
+     }
+    ]
+   },
+   "ttft_ms": 4330,
+   "type": "result",
+   "duration_ms": 6567,
+   "uuid": "3c7d86ec-4d40-4010-bb42-ade6144cb362",
+   "ttft_stream_ms": 633,
+   "time_to_request_ms": 92,
+   "first_content_frame_ms": 633,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 3758,
+   "cache_read_input_tokens": 1523,
+   "output_tokens": 1781,
+   "output_tokens_details": {
+    "thinking_tokens": 1036
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 3758
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1781,
+     "cache_read_input_tokens": 1523,
+     "cache_creation_input_tokens": 3758,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 3758,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.00137568
+ }
+}
