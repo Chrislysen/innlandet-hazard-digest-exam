@@ -92,7 +92,9 @@ def readme(entries: list[dict], workflow: str, branch: str | None) -> str:
         "Streak is the number of failed runs in a row before and after the run. `ENGAGED` means the KILL file existed: "
         "a run that finds it is halted without fetching (outcome `halted`). Runs marked simulated outage fetch from an "
         "unreachable address on purpose, to show the kill switch. Outcome `unable_to_determine` is the correct result "
-        "when the data cannot be fetched or is incomplete; it is not an all-clear.",
+        "when the data cannot be fetched or is incomplete; it is not an all-clear. Trigger `schedule` is the daily run, "
+        "`workflow_dispatch` a person starting it; `push` runs are the demonstration before the workflow was on the "
+        "default branch, where dispatch is not possible.",
         "",
         table(entries) if entries else "No completed runs found.",
         "",
