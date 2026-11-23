@@ -90,7 +90,7 @@ paper (7–8 pages) 3 Dec 2026, 11:59, Wiseflow; repository tagged `exam`; at le
 real approved feed and NVE landslide events (23 Nov); `tests.yml` and a daily `live.yml` with the kill switch shown in
 7 demonstration runs (`logs/live/`); "Stand here" 3D view with landslide layers; mutation benchmark of the checker
 (119,134 faults; `logs/stress/ST3_*.md`) and the F25 repair; template evaluation re-run at 1fe4726 (38/38, 236 tests);
-material for the white paper in `report/material/` (`python scripts/make_paper_material.py`). Not done: the items under
+material for the white paper in `report/material/` (`python scripts/make_paper_material.py`). Advisory AI judge tested (ST4, two prompts, neither meets the bar set in advance; F26) and run over 500 real unchanged texts (ST5: 26 flagged, **0 of 26 reviewed by a person**: `logs/stress/ST5/review_sheet.csv`, each reviewer saves `review_sheet_<name>.csv`, then `python scripts/judge_sweep.py --score`). API spend so far about $1.56 of $5. Not done: the items under
 "People" below (items 6 and 7 have candidates or evidence maps only).
 
 **Hard requirements, in this order:**

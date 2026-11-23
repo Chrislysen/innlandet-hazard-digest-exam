@@ -24,7 +24,11 @@ def tearDownModule():
 
 
 def snapshot(root: Path) -> list:
-    return sorted((str(p.relative_to(root)), p.stat().st_size, p.stat().st_mtime_ns) for p in root.rglob("*")) if root.exists() else []
+    """Every entry with its modification time; sizes of files only (Windows reports a folder's size as 0 or 4096
+    from one call to the next, which made this comparison fail now and then with nothing changed)."""
+    if not root.exists():
+        return []
+    return sorted((str(p.relative_to(root)), p.stat().st_size if p.is_file() else -1, p.stat().st_mtime_ns) for p in root.rglob("*"))
 
 
 def fake_run(tmp: Path, name: str = "fake_run") -> Path:

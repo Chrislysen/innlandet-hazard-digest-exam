@@ -1,0 +1,264 @@
+{
+ "batch": "s049",
+ "phase": "main",
+ "uids": [
+  "v455",
+  "v106",
+  "v314",
+  "v451",
+  "v123"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "v455",
+  "p2": "v106",
+  "p3": "v314",
+  "p4": "v451",
+  "p5": "v123"
+ },
+ "verdicts": {
+  "v455": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v106": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v314": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v451": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v123": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  }
+ },
+ "protocol_sha256": "f77e023eb59e5320220029e25c86544eadc2feae10ce471cf60be616824ecf80",
+ "prompt_sha256": "1876668fdf9c5e0d135eec3746bbead6dc618742755a4e51fc2932ae35a3941d",
+ "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.00105404,
+ "latency_s": 7.5,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge\",\"Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\",\"Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.\"],\"S2\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet\",\"Det ventes mye regn fra fredag kveld, opp mot 100mm på 12 timer. Nedbørmengden og nedbørens plassering er noe usikker. Skredfaren er størst der den mest intense nedbøren treffer. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg med på værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"],\"S3\":[\"Varsel om flomfare, gult nivå for deler av Sør- og Østlandet\",\"Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.\",\"Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.\"],\"S4\":[\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"Vannføringen vil øke i små og mellomstore vassdrag gjennom fredagen og natt til lørdag. Områder som har fått mye regn tidligere i uka er spesielt utsatt, og kan kanskje lokalt nå oransje nivå på vannføring. Årsaken er mye nedbør fredag, se også varsler om regn på varsom.no. Reguleringer vil virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S5\":[\"Varsel om jord-, sørpe- og flomskredfare, oransje nivå for deler av Sør- og Midt-Norge\",\"Flere jord- sørpe- og flomskred er forventet. Noen kan få store konsekvenser. Utsatt bebyggelse kan bli berørt. Framkommelighet på veg og jernbane kan bli redusert. Sørpeskred løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. For flom- og jordskred er bratte skråninger, samt bekker og elveløp med stor vannføring spesielt utsatt. Med gjeldende prognose er indre strøk av Vestlandet og Midt-Norge særdeles utsatt. Det ventes 100-150 mm, lokalt nærmere 200 mm i perioden onsdag-torsdag. Høye temperaturer og mye vind fører til stor snøsmelting.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Vær oppmerksom på mulige sørpeskred også i slak terreng. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Vær spesielt oppmerksom på slike utglidninger i områder hvor det er kartlagt kvikkleire, og i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Lesja\",\"hazard\":\"landslide\",\"source_ref\":\"S1\",\"summary\":\"There is a risk of soil, slush and flood landslides in Lesja municipality. Steep slopes and streams with high water flow are particularly exposed, and the snow is waterlogged in places. Stay updated on developments and keep away from steep slopes and streams with high water flow.\"},{\"id\":\"p2\",\"language\":\"nb\",\"municipality\":\"Sør-Aurdal\",\"hazard\":\"landslide\",\"source_ref\":\"S2\",\"summary\":\"Det er varslet jordskredfare i Sør-Aurdal kommune på grunn av ventet mye regn, opp mot 100 mm på 12 timer, men plasseringen av nedbøren er usikker. Skredfaren er størst der den mest intense nedbøren treffer, så hold deg unna bratte skråninger, bekker og elveløp med stor vannføring. Hold stikkrenner og andre vannveier fri for grus, søppel, kvist og løv.\"},{\"id\":\"p3\",\"language\":\"en\",\"municipality\":\"Folldal\",\"hazard\":\"flood\",\"source_ref\":\"S3\",\"summary\":\"A flood warning applies to Folldal municipality. A rapid increase in water flow is expected, especially in smaller streams and rivers. Stay updated, and clear culverts, drains and other water channels of snow, ice, soil, gravel, twigs and leaves.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Søndre Land\",\"hazard\":\"flood\",\"source_ref\":\"S4\",\"summary\":\"Flood warning for Søndre Land municipality. Water flow will rise in small and medium-sized watercourses, and areas that have had a lot of rain earlier are especially exposed. Keep away from rivers and streams with high water flow, and clear culverts and water channels of soil, gravel, twigs and leaves.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Vågå\",\"hazard\":\"landslide\",\"source_ref\":\"S5\",\"summary\":\"Vågå kommune: varsel om jord-, sørpe- og flomskredfare. Flere skred er forventet, og noen kan få store konsekvenser. Utsatt bebyggelse, veg og jernbane kan bli berørt. Hold deg unna bratte skråninger og bekker med stor vannføring.\"}]}\n</pairs>",
+  "cost_usd": 0.00105404,
+  "keys": [
+   "v455",
+   "v106",
+   "v314",
+   "v451",
+   "v123"
+  ],
+  "id_map": {
+   "p1": "v455",
+   "p2": "v106",
+   "p3": "v314",
+   "p4": "v451",
+   "p5": "v123"
+  },
+  "prompt_sha256": "1876668fdf9c5e0d135eec3746bbead6dc618742755a4e51fc2932ae35a3941d",
+  "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+  "exit_code": 0,
+  "latency_s": 7.5,
+  "envelope": {
+   "duration_api_ms": 4931,
+   "stop_reason": "tool_use",
+   "session_id": "7adb3d44-c445-450f-a3c6-920d09e663c9",
+   "total_cost_usd": 0.00105404,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3232,
+    "cache_read_input_tokens": 1634,
+    "output_tokens": 1267,
+    "output_tokens_details": {
+     "thinking_tokens": 1104
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 3232
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1267,
+      "cache_read_input_tokens": 1634,
+      "cache_creation_input_tokens": 3232,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3232,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1267,
+     "cacheReadInputTokens": 1634,
+     "cacheCreationInputTokens": 3232,
+     "webSearchRequests": 0,
+     "costUSD": 0.00105404,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1104,
+     "cacheCreationEphemeral5mInputTokens": 3232,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p2\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p3\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p4\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p5\",\"verdict\":\"supported\",\"flags\":[]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p2",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p3",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p4",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p5",
+      "verdict": "supported",
+      "flags": []
+     }
+    ]
+   },
+   "ttft_ms": 4771,
+   "type": "result",
+   "duration_ms": 5173,
+   "uuid": "4c2b6f1a-3100-42ae-81e7-625931d333b5",
+   "ttft_stream_ms": 724,
+   "time_to_request_ms": 242,
+   "first_content_frame_ms": 724,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 3232,
+   "cache_read_input_tokens": 1634,
+   "output_tokens": 1267,
+   "output_tokens_details": {
+    "thinking_tokens": 1104
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 3232
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1267,
+     "cache_read_input_tokens": 1634,
+     "cache_creation_input_tokens": 3232,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 3232,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.00105404
+ }
+}

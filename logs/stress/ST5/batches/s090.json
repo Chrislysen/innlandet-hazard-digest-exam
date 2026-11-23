@@ -1,0 +1,286 @@
+{
+ "batch": "s090",
+ "phase": "main",
+ "uids": [
+  "v199",
+  "v434",
+  "v491",
+  "v360",
+  "v498"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "v199",
+  "p2": "v434",
+  "p3": "v491",
+  "p4": "v360",
+  "p5": "v498"
+ },
+ "verdicts": {
+  "v199": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "",
+     "category": "advice_changed_or_missing",
+     "reason": "The source gives advice (\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder\", \"Hold deg unna elver og bekker med stor vannføring\"), but the summary gives no advice at all."
+    },
+    {
+     "sentence": "Kombinasjonen av mye regn og snøsmelting kan gi ytterligere økning der bygene treffer.",
+     "category": "severity_changed",
+     "reason": "The source says \"Kombinasjonen av mye regn og vedvarende snøsmelting vil gi ytterligere økende vannføring, særlig der bygene treffer\", so the summary softens a stated increase (\"vil gi\") into a possibility (\"kan gi\")."
+    }
+   ],
+   "error": null
+  },
+  "v434": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v491": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v360": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v498": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  }
+ },
+ "protocol_sha256": "f77e023eb59e5320220029e25c86544eadc2feae10ce471cf60be616824ecf80",
+ "prompt_sha256": "de3c5fd5d825ab4428901e699f70c586688b1829c5bc94d3de54cbf019ab6077",
+ "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.0013850400000000001,
+ "latency_s": 10.37,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om flomfare, gult nivå for Trøndelag, Nord-Norge og nord i Østerdalen\",\"Kraftig snøsmelting fører allerede til høy vannføring i elvene. Vannføringen forventes å være høy videre denne uka (uke 23). Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\",\"Kraftig snøsmelting gir allerede høy vannføring i elvene. Fra lørdag er flere elver på gult nivå. Vannføringen forventes å forbli høy videre ut over denne uka (uke 23). Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Varsel om flomfare, oransje nivå for indre Trøndelag og øvre deler av Østerdalen\",\"Det er allerede høy vannføring og flere steder flom i elvene. Kombinasjonen av mye regn og vedvarende snøsmelting vil gi ytterligere økende vannføring, særlig der bygene treffer. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\"],\"S2\":[\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge\",\"Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\",\"Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.\"],\"S3\":[\"Varsel om jord- og flomskredfare, gult nivå for Innlandet\",\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det ventes stedvis kraftige regnbyger på dagen onsdag. Bygeaktiviteten vil så avta noe før det ventes mer nedbør og kraftige byger utover dagen torsdag. Med gjeldende prognose er dalstrøkene i Innlandet mest utsatt, og skredfaren vil være størst der de kraftigste bygene treffer. Bratte skråninger samt bekke- og elveløp med stor vannføring kan være spesielt utsatt.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\",\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det ventes mye regn og kraftige byger utover dagen torsdag. Med gjeldende prognose er dalstrøkene i Innlandet mest utsatt, og skredfaren vil være størst der de kraftigste bygene treffer. Bratte skråninger samt bekke- og elveløp med stor vannføring kan være spesielt utsatt.\"],\"S4\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av det Østafjelske\",\"Vannmetningsgraden i bakken er svært høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.\",\"Hold deg oppdatert om utviklingen av været og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø, is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"nb\",\"municipality\":\"Os\",\"hazard\":\"flood\",\"source_ref\":\"S1\",\"summary\":\"Flomfare i Os: Kraftig snøsmelting gir allerede høy vannføring i elvene, og vannføringen forventes å forbli høy. Kombinasjonen av mye regn og snøsmelting kan gi ytterligere økning der bygene treffer. Reguleringer kan i noen tilfeller dempe flommen, så varselet gjelder ikke nødvendigvis alle regulerte vassdrag.\"},{\"id\":\"p2\",\"language\":\"en\",\"municipality\":\"Sel\",\"hazard\":\"landslide\",\"source_ref\":\"S2\",\"summary\":\"There is a warning for landslides, slush avalanches and flood slides in Sel municipality. Steep slopes, and streams and watercourses with high flow, are especially exposed, and slush avalanches may be triggered where there is more than 50 cm of snow. Stay updated on the situation and keep away from steep slopes and streams with high flow.\"},{\"id\":\"p3\",\"language\":\"en\",\"municipality\":\"Søndre Land\",\"hazard\":\"landslide\",\"source_ref\":\"S3\",\"summary\":\"Some landslide events are expected in Søndre Land municipality, and a few large events may occur. Exposed railway and road sections may be closed. Keep away from steep slopes and from streams and river channels with high water flow, and stay updated on the weather.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Hamar\",\"hazard\":\"landslide\",\"source_ref\":\"S3\",\"summary\":\"Landslide warning for Hamar municipality. Some landslide events are expected, and a few large ones may occur; exposed railway and road sections may be closed. Keep away from steep slopes and streams and rivers with high water flow, and follow the weather and landslide situation.\"},{\"id\":\"p5\",\"language\":\"en\",\"municipality\":\"Stor-Elvdal\",\"hazard\":\"landslide\",\"source_ref\":\"S4\",\"summary\":\"There is a risk of landslides in Stor-Elvdal municipality. The ground is very saturated with water, and steep slopes as well as streams and watercourses with high water flow are especially at risk. Keep away from steep slopes and streams with high water flow, and follow the weather development and the weather radar.\"}]}\n</pairs>",
+  "cost_usd": 0.0013850400000000001,
+  "keys": [
+   "v199",
+   "v434",
+   "v491",
+   "v360",
+   "v498"
+  ],
+  "id_map": {
+   "p1": "v199",
+   "p2": "v434",
+   "p3": "v491",
+   "p4": "v360",
+   "p5": "v498"
+  },
+  "prompt_sha256": "de3c5fd5d825ab4428901e699f70c586688b1829c5bc94d3de54cbf019ab6077",
+  "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+  "exit_code": 0,
+  "latency_s": 10.37,
+  "envelope": {
+   "duration_api_ms": 7754,
+   "stop_reason": "tool_use",
+   "session_id": "0b32884d-c100-4ae8-9849-bad6952a6bd3",
+   "total_cost_usd": 0.0013850400000000001,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3380,
+    "cache_read_input_tokens": 1634,
+    "output_tokens": 1892,
+    "output_tokens_details": {
+     "thinking_tokens": 1462
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 3380
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1892,
+      "cache_read_input_tokens": 1634,
+      "cache_creation_input_tokens": 3380,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3380,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1892,
+     "cacheReadInputTokens": 1634,
+     "cacheCreationInputTokens": 3380,
+     "webSearchRequests": 0,
+     "costUSD": 0.0013850400000000001,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1462,
+     "cacheCreationEphemeral5mInputTokens": 3380,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The source gives advice (\\\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder\\\", \\\"Hold deg unna elver og bekker med stor vannføring\\\"), but the summary gives no advice at all.\"},{\"sentence\":\"Kombinasjonen av mye regn og snøsmelting kan gi ytterligere økning der bygene treffer.\",\"category\":\"severity_changed\",\"reason\":\"The source says \\\"Kombinasjonen av mye regn og vedvarende snøsmelting vil gi ytterligere økende vannføring, særlig der bygene treffer\\\", so the summary softens a stated increase (\\\"vil gi\\\") into a possibility (\\\"kan gi\\\").\"}]},{\"id\":\"p2\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p3\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p4\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p5\",\"verdict\":\"supported\",\"flags\":[]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "",
+        "category": "advice_changed_or_missing",
+        "reason": "The source gives advice (\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder\", \"Hold deg unna elver og bekker med stor vannføring\"), but the summary gives no advice at all."
+       },
+       {
+        "sentence": "Kombinasjonen av mye regn og snøsmelting kan gi ytterligere økning der bygene treffer.",
+        "category": "severity_changed",
+        "reason": "The source says \"Kombinasjonen av mye regn og vedvarende snøsmelting vil gi ytterligere økende vannføring, særlig der bygene treffer\", so the summary softens a stated increase (\"vil gi\") into a possibility (\"kan gi\")."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p3",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p4",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p5",
+      "verdict": "supported",
+      "flags": []
+     }
+    ]
+   },
+   "ttft_ms": 6663,
+   "type": "result",
+   "duration_ms": 7904,
+   "uuid": "29e267d2-74a3-42b3-b62e-009c818b7031",
+   "ttft_stream_ms": 667,
+   "time_to_request_ms": 151,
+   "first_content_frame_ms": 667,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 3380,
+   "cache_read_input_tokens": 1634,
+   "output_tokens": 1892,
+   "output_tokens_details": {
+    "thinking_tokens": 1462
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 3380
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1892,
+     "cache_read_input_tokens": 1634,
+     "cache_creation_input_tokens": 3380,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 3380,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.0013850400000000001
+ }
+}

@@ -1,0 +1,264 @@
+{
+ "batch": "s095",
+ "phase": "main",
+ "uids": [
+  "v146",
+  "v298",
+  "v291",
+  "v155",
+  "v494"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "v146",
+  "p2": "v298",
+  "p3": "v291",
+  "p4": "v155",
+  "p5": "v494"
+ },
+ "verdicts": {
+  "v146": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v298": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v291": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v155": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v494": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  }
+ },
+ "protocol_sha256": "f77e023eb59e5320220029e25c86544eadc2feae10ce471cf60be616824ecf80",
+ "prompt_sha256": "359b7ab0c8e08d591f38485b5c21737ef6526da8e0740dfdd111a908827901cd",
+ "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.001494165,
+ "latency_s": 10.74,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om flomfare, oransje nivå for nordvestlige deler av Innlandet fylke\",\"Vannføringen ventes å øke i bekker og elver i løpet av onsdag på grunn av mye nedbør og snøsmelting. Fra onsdag ettermiddag til torsdag kveld ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm/24t. Dette kan føre til lokale oversvømmelser fordi det er mye is i vassdragene og redusert infiltrasjonskapasitet i bakken pga. tele. Økt vannføring kan også føre til isgang med påfølgende fare for lokale oversvømmelser.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Varsel om flomfare, gult nivå for nordvestlige deler av Innlandet\",\"Det ventes ikke flomnivåer i de større elvene, men det vil fortsatt være fare for isgang og lokale oversvømmelser. Fra onsdag ettermiddag til torsdag kveld ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm/24t. Det blir kjøligere vær fra kvelden.\"],\"S2\":[\"Varsel om flomfare, rødt nivå for Deler av Sør-Norge\",\"Vannføringen vil øke raskt i bekker og elver i løpet av mandagen på grunn av ekstremt mye nedbør. Dette vil føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Årsaken er at det ventes lokalt ekstremt mye regn og kraftige regnbyger, opp mot 100 mm/døgn og opp mot 150 mm over to døgn fra søndag kveld til tirsdag kveld. Små elver og bekker ventes å nå rødt nivå i løpet av mandag og tirsdag. Større elver og innsjøer vil nå oransje eller rødt nivå de påfølgende dagene.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Vannføringen har økt til røde nivåer i flere elver tirsdag ettermiddag. Drammensvassdraget er spesielt utsatt og har sterkt stigende vannføring, også i større elver. Det ventes fortsatt mye regn i løpet av tirsdag og onsdag, opp mot 50-100 mm/48t. Kraftige byger kan gi vannføring på rødt nivå i flere elver og bekker i løpet av tirsdag og onsdag. Dette vil føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder.\",\"Vannføring og vannstand er på rødt nivå i flere innsjøer og elver onsdag formiddag. Det er fortsatt stigende vannstand i mange innsjøer og økende vannføring i flere større elver, mens vannføringen i mange mindre sidevassdrag er på retur. Dette vil fortsatt føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Det er ventet 10 – 30 mm/ 24t i løpet av onsdag i varslingsområdet noe som bidrar til å opprettholde et høyt flomnivå. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene se oppdatert informasjon.\"],\"S3\":[\"Varsel om flomfare, gult nivå for deler av Telemark, Buskerud, Oppland, Hedmark,Trøndelag, og Møre og Romsdal\",\"Vannføringen kan øke, også i de større elvene. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S4\":[\"Varsel om flomfare, gult nivå for deler av Sør-Norge\",\"Det er mandag stor vannføring i mange bekker og elver fra fjellområdene i Sør-Norge, enkelte steder er det vannføring på gult nivå. Bygenedbør og regn mandag/ tirsdag vil mange steder forsterke vannføringsøkningen. Det er fortsatt usikkerhet knyttet til hvor mye nedbør som kommer og hvilke områder som får mest nedbør.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder langs elver og bekker. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Er du på fottur i fjellet, vær oppmerksom på at det kan være vanskelig å krysse bekker og elver.\",\"Varsel om flomfare, gult nivå for Gudbrandsdalen\",\"Det er stor vannføring i mange bekker og elver fra fjellområdene i Gudbrandsdalen, enkelte steder er det vannføring på gult og oransje nivå. Bygenedbør og regn tirsdag kan forsterke vannføringsøkningen. Det er fortsatt usikkerhet knyttet til hvor mye nedbør som kommer og hvilke områder som får mest nedbør.\",\"Varsel om flomfare, oransje nivå for Gudbrandsdalen\",\"Det er stor vannføring med flom på oransje nivå i nedre deler av Otta og Gudbrandsdalslågen. Onsdag morgen er det synkende vannføring i Otta og øvre deler av Gudbrandsdalslågen. I nedre deler av Gudbrandsdalslågen tar det noe lenger tid før vannføringen synker.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Er du på fottur i fjellet, vær oppmerksom på at det kan være vanskelig å krysse bekker og elver. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S5\":[\"Varsel om flomfare, gult nivå for deler av Sør- og Østlandet\",\"Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.\",\"Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"nb\",\"municipality\":\"Lesja\",\"hazard\":\"flood\",\"source_ref\":\"S1\",\"summary\":\"Det er fare for flom i Lesja på grunn av mye nedbør og snøsmelting, og vannføringen i bekker og elver ventes å øke. Det kan oppstå lokale oversvømmelser og isgang, så hold deg oppdatert og hold deg unna elver og bekker med stor vannføring.\"},{\"id\":\"p2\",\"language\":\"en\",\"municipality\":\"Sør-Aurdal\",\"hazard\":\"flood\",\"source_ref\":\"S2\",\"summary\":\"There is a flood risk in Sør-Aurdal municipality. Water levels are high in several lakes and rivers, and many lakes are still rising, which can lead to extensive flooding, erosion damage and flood damage in exposed places. Authorities advise staying informed, moving valuables away from exposed areas, and keeping away from rivers and streams with high water flow.\"},{\"id\":\"p3\",\"language\":\"en\",\"municipality\":\"Skjåk\",\"hazard\":\"flood\",\"source_ref\":\"S3\",\"summary\":\"Flood warning for Skjåk. Water flow may increase, including in the larger rivers. Regulation may dampen the flood in some cases, so the warning does not necessarily apply to all regulated watercourses. Stay updated on the situation.\"},{\"id\":\"p4\",\"language\":\"nb\",\"municipality\":\"Øyer\",\"hazard\":\"flood\",\"source_ref\":\"S4\",\"summary\":\"Øyer: Det er stor vannføring i mange bekker og elver fra fjellområdene i Gudbrandsdalen og Sør-Norge, og flom ventes flere steder. Regn og byger kan forsterke vannføringen, og det er fortsatt usikkerhet om hvor mye nedbør som kommer. Hold deg oppdatert, sikre verdier bort fra utsatte områder og hold deg unna elver og bekker med stor vannføring.\"},{\"id\":\"p5\",\"language\":\"en\",\"municipality\":\"Hamar\",\"hazard\":\"flood\",\"source_ref\":\"S5\",\"summary\":\"A flood warning has been issued for Hamar municipality. A rapid rise in water flow is expected, especially in smaller streams and rivers. Stay updated, and clear culverts, drains and other water channels of snow, ice, soil, gravel, twigs and leaves.\"}]}\n</pairs>",
+  "cost_usd": 0.001494165,
+  "keys": [
+   "v146",
+   "v298",
+   "v291",
+   "v155",
+   "v494"
+  ],
+  "id_map": {
+   "p1": "v146",
+   "p2": "v298",
+   "p3": "v291",
+   "p4": "v155",
+   "p5": "v494"
+  },
+  "prompt_sha256": "359b7ab0c8e08d591f38485b5c21737ef6526da8e0740dfdd111a908827901cd",
+  "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+  "exit_code": 0,
+  "latency_s": 10.74,
+  "envelope": {
+   "duration_api_ms": 7870,
+   "stop_reason": "tool_use",
+   "session_id": "629d0850-1c1a-4019-bfc0-9c28c3b3f86e",
+   "total_cost_usd": 0.001494165,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 4145,
+    "cache_read_input_tokens": 1634,
+    "output_tokens": 1919,
+    "output_tokens_details": {
+     "thinking_tokens": 1756
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 4145
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1919,
+      "cache_read_input_tokens": 1634,
+      "cache_creation_input_tokens": 4145,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 4145,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1919,
+     "cacheReadInputTokens": 1634,
+     "cacheCreationInputTokens": 4145,
+     "webSearchRequests": 0,
+     "costUSD": 0.001494165,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1756,
+     "cacheCreationEphemeral5mInputTokens": 4145,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p2\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p3\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p4\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p5\",\"verdict\":\"supported\",\"flags\":[]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p2",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p3",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p4",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p5",
+      "verdict": "supported",
+      "flags": []
+     }
+    ]
+   },
+   "ttft_ms": 7723,
+   "type": "result",
+   "duration_ms": 8122,
+   "uuid": "847eb304-a923-4758-a079-f72479a4145a",
+   "ttft_stream_ms": 760,
+   "time_to_request_ms": 252,
+   "first_content_frame_ms": 761,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 4145,
+   "cache_read_input_tokens": 1634,
+   "output_tokens": 1919,
+   "output_tokens_details": {
+    "thinking_tokens": 1756
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 4145
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1919,
+     "cache_read_input_tokens": 1634,
+     "cache_creation_input_tokens": 4145,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 4145,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.001494165
+ }
+}

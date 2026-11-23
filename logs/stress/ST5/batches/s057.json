@@ -1,0 +1,276 @@
+{
+ "batch": "s057",
+ "phase": "main",
+ "uids": [
+  "v272",
+  "v270",
+  "v134",
+  "v433",
+  "v140"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "v272",
+  "p2": "v270",
+  "p3": "v134",
+  "p4": "v433",
+  "p5": "v140"
+ },
+ "verdicts": {
+  "v272": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "",
+     "category": "advice_changed_or_missing",
+     "reason": "The source gives advice (\"Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring\" and to keep culverts and drains clear), but the summary gives no advice at all."
+    }
+   ],
+   "error": null
+  },
+  "v270": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v134": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v433": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v140": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  }
+ },
+ "protocol_sha256": "f77e023eb59e5320220029e25c86544eadc2feae10ce471cf60be616824ecf80",
+ "prompt_sha256": "0cf35542a6a38882e51e72d40281352daed391a9a9c818aaaab2a1d5b9de9c8b",
+ "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.000991915,
+ "latency_s": 7.19,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om jord- og flomskredfare, oransje nivå for midtre deler av Sør-Norge\",\"Det ventes store nedbørsmengder, stedvis opp mot 120-180 mm/døgn. Grunnvannstanden i bakken er allerede høy, og temperaturstigning i kombinasjon med sterk vind i fjellet vil bidra til snøsmelting. Det er stor fare for jord- og flomskred i varslingsområdet. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg med på værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S2\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Sør-Norge\",\"Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Etter en større flomhendelse vil det fram til vannstanden igjen er normal, være fare for lokale utglidinger langs vassdrag i flomområdene. Grunnvannstanden og vannmetningsgraden i bakken er allerede svært høy. Det ventes stedvis regn fra i kveld som vil opprettholde fare for jordskred i varselområdet.\",\"Hold deg unna bratte skråninger, samt bekker og elveløp i flomområder. Kraftig erosjon i vassdrag kan stedvis utløse utglidninger, som kan redusere stabiliteten langs vassdraget. Vær spesielt oppmerksom på utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\"],\"S3\":[\"Varsel om flomfare, gult nivå for deler av Sør- og Østlandet\",\"Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.\",\"Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.\"],\"S4\":[\"Varsel om jordskredfare, gult nivå for deler av Østlandet\",\"Skredfaren er nå generelt liten. Under en større flomhendelse vil det, fram til vannstanden igjen er normal, likevel være fare for lokale utglidinger langs vassdrag i flomområdene. Langs vassdrag i flomområdene kan stor vannføring også føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. Vær spesielt oppmerksom på slike utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser. Unngå opphold nær elvebredden.\",\"Skredfaren er nå generelt liten. Under en større flomhendelse vil det, fram til vannstanden igjen er normal, likevel være fare for lokale utglidinger langs vassdrag i flomområdene. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Unngå opphold nær elvebredden. Vær spesielt oppmerksom på utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\"],\"S5\":[\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"Vannføringen vil øke i små og mellomstore vassdrag gjennom fredagen og natt til lørdag. Områder som har fått mye regn tidligere i uka er spesielt utsatt, og kan kanskje lokalt nå oransje nivå på vannføring. Årsaken er mye nedbør fredag, se også varsler om regn på varsom.no. Reguleringer vil virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Lesja\",\"hazard\":\"landslide\",\"source_ref\":\"S1\",\"summary\":\"Lesja: landslide. Heavy rainfall is expected, and the groundwater in the ground is already high. Steep slopes, and streams and watercourses with high water flow, are particularly exposed.\"},{\"id\":\"p2\",\"language\":\"en\",\"municipality\":\"Tynset\",\"hazard\":\"landslide\",\"source_ref\":\"S2\",\"summary\":\"A landslide warning applies to Tynset municipality. Groundwater and soil saturation are already very high, and rain is expected in places, which can keep the landslide danger in the area. Stay away from steep slopes, streams and river channels.\"},{\"id\":\"p3\",\"language\":\"nb\",\"municipality\":\"Øyer\",\"hazard\":\"flood\",\"source_ref\":\"S3\",\"summary\":\"Det er varslet flomfare i Øyer. Det ventes en rask økning i vannføringen, spesielt i mindre bekker og elver. Hold deg oppdatert, og rens stikkrenner, kummer og andre vannveier for snø, is, jord, grus, kvist og løv, slik at vannet kan renne uhindret.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Vestre Toten\",\"hazard\":\"landslide\",\"source_ref\":\"S4\",\"summary\":\"The landslide danger in Vestre Toten is generally low. During a larger high-water event, local landslides along watercourses may still occur until water levels return to normal, and strong erosion can trigger smaller landslides. Avoid staying near riverbanks, be especially alert in areas with marine deposits, and notify the municipal emergency manager if such landslides are observed.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Etnedal\",\"hazard\":\"flood\",\"source_ref\":\"S5\",\"summary\":\"Varsel om flomfare i Etnedal kommune. Vannføringen vil øke i små og mellomstore vassdrag, og områder som har fått mye regn tidligere er spesielt utsatt. Hold deg unna elver og bekker med stor vannføring, og rens stikkrenner og vannveier for jord, grus, kvist og løv.\"}]}\n</pairs>",
+  "cost_usd": 0.000991915,
+  "keys": [
+   "v272",
+   "v270",
+   "v134",
+   "v433",
+   "v140"
+  ],
+  "id_map": {
+   "p1": "v272",
+   "p2": "v270",
+   "p3": "v134",
+   "p4": "v433",
+   "p5": "v140"
+  },
+  "prompt_sha256": "0cf35542a6a38882e51e72d40281352daed391a9a9c818aaaab2a1d5b9de9c8b",
+  "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+  "exit_code": 0,
+  "latency_s": 7.19,
+  "envelope": {
+   "duration_api_ms": 4400,
+   "stop_reason": "tool_use",
+   "session_id": "d1d42b60-f401-4618-89d9-0a2a003101f2",
+   "total_cost_usd": 0.000991915,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3171,
+    "cache_read_input_tokens": 1634,
+    "output_tokens": 1158,
+    "output_tokens_details": {
+     "thinking_tokens": 900
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 3171
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1158,
+      "cache_read_input_tokens": 1634,
+      "cache_creation_input_tokens": 3171,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3171,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1158,
+     "cacheReadInputTokens": 1634,
+     "cacheCreationInputTokens": 3171,
+     "webSearchRequests": 0,
+     "costUSD": 0.000991915,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 900,
+     "cacheCreationEphemeral5mInputTokens": 3171,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The source gives advice (\\\"Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring\\\" and to keep culverts and drains clear), but the summary gives no advice at all.\"}]},{\"id\":\"p2\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p3\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p4\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p5\",\"verdict\":\"supported\",\"flags\":[]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "",
+        "category": "advice_changed_or_missing",
+        "reason": "The source gives advice (\"Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring\" and to keep culverts and drains clear), but the summary gives no advice at all."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p3",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p4",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p5",
+      "verdict": "supported",
+      "flags": []
+     }
+    ]
+   },
+   "ttft_ms": 4019,
+   "type": "result",
+   "duration_ms": 4741,
+   "uuid": "a3bbb300-f84e-429d-8b3b-0eb42c702f92",
+   "ttft_stream_ms": 959,
+   "time_to_request_ms": 341,
+   "first_content_frame_ms": 959,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 3171,
+   "cache_read_input_tokens": 1634,
+   "output_tokens": 1158,
+   "output_tokens_details": {
+    "thinking_tokens": 900
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 3171
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1158,
+     "cache_read_input_tokens": 1634,
+     "cache_creation_input_tokens": 3171,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 3171,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.000991915
+ }
+}

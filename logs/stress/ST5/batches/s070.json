@@ -1,0 +1,286 @@
+{
+ "batch": "s070",
+ "phase": "main",
+ "uids": [
+  "v476",
+  "v260",
+  "v248",
+  "v516",
+  "v197"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "v476",
+  "p2": "v260",
+  "p3": "v248",
+  "p4": "v516",
+  "p5": "v197"
+ },
+ "verdicts": {
+  "v476": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v260": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v248": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v516": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Kindergartens may stay closed.",
+     "category": "not_in_source",
+     "reason": "No statement about kindergartens or closures appears in the source S1 texts."
+    },
+    {
+     "sentence": "Steep slopes, streams and watercourses with high water flow are especially exposed, particularly where there is more than 50 cm of snow.",
+     "category": "other",
+     "reason": "S1 says 'Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø', which applies the 50 cm snow condition only to slush-slide triggering, not to the exposure of steep slopes and streams generally."
+    }
+   ],
+   "error": null
+  },
+  "v197": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  }
+ },
+ "protocol_sha256": "f77e023eb59e5320220029e25c86544eadc2feae10ce471cf60be616824ecf80",
+ "prompt_sha256": "a2525815b61c7fdb178b78727e7fe50a76ad5fe57361ce0526e1012bf95bdab6",
+ "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.0013340399999999999,
+ "latency_s": 9.5,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge\",\"Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\",\"Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.\"],\"S2\":[\"Varsel om flomfare, gult nivå for Store deler av Østlandet\",\"Det er høy, men synkende, vannføring i mange elver og bekker på grunn av regnet som kom i helga. For områder nedenfor myrer og innsjøer kan vannstanden fremdeles øke i dag mandag. Det er mulig for mer regn i området mandag og tirsdag. Dette kan gi ytterligere økning i elver og bekker. Langs elver og bekker kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S3\":[\"Varsel om flomfare, oransje nivå for deler av Sør-Norge\",\"Vannføringen er torsdag formiddag på høyt oransje nivå i mange elver og innsjøer. Det er ventet relativt lite regn i varslingsområdet torsdag. Vannføringen i øvre del av Drammensvassdraget har kulminert og er nå på oransje nivå. Vannføringen er fortsatt økende i nedre deler av Glomma og Gudbrandsdalslågen, og vil fortsatt stige frem mot helgen. Vannstand og vannføring på oransje nivå vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene, se oppdatert informasjon i nyhetssak på varsom.no. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\"],\"S4\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Møre og Romsdal, Vestland, Innlandet og Viken\",\"Det ventes mye regn og stedvis kraftige lokale regnbyger. Høye temperaturer fører også til stor snøsmelting. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Alvdal\",\"hazard\":\"landslide\",\"source_ref\":\"S1\",\"summary\":\"A warning of soil, slush and flood slide hazard applies to Alvdal. Steep slopes and streams and river channels with high water flow are especially exposed, and slush slides can be triggered in areas with more than 50 cm of snow. Stay updated on the weather and the slide and flood situation, and keep away from steep slopes and streams with high water flow.\"},{\"id\":\"p2\",\"language\":\"en\",\"municipality\":\"Gausdal\",\"hazard\":\"flood\",\"source_ref\":\"S2\",\"summary\":\"There is a flood warning for Gausdal. Water flow in many rivers and streams is high but falling, and water levels may still rise in some places below bogs and lakes. Stay updated, secure valuables in exposed areas and keep away from rivers and streams with high water flow.\"},{\"id\":\"p3\",\"language\":\"nb\",\"municipality\":\"Vang\",\"hazard\":\"flood\",\"source_ref\":\"S3\",\"summary\":\"Det er flomfare i Vang kommune. Vannføringen er høy i mange elver og innsjøer, og det er ventet relativt lite regn. Stor vannføring kan gi omfattende oversvømmelser og erosjonsskader på utsatte steder, og følg med på oppdateringer.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Vestre Slidre\",\"hazard\":\"landslide\",\"source_ref\":\"S1\",\"summary\":\"There is a risk of landslides, slush avalanches and flood slides in Vestre Slidre. Kindergartens may stay closed. Steep slopes, streams and watercourses with high water flow are especially exposed, particularly where there is more than 50 cm of snow. People are advised to stay away from steep slopes and streams with high water flow and to follow the developments.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Nord-Fron\",\"hazard\":\"landslide\",\"source_ref\":\"S4\",\"summary\":\"Det ventes mye regn og stedvis kraftige regnbyger i Nord-Fron kommune, og høye temperaturer gir stor snøsmelting. Bratte skråninger samt bekker og elveløp med stor vannføring er spesielt utsatt for jordskred. Det anbefales å holde seg oppdatert, unngå bratte skråninger og bekker med stor vannføring, og holde stikkrenner og andre vannveier frie for grus, søppel og løv.\"}]}\n</pairs>",
+  "cost_usd": 0.0013340399999999999,
+  "keys": [
+   "v476",
+   "v260",
+   "v248",
+   "v516",
+   "v197"
+  ],
+  "id_map": {
+   "p1": "v476",
+   "p2": "v260",
+   "p3": "v248",
+   "p4": "v516",
+   "p5": "v197"
+  },
+  "prompt_sha256": "a2525815b61c7fdb178b78727e7fe50a76ad5fe57361ce0526e1012bf95bdab6",
+  "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+  "exit_code": 0,
+  "latency_s": 9.5,
+  "envelope": {
+   "duration_api_ms": 6922,
+   "stop_reason": "tool_use",
+   "session_id": "7115c0d8-51ed-4df9-9129-58b97f53b9ad",
+   "total_cost_usd": 0.0013340399999999999,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2960,
+    "cache_read_input_tokens": 1634,
+    "output_tokens": 1895,
+    "output_tokens_details": {
+     "thinking_tokens": 1528
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 2960
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1895,
+      "cache_read_input_tokens": 1634,
+      "cache_creation_input_tokens": 2960,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 2960,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1895,
+     "cacheReadInputTokens": 1634,
+     "cacheCreationInputTokens": 2960,
+     "webSearchRequests": 0,
+     "costUSD": 0.0013340399999999999,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1528,
+     "cacheCreationEphemeral5mInputTokens": 2960,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p2\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p3\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p4\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Kindergartens may stay closed.\",\"category\":\"not_in_source\",\"reason\":\"No statement about kindergartens or closures appears in the source S1 texts.\"},{\"sentence\":\"Steep slopes, streams and watercourses with high water flow are especially exposed, particularly where there is more than 50 cm of snow.\",\"category\":\"other\",\"reason\":\"S1 says 'Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø', which applies the 50 cm snow condition only to slush-slide triggering, not to the exposure of steep slopes and streams generally.\"}]},{\"id\":\"p5\",\"verdict\":\"supported\",\"flags\":[]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p2",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p3",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p4",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Kindergartens may stay closed.",
+        "category": "not_in_source",
+        "reason": "No statement about kindergartens or closures appears in the source S1 texts."
+       },
+       {
+        "sentence": "Steep slopes, streams and watercourses with high water flow are especially exposed, particularly where there is more than 50 cm of snow.",
+        "category": "other",
+        "reason": "S1 says 'Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø', which applies the 50 cm snow condition only to slush-slide triggering, not to the exposure of steep slopes and streams generally."
+       }
+      ]
+     },
+     {
+      "id": "p5",
+      "verdict": "supported",
+      "flags": []
+     }
+    ]
+   },
+   "ttft_ms": 6038,
+   "type": "result",
+   "duration_ms": 7110,
+   "uuid": "e084c033-8b2a-4427-bc13-181ae25f5cc4",
+   "ttft_stream_ms": 681,
+   "time_to_request_ms": 188,
+   "first_content_frame_ms": 681,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 2960,
+   "cache_read_input_tokens": 1634,
+   "output_tokens": 1895,
+   "output_tokens_details": {
+    "thinking_tokens": 1528
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 2960
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1895,
+     "cache_read_input_tokens": 1634,
+     "cache_creation_input_tokens": 2960,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 2960,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.0013340399999999999
+ }
+}

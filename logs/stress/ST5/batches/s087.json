@@ -1,0 +1,276 @@
+{
+ "batch": "s087",
+ "phase": "main",
+ "uids": [
+  "v307",
+  "v055",
+  "v397",
+  "v161",
+  "v276"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "v307",
+  "p2": "v055",
+  "p3": "v397",
+  "p4": "v161",
+  "p5": "v276"
+ },
+ "verdicts": {
+  "v307": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v055": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v397": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Slush avalanches can be triggered where there is more than 40 cm of snow",
+     "category": "severity_changed",
+     "reason": "NVE says the sørpeskred danger 'gjelder særlig i områder med mer enn 40 cm snø' (especially applies where there is more than 40 cm snow), which does not restrict triggering to those areas as the summary's 'where' wording does."
+    }
+   ],
+   "error": null
+  },
+  "v161": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v276": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  }
+ },
+ "protocol_sha256": "f77e023eb59e5320220029e25c86544eadc2feae10ce471cf60be616824ecf80",
+ "prompt_sha256": "84a92fda6290a30f88bfe0072ed8ceba20f746157dc9c05b671f3ecdd969732f",
+ "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.0015092900000000002,
+ "latency_s": 10.88,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om flomfare, gult nivå for brefelt rundt Jostedalsbreen\",\"Det ventes høye temperaturer over 30 grader i flere dager og det vil gi økende snø- og bresmelting. Vannføringen vil øke i elver som har stor andel bre i nedbørfeltet. Elver rundt Jostedalsbreen er mest utsatt.\",\"Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring.\",\"Det ventes høye temperaturer i flere dager som vil gi økende snø- og bresmelting. Vannføringen vil øke i elver som har stor andel bre i nedbørfeltet. Flere vassdrag ventes å få vannføring på gult varslingsnivå. Enkelte kan få vannføring som tilsvarer nedre del av oransje nivå. Elver rundt Jostedalsbreen er mest utsatt.\",\"Høye temperaturer de siste dagene har ført til stor bre- og snøsmelting. Vannføringen er stor i elver med avrenning fra bre. Det er ventet høye temperaturer fram mot tirsdag. Flere vassdrag er ventet å ha vannføring på gult varslingsnivå. Enkelte vassdrag kan få vannføring på oransje nivå. Elver rundt Jostedalsbreen er mest utsatt.\"],\"S2\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet\",\"Det ventes mye regn fra fredag kveld, opp mot 100mm på 12 timer. Nedbørmengden og nedbørens plassering er noe usikker. Skredfaren er størst der den mest intense nedbøren treffer. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg med på værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"],\"S3\":[\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge\",\"Grunnvannstanden og vannmetningsgraden i bakken er svært høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 40 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.\",\"Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"],\"S4\":[\"Varsel om flomfare, oransje nivå for Ottadalen\",\"Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er oppgradert fra gult til oransje nivå i øvre deler av Ottavassdraget.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er oppgradert fra gult til oransje nivå.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Varsel om flomfare, gult nivå for Ottadalen\",\"Kraftig snøsmelting vil føre til økende vannføring i Otta. Varslingsnivået er nedgradert fra oransje nivå til gult.\"],\"S5\":[\"Varsel om flomfare, gult nivå for deler av Vestlandet og Trøndelag\",\"Det ventes mye regn både onsdag. Høye temperaturer vil gi snømelting. Dette gir økende vannføring fra og med onsdag, flomtopp ventes fra onsdag kveld og natt til torsdag. Dette kan føre til lokale oversvømmelser fordi det i tillegg er høy vannmetning i bakken og stedvis tele. Vassdragsreguleringer kan i noen grad virke flomdempende.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Skjåk\",\"hazard\":\"flood\",\"source_ref\":\"S1\",\"summary\":\"Skjåk municipality: Flood warning for the glacier catchments around Jostedalsbreen. High temperatures are expected for several days, which will increase snow and glacier melt and raise water flow in rivers fed by glaciers, especially the rivers around Jostedalsbreen. Officials advise securing and moving valuables away from exposed areas and keeping away from rivers and streams with high water flow.\"},{\"id\":\"p2\",\"language\":\"nb\",\"municipality\":\"Sør-Aurdal\",\"hazard\":\"landslide\",\"source_ref\":\"S2\",\"summary\":\"Det er varslet fare for jordskred og flomskred i Sør-Aurdal kommune på grunn av mye regn. Skredfaren er størst der den mest intense nedbøren treffer. Hold deg unna bratte skråninger og bekker og elveløp med stor vannføring, og hold vannveier fri for grus, søppel, kvist og løv.\"},{\"id\":\"p3\",\"language\":\"en\",\"municipality\":\"Vang\",\"hazard\":\"landslide\",\"source_ref\":\"S3\",\"summary\":\"In Vang, groundwater and soil saturation are very high, and the risk of soil, slush and debris flow landslides is especially high on steep slopes and along streams and watercourses with high water flow. Slush avalanches can be triggered where there is more than 40 cm of snow, and debris flows can reach the valley floor even if they start high up. Keep away from steep slopes and streams with high water flow, and keep culverts and water channels clear.\"},{\"id\":\"p4\",\"language\":\"nb\",\"municipality\":\"Sel\",\"hazard\":\"flood\",\"source_ref\":\"S4\",\"summary\":\"Varsel om flomfare i Sel kommune i Ottadalen. Kraftig snøsmelting vil føre til økende vannføring i Otta. Hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder langs elver og bekker, og hold deg unna elver og bekker med stor vannføring.\"},{\"id\":\"p5\",\"language\":\"en\",\"municipality\":\"Lesja\",\"hazard\":\"flood\",\"source_ref\":\"S5\",\"summary\":\"Warning of flood danger in Lesja. A lot of rain and high temperatures causing snowmelt are expected, with rising water flow and a risk of local flooding, because the ground is saturated and frozen in places. Stay away from rivers and streams with high water flow, and clear culverts and other drainage paths of snow, ice, soil, gravel and leaves.\"}]}\n</pairs>",
+  "cost_usd": 0.0015092900000000002,
+  "keys": [
+   "v307",
+   "v055",
+   "v397",
+   "v161",
+   "v276"
+  ],
+  "id_map": {
+   "p1": "v307",
+   "p2": "v055",
+   "p3": "v397",
+   "p4": "v161",
+   "p5": "v276"
+  },
+  "prompt_sha256": "84a92fda6290a30f88bfe0072ed8ceba20f746157dc9c05b671f3ecdd969732f",
+  "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+  "exit_code": 0,
+  "latency_s": 10.88,
+  "envelope": {
+   "duration_api_ms": 8224,
+   "stop_reason": "tool_use",
+   "session_id": "fb39b63f-8d40-464b-80a5-8ff1b57530f2",
+   "total_cost_usd": 0.0015092900000000002,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3598,
+    "cache_read_input_tokens": 1634,
+    "output_tokens": 2086,
+    "output_tokens_details": {
+     "thinking_tokens": 1794
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 3598
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2086,
+      "cache_read_input_tokens": 1634,
+      "cache_creation_input_tokens": 3598,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3598,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 2086,
+     "cacheReadInputTokens": 1634,
+     "cacheCreationInputTokens": 3598,
+     "webSearchRequests": 0,
+     "costUSD": 0.0015092900000000002,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1794,
+     "cacheCreationEphemeral5mInputTokens": 3598,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p2\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p3\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Slush avalanches can be triggered where there is more than 40 cm of snow\",\"category\":\"severity_changed\",\"reason\":\"NVE says the sørpeskred danger 'gjelder særlig i områder med mer enn 40 cm snø' (especially applies where there is more than 40 cm snow), which does not restrict triggering to those areas as the summary's 'where' wording does.\"}]},{\"id\":\"p4\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p5\",\"verdict\":\"supported\",\"flags\":[]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p2",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p3",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Slush avalanches can be triggered where there is more than 40 cm of snow",
+        "category": "severity_changed",
+        "reason": "NVE says the sørpeskred danger 'gjelder særlig i områder med mer enn 40 cm snø' (especially applies where there is more than 40 cm snow), which does not restrict triggering to those areas as the summary's 'where' wording does."
+       }
+      ]
+     },
+     {
+      "id": "p4",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p5",
+      "verdict": "supported",
+      "flags": []
+     }
+    ]
+   },
+   "ttft_ms": 7465,
+   "type": "result",
+   "duration_ms": 8404,
+   "uuid": "a2ec0254-d2c5-4416-a6e2-1b3dc15925a7",
+   "ttft_stream_ms": 639,
+   "time_to_request_ms": 178,
+   "first_content_frame_ms": 639,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 3598,
+   "cache_read_input_tokens": 1634,
+   "output_tokens": 2086,
+   "output_tokens_details": {
+    "thinking_tokens": 1794
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 3598
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2086,
+     "cache_read_input_tokens": 1634,
+     "cache_creation_input_tokens": 3598,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 3598,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.0015092900000000002
+ }
+}

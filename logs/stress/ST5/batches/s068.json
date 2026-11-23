@@ -1,0 +1,264 @@
+{
+ "batch": "s068",
+ "phase": "main",
+ "uids": [
+  "v149",
+  "v269",
+  "v421",
+  "v235",
+  "v327"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "v149",
+  "p2": "v269",
+  "p3": "v421",
+  "p4": "v235",
+  "p5": "v327"
+ },
+ "verdicts": {
+  "v149": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v269": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v421": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v235": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v327": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  }
+ },
+ "protocol_sha256": "f77e023eb59e5320220029e25c86544eadc2feae10ce471cf60be616824ecf80",
+ "prompt_sha256": "42973071d5b268221de1ec8f820389bf15d91e761543486cdd72dedb79b38ba5",
+ "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.00186404,
+ "latency_s": 11.4,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om flomfare, rødt nivå for Deler av Sør-Norge\",\"Vannføringen vil øke raskt i bekker og elver i løpet av mandagen på grunn av ekstremt mye nedbør. Dette vil føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Årsaken er at det ventes lokalt ekstremt mye regn og kraftige regnbyger, opp mot 100 mm/døgn og opp mot 150 mm over to døgn fra søndag kveld til tirsdag kveld. Små elver og bekker ventes å nå rødt nivå i løpet av mandag og tirsdag. Større elver og innsjøer vil nå oransje eller rødt nivå de påfølgende dagene.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Vannføringen har økt til røde nivåer i flere elver tirsdag ettermiddag. Drammensvassdraget er spesielt utsatt og har sterkt stigende vannføring, også i større elver. Det ventes fortsatt mye regn i løpet av tirsdag og onsdag, opp mot 50-100 mm/48t. Kraftige byger kan gi vannføring på rødt nivå i flere elver og bekker i løpet av tirsdag og onsdag. Dette vil føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder.\",\"Vannføring og vannstand er på rødt nivå i flere innsjøer og elver onsdag formiddag. Det er fortsatt stigende vannstand i mange innsjøer og økende vannføring i flere større elver, mens vannføringen i mange mindre sidevassdrag er på retur. Dette vil fortsatt føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Det er ventet 10 – 30 mm/ 24t i løpet av onsdag i varslingsområdet noe som bidrar til å opprettholde et høyt flomnivå. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene se oppdatert informasjon.\"],\"S2\":[\"Varsel om flomfare, rødt nivå for Deler av Sør-Norge\",\"Vannføring og vannstand er på rødt nivå i flere innsjøer og elver torsdag formiddag. Det er fortsatt stigende vannstand i mange innsjøer og økende vannføring i flere større elver i Drammensvassdraget. Vannføringen i mindre sidevassdrag har nådd flomtoppen. Dette kan fortsatt føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Det er ventet lite nedbør frem til fredag morgen i varslingsområdet. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene se oppdatert informasjon varsom.no.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Vannføring og vannstand er på rødt nivå i flere innsjøer og elver fredag ettermiddag. Det er fortsatt stigende vannstand i mange innsjøer og økende vannføring i flere større elver i nedre del av Drammensvassdraget. Dette kan fortsatt føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Det er ventet lite nedbør frem til lørdag morgen i varslingsområdet. Drammenselva ved Mjøndalen har kulminert på oransje nivå på vannføring. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene se oppdatert informasjon varsom.no.\",\"Varsel om flomfare, rødt nivå for deler av Sør-Norge\",\"Vannføring og vannstand er på rødt nivå i flere innsjøer og noen elver lørdag formiddag. Det er fortsatt stigende vannstand i Tyrifjorden. Dette kan føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Det er ventet lite nedbør i varslingsområdet de nærmeste dagene. Vannføringen i Drammenselva ved Mjøndalen kulminerte på oransje nivå natt til fredag. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene se oppdatert informasjon varsom.no.\"],\"S3\":[\"Varsel om jord- og flomskredfare, oransje nivå for midtre deler av Sør-Norge\",\"Det ventes store nedbørsmengder, stedvis opp mot 120-180 mm/døgn. Grunnvannstanden i bakken er allerede høy, og temperaturstigning i kombinasjon med sterk vind i fjellet vil bidra til snøsmelting. Det er stor fare for jord- og flomskred i varslingsområdet. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg med på værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S4\":[\"Varsel om flomfare, oransje nivå for deler av Sør-Norge\",\"Vannføringen er torsdag formiddag på høyt oransje nivå i mange elver og innsjøer. Det er ventet relativt lite regn i varslingsområdet torsdag. Vannføringen i øvre del av Drammensvassdraget har kulminert og er nå på oransje nivå. Vannføringen er fortsatt økende i nedre deler av Glomma og Gudbrandsdalslågen, og vil fortsatt stige frem mot helgen. Vannstand og vannføring på oransje nivå vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene, se oppdatert informasjon i nyhetssak på varsom.no. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Vannføringen er fredag på høyt oransje nivå i flere elver. Det er ventet lite regn i varslingsområdet de neste dagene. Vannføringen i Gudbrandsdalslågen ovenfor Mjøsa har kulminert, men vannstanden i Mjøsa stiger. Vannstanden ventes å stige ca. 0,3-0,4 meter, fra nivået fredag (kl.15) på 124,9 moh. (NN54). Vannstanden ventes å stige til ca. 125,2-125,3 moh. (NN54) på lørdag/søndag, og vil holde seg på dette vannstandsnivået i flere dager. Dette tilsvarer et høyt oransje nivå. Prognosene er usikre. For å få vannstand i NN2000 legg til 21 cm. Dette vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene, se oppdatert informasjon i nyhetssak på varsom.no. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Vannføringen er lørdag på gult nivå i flere elver og oransje nivå i noen innsjøer. Det er ventet lite regn i varslingsområdet de neste dagene. Vannføringen i Gudbrandsdalslågen ovenfor Mjøsa har kulminert, men vannstanden i Mjøsa stiger. Mjøsa: Vannstanden ventes å stige noen cm til, fra nivået lørdag kl. 11 på 125,06 moh. (NN54). Vannstanden ventes å stige til ca. 125,15 moh. (NN54) på søndag, og ligge på dette vannstandsnivået i flere dager. Dette tilsvarer et høyt oransje nivå. For å få vannstand i NN2000 legg til en konverteringsfaktor på 21 cm på vannstanden oppgitt i NN54. Dette vil kunne føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. For flere detaljer om ventet vannstandsstigning i noen av de store lavlandsinnsjøene, se oppdatert informasjon i nyhetssak på varsom.no. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"nb\",\"municipality\":\"Gran\",\"hazard\":\"flood\",\"source_ref\":\"S1\",\"summary\":\"Flom i Gran kommune: Vannføringen i flere elver er høy, og mange innsjøer har fortsatt stigende vannstand. Det ventes fortsatt regn, og situasjonen kan føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Følg med på oppdateringene, sikre verdier som ligger utsatt til, og hold deg unna elver og bekker med stor vannføring.\"},{\"id\":\"p2\",\"language\":\"en\",\"municipality\":\"Nordre Land\",\"hazard\":\"flood\",\"source_ref\":\"S1\",\"summary\":\"Nordre Land: A flood warning has been issued. Water flow and water levels are very high in several lakes and rivers, and several are still rising. This may cause extensive flooding, erosion damage and flood damage in exposed areas, so keep away from rivers and streams with high water flow.\"},{\"id\":\"p3\",\"language\":\"en\",\"municipality\":\"Gran\",\"hazard\":\"flood\",\"source_ref\":\"S2\",\"summary\":\"Flood warning for Gran kommune: water levels and flows are high in several lakes and rivers, which can cause extensive flooding, erosion damage and flood damage at exposed places. Along rivers, high flow can wash away material at the foot of slopes. Stay updated, secure valuables in exposed places and keep away from rivers and streams with high flow.\"},{\"id\":\"p4\",\"language\":\"nb\",\"municipality\":\"Vestre Slidre\",\"hazard\":\"landslide\",\"source_ref\":\"S3\",\"summary\":\"Det ventes store nedbørsmengder og snøsmelting i Vestre Slidre kommune, og grunnvannet i bakken er allerede høyt. Det er stor fare for jord- og flomskred, spesielt på bratte skråninger og langs bekker og elveløp med stor vannføring. Hold deg unna slike områder og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel, kvist og løv.\"},{\"id\":\"p5\",\"language\":\"en\",\"municipality\":\"Lillehammer\",\"hazard\":\"flood\",\"source_ref\":\"S4\",\"summary\":\"Flood warning for Lillehammer municipality. Water flow is high in many rivers and lakes, and water levels in some of the large lowland lakes are expected to rise. This may cause extensive flooding, erosion damage and flood damage in exposed places. Stay updated on the situation and keep away from rivers and streams with high water flow.\"}]}\n</pairs>",
+  "cost_usd": 0.00186404,
+  "keys": [
+   "v149",
+   "v269",
+   "v421",
+   "v235",
+   "v327"
+  ],
+  "id_map": {
+   "p1": "v149",
+   "p2": "v269",
+   "p3": "v421",
+   "p4": "v235",
+   "p5": "v327"
+  },
+  "prompt_sha256": "42973071d5b268221de1ec8f820389bf15d91e761543486cdd72dedb79b38ba5",
+  "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+  "exit_code": 0,
+  "latency_s": 11.4,
+  "envelope": {
+   "duration_api_ms": 8949,
+   "stop_reason": "tool_use",
+   "session_id": "1b8a79f2-e3c4-4840-93a5-76e95ab8b16c",
+   "total_cost_usd": 0.00186404,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5488,
+    "cache_read_input_tokens": 1634,
+    "output_tokens": 2323,
+    "output_tokens_details": {
+     "thinking_tokens": 2160
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 5488
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2323,
+      "cache_read_input_tokens": 1634,
+      "cache_creation_input_tokens": 5488,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 5488,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 2323,
+     "cacheReadInputTokens": 1634,
+     "cacheCreationInputTokens": 5488,
+     "webSearchRequests": 0,
+     "costUSD": 0.00186404,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 2160,
+     "cacheCreationEphemeral5mInputTokens": 5488,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p2\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p3\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p4\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p5\",\"verdict\":\"supported\",\"flags\":[]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p2",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p3",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p4",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p5",
+      "verdict": "supported",
+      "flags": []
+     }
+    ]
+   },
+   "ttft_ms": 8612,
+   "type": "result",
+   "duration_ms": 9009,
+   "uuid": "7135614a-61c3-4e22-9eb4-0320e4432fa5",
+   "ttft_stream_ms": 613,
+   "time_to_request_ms": 60,
+   "first_content_frame_ms": 613,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 5488,
+   "cache_read_input_tokens": 1634,
+   "output_tokens": 2323,
+   "output_tokens_details": {
+    "thinking_tokens": 2160
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 5488
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2323,
+     "cache_read_input_tokens": 1634,
+     "cache_creation_input_tokens": 5488,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 5488,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.00186404
+ }
+}

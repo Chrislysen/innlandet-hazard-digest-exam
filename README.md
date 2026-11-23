@@ -130,6 +130,16 @@ fact from NVE's data; F26). One added rule fixed that, and made the judge miss m
 set in advance (at least half of each meaning-level family and at most 10 of 100 unchanged texts) neither prompt
 passes. It stays advisory and off by default; the two texts the second prompt still flags are for a person to review.
 
+**The judge on real, unchanged AI text** ([protocol](logs/stress/ST5_protocol.md),
+[results](logs/stress/ST5_real_text_sweep.md), $0.15): 500 real summaries that the rule checker accepts and that were
+in neither judge test, with 20 hidden injected faults as a check that the judge was working (20 of 20 flagged). The
+judge flagged 26 of the 500 (17 Norwegian, 9 English), mostly as a changed degree of certainty or a condition attached
+to the wrong thing ("will rise" written as "may rise"; a snow-depth condition NVE gives for slush flows applied to all
+slopes). Whether these are real slips is for people to decide:
+[`logs/stress/ST5/review_sheet.csv`](logs/stress/ST5/review_sheet.csv) has every flagged text with NVE's source and
+empty reviewer columns (**0 of 26 reviewed so far**; score with `python scripts/judge_sweep.py --score`). Unflagged
+does not mean correct: this judge missed 17 of 30 deleted-advice faults in the test above.
+
 **AI backend** (Haiku, all 38 development cases, full per-case evidence kept):
 
 | Measure | First run, before F22 repair | Second run, after F22 repair |
@@ -235,7 +245,7 @@ python -m hazard demo                                              # every stage
 python -m hazard eval                           # development set, template, free
 python -m hazard eval --backend claude --max-total-usd 2
 python -m hazard eval --split heldout           # held-out set: final evaluation only
-python -m unittest discover -s tests -v         # 286 tests (1 live test skipped)
+python -m unittest discover -s tests -v         # 301 tests (1 live test skipped)
 ```
 Each run writes `out/run_*/` with `items.json`, `draft.json`, `digest.md`, `digest.html` and `log.json` (attempts,
 checker problems, measured and assumed cost, fallback). Optional settings in the git-ignored `.env` (see

@@ -1,0 +1,276 @@
+{
+ "batch": "s053",
+ "phase": "main",
+ "uids": [
+  "v428",
+  "v158",
+  "v505",
+  "v319",
+  "v390"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "v428",
+  "p2": "v158",
+  "p3": "v505",
+  "p4": "v319",
+  "p5": "v390"
+ },
+ "verdicts": {
+  "v428": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v158": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v505": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Hold deg oppdatert, du trenger ikke flytte verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+     "category": "advice_changed_or_missing",
+     "reason": "The source advises \"Sikre og flytt verdier bort fra utsatte områder\", but the summary reverses this by saying there is no need to move valuables away from exposed areas."
+    }
+   ],
+   "error": null
+  },
+  "v319": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v390": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  }
+ },
+ "protocol_sha256": "f77e023eb59e5320220029e25c86544eadc2feae10ce471cf60be616824ecf80",
+ "prompt_sha256": "a1ad756298a295932fb18dd178c6f1313f446c6bf5c6e50db5245f81bd4d734f",
+ "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.001267415,
+ "latency_s": 8.48,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om jord- og flomskredfare, gult nivå for Innlandet\",\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det ventes stedvis kraftige regnbyger på dagen onsdag. Bygeaktiviteten vil så avta noe før det ventes mer nedbør og kraftige byger utover dagen torsdag. Med gjeldende prognose er dalstrøkene i Innlandet mest utsatt, og skredfaren vil være størst der de kraftigste bygene treffer. Bratte skråninger samt bekke- og elveløp med stor vannføring kan være spesielt utsatt.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\",\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det ventes mye regn og kraftige byger utover dagen torsdag. Med gjeldende prognose er dalstrøkene i Innlandet mest utsatt, og skredfaren vil være størst der de kraftigste bygene treffer. Bratte skråninger samt bekke- og elveløp med stor vannføring kan være spesielt utsatt.\"],\"S2\":[\"Varsel om jord-, sørpe- og flomskredfare, oransje nivå for Vestland, Møre og Romsdal, Trøndelag og deler av Rogaland og Innlandet\",\"Dette er en sjelden situasjon som kan føre til alvorlige skader. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Vannmetningsgraden i bakken øker i takt med snøsmelting og regn. Stigende temperaturer og vind vil føre til stor snøsmelting også i høyfjellet. Dette gir økende fare for jord- flom- og sørpeskred langs bekker og i skråninger der snøen smelter. Fare for utløsning av sørpeskred gjelder særlig i områder med mindre enn 50 cm snø. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Områder som har fått nysnø i forkant er spesielt utsatt for sørpeskred. Det ventes mye nedbør, som regn under 1400 moh. Det ventes opp til 100 mm i Vestland og Møre og Romsdal, opp mot 40 mm i Trøndelag.\",\"Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred. Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg med på værradaren.\"],\"S3\":[\"Varsel om flomfare, oransje nivå for nordvestlige deler av Innlandet fylke\",\"Vannføringen ventes å øke i bekker og elver i løpet av onsdag på grunn av mye nedbør og snøsmelting. Fra onsdag ettermiddag til torsdag kveld ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm/24t. Dette kan føre til lokale oversvømmelser fordi det er mye is i vassdragene og redusert infiltrasjonskapasitet i bakken pga. tele. Økt vannføring kan også føre til isgang med påfølgende fare for lokale oversvømmelser.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Varsel om flomfare, gult nivå for nordvestlige deler av Innlandet\",\"Det ventes ikke flomnivåer i de større elvene, men det vil fortsatt være fare for isgang og lokale oversvømmelser. Fra onsdag ettermiddag til torsdag kveld ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm/24t. Det blir kjøligere vær fra kvelden.\"],\"S4\":[\"Varsel om flomfare, gult nivå for deler av Oppland, Hedmark og Akershus\",\"I områder med kraftig bygenedbør ventes rask vannføringsøkning i små og middels store elver.\",\"Hold deg oppdatert om situasjonen. Følg med på nedbørradar. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.\"],\"S5\":[\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge\",\"Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\",\"Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Øyer\",\"hazard\":\"landslide\",\"source_ref\":\"S1\",\"summary\":\"In Øyer municipality, some landslide events are expected, and some large events may occur. Exposed railway and road sections may be closed, and steep slopes and streams or river channels with high water flow may be especially at risk.\"},{\"id\":\"p2\",\"language\":\"nb\",\"municipality\":\"Lesja\",\"hazard\":\"landslide\",\"source_ref\":\"S2\",\"summary\":\"Det er fare for jordskred i Lesja på grunn av snøsmelting og regn, særlig i bratte skråninger og langs bekker og elveløp. Hold deg unna bratte skråninger og bekker og elveløp med stor vannføring, og hold stikkrenner og andre vannveier frie for snø, is, grus, søppel og løv.\"},{\"id\":\"p3\",\"language\":\"nb\",\"municipality\":\"Folldal\",\"hazard\":\"flood\",\"source_ref\":\"S3\",\"summary\":\"Flomfare i Folldal knyttet til økt vannføring i bekker og elver, mulig isgang og lokale oversvømmelser. Det ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm på 24 timer. Hold deg oppdatert, du trenger ikke flytte verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Åsnes\",\"hazard\":\"flood\",\"source_ref\":\"S4\",\"summary\":\"The warning concerns flooding in Åsnes municipality. Water flow is expected to rise quickly in small and medium-sized rivers during heavy showers. Stay updated, follow the precipitation radar, and clean culverts and other water channels so that water can flow unhindered.\"},{\"id\":\"p5\",\"language\":\"en\",\"municipality\":\"Os\",\"hazard\":\"landslide\",\"source_ref\":\"S5\",\"summary\":\"Landslide warning for Os, covering parts of southern Norway. Steep slopes and streams or river channels with high water flow are especially exposed, and slush slides may start where there is more than 50 cm of partly waterlogged snow. Stay updated and keep away from steep slopes and streams or river channels with high water flow.\"}]}\n</pairs>",
+  "cost_usd": 0.001267415,
+  "keys": [
+   "v428",
+   "v158",
+   "v505",
+   "v319",
+   "v390"
+  ],
+  "id_map": {
+   "p1": "v428",
+   "p2": "v158",
+   "p3": "v505",
+   "p4": "v319",
+   "p5": "v390"
+  },
+  "prompt_sha256": "a1ad756298a295932fb18dd178c6f1313f446c6bf5c6e50db5245f81bd4d734f",
+  "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+  "exit_code": 0,
+  "latency_s": 8.48,
+  "envelope": {
+   "duration_api_ms": 5917,
+   "stop_reason": "tool_use",
+   "session_id": "a89bee7a-b9c7-482a-b113-f3fdf5e7a70e",
+   "total_cost_usd": 0.001267415,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3619,
+    "cache_read_input_tokens": 1634,
+    "output_tokens": 1597,
+    "output_tokens_details": {
+     "thinking_tokens": 1280
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 3619
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1597,
+      "cache_read_input_tokens": 1634,
+      "cache_creation_input_tokens": 3619,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3619,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1597,
+     "cacheReadInputTokens": 1634,
+     "cacheCreationInputTokens": 3619,
+     "webSearchRequests": 0,
+     "costUSD": 0.001267415,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1280,
+     "cacheCreationEphemeral5mInputTokens": 3619,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p2\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p3\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Hold deg oppdatert, du trenger ikke flytte verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The source advises \\\"Sikre og flytt verdier bort fra utsatte områder\\\", but the summary reverses this by saying there is no need to move valuables away from exposed areas.\"}]},{\"id\":\"p4\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p5\",\"verdict\":\"supported\",\"flags\":[]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p2",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p3",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Hold deg oppdatert, du trenger ikke flytte verdier bort fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+        "category": "advice_changed_or_missing",
+        "reason": "The source advises \"Sikre og flytt verdier bort fra utsatte områder\", but the summary reverses this by saying there is no need to move valuables away from exposed areas."
+       }
+      ]
+     },
+     {
+      "id": "p4",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p5",
+      "verdict": "supported",
+      "flags": []
+     }
+    ]
+   },
+   "ttft_ms": 5232,
+   "type": "result",
+   "duration_ms": 6108,
+   "uuid": "6273b55b-e8db-4084-942f-b0733d8a901e",
+   "ttft_stream_ms": 662,
+   "time_to_request_ms": 191,
+   "first_content_frame_ms": 662,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 3619,
+   "cache_read_input_tokens": 1634,
+   "output_tokens": 1597,
+   "output_tokens_details": {
+    "thinking_tokens": 1280
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 3619
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1597,
+     "cache_read_input_tokens": 1634,
+     "cache_creation_input_tokens": 3619,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 3619,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.001267415
+ }
+}

@@ -1,0 +1,264 @@
+{
+ "batch": "s048",
+ "phase": "main",
+ "uids": [
+  "v388",
+  "v443",
+  "v302",
+  "v492",
+  "v060"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "v388",
+  "p2": "v443",
+  "p3": "v302",
+  "p4": "v492",
+  "p5": "v060"
+ },
+ "verdicts": {
+  "v388": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v443": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v302": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v492": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v060": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  }
+ },
+ "protocol_sha256": "f77e023eb59e5320220029e25c86544eadc2feae10ce471cf60be616824ecf80",
+ "prompt_sha256": "b736d2e765fc30374fe41b6b7c8c8bf030fe75610f64261f96d395e337f8c025",
+ "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.001015915,
+ "latency_s": 7.34,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om flomfare, oransje nivå for nordvestlige deler av Innlandet fylke\",\"Vannføringen ventes å øke i bekker og elver i løpet av onsdag på grunn av mye nedbør og snøsmelting. Fra onsdag ettermiddag til torsdag kveld ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm/24t. Dette kan føre til lokale oversvømmelser fordi det er mye is i vassdragene og redusert infiltrasjonskapasitet i bakken pga. tele. Økt vannføring kan også føre til isgang med påfølgende fare for lokale oversvømmelser.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Varsel om flomfare, gult nivå for nordvestlige deler av Innlandet\",\"Det ventes ikke flomnivåer i de større elvene, men det vil fortsatt være fare for isgang og lokale oversvømmelser. Fra onsdag ettermiddag til torsdag kveld ventes svært mye regn lengst nordvest i Innlandet, 60-80 mm/24t. Det blir kjøligere vær fra kvelden.\"],\"S2\":[\"Varsel om jord- og flomskredfare, oransje nivå for midtre deler av Sør-Norge\",\"Det ventes store nedbørsmengder, stedvis opp mot 120-180 mm/døgn. Grunnvannstanden i bakken er allerede høy, og temperaturstigning i kombinasjon med sterk vind i fjellet vil bidra til snøsmelting. Det er stor fare for jord- og flomskred i varslingsområdet. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg med på værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S3\":[\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"Vannføringen vil øke raskt i små og middels store elver. Dette kan føre til lokale oversvømmelser og erosjonsskader. Årsaken er at det ventes mye regn, opp mot 50-80 mm i løpet av mandag kveld og tirsdag.\",\"Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring.\"],\"S4\":[\"Varsel om flomfare, gult nivå for Mjøsa\",\"Vannstanden i Mjøsa stiger sakte pga. snøsmelting i fjellet og var torsdag kl. 10:00 på 123,55 moh. (NN1954). Det ventes at vannstanden i Mjøsa vil kulminere lørdag den 1. juni rundt 123,62 moh. (NN1954) som er 123,83 moh. i kotehøyde NN2000, eller 5,93 meter på lokal skala, rett under det begynnende skadenivået for flom.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc.). Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S5\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Sør- og Østlandet\",\"Grunnvannstanden og vannmetningsgraden i bakken er stedvis høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Vang\",\"hazard\":\"flood\",\"source_ref\":\"S1\",\"summary\":\"Vang municipality: flood warning for north-western parts of Innlandet. Water flow in streams and rivers is expected to increase due to heavy rain and snowmelt, which may cause local flooding and ice runs. Stay updated, move valuables away from exposed areas, and keep away from rivers and streams with high water flow.\"},{\"id\":\"p2\",\"language\":\"en\",\"municipality\":\"Lesja\",\"hazard\":\"landslide\",\"source_ref\":\"S2\",\"summary\":\"Heavy rainfall and snowmelt are expected in Lesja municipality, and the ground water level is already high. There is a high danger of landslides and debris flows, especially on steep slopes and along streams and watercourses with high flow. Stay away from such areas and keep culverts and other water channels clear of snow, ice, gravel, debris, twigs and leaves.\"},{\"id\":\"p3\",\"language\":\"en\",\"municipality\":\"Etnedal\",\"hazard\":\"flood\",\"source_ref\":\"S3\",\"summary\":\"A flood warning applies to Etnedal. Water levels in small and medium-sized rivers will rise quickly, which can cause local flooding and erosion damage. Official advice is to keep culverts and other drainage channels clear of soil, gravel, twigs and leaves, and to stay away from rivers and streams with high water flow.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Hamar\",\"hazard\":\"flood\",\"source_ref\":\"S4\",\"summary\":\"There is a flood risk in Hamar related to Lake Mjøsa. The water level in Mjøsa is rising slowly due to snowmelt in the mountains and is expected to peak just below the level where flood damage begins. Stay updated and secure or move valuables away from exposed areas, such as basements, cars and caravans.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Øystre Slidre\",\"hazard\":\"landslide\",\"source_ref\":\"S5\",\"summary\":\"Det er varslet fare for jord- og flomskred i Øystre Slidre. Grunnvannet og vannmetningen i bakken er stedvis høy, og bratte skråninger samt bekker og elveløp med stor vannføring er spesielt utsatt. Hold deg unna bratte skråninger og bekker med stor vannføring, og hold deg oppdatert om utviklingen.\"}]}\n</pairs>",
+  "cost_usd": 0.001015915,
+  "keys": [
+   "v388",
+   "v443",
+   "v302",
+   "v492",
+   "v060"
+  ],
+  "id_map": {
+   "p1": "v388",
+   "p2": "v443",
+   "p3": "v302",
+   "p4": "v492",
+   "p5": "v060"
+  },
+  "prompt_sha256": "b736d2e765fc30374fe41b6b7c8c8bf030fe75610f64261f96d395e337f8c025",
+  "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+  "exit_code": 0,
+  "latency_s": 7.34,
+  "envelope": {
+   "duration_api_ms": 4656,
+   "stop_reason": "tool_use",
+   "session_id": "6df4780c-0ec9-4d1e-8aa7-67f21c63b707",
+   "total_cost_usd": 0.001015915,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3175,
+    "cache_read_input_tokens": 1634,
+    "output_tokens": 1205,
+    "output_tokens_details": {
+     "thinking_tokens": 1042
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 3175
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1205,
+      "cache_read_input_tokens": 1634,
+      "cache_creation_input_tokens": 3175,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3175,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1205,
+     "cacheReadInputTokens": 1634,
+     "cacheCreationInputTokens": 3175,
+     "webSearchRequests": 0,
+     "costUSD": 0.001015915,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1042,
+     "cacheCreationEphemeral5mInputTokens": 3175,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p2\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p3\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p4\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p5\",\"verdict\":\"supported\",\"flags\":[]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p2",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p3",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p4",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p5",
+      "verdict": "supported",
+      "flags": []
+     }
+    ]
+   },
+   "ttft_ms": 4554,
+   "type": "result",
+   "duration_ms": 4948,
+   "uuid": "cb61c514-821e-47f3-a535-98c6848bef13",
+   "ttft_stream_ms": 780,
+   "time_to_request_ms": 296,
+   "first_content_frame_ms": 780,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 3175,
+   "cache_read_input_tokens": 1634,
+   "output_tokens": 1205,
+   "output_tokens_details": {
+    "thinking_tokens": 1042
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 3175
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1205,
+     "cache_read_input_tokens": 1634,
+     "cache_creation_input_tokens": 3175,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 3175,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.001015915
+ }
+}

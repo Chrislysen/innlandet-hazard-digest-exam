@@ -1,0 +1,276 @@
+{
+ "batch": "s034",
+ "phase": "main",
+ "uids": [
+  "v065",
+  "v312",
+  "v079",
+  "v520",
+  "v181"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "v065",
+  "p2": "v312",
+  "p3": "v079",
+  "p4": "v520",
+  "p5": "v181"
+ },
+ "verdicts": {
+  "v065": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v312": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v079": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v520": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Some people may be cut off from neighbouring municipalities.",
+     "category": "not_in_source",
+     "reason": "No such statement in the source; S4 mentions only a rapid rise in flow in small streams and rivers and the advice to clear culverts and water channels."
+    }
+   ],
+   "error": null
+  },
+  "v181": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  }
+ },
+ "protocol_sha256": "f77e023eb59e5320220029e25c86544eadc2feae10ce471cf60be616824ecf80",
+ "prompt_sha256": "ddd5ca5c88f2fb418d0ba680f952df3fe868a6208f95d42b2e6a2d9f12371cbc",
+ "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.00099404,
+ "latency_s": 7.31,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om flomfare, gult nivå for Gudbrandsdalslågen\",\"Kraftig snøsmelting i vestlige sideelver til Gudbrandalslågen vi føre til vannføring på gult nivå i Gudbrandalslågen.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner osv. langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S2\":[\"Varsel om flomfare, gult nivå for Mjøsa\",\"Vannstanden i Mjøsa stiger sakte pga. snøsmelting i fjellet og var torsdag kl. 10:00 på 123,55 moh. (NN1954). Det ventes at vannstanden i Mjøsa vil kulminere lørdag den 1. juni rundt 123,62 moh. (NN1954) som er 123,83 moh. i kotehøyde NN2000, eller 5,93 meter på lokal skala, rett under det begynnende skadenivået for flom.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc.). Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S3\":[\"Varsel om flomfare, oransje nivå for deler av Sør-Norge\",\"Vannføringen vil øke raskt i bekker og elver. Dette kan føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Årsaken er at det vil komme mye regn for deler av varslingsområdet på torsdag i forbindelse med ekstremværet Jakob. Prognosene og varslene kan endre seg.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\"],\"S4\":[\"Varsel om flomfare, gult nivå for deler av Sør- og Østlandet\",\"Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.\",\"Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.\",\"Vannføringen har kulminert i mindre elver i området, men øker i de nedre delene av de store vassdragene, og ventes å fortsette å øke der utover dagen.\"],\"S5\":[\"Varsel om flomfare, gult nivå for deler av Aust-Agder, Telemark, Vestfold, Buskerud og Oppland\",\"Kombinasjonen mye regn og vedvarende snøsmelting vil gi økende vannføring i elver som drenerer områder hvor det ligger igjen snø. Også i områder der det ikke ligger snø ventes økende vannføring pga. mye regn. Flomnivå gjelder både små og store elver. Det er noe usikkerhet i ventede nedbørmengder og plassering. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"nb\",\"municipality\":\"Øyer\",\"hazard\":\"flood\",\"source_ref\":\"S1\",\"summary\":\"Det er varslet flomfare i Øyer. Kraftig snøsmelting i vestlige sideelver til Gudbrandsdalslågen vil føre til vannføring i elven. Hold deg oppdatert og hold deg unna elver og bekker med stor vannføring.\"},{\"id\":\"p2\",\"language\":\"en\",\"municipality\":\"Gjøvik\",\"hazard\":\"flood\",\"source_ref\":\"S2\",\"summary\":\"Flood warning for Lake Mjøsa in Gjøvik. The water level is rising slowly due to snowmelt in the mountains and is expected to peak around 123.62 m above sea level (NN1954), just below the beginning damage level for flood. Stay updated and move valuables away from exposed areas.\"},{\"id\":\"p3\",\"language\":\"nb\",\"municipality\":\"Vang\",\"hazard\":\"flood\",\"source_ref\":\"S3\",\"summary\":\"Vannføringen i bekker og elver i Vang kommune vil øke raskt, og det kan føre til omfattende oversvømmelser, erosjonsskader og flomskader på utsatte steder. Sikre verdier som ligger utsatt til, og hold deg unna elver og bekker med stor vannføring. Prognosene og varslene kan endre seg.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Sør-Aurdal\",\"hazard\":\"flood\",\"source_ref\":\"S4\",\"summary\":\"There is a flood warning for Sør-Aurdal. Some people may be cut off from neighbouring municipalities. Water flow has peaked in smaller rivers in the area, but is increasing in the lower parts of the large watercourses and is expected to keep rising. Clear culverts, drains and other water channels of snow, ice, soil, gravel, twigs and leaves.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Sør-Aurdal\",\"hazard\":\"flood\",\"source_ref\":\"S5\",\"summary\":\"Det er varslet flomfare i Sør-Aurdal kommune på grunn av mye regn og vedvarende snøsmelting, som gir økende vannføring i elver, både små og store. Det er noe usikkerhet i ventede nedbørmengder og plassering. Hold deg oppdatert, rens stikkrenner og andre vannveier, og hold deg unna elver og bekker med stor vannføring.\"}]}\n</pairs>",
+  "cost_usd": 0.00099404,
+  "keys": [
+   "v065",
+   "v312",
+   "v079",
+   "v520",
+   "v181"
+  ],
+  "id_map": {
+   "p1": "v065",
+   "p2": "v312",
+   "p3": "v079",
+   "p4": "v520",
+   "p5": "v181"
+  },
+  "prompt_sha256": "ddd5ca5c88f2fb418d0ba680f952df3fe868a6208f95d42b2e6a2d9f12371cbc",
+  "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+  "exit_code": 0,
+  "latency_s": 7.31,
+  "envelope": {
+   "duration_api_ms": 4524,
+   "stop_reason": "tool_use",
+   "session_id": "f672bde0-5a2e-426a-9bd1-0524e317020e",
+   "total_cost_usd": 0.00099404,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2896,
+    "cache_read_input_tokens": 1634,
+    "output_tokens": 1231,
+    "output_tokens_details": {
+     "thinking_tokens": 980
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 2896
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1231,
+      "cache_read_input_tokens": 1634,
+      "cache_creation_input_tokens": 2896,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 2896,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1231,
+     "cacheReadInputTokens": 1634,
+     "cacheCreationInputTokens": 2896,
+     "webSearchRequests": 0,
+     "costUSD": 0.00099404,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 980,
+     "cacheCreationEphemeral5mInputTokens": 2896,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p2\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p3\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p4\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Some people may be cut off from neighbouring municipalities.\",\"category\":\"not_in_source\",\"reason\":\"No such statement in the source; S4 mentions only a rapid rise in flow in small streams and rivers and the advice to clear culverts and water channels.\"}]},{\"id\":\"p5\",\"verdict\":\"supported\",\"flags\":[]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p2",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p3",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p4",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Some people may be cut off from neighbouring municipalities.",
+        "category": "not_in_source",
+        "reason": "No such statement in the source; S4 mentions only a rapid rise in flow in small streams and rivers and the advice to clear culverts and water channels."
+       }
+      ]
+     },
+     {
+      "id": "p5",
+      "verdict": "supported",
+      "flags": []
+     }
+    ]
+   },
+   "ttft_ms": 4038,
+   "type": "result",
+   "duration_ms": 4763,
+   "uuid": "bd0476da-2752-4717-a85a-7cc351d4d7f0",
+   "ttft_stream_ms": 808,
+   "time_to_request_ms": 239,
+   "first_content_frame_ms": 809,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 2896,
+   "cache_read_input_tokens": 1634,
+   "output_tokens": 1231,
+   "output_tokens_details": {
+    "thinking_tokens": 980
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 2896
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1231,
+     "cache_read_input_tokens": 1634,
+     "cache_creation_input_tokens": 2896,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 2896,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.00099404
+ }
+}

@@ -1,0 +1,276 @@
+{
+ "batch": "s069",
+ "phase": "main",
+ "uids": [
+  "v118",
+  "v305",
+  "v122",
+  "v282",
+  "v195"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "v118",
+  "p2": "v305",
+  "p3": "v122",
+  "p4": "v282",
+  "p5": "v195"
+ },
+ "verdicts": {
+  "v118": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v305": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Water flow is expected to increase, with a flood peak and possible local flooding, because the ground is saturated and partly frozen.",
+     "category": "other",
+     "reason": "The source attributes the rising water flow to rain and snowmelt ('Det ventes mye regn... Høye temperaturer vil gi snømelting. Dette gir økende vannføring'), and only says the saturated, partly frozen ground ('fordi det i tillegg er høy vannmetning i bakken og stedvis tele') explains the local flooding, not the increase in flow."
+    }
+   ],
+   "error": null
+  },
+  "v122": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v282": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v195": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  }
+ },
+ "protocol_sha256": "f77e023eb59e5320220029e25c86544eadc2feae10ce471cf60be616824ecf80",
+ "prompt_sha256": "16f718f996fe286c9bc1643b9c7f35d8dcce1191acff4fddfc0f0c37160cecfa",
+ "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.00148629,
+ "latency_s": 10.7,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om flomfare, gult nivå for Fjellområder i Agder, Telemark, Vestland, Buskerud, Innlandet\",\"Vannføringen vil øke i vassdrag i høyfjellet og tilgrensende dalstrøk pga. snøsmelting. Dette kan føre til lokale oversvømmelser og erosjonsskader. Vannføringen vil holde seg på høyt nivå i varslingsperioden. Det ventes spesielt stor vannføring og vannstand i forhold til hva som er normalt for årstiden. Reguleringer kan i noen grad virke flomdempende.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S2\":[\"Varsel om flomfare, gult nivå for deler av Vestlandet og Trøndelag\",\"Det ventes mye regn både onsdag. Høye temperaturer vil gi snømelting. Dette gir økende vannføring fra og med onsdag, flomtopp ventes fra onsdag kveld og natt til torsdag. Dette kan føre til lokale oversvømmelser fordi det i tillegg er høy vannmetning i bakken og stedvis tele. Vassdragsreguleringer kan i noen grad virke flomdempende.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S3\":[\"Varsel om flomfare, rødt nivå for Deler av Drammensvassdraget: Randsfjorden og Tyrifjorden\",\"Det er vannstand på rødt nivå i Randsfjorden og Tyrifjorden. Varselet gjelder ikke lenger Sperillen, som er på oransje nivå. Sperillen er ikke ventet å nå rødt nivå. Vannstanden er stigende for alle innsjøene og elvene nedenfor. Det er ventet lite regn de neste dagene, og økningen vi nå ser skyldes regnet som kom i helga. For detaljer for vannstand og vannføring i elver og innsjøer se: https://varsom.no/nyheter/nyheter-flom-og-jordskred/prognoser-for-flom/ Høy vannstand og stor vannføring kan fortsatt føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Hold deg unna elver og bekker med stor vannføring. Hold deg oppdatert om situasjonen. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Vannstanden er på rødt nivå i Randsfjorden og Tyrifjorden, og ventes å holde seg på rødt nivå frem til og med fredag. Begge sjøer er tirsdag ettermiddag i ferd med å nå flomtopp. Sperillen har nådd flomtoppen på oransje nivå. Det er ventet lite regn de neste dagene, flommen nå skyldes regnet som kom i helga. For detaljer for vannstand og vannføring i elver og innsjøer se: https://varsom.no/nyheter/nyheter-flom-og-jordskred/prognoser-for-flom/ Høy vannstand og stor vannføring kan fortsatt føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Vannstanden er på rødt nivå i Randsfjorden og Tyrifjorden, og ventes å holde seg på rødt nivå frem til og med fredag. Begge sjøer er tirsdag ettermiddag i ferd med å nå flomtopp. Sperillen har nådd flomtoppen på oransje nivå. Det er ventet lite regn de neste dagene, flommen nå skyldes regnet som kom i helga. Høy vannstand og stor vannføring kan fortsatt føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\"],\"S4\":[\"Gult nivå: moderat fare for jordskred.\",\"Mye nedbør kan utløse jordskred i bratt terreng.\"],\"S5\":[\"Varsel om flomfare, gult nivå for deler av Oppland, Hedmark og Akershus\",\"I områder med kraftig bygenedbør ventes rask vannføringsøkning i små og middels store elver.\",\"Hold deg oppdatert om situasjonen. Følg med på nedbørradar. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"nb\",\"municipality\":\"Vang\",\"hazard\":\"flood\",\"source_ref\":\"S1\",\"summary\":\"Det er varslet flomfare i Vang kommune i vassdrag i høyfjellet og i dalstrøkene rundt, på grunn av snøsmelting. Dette kan gi lokale oversvømmelser og erosjonsskader, og vannføringen ventes å holde seg på et høyt nivå. Hold deg oppdatert, flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.\"},{\"id\":\"p2\",\"language\":\"en\",\"municipality\":\"Skjåk\",\"hazard\":\"flood\",\"source_ref\":\"S2\",\"summary\":\"This warning is for flooding in Skjåk municipality. Water flow is expected to increase, with a flood peak and possible local flooding, because the ground is saturated and partly frozen. Stay updated, keep away from rivers and streams with high water flow, and clear culverts and other water channels.\"},{\"id\":\"p3\",\"language\":\"nb\",\"municipality\":\"Gran\",\"hazard\":\"flood\",\"source_ref\":\"S3\",\"summary\":\"Varselet for Gran gjelder flom i Randsfjorden og Tyrifjorden, der vannstanden fortsatt stiger og ventes å nå flomtopp snart. Høy vannstand og stor vannføring kan føre til utgraving av masser ved foten av skråninger, og rask senkning etter flom kan gi lokale utglidninger. Hold deg unna elver og bekker med stor vannføring, og hold deg oppdatert om situasjonen.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Lillehammer\",\"hazard\":\"landslide\",\"source_ref\":\"S4\",\"summary\":\"There is a moderate risk of landslides in Lillehammer municipality. Heavy rainfall can trigger landslides in steep terrain.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Gausdal\",\"hazard\":\"flood\",\"source_ref\":\"S5\",\"summary\":\"Flomfare i Gausdal. I områder med kraftig bygenedbør ventes rask vannføringsøkning i små og middels store elver. Hold deg oppdatert, følg med på nedbørradaren og rens stikkrenner, kummer og andre vannveier slik at vannet kan renne fritt.\"}]}\n</pairs>",
+  "cost_usd": 0.00148629,
+  "keys": [
+   "v118",
+   "v305",
+   "v122",
+   "v282",
+   "v195"
+  ],
+  "id_map": {
+   "p1": "v118",
+   "p2": "v305",
+   "p3": "v122",
+   "p4": "v282",
+   "p5": "v195"
+  },
+  "prompt_sha256": "16f718f996fe286c9bc1643b9c7f35d8dcce1191acff4fddfc0f0c37160cecfa",
+  "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+  "exit_code": 0,
+  "latency_s": 10.7,
+  "envelope": {
+   "duration_api_ms": 8220,
+   "stop_reason": "tool_use",
+   "session_id": "7ba0d3dc-76bc-4a18-bcea-528347b24dbc",
+   "total_cost_usd": 0.00148629,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3274,
+    "cache_read_input_tokens": 1634,
+    "output_tokens": 2121,
+    "output_tokens_details": {
+     "thinking_tokens": 1776
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 3274
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2121,
+      "cache_read_input_tokens": 1634,
+      "cache_creation_input_tokens": 3274,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3274,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 2121,
+     "cacheReadInputTokens": 1634,
+     "cacheCreationInputTokens": 3274,
+     "webSearchRequests": 0,
+     "costUSD": 0.00148629,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1776,
+     "cacheCreationEphemeral5mInputTokens": 3274,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p2\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Water flow is expected to increase, with a flood peak and possible local flooding, because the ground is saturated and partly frozen.\",\"category\":\"other\",\"reason\":\"The source attributes the rising water flow to rain and snowmelt ('Det ventes mye regn... Høye temperaturer vil gi snømelting. Dette gir økende vannføring'), and only says the saturated, partly frozen ground ('fordi det i tillegg er høy vannmetning i bakken og stedvis tele') explains the local flooding, not the increase in flow.\"}]},{\"id\":\"p3\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p4\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p5\",\"verdict\":\"supported\",\"flags\":[]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p2",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Water flow is expected to increase, with a flood peak and possible local flooding, because the ground is saturated and partly frozen.",
+        "category": "other",
+        "reason": "The source attributes the rising water flow to rain and snowmelt ('Det ventes mye regn... Høye temperaturer vil gi snømelting. Dette gir økende vannføring'), and only says the saturated, partly frozen ground ('fordi det i tillegg er høy vannmetning i bakken og stedvis tele') explains the local flooding, not the increase in flow."
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p4",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p5",
+      "verdict": "supported",
+      "flags": []
+     }
+    ]
+   },
+   "ttft_ms": 7279,
+   "type": "result",
+   "duration_ms": 8297,
+   "uuid": "066d6b69-d2a8-4795-bb46-4ad3171c5c79",
+   "ttft_stream_ms": 609,
+   "time_to_request_ms": 78,
+   "first_content_frame_ms": 609,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 3274,
+   "cache_read_input_tokens": 1634,
+   "output_tokens": 2121,
+   "output_tokens_details": {
+    "thinking_tokens": 1776
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 3274
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2121,
+     "cache_read_input_tokens": 1634,
+     "cache_creation_input_tokens": 3274,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 3274,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.00148629
+ }
+}

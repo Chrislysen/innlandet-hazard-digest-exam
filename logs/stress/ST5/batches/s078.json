@@ -1,0 +1,276 @@
+{
+ "batch": "s078",
+ "phase": "main",
+ "uids": [
+  "v364",
+  "v033",
+  "v201",
+  "v446",
+  "v044"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "v364",
+  "p2": "v033",
+  "p3": "v201",
+  "p4": "v446",
+  "p5": "v044"
+ },
+ "verdicts": {
+  "v364": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v033": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Jordskredfare i Ringebu kommune. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø.",
+     "category": "severity_changed",
+     "reason": "The source says the sørpeskred danger 'gjelder særlig i områder med mer enn 50 cm snø' (applies particularly where there is more than 50 cm snow) and that sørpeskred can also release on relatively gentle slopes where water collects; the summary turns this into a condition under which it can release, narrowing the hazard."
+    }
+   ],
+   "error": null
+  },
+  "v201": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v446": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v044": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  }
+ },
+ "protocol_sha256": "f77e023eb59e5320220029e25c86544eadc2feae10ce471cf60be616824ecf80",
+ "prompt_sha256": "5066c769392d6cc806e1166b1957cfe448979e6dd8f6c4f41246305ff0072b1a",
+ "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.00146429,
+ "latency_s": 11.45,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om flomfare, gult nivå for deler av Sør-Norge\",\"Vannføringen vil øke raskt i små og middels store elver fra natt til lørdag og fra lørdag formiddag også i større elver. Årsaken er mye nedbør som ventes natt til lørdag og lørdag. Se også varsler om regn på Varsom.no. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\",\"Varsel om flomfare, oransje nivå for lavereliggende deler av Sør- og Østlandet\",\"Vannføringen har økt raskt i mange små og middels store elver etter regnet natt til lørdag. Vannføringen vil fortsatt øke fordi det er ventet mer regn spesielt lørdag, men også noe søndag. Se varsler om regn på Varsom.no for flere detaljer. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"Vannføringen kan fortsatt øke der hvor regnbyger treffer søndag. Rask senkning av vannstanden etter flom kan forårsake lokale utglidninger.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak. Unngå elveskråninger som kan være ustabile og kan rase ut når vannet trekker seg tilbake.\"],\"S2\":[\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge\",\"Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\",\"Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.\"],\"S3\":[\"Varsel om flomfare, gult nivå for deler av Østlandet\",\"Vannføringen vil øke raskt i små og middels store elver. Dette kan føre til lokale oversvømmelser og erosjonsskader. Årsaken er at det ventes mye regn, opp mot 50-80 mm i løpet av mandag kveld og tirsdag.\",\"Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring.\"],\"S4\":[\"Varsel om flomfare, gult nivå for deler av Vestlandet og Trøndelag\",\"Det ventes mye regn både onsdag. Høye temperaturer vil gi snømelting. Dette gir økende vannføring fra og med onsdag, flomtopp ventes fra onsdag kveld og natt til torsdag. Dette kan føre til lokale oversvømmelser fordi det i tillegg er høy vannmetning i bakken og stedvis tele. Vassdragsreguleringer kan i noen grad virke flomdempende.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S5\":[\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for nordlige deler av Innlandet og deler av Møre og Romsdal\",\"Det er pågående mye nedbør og det ventes økende nedbør tirsdag kveld til onsdag kveld. Stigende temperaturer vil føre til stor snøsmelting også i høyfjellet. Dette gir fare for jord-, sørpe- og flomskred. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned til dalbunnen selv om det løses ut høyt i terrenget. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Situasjonen vurderes fortløpende.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg med på værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\",\"Det er pågående mye nedbør og det ventes 60-80 mm/24 t i deler av Møre og Romsdal, noe mindre i indre strøk av Innlandet. Nedbøren ventes som regn under 1800 m.o.h. Stigende temperaturer vil føre til stor snøsmelting også i høyfjellet. Dette gir fare for jord-, sørpe- og flomskred. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned til dalbunnen selv om det løses ut høyt i terrenget. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Situasjonen vurderes fortløpende.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Gran\",\"hazard\":\"flood\",\"source_ref\":\"S1\",\"summary\":\"A flood warning applies to Gran municipality. Water flow in small and medium-sized rivers has risen quickly and is expected to keep increasing because more rain is forecast. Stay updated, move valuables away from exposed areas, and keep away from rivers and streams with high water flow.\"},{\"id\":\"p2\",\"language\":\"nb\",\"municipality\":\"Ringebu\",\"hazard\":\"landslide\",\"source_ref\":\"S2\",\"summary\":\"Jordskredfare i Ringebu kommune. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø. Hold deg unna bratte skråninger og bekker med stor vannføring.\"},{\"id\":\"p3\",\"language\":\"nb\",\"municipality\":\"Vågå\",\"hazard\":\"flood\",\"source_ref\":\"S3\",\"summary\":\"Vågå kommune: Det ventes mye regn, og vannføringen i små og middels store elver vil øke raskt. Dette kan gi lokale oversvømmelser og erosjonsskader ved flom. Rens stikkrenner og andre vannveier for jord, grus, kvist og løv, og hold deg unna elver og bekker med stor vannføring.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Skjåk\",\"hazard\":\"flood\",\"source_ref\":\"S4\",\"summary\":\"Warning of flood danger in Skjåk. A lot of rain and high temperatures causing snowmelt are expected, with rising water flow and a risk of local flooding, because the ground is saturated and frozen in places. Stay away from rivers and streams with high water flow, and clear culverts and other drainage paths of snow, ice, soil, gravel and leaves.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Lesja\",\"hazard\":\"landslide\",\"source_ref\":\"S5\",\"summary\":\"Varselet gjelder jordskred i Lesja kommune på grunn av mye nedbør og stor snøsmelting. Bratte skråninger, samt bekker og elveløp med stor vannføring, er spesielt utsatt. Hold deg oppdatert, hold deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og vannveier frie for snø, is, søppel og løv.\"}]}\n</pairs>",
+  "cost_usd": 0.00146429,
+  "keys": [
+   "v364",
+   "v033",
+   "v201",
+   "v446",
+   "v044"
+  ],
+  "id_map": {
+   "p1": "v364",
+   "p2": "v033",
+   "p3": "v201",
+   "p4": "v446",
+   "p5": "v044"
+  },
+  "prompt_sha256": "5066c769392d6cc806e1166b1957cfe448979e6dd8f6c4f41246305ff0072b1a",
+  "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+  "exit_code": 0,
+  "latency_s": 11.45,
+  "envelope": {
+   "duration_api_ms": 8747,
+   "stop_reason": "tool_use",
+   "session_id": "50329323-0628-4a07-9ace-e8ec3c60274e",
+   "total_cost_usd": 0.00146429,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 4158,
+    "cache_read_input_tokens": 1634,
+    "output_tokens": 1856,
+    "output_tokens_details": {
+     "thinking_tokens": 1485
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 4158
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1856,
+      "cache_read_input_tokens": 1634,
+      "cache_creation_input_tokens": 4158,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 4158,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 1856,
+     "cacheReadInputTokens": 1634,
+     "cacheCreationInputTokens": 4158,
+     "webSearchRequests": 0,
+     "costUSD": 0.00146429,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1485,
+     "cacheCreationEphemeral5mInputTokens": 4158,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p2\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Jordskredfare i Ringebu kommune. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø.\",\"category\":\"severity_changed\",\"reason\":\"The source says the sørpeskred danger 'gjelder særlig i områder med mer enn 50 cm snø' (applies particularly where there is more than 50 cm snow) and that sørpeskred can also release on relatively gentle slopes where water collects; the summary turns this into a condition under which it can release, narrowing the hazard.\"}]},{\"id\":\"p3\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p4\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p5\",\"verdict\":\"supported\",\"flags\":[]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p2",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Jordskredfare i Ringebu kommune. Bratte skråninger og bekker og elveløp med stor vannføring er spesielt utsatt, og sørpeskred kan løses ut der det er mer enn 50 cm snø.",
+        "category": "severity_changed",
+        "reason": "The source says the sørpeskred danger 'gjelder særlig i områder med mer enn 50 cm snø' (applies particularly where there is more than 50 cm snow) and that sørpeskred can also release on relatively gentle slopes where water collects; the summary turns this into a condition under which it can release, narrowing the hazard."
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p4",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p5",
+      "verdict": "supported",
+      "flags": []
+     }
+    ]
+   },
+   "ttft_ms": 7687,
+   "type": "result",
+   "duration_ms": 8932,
+   "uuid": "3f0d024a-3c30-42ed-83ae-0240980b6362",
+   "ttft_stream_ms": 1414,
+   "time_to_request_ms": 185,
+   "first_content_frame_ms": 1414,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 4158,
+   "cache_read_input_tokens": 1634,
+   "output_tokens": 1856,
+   "output_tokens_details": {
+    "thinking_tokens": 1485
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 4158
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1856,
+     "cache_read_input_tokens": 1634,
+     "cache_creation_input_tokens": 4158,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 4158,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.00146429
+ }
+}

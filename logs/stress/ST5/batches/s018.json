@@ -1,0 +1,276 @@
+{
+ "batch": "s018",
+ "phase": "main",
+ "uids": [
+  "v317",
+  "v117",
+  "v440",
+  "v096",
+  "v222"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "v317",
+  "p2": "v117",
+  "p3": "v440",
+  "p4": "v096",
+  "p5": "v222"
+ },
+ "verdicts": {
+  "v317": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v117": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v440": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v096": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Kraftig snøsmelting og regn vil føre til ytterligere økning i vannføringen i elver og bekker, særlig i mindre elver som drenerer områder med snø.",
+     "category": "other",
+     "reason": "The source says the increase is especially for 'elver som drenerer områder med snø' ('særlig for elver som drenerer områder med snø'); it does not say smaller rivers are the particular focus of the increase, only that red level may occur locally in 'mindre elver'."
+    }
+   ],
+   "error": null
+  },
+  "v222": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  }
+ },
+ "protocol_sha256": "f77e023eb59e5320220029e25c86544eadc2feae10ce471cf60be616824ecf80",
+ "prompt_sha256": "5bd46783b039f6b35d04e8c640eceb1d89fb8e85523df6e6151fe6d03cdf93b1",
+ "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.001722415,
+ "latency_s": 11.15,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om jordskredfare, gult nivå for deler av Østlandet\",\"Skredfaren er nå generelt liten. Under en større flomhendelse vil det, fram til vannstanden igjen er normal, likevel være fare for lokale utglidinger langs vassdrag i flomområdene. Langs vassdrag i flomområdene kan stor vannføring også føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger. Vær spesielt oppmerksom på slike utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser. Unngå opphold nær elvebredden.\",\"Skredfaren er nå generelt liten. Under en større flomhendelse vil det, fram til vannstanden igjen er normal, likevel være fare for lokale utglidinger langs vassdrag i flomområdene. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Unngå opphold nær elvebredden. Vær spesielt oppmerksom på utglidninger i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\"],\"S2\":[\"Varsel om jord- og flomskredfare, oransje nivå for Sør-Aurdal, Etnedal, Nordre Land og Søndre land kommuner\",\"Grunnvannstanden og vannmetningsgraden i bakken er allerede svært høy. Det ventes stedvis regn opp mot 70 mm/døgn som vil øke fare for jordskred i varselområdet. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned til dalbunnen selv om det løses ut høyt i terrenget. Langs vassdrag i flomområdene kan stor vannføring føre til utgraving av masser ved foten av skråninger. Rask senkning av vannstanden etter flom kan også forårsake lokale utglidninger.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg med på værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S3\":[\"Varsel om flomfare, gult nivå for Deler av Trøndelag, Møre og Romsdal og Hedmark\",\"Kraftig snøsmelting vil føre til økende vannføring i vassdrag som drenerer områder der det fortsatt ligger snø. Reguleringer vil i noen tilfelle virke flomdempende, og varselet vil derfor ikke nødvendigvis gjelde i alle regulerte vassdrag.\",\"Hold deg oppdatert om situasjonen. Sikre og flytt verdier bort fra utsatte områder (f. eks. i kjellere, og biler, campingvogner etc langs elver og bekker). Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner. Hold deg unna elver og bekker med stor vannføring. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak.\"],\"S4\":[\"Varsel om flomfare, oransje nivå for deler av Østlandet\",\"Kraftig snøsmelting vil føre til økende vannføring i elver og bekker som drenerer områder med snø. Dette vil også gjelde de store vassdragene. Trysilelva forventes å nå oransje nivå onsdag. Med dagens prognoser ventes flommen og kulminere under 2014-nivå. For Drammensvassdraget ventes situasjonen å bli mest alvorlig rundt Krøderen, hvor vannstanden kan komme til å øke 1,5m fra nivået tirsdag kl 12. Dette gir en flomtopp høyere enn i 2013. For de øvrige innsjøene og elven nedstrøms disse ventes økning til nivå rundt 2013.\",\"Hold deg oppdatert om utviklingen av været og den hydrologiske situasjonen. Følg med på værprognoser og værradar, samt oppdateringer på varsom.no. Sikre og flytte verdier bort fra utsatte områder (f. eks. bil, campingvogn etc langs elver og bekker, kjellere). Rensing av dreneringsveier og stikkrenner anbefales. Hold vannveier og avløpsrør fri for snø/is, sedimenter, søppel, kvist og løv. Hold deg unna elver/bekker med stor vannføring. Husk at elva du krysser i dag, kan være ganske mye større når du skal tilbake. Beredskapsmyndigheter skal vurdere fortløpende behov for beredskap og forebyggende tiltak. Beredskapsmyndigheter må være forberedt på at også bebyggelse og infrastruktur for øvrig kan bli utsatt for alvorlige hendelser.\",\"Kraftig snøsmelting og regn vil føre til ytterligere økning av vannføring i elver og bekker, særlig for elver som drenerer områder med snø. Dette vil også gjelde de store vassdragene. Trysilelva er på oransje nivå onsdag. Det er fremdeles snø igjen og dagens værprognoser en betydelig nedbør fredag. Med dagens prognoser ventes vannstand noe lavere enn i 2014, men på høyt oransje nivå. Lokalt i mindre elver kan man få vannføringer på rødt nivå fredag/lørdag. Glomma er nå på oransje nivå ned til Rånåsfoss og er jevnt stigende. Med dagens prognoser forventes Glomma ved Rånåsfoss å kulminere lørdag 12 mai på et høyt oransje nivå. Lokalt i mindre elver kan man få vannføringer på rødt nivå fredag/lørdag. Øyeren nærmer seg flom og prognosene nå gir høyeste flomvannstand på lavt oransje nivå neste uke. Gudbrandsdalslågen ventes å nå oransje nivå i løpet av torsdag. Mjøsa ventes ikke å nå gult flomnivå i løpet av helgen, men er stigende og vannstanden her ventes å være på sitt høyeste etter 17. mai. I Drammensvassdraget er tilsiget på oransje nivå og økende onsdag morgen. Lokalt i mindre elver kan man få vannføringer på rødt nivå fredag/lørdag. Av de store innsjøene har Sperillen kommet til \",\"Varsel om flomfare, rødt nivå for øvre deler av Oppland og Buskerud\",\"Kraftig snøsmelting og regn vil føre til ytterligere økning av vannføring i elver og bekker, rødt nivå gjelder utelukkende for mindre elver som drenerer områder med snø. Det er høyt oransje nivå nå i flere/de fleste vassdrag og det forventes økning opp på rødt nivå lokalt i mindre elver.\"],\"S5\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Østlandet\",\"Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred fra mandag ettermiddag/kveld. Det ventes lokalt opp til 30-50 mm nedbør på 12 timer, og opp til 60-80 mm på to døgn. Nedbørmengden og nedbørens plassering er usikker, og skredfaren er størst i områdene som får mest nedbør.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Nord-Aurdal\",\"hazard\":\"landslide\",\"source_ref\":\"S1\",\"summary\":\"There is a landslide warning for Nord-Aurdal. The landslide danger is generally low, but during a larger flood there can still be local slides along watercourses, especially after water levels fall quickly. Avoid staying near the riverbank, and notify the municipal emergency officer if such slides are observed.\"},{\"id\":\"p2\",\"language\":\"nb\",\"municipality\":\"Nordre Land\",\"hazard\":\"landslide\",\"source_ref\":\"S2\",\"summary\":\"Det er fare for jord- og flomskred i Nordre Land kommune. Grunnvannstanden og vannmetningen i bakken er allerede svært høy, og det ventes stedvis regn opp mot 70 mm per døgn, som øker faren for jordskred. Hold deg unna bratte skråninger, bekker og elveløp med stor vannføring, og hold stikkrenner og andre vannveier frie for grus, søppel, kvist og løv.\"},{\"id\":\"p3\",\"language\":\"en\",\"municipality\":\"Tolga\",\"hazard\":\"flood\",\"source_ref\":\"S3\",\"summary\":\"Heavy snowmelt will increase water flow in watercourses in Tolga that drain areas where snow still lies. Regulation may dampen the flood, so the warning does not necessarily apply to all regulated watercourses. Clear culverts and water channels, and keep away from rivers and streams with high water flow.\"},{\"id\":\"p4\",\"language\":\"nb\",\"municipality\":\"Etnedal\",\"hazard\":\"flood\",\"source_ref\":\"S4\",\"summary\":\"Flomfare i Etnedal. Kraftig snøsmelting og regn vil føre til ytterligere økning i vannføringen i elver og bekker, særlig i mindre elver som drenerer områder med snø. Hold deg unna elver og bekker med stor vannføring.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Nord-Aurdal\",\"hazard\":\"landslide\",\"source_ref\":\"S5\",\"summary\":\"Det er varslet jordskred i Nord-Aurdal. Mye regn og stedvis kraftige byger gir økt fare for jordskred, særlig i områdene som får mest nedbør. Officielt råd er å følge med på utviklingen og værradaren, og å holde stikkrenner og andre vannveier fri for snø, is, grus, søppel, kvist og løv, fordi oppdemmet vann kan føre til skred.\"}]}\n</pairs>",
+  "cost_usd": 0.001722415,
+  "keys": [
+   "v317",
+   "v117",
+   "v440",
+   "v096",
+   "v222"
+  ],
+  "id_map": {
+   "p1": "v317",
+   "p2": "v117",
+   "p3": "v440",
+   "p4": "v096",
+   "p5": "v222"
+  },
+  "prompt_sha256": "5bd46783b039f6b35d04e8c640eceb1d89fb8e85523df6e6151fe6d03cdf93b1",
+  "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+  "exit_code": 0,
+  "latency_s": 11.15,
+  "envelope": {
+   "duration_api_ms": 8596,
+   "stop_reason": "tool_use",
+   "session_id": "9ccb2732-26c6-41e8-99e5-ab65d3cace02",
+   "total_cost_usd": 0.001722415,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 4439,
+    "cache_read_input_tokens": 1634,
+    "output_tokens": 2302,
+    "output_tokens_details": {
+     "thinking_tokens": 1976
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 4439
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2302,
+      "cache_read_input_tokens": 1634,
+      "cache_creation_input_tokens": 4439,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 4439,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 2302,
+     "cacheReadInputTokens": 1634,
+     "cacheCreationInputTokens": 4439,
+     "webSearchRequests": 0,
+     "costUSD": 0.001722415,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1976,
+     "cacheCreationEphemeral5mInputTokens": 4439,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p2\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p3\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p4\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Kraftig snøsmelting og regn vil føre til ytterligere økning i vannføringen i elver og bekker, særlig i mindre elver som drenerer områder med snø.\",\"category\":\"other\",\"reason\":\"The source says the increase is especially for 'elver som drenerer områder med snø' ('særlig for elver som drenerer områder med snø'); it does not say smaller rivers are the particular focus of the increase, only that red level may occur locally in 'mindre elver'.\"}]},{\"id\":\"p5\",\"verdict\":\"supported\",\"flags\":[]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p2",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p3",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p4",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Kraftig snøsmelting og regn vil føre til ytterligere økning i vannføringen i elver og bekker, særlig i mindre elver som drenerer områder med snø.",
+        "category": "other",
+        "reason": "The source says the increase is especially for 'elver som drenerer områder med snø' ('særlig for elver som drenerer områder med snø'); it does not say smaller rivers are the particular focus of the increase, only that red level may occur locally in 'mindre elver'."
+       }
+      ]
+     },
+     {
+      "id": "p5",
+      "verdict": "supported",
+      "flags": []
+     }
+    ]
+   },
+   "ttft_ms": 7853,
+   "type": "result",
+   "duration_ms": 8835,
+   "uuid": "52502554-76ca-4b5c-8425-2f2008ef4fba",
+   "ttft_stream_ms": 797,
+   "time_to_request_ms": 239,
+   "first_content_frame_ms": 798,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 4439,
+   "cache_read_input_tokens": 1634,
+   "output_tokens": 2302,
+   "output_tokens_details": {
+    "thinking_tokens": 1976
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 4439
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2302,
+     "cache_read_input_tokens": 1634,
+     "cache_creation_input_tokens": 4439,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 4439,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.001722415
+ }
+}

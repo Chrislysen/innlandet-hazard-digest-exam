@@ -1,0 +1,276 @@
+{
+ "batch": "s042",
+ "phase": "main",
+ "uids": [
+  "v350",
+  "v212",
+  "v137",
+  "v358",
+  "v196"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "v350",
+  "p2": "v212",
+  "p3": "v137",
+  "p4": "v358",
+  "p5": "v196"
+ },
+ "verdicts": {
+  "v350": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Steep slopes, and streams and watercourses with high water flow, are especially vulnerable, particularly where there is more than 40 cm of snow.",
+     "category": "other",
+     "reason": "NVE ties the 40 cm snow condition only to sørpeskred release (\"Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 40 cm snø\"), while steep slopes and streams are described as especially exposed without any snow threshold, so the summary narrows the scope of the steep-slope and watercourse warning."
+    }
+   ],
+   "error": null
+  },
+  "v212": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v137": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v358": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v196": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  }
+ },
+ "protocol_sha256": "f77e023eb59e5320220029e25c86544eadc2feae10ce471cf60be616824ecf80",
+ "prompt_sha256": "a74e221495d698243d3f6878b14d9d0847397cfcd510220cf5abf45caf596c9b",
+ "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.001503665,
+ "latency_s": 10.49,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge\",\"Grunnvannstanden og vannmetningsgraden i bakken er svært høy. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 40 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Flomskred har lang rekkevidde og kan gå ned i dalbunnen selv om det løses ut høyt i terrenget.\",\"Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"],\"S2\":[\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for dalføra i vestlige deler av Innlandet og Viken\",\"Fare for utløsning av sørpeskred gjelder særlig i områder med mindre enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. For jord- og flomskred er bratte skråninger, samt bekker og elveløp med stor vannføring spesielt utsatt. Med gjeldende prognose er områder under 800 moh. mest utsatt. Nedbørmengden og nedbørens plassering er noe usikker. Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord-, sørpe- og flomskred langs bekker og i skråninger der snøen smelter.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred. Kraftig erosjon i vassdrag kan stedvis utløse mindre utglidninger, som kan redusere stabiliteten langs vassdraget. Vær spesielt oppmerksom på slike utglidninger i områder hvor det er kartlagt kvikkleire, og i områder med marine avsetninger. Varsle beredskapsansvarlig i kommunen ved observasjon av slike hendelser.\",\"For jord- og flomskred er bratte skråninger, samt bekker og elveløp med stor vannføring spesielt utsatt. Vannmetningsgraden i bakken øker i takt med snøsmeltingen. Dette gir økende fare for jord-, sørpe- og flomskred langs bekker og i skråninger der snøen smelter. Fare for utløsning av sørpeskred gjelder særlig i områder med mindre enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Med gjeldende prognose er områder under 800 moh. mest utsatt.\"],\"S3\":[\"Varsel om jord- og flomskredfare, gult nivå for deler av Østlandet\",\"Mye regn og stedvis kraftige regnbyger gir økt fare for jord- og flomskred fra mandag ettermiddag/kveld. Det ventes lokalt opp til 30-50 mm nedbør på 12 timer, og opp til 60-80 mm på to døgn. Nedbørmengden og nedbørens plassering er usikker, og skredfaren er størst i områdene som får mest nedbør.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\"],\"S4\":[\"Varsel om jord- og flomskredfare, gult nivå for Innlandet\",\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det ventes stedvis kraftige regnbyger på dagen onsdag. Bygeaktiviteten vil så avta noe før det ventes mer nedbør og kraftige byger utover dagen torsdag. Med gjeldende prognose er dalstrøkene i Innlandet mest utsatt, og skredfaren vil være størst der de kraftigste bygene treffer. Bratte skråninger samt bekke- og elveløp med stor vannføring kan være spesielt utsatt.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\",\"Det ventes noen jord- og flomskredhendelser. Enkelte store hendelser kan forekomme. Utsatte bane- og vegstrekninger kan bli stengt. Det ventes mye regn og kraftige byger utover dagen torsdag. Med gjeldende prognose er dalstrøkene i Innlandet mest utsatt, og skredfaren vil være størst der de kraftigste bygene treffer. Bratte skråninger samt bekke- og elveløp med stor vannføring kan være spesielt utsatt.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Øystre Slidre\",\"hazard\":\"landslide\",\"source_ref\":\"S1\",\"summary\":\"There is a risk of soil, slush and debris flow landslides in Øystre Slidre, as groundwater level and soil saturation are very high. Steep slopes, and streams and watercourses with high water flow, are especially vulnerable, particularly where there is more than 40 cm of snow. Keep away from steep slopes and streams with high water flow, and keep culverts and other water channels clear of snow, gravel, litter and leaves.\"},{\"id\":\"p2\",\"language\":\"nb\",\"municipality\":\"Gausdal\",\"hazard\":\"landslide\",\"source_ref\":\"S2\",\"summary\":\"Kommunen Gausdal har fått varsel om fare for jordskred og sørpeskred. Faren øker etter hvert som snøen smelter, særlig langs bekker og i bratte skråninger, og områder under 800 moh. er mest utsatt. Følg med på utviklingen og hold stikkrenner og andre vannveier fri for snø, kvist og løv.\"},{\"id\":\"p3\",\"language\":\"nb\",\"municipality\":\"Østre Toten\",\"hazard\":\"landslide\",\"source_ref\":\"S3\",\"summary\":\"Østre Toten kommune: Mye regn og kraftige regnbyger gir økt fare for jord- og flomskred. Skredfaren er størst i områdene som får mest nedbør, og hvor nedbøren faller er usikkert. Følg med på værutviklingen og skredsituasjonen, og hold stikkrenner og andre vannveier fri for grus, søppel, kvist og løv.\"},{\"id\":\"p4\",\"language\":\"en\",\"municipality\":\"Vestre Slidre\",\"hazard\":\"landslide\",\"source_ref\":\"S2\",\"summary\":\"Danger of soil, slush and flow landslides has been warned for Vestre Slidre. The danger increases as snow melts and the ground becomes saturated with water, especially along streams and on steep slopes. Stay updated, keep culverts and water channels clear of snow, gravel and branches, and watch for slides where quick clay has been mapped.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Elverum\",\"hazard\":\"landslide\",\"source_ref\":\"S4\",\"summary\":\"For Elverum kommune gjelder varsel om jordskred. Det ventes noen jordskredhendelser, og enkelte store kan forekomme; utsatte bane- og vegstrekninger kan bli stengt. Hold deg unna bratte skråninger og bekke- og elveløp med stor vannføring, og følg med på været og skredsituasjonen.\"}]}\n</pairs>",
+  "cost_usd": 0.001503665,
+  "keys": [
+   "v350",
+   "v212",
+   "v137",
+   "v358",
+   "v196"
+  ],
+  "id_map": {
+   "p1": "v350",
+   "p2": "v212",
+   "p3": "v137",
+   "p4": "v358",
+   "p5": "v196"
+  },
+  "prompt_sha256": "a74e221495d698243d3f6878b14d9d0847397cfcd510220cf5abf45caf596c9b",
+  "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+  "exit_code": 0,
+  "latency_s": 10.49,
+  "envelope": {
+   "duration_api_ms": 8021,
+   "stop_reason": "tool_use",
+   "session_id": "599ee763-e557-4584-9a3b-4a03e2389d31",
+   "total_cost_usd": 0.001503665,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3585,
+    "cache_read_input_tokens": 1634,
+    "output_tokens": 2078,
+    "output_tokens_details": {
+     "thinking_tokens": 1733
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 3585
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2078,
+      "cache_read_input_tokens": 1634,
+      "cache_creation_input_tokens": 3585,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3585,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 2078,
+     "cacheReadInputTokens": 1634,
+     "cacheCreationInputTokens": 3585,
+     "webSearchRequests": 0,
+     "costUSD": 0.001503665,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1733,
+     "cacheCreationEphemeral5mInputTokens": 3585,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Steep slopes, and streams and watercourses with high water flow, are especially vulnerable, particularly where there is more than 40 cm of snow.\",\"category\":\"other\",\"reason\":\"NVE ties the 40 cm snow condition only to sørpeskred release (\\\"Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 40 cm snø\\\"), while steep slopes and streams are described as especially exposed without any snow threshold, so the summary narrows the scope of the steep-slope and watercourse warning.\"}]},{\"id\":\"p2\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p3\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p4\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p5\",\"verdict\":\"supported\",\"flags\":[]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Steep slopes, and streams and watercourses with high water flow, are especially vulnerable, particularly where there is more than 40 cm of snow.",
+        "category": "other",
+        "reason": "NVE ties the 40 cm snow condition only to sørpeskred release (\"Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 40 cm snø\"), while steep slopes and streams are described as especially exposed without any snow threshold, so the summary narrows the scope of the steep-slope and watercourse warning."
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p3",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p4",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p5",
+      "verdict": "supported",
+      "flags": []
+     }
+    ]
+   },
+   "ttft_ms": 7014,
+   "type": "result",
+   "duration_ms": 8098,
+   "uuid": "c504368d-64b1-4b33-a6d6-a6f506b41553",
+   "ttft_stream_ms": 668,
+   "time_to_request_ms": 78,
+   "first_content_frame_ms": 668,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 3585,
+   "cache_read_input_tokens": 1634,
+   "output_tokens": 2078,
+   "output_tokens_details": {
+    "thinking_tokens": 1733
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 3585
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2078,
+     "cache_read_input_tokens": 1634,
+     "cache_creation_input_tokens": 3585,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 3585,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.001503665
+ }
+}

@@ -1,0 +1,286 @@
+{
+ "batch": "s041",
+ "phase": "main",
+ "uids": [
+  "v497",
+  "v032",
+  "v057",
+  "v236",
+  "v121"
+ ],
+ "status": "done",
+ "id_map": {
+  "p1": "v497",
+  "p2": "v032",
+  "p3": "v057",
+  "p4": "v236",
+  "p5": "v121"
+ },
+ "verdicts": {
+  "v497": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v032": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v057": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  },
+  "v236": {
+   "verdict": "flag",
+   "flags": [
+    {
+     "sentence": "Vannføringen i Trysilelva er høy og ventes å øke med høyere temperaturer og noe regn, og situasjonen er svært følsom for temperatur og nedbør.",
+     "category": "severity_changed",
+     "reason": "The source says the flow is already at 'gult nivå' and will be 'nær oransje nivå' on Tuesday, never that it is 'høy' now; calling it high overstates the current level."
+    },
+    {
+     "sentence": "",
+     "category": "advice_changed_or_missing",
+     "reason": "The source gives advice ('Sikre og flytt verdier bort fra utsatte områder... flytte rundballer og campingvogner, og sikre båter og brygger'), which the summary omits entirely."
+    }
+   ],
+   "error": null
+  },
+  "v121": {
+   "verdict": "supported",
+   "flags": [],
+   "error": null
+  }
+ },
+ "protocol_sha256": "f77e023eb59e5320220029e25c86544eadc2feae10ce471cf60be616824ecf80",
+ "prompt_sha256": "92b41ad70fcedc9568b4088586c49238ad5936e9a45d831175d2b9ecc55566f8",
+ "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+ "model_requested": [
+  "haiku"
+ ],
+ "models_observed": [
+  "claude-haiku-5-5"
+ ],
+ "granted_usd": 0.015,
+ "cost_usd": 0.001474415,
+ "latency_s": 10.89,
+ "error": null,
+ "earlier_calls": [],
+ "call": {
+  "ids": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "granted_usd": 0.015,
+  "model_requested": [
+   "haiku"
+  ],
+  "billing": "api_key",
+  "prompt": "<pairs>\n{\"sources\":{\"S1\":[\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for deler av Sør-Norge\",\"Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Fare for utløsning av sørpeskred gjelder særlig i områder med mer enn 50 cm snø. Snøen er stedvis vannmettet. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred.\",\"Hold deg oppdatert om utviklingen av været og om skred- og flomsituasjonen. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring.\"],\"S2\":[\"Varsel om flomfare, gult nivå for deler av Sør- og Østlandet\",\"Det ventes rask vannføringsøkning, spesielt i mindre bekker og elver.\",\"Hold deg oppdatert om situasjonen. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.\"],\"S3\":[\"Varsel om flomfare, gult nivå for deler av Oppland, Hedmark og Akershus\",\"I områder med kraftig bygenedbør ventes rask vannføringsøkning i små og middels store elver.\",\"Hold deg oppdatert om situasjonen. Følg med på nedbørradar. Rens stikkrenner, kummer og andre vannveier for snø/is, jord og grus, kvist og løv, slik at vannet kan renne uhindret der det vanligvis renner.\"],\"S4\":[\"Varsel om flomfare, oransje nivå for Trysilvassdraget\",\"Vannføringen i Trysilelva ligger allerede på gult nivå og vil øke på grunn av høyere temperaturer gjennom helgen og noe regn mandag. Situasjonen er svært følsom for temperatur og nedbørmengder. Vannføringen ventes i synke med kjøligere vær mot slutten av uka.\",\"Sikre og flytt verdier bort fra utsatte områder. Dette innebærer for eksempel å flytte verdier opp fra kjelleren, og sikre at sluk, stikkrenner og vannveier er åpne. Det er også viktig å flytte rundballer og campingvogner, og sikre båter og brygger mot en mulig skadeflom.\",\"Vannføringen i Trysilelva ligger nær oransje nivå tirsdag. Det er varslet noe regn i området tirsdag, det vil bidra til å opprettholde en høy vannføring. Det er ventet noe lavere temperaturer, mindre snøsmelting og lavere vannføringer mot slutten av uka.\"],\"S5\":[\"Varsel om jord-, sørpe- og flomskredfare, gult nivå for nordlige deler av Innlandet og deler av Møre og Romsdal\",\"Det er pågående mye nedbør og det ventes økende nedbør tirsdag kveld til onsdag kveld. Stigende temperaturer vil føre til stor snøsmelting også i høyfjellet. Dette gir fare for jord-, sørpe- og flomskred. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned til dalbunnen selv om det løses ut høyt i terrenget. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Situasjonen vurderes fortløpende.\",\"Hold deg oppdatert om utviklingen av været, skred- og flomsituasjonen, og følg med på værradaren. Hold deg unna bratte skråninger, samt bekker og elveløp med stor vannføring. Hold stikkrenner, kummer og andre vannveier fri for snø/is, grus, søppel, kvist og løv. Tette vannveier med oppdemmet vann kan forårsake skred.\",\"Det er pågående mye nedbør og det ventes 60-80 mm/24 t i deler av Møre og Romsdal, noe mindre i indre strøk av Innlandet. Nedbøren ventes som regn under 1800 m.o.h. Stigende temperaturer vil føre til stor snøsmelting også i høyfjellet. Dette gir fare for jord-, sørpe- og flomskred. Bratte skråninger, samt bekker og elveløp med stor vannføring er spesielt utsatt. Flomskred har lang rekkevidde og kan gå ned til dalbunnen selv om det løses ut høyt i terrenget. Sørpeskred kan løses ut i relativt slake hellinger der vann samles opp. Skredene kanaliseres ofte ned forsenkninger og bekkeløp og kan da utvikle seg til flomskred. Situasjonen vurderes fortløpende.\"]},\"pairs\":[{\"id\":\"p1\",\"language\":\"en\",\"municipality\":\"Gausdal\",\"hazard\":\"landslide\",\"source_ref\":\"S1\",\"summary\":\"There is a risk of soil, slush and flood landslides in Gausdal municipality. Steep slopes and streams with high water flow are particularly exposed, and the snow is waterlogged in places. Stay updated on developments and keep away from steep slopes and streams with high water flow.\"},{\"id\":\"p2\",\"language\":\"nb\",\"municipality\":\"Lom\",\"hazard\":\"flood\",\"source_ref\":\"S2\",\"summary\":\"Det er varslet flomfare i Lom kommune. Det ventes rask økning i vannføringen, spesielt i mindre bekker og elver. Hold deg oppdatert, og rens stikkrenner, kummer og andre vannveier for snø, is, jord, grus, kvist og løv.\"},{\"id\":\"p3\",\"language\":\"nb\",\"municipality\":\"Åmot\",\"hazard\":\"flood\",\"source_ref\":\"S3\",\"summary\":\"Det er varslet flomfare i Åmot kommune. I områder med kraftig bygenedbør ventes rask vannføringsøkning i små og middels store elver. Følg med på nedbørradar og rens stikkrenner, kummer og andre vannveier for snø, is, jord, grus, kvist og løv.\"},{\"id\":\"p4\",\"language\":\"nb\",\"municipality\":\"Engerdal\",\"hazard\":\"flood\",\"source_ref\":\"S4\",\"summary\":\"For Engerdal kommune gjelder flomvarselet for Trysilvassdraget. Vannføringen i Trysilelva er høy og ventes å øke med høyere temperaturer og noe regn, og situasjonen er svært følsom for temperatur og nedbør.\"},{\"id\":\"p5\",\"language\":\"nb\",\"municipality\":\"Skjåk\",\"hazard\":\"landslide\",\"source_ref\":\"S5\",\"summary\":\"Det er fare for jordskred i Skjåk kommune på grunn av mye nedbør og stor snøsmelting. Bratte skråninger og bekker med stor vannføring er spesielt utsatt. Hold deg unna slike områder, og hold stikkrenner og andre vannveier frie for snø, søppel og løv.\"}]}\n</pairs>",
+  "cost_usd": 0.001474415,
+  "keys": [
+   "v497",
+   "v032",
+   "v057",
+   "v236",
+   "v121"
+  ],
+  "id_map": {
+   "p1": "v497",
+   "p2": "v032",
+   "p3": "v057",
+   "p4": "v236",
+   "p5": "v121"
+  },
+  "prompt_sha256": "92b41ad70fcedc9568b4088586c49238ad5936e9a45d831175d2b9ecc55566f8",
+  "system_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+  "exit_code": 0,
+  "latency_s": 10.89,
+  "envelope": {
+   "duration_api_ms": 8406,
+   "stop_reason": "tool_use",
+   "session_id": "409442dd-f54b-466c-a649-cecf8a9bd32d",
+   "total_cost_usd": 0.001474415,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3067,
+    "cache_read_input_tokens": 1634,
+    "output_tokens": 2149,
+    "output_tokens_details": {
+     "thinking_tokens": 1750
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 3067
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2149,
+      "cache_read_input_tokens": 1634,
+      "cache_creation_input_tokens": 3067,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3067,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "inputTokens": 2,
+     "outputTokens": 2149,
+     "cacheReadInputTokens": 1634,
+     "cacheCreationInputTokens": 3067,
+     "webSearchRequests": 0,
+     "costUSD": 0.001474415,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 1750,
+     "cacheCreationEphemeral5mInputTokens": 3067,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "canonicalModel": "claude-haiku-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "permission_denials": [],
+   "terminal_reason": "completed",
+   "fast_mode_state": "off",
+   "fast_mode_disabled_reason": "sdk_opt_in_required",
+   "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+     "background": 0,
+     "foreground": 0,
+     "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+     "parent": 0,
+     "user": 0,
+     "system": 0
+    },
+    "refused": {
+     "depth_limit": 0,
+     "concurrency_limit": 0,
+     "budget": 0
+    },
+    "by_type": {}
+   },
+   "safety_stops": 0,
+   "is_error": false,
+   "num_turns": 2,
+   "subtype": "success",
+   "api_error_status": null,
+   "result": "{\"results\":[{\"id\":\"p1\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p2\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p3\",\"verdict\":\"supported\",\"flags\":[]},{\"id\":\"p4\",\"verdict\":\"flag\",\"flags\":[{\"sentence\":\"Vannføringen i Trysilelva er høy og ventes å øke med høyere temperaturer og noe regn, og situasjonen er svært følsom for temperatur og nedbør.\",\"category\":\"severity_changed\",\"reason\":\"The source says the flow is already at 'gult nivå' and will be 'nær oransje nivå' on Tuesday, never that it is 'høy' now; calling it high overstates the current level.\"},{\"sentence\":\"\",\"category\":\"advice_changed_or_missing\",\"reason\":\"The source gives advice ('Sikre og flytt verdier bort fra utsatte områder... flytte rundballer og campingvogner, og sikre båter og brygger'), which the summary omits entirely.\"}]},{\"id\":\"p5\",\"verdict\":\"supported\",\"flags\":[]}]}",
+   "structured_output": {
+    "results": [
+     {
+      "id": "p1",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p2",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p3",
+      "verdict": "supported",
+      "flags": []
+     },
+     {
+      "id": "p4",
+      "verdict": "flag",
+      "flags": [
+       {
+        "sentence": "Vannføringen i Trysilelva er høy og ventes å øke med høyere temperaturer og noe regn, og situasjonen er svært følsom for temperatur og nedbør.",
+        "category": "severity_changed",
+        "reason": "The source says the flow is already at 'gult nivå' and will be 'nær oransje nivå' on Tuesday, never that it is 'høy' now; calling it high overstates the current level."
+       },
+       {
+        "sentence": "",
+        "category": "advice_changed_or_missing",
+        "reason": "The source gives advice ('Sikre og flytt verdier bort fra utsatte områder... flytte rundballer og campingvogner, og sikre båter og brygger'), which the summary omits entirely."
+       }
+      ]
+     },
+     {
+      "id": "p5",
+      "verdict": "supported",
+      "flags": []
+     }
+    ]
+   },
+   "ttft_ms": 7329,
+   "type": "result",
+   "duration_ms": 8563,
+   "uuid": "4b2fe2da-8385-42b0-9e27-b9ccd6a13fa4",
+   "ttft_stream_ms": 661,
+   "time_to_request_ms": 157,
+   "first_content_frame_ms": 661,
+   "queued_turn_count": 0,
+   "result_index": 0
+  },
+  "subtype": "success",
+  "is_error": false,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 3067,
+   "cache_read_input_tokens": 1634,
+   "output_tokens": 2149,
+   "output_tokens_details": {
+    "thinking_tokens": 1750
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 3067
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2149,
+     "cache_read_input_tokens": 1634,
+     "cache_creation_input_tokens": 3067,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 3067,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models_observed": [
+   "claude-haiku-5-5"
+  ],
+  "cost_reported_raw": 0.001474415
+ }
+}
