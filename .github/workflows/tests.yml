@@ -42,8 +42,9 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: JavaScript tests
-        if: ${{ hashFiles('tests/js/**/*.js') != '' }}
-        run: node --test tests/js/
+        if: ${{ hashFiles('tests/js/**/*.mjs') != '' }}
+        shell: bash
+        run: node --test tests/js/*.test.mjs
 
       - name: Development evaluation (template backend, free)
         shell: bash
