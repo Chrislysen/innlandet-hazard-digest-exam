@@ -19,6 +19,15 @@ Public data only, no personal data. **Not an official warning service:** always 
 
 <sub>Screenshots from a local test build with archived and synthetic data.</sub>
 
+## Design in five rules
+1. **Facts never pass through the model.** Days, levels, municipality and hazard are rendered by code.
+2. **Unknown is an outcome of its own.** Broken or incomplete input gives "unable to determine", never an all-clear.
+3. **What the model writes is screened, and the screen is itself measured,** by injecting faults into real model text.
+4. **The agent can only write, within a budget, and the system can stop itself.**
+5. **A person decides.** Nothing reaches the app without approval, and what was approved is what is shown.
+
+Where each rule lives in the code, how it broke and the evidence for it: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
 ## Research question
 *How effectively can a staged AI workflow produce understandable Norwegian–English hazard digests while preserving
 source facts and detecting incomplete warning data?* The deterministic template is the baseline the AI has to beat.
