@@ -65,5 +65,21 @@
  "terrain": {
   "source": "Terrarium elevation tiles (AWS Open Data, Tilezen/Joerd)",
   "credit": "Terrain: Tilezen Joerd / AWS Open Data; includes data from Kartverket"
+ },
+ "landslide_events": {
+  "source": "NVE Skredhendelser (registered landslide events)",
+  "url": "https://kart.nve.no/enterprise/rest/services/Skredhendelser2/MapServer/0/query",
+  "credit": "Kilde: NVE",
+  "retrieved": "2026-11-23T17:19:27+00:00",
+  "status": "ok",
+  "file": "landslide/events.json",
+  "kept": 1668
+ },
+ "landslide_susceptibility": {
+  "source": "NVE JordFlomskredAktsomhet (aktsomhetsområder for jord- og flomskred)",
+  "url": "https://kart.nve.no/enterprise/rest/services/JordFlomskredAktsomhet/MapServer",
+  "credit": "Kilde: NVE",
+  "use": "online map image only (export), not stored",
+  "checked": "2026-11-23T17:19:27+00:00"
  }
 }

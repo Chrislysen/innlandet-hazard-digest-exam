@@ -70,6 +70,11 @@ a{color:inherit}
 .stages li.skip{border-left-color:var(--line2);opacity:.75} .stages li.skip .pill{color:var(--muted);border-style:dashed}
 .stages li.notice{border-left-color:var(--lvl2)} .stages li.notice .pill{color:var(--lvl2)}
 @keyframes s-in{from{opacity:0;transform:translateY(.3em)}to{opacity:1;transform:none}}
+.sw button:last-child:nth-child(odd){grid-column:1/-1}
+.nofeed{padding:.7em 1em;border:1px solid var(--line);border-left:.35em solid var(--lvl2);border-radius:.6em;background:var(--panel);font-size:.9em}
+.nofeed p{margin:.4em 0;color:var(--muted);font-size:.9em}
+.nofeed ol{margin:.4em 0 0;padding-left:1.4em;display:grid;gap:.4em}
+.nofeed code{font:.9em var(--mono);color:var(--text);word-break:break-word}
 .facts{font:.7em/1.5 var(--mono);color:var(--muted);margin:0;word-break:break-word}
 .facts b{color:var(--text);font-weight:700}
 .links{display:flex;flex-wrap:wrap;gap:.5em;margin-top:auto}
@@ -85,7 +90,7 @@ a{color:inherit}
 <div class="stage">
   <section class="phonepane" aria-label="Phone app">
     <div class="phone" id="phone"><div class="load" id="load">Preparing the demo feed&hellip;</div></div>
-    <p class="demo"><b>Demo feed: template text, approved in a sandbox for this demonstration</b><br>Not a live warning. The real out/ folder is untouched.</p>
+    <p class="demo" id="demo" aria-live="polite"><b>Checking which feed is in use&hellip;</b></p>
   </section>
   <section class="rail" aria-label="Pipeline status">
     <div class="top">
@@ -99,10 +104,15 @@ a{color:inherit}
     <p class="why" id="why" aria-live="polite"></p>
     <span class="kick">What the pipeline did with this data</span>
     <ol class="stages" id="stages"></ol>
+    <div class="nofeed" id="nofeed" hidden>
+      <b>No exported feed yet</b>
+      <p>The stage shows only what <code>python -m hazard app export</code> wrote to app/feed/. It is not there yet. Produce it with:</p>
+      <ol id="cmds"></ol>
+    </div>
     <p class="facts" id="facts"></p>
     <div class="links">
       <a href="/glass">Behind the glass &rarr;</a><a href="/">Break it kiosk &rarr;</a><a href="/replay">Storm Hans replay &rarr;</a>
-      <span class="keys"><kbd>1</kbd>&ndash;<kbd>4</kbd> scenario &middot; <kbd>L</kbd> language</span>
+      <span class="keys"><kbd>1</kbd>&ndash;<kbd>5</kbd> scenario &middot; <kbd>L</kbd> language</span>
     </div>
   </section>
 </div>
@@ -125,17 +135,28 @@ const SC = [
     why: "A cut-off download. The system says “unable to determine” and never an all-clear." },
   { id: "injection", slug: "injection", hash: "", open: f => (f.warnings || []).find(x => x.withheld), title: "Injection in the warning text",
     why: "Official text that contains instructions is withheld; the app says so instead of showing it." },
+  { id: "hamar", slug: "hamar-2023", hash: "w=3403-flood&stand=hamar", title: "Stand here: Hamar in 3D",
+    why: "From a chosen position: the warning for the municipality you stand in, NVE's mapped flood zones at that point, and which municipalities around you have warnings. Position is computed in the browser and never stored or sent." },
 ];
-const S = { i: 0, lang: "nb", feeds: {}, base: null, idx: null, seq: 0 };
+const S = { i: 0, lang: "nb", feeds: {}, base: null, idx: null, seq: 0, info: null };
 
 async function getJSON(u) { const r = await fetch(u); if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); }
-async function feedOf(slug) {
+async function feedInfo() {  // which feed the server uses; a new export (or the first one) makes the page read the feed again
+  const info = await getJSON("/api/feed");
+  if (!S.info || S.info.generation !== info.generation || S.info.available !== info.available) { S.base = S.idx = null; S.feeds = {}; }
+  return S.info = info;
+}
+async function feedOf(slug) {  // null when this export has no run for the scenario
   if (!S.base) { const cur = await getJSON("/app/feed/current.json"); S.base = "/app/feed/" + cur.base; S.idx = await getJSON(S.base + "index.json"); }
+  if (!(S.idx.scenarios || []).some(x => x.slug === slug)) return null;
   return S.feeds[slug] || (S.feeds[slug] = await getJSON(`${S.base}${slug}.json`));
 }
 const plural = (n, w, pl) => `${n} ${n === 1 ? w : pl || w + "s"}`;
+const when = t => t ? String(t).replace("T", " ") : null;
+const backendName = b => b === "claude" ? "AI agent (claude)" : b === "template" ? "template" : b ? String(b) : "not in the feed";
 
-function stagesOf(f) {
+// Every row is read from the scenario's own feed entry; a state the entry does not contain is never shown.
+function stagesOf(f, info) {
   const w = f.warnings || [], withheld = w.filter(x => x.withheld).length, days = f.covered_days || [];
   const row = (cls, pill, name, note) => ({ cls, pill, name, note });
   if (f.status === "unable")
@@ -143,18 +164,38 @@ function stagesOf(f) {
       row("skip", "Not reached", "Draft", "no text is written from incomplete data"),
       row("skip", "Not reached", "Rule checker", ""), row("skip", "Not reached", "Human approval", ""),
       row("notice", "Notice", "Phone app", "shows “unable to determine”, never an all-clear")];
+  if (f.status === "failed")
+    return [row("stop", "Failed", "Run", f.reason || "the run did not produce a digest"),
+      row("skip", "Not reached", "Draft", ""), row("skip", "Not reached", "Rule checker", ""), row("skip", "Not reached", "Human approval", ""),
+      row("skip", "Not shown", "Phone app", "no text is shown for this run")];
+  if (f.status === "pending")  // the run reached pending approval, so the guard and the checker had passed; the backend is exported only with approval
+    return [row("ok", "Passed", "Fetch and data-quality guard", `run outcome: ${f.outcome}`),
+      row("ok", "Written", "Draft", "the backend is not in the feed until a person approves"),
+      row("ok", "Passed", "Rule checker", `run outcome: ${f.outcome}`),
+      row("notice", "Waiting", "Human approval", "WAITING FOR A PERSON"),
+      row("skip", "Not shown", "Phone app", "the text is not shown until a person approves")];
   if (f.status !== "approved")
-    return [row("ok", "Passed", "Fetch and data-quality guard", ""), row("ok", "Done", "Draft", ""), row("ok", "Passed", "Rule checker", ""),
-      row("notice", "Waiting", "Human approval", "waiting for a person"), row("skip", "Not reached", "Phone app", "shows only that a digest is waiting")];
+    return [row("notice", "Unknown", "Feed entry", `status “${f.status}” is not one this page knows`)];
+  const at = when(f.approved_at), sandbox = info.mode !== "real";
   return [row("ok", "Passed", "Fetch and data-quality guard", `${plural(w.length, "warning")} over ${plural(days.length, "day")}`),
-    row("ok", "Done", "Draft", `backend: ${f.backend || "n/a"}. Template text; the AI is not called in this demo`),
+    row("ok", "Done", "Draft", `backend: ${backendName(f.backend)}` + (sandbox && f.backend === "template" ? ". The AI is not called in this demo" : "")),
     row(withheld ? "flag" : "ok", withheld ? "Flagged" : "Passed", "Rule checker", withheld ? `official text withheld for ${plural(withheld, "warning")}: it contains instructions` : "every entry matches the data"),
-    row("ok", "Approved", "Human approval", "approved in a sandbox for this demonstration"),
+    row("ok", "Approved", "Human approval", (sandbox ? "approved in a sandbox for this demonstration" : "approved") + (at ? ` at ${at}` : "")),
     row("ok", "Shown", "Phone app", "shows the approved text")];
 }
-function paint(f, sc) {
+function paintLabel(info) {  // the line under the phone: the truth for the feed in use
+  $("#demo").replaceChildren(...(info.mode === "real"
+    ? info.available
+      ? [h("b", null, "Feed exported from out/: only digests a person approved are shown"), h("br"), `Exported ${when(info.exported) || "at an unknown time"} · read-only: this page never approves or writes`]
+      : [h("b", null, "No exported feed: nothing is shown"), h("br"), `${info.folder}/current.json does not exist yet`]
+    : [h("b", null, "Demo feed: template text, approved in a sandbox for this demonstration"), h("br"), "Not a live warning. The real out/ folder is untouched."]));
+}
+function showRail(on) { $("#stages").hidden = !on; $("#nofeed").hidden = on || !S.info || S.info.available; $("#facts").replaceChildren(); }
+function noPhone(msg) { const old = $("#phone iframe"); if (old) old.remove(); $("#load").hidden = false; $("#load").textContent = msg; }
+function paint(f, sc, info) {
   $("#why").textContent = sc.why;
-  $("#stages").replaceChildren(...stagesOf(f).map(s => h("li", { class: s.cls }, h("span", { class: "n" }, s.name),
+  showRail(true);
+  $("#stages").replaceChildren(...stagesOf(f, info).map(s => h("li", { class: s.cls }, h("span", { class: "n" }, s.name),
     h("span", { class: "pill" }, s.pill), h("span", { class: "note" }, s.note))));
   $("#facts").replaceChildren(h("b", null, "From the feed: "), `${sc.slug}.json · status ${f.status}` + (f.run ? ` · run ${f.run}` : ""),
     ...(f.label ? [h("br"), f.label] : []));
@@ -165,8 +206,9 @@ function paintSwitch() {
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === S.lang)));
 }
 function frame(sc, f) {  // a new iframe each time: the app reads its hash once, when it starts
-  const q = new URLSearchParams(sc.hash), w = sc.open && sc.open(f);
-  if (w) q.set("w", w.id); q.set("s", sc.slug); q.set("lang", S.lang); q.set("frame", "1");
+  const q = new URLSearchParams({ s: sc.slug }), w = sc.open && sc.open(f);
+  for (const [k, v] of new URLSearchParams(sc.hash)) q.set(k, v);
+  if (w) q.set("w", w.id); q.set("lang", S.lang); q.set("frame", "1");
   const ifr = h("iframe", { title: S.lang === "nb" ? "Telefonappen" : "Phone app", src: "/app/#" + [...q].map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&"), allow: "" });
   const ph = $("#phone"), old = ph.querySelector("iframe");
   ifr.addEventListener("load", () => { $("#load").hidden = true; });
@@ -177,17 +219,33 @@ async function pick(i) {
   paintSwitch();
   const u = new URL(location.href); u.searchParams.set("s", sc.id); u.searchParams.set("lang", S.lang); history.replaceState(null, "", u);
   try {
+    const info = await feedInfo();
+    if (my !== S.seq) return;
+    paintLabel(info);
+    $("#why").textContent = sc.why;
+    if (!info.available) {  // --real-feed and nothing exported yet
+      showRail(false);
+      $("#cmds").replaceChildren(...(info.commands || []).map(c => h("li", null, h("code", null, c))));
+      return noPhone("No exported feed yet. The commands to make one are on the right.");
+    }
     const f = await feedOf(sc.slug);
     if (my !== S.seq) return;
-    paint(f, sc); frame(sc, f);
+    if (!f) {  // this export has no run for the scenario
+      showRail(false);
+      $("#stages").hidden = false;
+      $("#stages").replaceChildren(h("li", { class: "notice" }, h("span", { class: "n" }, "Not in this feed"), h("span", { class: "pill" }, "Missing"),
+        h("span", { class: "note" }, `${sc.slug}.json is not in the exported feed: that scenario has no approved or pending run in out/`)));
+      return noPhone("This scenario is not in the exported feed.");
+    }
+    paint(f, sc, info); frame(sc, f);
   } catch (e) {
-    $("#load").hidden = false; $("#load").textContent = "Could not load the demo feed: " + e.message;
+    $("#load").hidden = false; $("#load").textContent = "Could not load the feed: " + e.message;
   }
 }
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => { S.lang = b.dataset.l; pick(S.i); }));
 addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
-  if (/^[1-4]$/.test(e.key)) pick(+e.key - 1);
+  if (/^[1-5]$/.test(e.key)) pick(+e.key - 1);
   else if (e.key === "l" || e.key === "L") { S.lang = S.lang === "nb" ? "en" : "nb"; pick(S.i); }
 });
 const P = new URLSearchParams(location.search);

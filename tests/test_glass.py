@@ -277,5 +277,128 @@ class ServedPagesTests(unittest.TestCase):
             self.assertEqual(get(self.port, path)[0], 404, path)
 
 
+def write_feed(feed: Path, generation: str = "20261123_101500_000001") -> None:
+    """A small exported feed in the layout of hazard.app.export(): current.json, gen/<id>/index.json, one file per scenario."""
+    base = feed / "gen" / generation
+    base.mkdir(parents=True)
+    (feed / "current.json").write_text(json.dumps({"generation": generation, "exported": "2026-11-23T10:15:00",
+                                                   "base": f"gen/{generation}/"}), "utf-8")
+    scenarios = {"gran-2025-10-03": {"status": "approved", "backend": "claude", "approved_at": "2026-11-23T10:10:00",
+                                     "warnings": [], "covered_days": ["2025-10-03"]},
+                 "injection": {"status": "pending", "outcome": "digest"}}
+    for slug, f in scenarios.items():
+        (base / f"{slug}.json").write_text(json.dumps({"run": "run_x", **f}), "utf-8")
+    (base / "index.json").write_text(json.dumps({"generation": generation, "exported": "2026-11-23T10:15:00", "scenarios": [
+        {"slug": s, "status": f["status"]} for s, f in scenarios.items()]}), "utf-8")
+
+
+class RealFeedTests(unittest.TestCase):
+    """--real-feed: /app/feed/ serves hazard.app.FEED_DIR read-only; nothing is built, approved or written."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.tmp = Path(tmp.name)
+        self.feed, self.out = self.tmp / "feed", self.tmp / "out"
+        self.out.mkdir()
+        (self.out / "run_marker").mkdir()
+        (self.tmp / "secret.txt").write_text("not for the stage", "utf-8")
+        old = (kiosk.REAL_FEED, kiosk.hazard_app.FEED_DIR, kiosk.STAGE_ROOT, list(kiosk._STAGE),
+               config.OUT_DIR, config.KILL_FILE, config.FAILURE_STREAK_FILE)
+
+        def restore():
+            (kiosk.REAL_FEED, kiosk.hazard_app.FEED_DIR, kiosk.STAGE_ROOT, config.OUT_DIR, config.KILL_FILE,
+             config.FAILURE_STREAK_FILE) = old[:3] + old[4:]
+            kiosk._STAGE[:] = old[3]
+        self.addCleanup(restore)
+        kiosk.REAL_FEED, kiosk.hazard_app.FEED_DIR = True, self.feed
+        kiosk.STAGE_ROOT = self.tmp / "stage"
+        kiosk._STAGE.clear()
+        config.OUT_DIR, config.KILL_FILE = self.out, self.tmp / "KILL"
+        config.FAILURE_STREAK_FILE = self.out / ".failure_streak"
+
+    def start(self):
+        srv, port = serve()
+        self.addCleanup(stop, srv)
+        return port
+
+    def assert_nothing_written(self, before):
+        self.assertEqual((snapshot(self.tmp), kiosk._STAGE), before)  # no sandbox feed, no new file anywhere
+        self.assertFalse(kiosk.STAGE_ROOT.exists())
+        self.assertFalse(config.KILL_FILE.exists())
+
+    def test_serves_the_exported_folder_and_writes_nothing(self):
+        write_feed(self.feed)
+        port = self.start()
+        before = (snapshot(self.tmp), [])
+        status, body = get(port, "/app/feed/current.json")
+        self.assertEqual(status, 200)
+        cur = json.loads(body)
+        self.assertEqual(body, (self.feed / "current.json").read_bytes())
+        status, body = get(port, "/app/feed/" + cur["base"] + "gran-2025-10-03.json")
+        self.assertEqual((status, json.loads(body)["backend"]), (200, "claude"))
+        self.assertEqual(get(port, "/app/feed/" + cur["base"] + "injection.json")[0], 200)
+        self.assertEqual(get(port, "/app/feed/" + cur["base"] + "hans-2023-08-07.json")[0], 404)
+        self.assertEqual(get(port, "/app/js/main.js")[0], 200)  # the app itself still comes from app/
+        info = json.loads(get(port, "/api/feed")[1])
+        self.assertEqual((info["mode"], info["available"], info["generation"], info["exported"]),
+                         ("real", True, cur["generation"], "2026-11-23T10:15:00"))
+        self.assertNotIn("commands", info)
+        self.assertEqual(get(port, "/stage")[0], 200)
+        self.assert_nothing_written(before)
+
+    def test_without_current_json_the_server_starts_and_says_so(self):
+        port = self.start()
+        before = (snapshot(self.tmp), [])
+        info = json.loads(get(port, "/api/feed")[1])
+        self.assertEqual((info["mode"], info["available"], info["generation"], info["exported"]), ("real", False, None, None))
+        self.assertIn("does not exist", info["error"])
+        cmds = info["commands"]
+        self.assertEqual(len(cmds), 3)
+        self.assertTrue(cmds[0].startswith("python -m hazard app run --backend claude"))
+        self.assertTrue(cmds[1].startswith("python -m hazard approve out/run_"))
+        self.assertEqual(cmds[2], "python -m hazard app export")
+        self.assertEqual(get(port, "/app/feed/current.json")[0], 404)
+        self.assertEqual(get(port, "/stage")[0], 200)
+        self.assertFalse(self.feed.exists())  # not even created
+        self.assert_nothing_written(before)
+
+    def test_unreadable_current_json_is_reported_not_served_as_a_feed(self):
+        self.feed.mkdir()
+        (self.feed / "current.json").write_text("{cut off", "utf-8")
+        info = kiosk.feed_info()
+        self.assertFalse(info["available"])
+        self.assertIn("cannot be read", info["error"])
+        self.assertEqual(len(info["commands"]), 3)
+
+    def test_paths_cannot_leave_the_feed_folder(self):
+        write_feed(self.feed)
+        port = self.start()
+        for path in ("/app/feed/%2e%2e/secret.txt", "/app/feed/..%5csecret.txt", "/app/feed/%2e%2e/%2e%2e/README.md",
+                     "/app/feed/gen/%2e%2e/%2e%2e/secret.txt", "/app/feed/gen/", "/app/feed/", "/app/feed"):
+            self.assertEqual(get(port, path)[0], 404, path)
+        self.assertIsNone(kiosk.app_file("feed/../secret.txt"))
+
+    def test_default_mode_still_serves_the_sandbox_feed(self):
+        kiosk.REAL_FEED = False
+        write_feed(self.feed, "real_generation")        # what --real-feed would serve
+        sandbox = self.tmp / "sandbox_feed"
+        write_feed(sandbox, "sandbox_generation")
+        kiosk._STAGE.append(sandbox)                    # stands in for the built sandbox feed
+        port = self.start()
+        cur = json.loads(get(port, "/app/feed/current.json")[1])
+        self.assertEqual(cur["generation"], "sandbox_generation")
+        info = json.loads(get(port, "/api/feed")[1])
+        self.assertEqual((info["mode"], info["available"], info["generation"]), ("sandbox", True, "sandbox_generation"))
+        self.assertEqual(get(port, "/app/feed/%2e%2e/secret.txt")[0], 404)
+
+    def test_stage_page_labels_the_feed_in_use_and_offers_the_fifth_scenario(self):
+        page = get(self.start(), "/stage")[1].decode("utf-8")
+        for text in ("approved in a sandbox for this demonstration",
+                     "Feed exported from out/: only digests a person approved are shown", "WAITING FOR A PERSON",
+                     "AI agent (claude)", "stand=hamar", "Stand here: Hamar in 3D", "[1-5]"):
+            self.assertIn(text, page)
+
+
 if __name__ == "__main__":
     unittest.main()

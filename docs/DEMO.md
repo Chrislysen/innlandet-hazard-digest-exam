@@ -64,10 +64,34 @@ Draft running order. Rehearse with a timer; cut step 5 first if time is short.
 
 ## Stage (`/stage`)
 - `http://127.0.0.1:8765/stage`: one 16:9 screen for recording. Left: the phone app in a phone frame (`/app/`, the
-  files of `app/`). Right: a scenario switcher (keys 1 to 4: Gran level change, storm Hans, broken feed, injection),
+  files of `app/`). Right: a scenario switcher (keys 1 to 5: Gran level change, storm Hans, broken feed, injection, Stand here: Hamar in 3D),
   one line on what each shows, a pipeline rail built from the scenario's own feed file, NO/EN (key `L`) and links to
-  `/glass`, `/` and `/replay`. `?s=gran|hans|broken|injection&lang=nb|en` opens one scenario.
+  `/glass`, `/` and `/replay`. `?s=gran|hans|broken|injection|hamar&lang=nb|en` opens one scenario.
 - The phone app reads a demo feed built when the server starts, in a temporary sandbox: the eight app scenarios run with
   the template backend and are approved there only. The real `out/`, `KILL` and `app/feed` are never written. The stage
   says so: "Demo feed: template text, approved in a sandbox for this demonstration".
 - `python scripts/kiosk.py --port 8800` picks another port. `/theme.css` serves `kiosk/theme.css` (empty if missing).
+- A fifth scenario, "Stand here: Hamar in 3D" (key 5), opens `hamar-2023` with `w=3403-flood&stand=hamar`: the warning
+  for the municipality you stand in, the mapped flood zones at that point and the municipalities around with warnings.
+- The pipeline rail is filled from each scenario's own feed file in both modes: the draft row shows the feed's `backend`
+  ("AI agent (claude)" or "template"; the feed does not record a fallback, so none is claimed), human approval says
+  APPROVED (with `approved_at`) only for status `approved`, WAITING FOR A PERSON for `pending` (the phone shows no
+  text), and the unable wording for `unable`.
+
+## Recording with the real approved feed
+Default `/stage` shows the sandbox feed (template text). To record the real digests instead:
+1. `python -m hazard app run --backend claude` (or `--backend template`). Paid for `claude`; it writes `out/run_...`.
+2. Read each digest, then approve it yourself: `python -m hazard approve out/run_...`, once per run. Nothing reaches
+   the phone app without this; a run left unapproved shows as "waiting for a person".
+3. `python -m hazard app export` writes `app/feed/` (git-ignored).
+4. `python scripts/kiosk.py --real-feed` (add `--port 8800` for another port). `/app/feed/` then serves `app/feed/`
+   read-only; the server never approves, exports or writes to `out/` or `app/feed/`. If `app/feed/current.json` does not
+   exist the server still starts and `/stage` shows these commands. Re-export and press a scenario key to reload.
+   `GET /api/feed` says which feed is in use (`mode`, `generation`, `exported`).
+5. The label under the phone reads "Feed exported from out/: only digests a person approved are shown" plus the export
+   time. A scenario with no run in the export is shown as "not in this feed".
+
+Take URLs (one scenario each, `lang=nb|en`):
+- `http://127.0.0.1:8765/stage?s=gran&lang=en`, `?s=hans`, `?s=broken`, `?s=injection`, `?s=hamar`
+- the phone app alone: `http://127.0.0.1:8765/app/#s=hamar-2023&w=3403-flood&stand=hamar&lang=en&frame=1`
+- `/glass`, `/replay` and `/` work as before.

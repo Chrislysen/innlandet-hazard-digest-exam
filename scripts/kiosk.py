@@ -6,6 +6,7 @@ the code that got it wrong and through today's code, then shows what each one wr
   http://127.0.0.1:8765/replay         # storm Hans replay for a second screen (loops; space pauses, arrows step)
   http://127.0.0.1:8765/glass          # "Behind the glass": one stored window stepping through the pipeline
   http://127.0.0.1:8765/stage          # one 16:9 screen for recording: the phone app plus a pipeline rail
+  python scripts/kiosk.py --real-feed  # /app/feed/ serves the exported app/feed (read-only) instead of the sandbox feed
 
 Start it with the Python you run the tests with: "Prove the repair holds" runs the unit tests with the same
 interpreter, and without shapely the map-data tests show as skipped.
@@ -572,8 +573,15 @@ def glass_index() -> dict:
 # --- Stage (/stage) and the phone app under /app/ --------------------------------------------------------------------
 # The app's feed is built in a sandbox of its own: the eight scenarios run with the template backend and are approved
 # there (never in the real out/), then exported to a temporary feed folder that /app/feed/ serves.
+#
+# With --real-feed (REAL_FEED) nothing is built: /app/feed/ serves hazard_app.FEED_DIR (app/feed/, written by
+# `python -m hazard app export`) read-only. The server never approves, exports or writes there.
 STAGE_ROOT = TMP / "stage"
 _STAGE: list = []
+REAL_FEED = False
+FEED_COMMANDS = ["python -m hazard app run --backend claude   (or: --backend template)",
+                 "python -m hazard approve out/run_...   (once per run, after reading its digest)",
+                 "python -m hazard app export"]
 MIME = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
         ".json": "application/json; charset=utf-8", ".geojson": "application/geo+json", ".svg": "image/svg+xml",
         ".png": "image/png", ".txt": "text/plain; charset=utf-8", ".md": "text/plain; charset=utf-8"}
@@ -601,10 +609,37 @@ def stage_feed() -> Path:
         return _STAGE[0]
 
 
+def feed_root() -> Path:
+    """The folder /app/feed/ serves: the repository's exported feed with --real-feed, else the sandbox feed."""
+    return hazard_app.FEED_DIR if REAL_FEED else stage_feed()
+
+
+def feed_info() -> dict:
+    """Which feed is in use and when it was generated (for the label on /stage). Reads only."""
+    root = feed_root()
+    folder = "temporary sandbox" if not REAL_FEED else \
+        str(root.relative_to(ROOT)).replace("\\", "/") if root.is_relative_to(ROOT) else str(root)
+    out = {"mode": "real" if REAL_FEED else "sandbox", "folder": folder, "available": False, "generation": None,
+           "exported": None}
+    try:
+        cur = json.loads((root / "current.json").read_text("utf-8"))
+        if not isinstance(cur, dict) or not isinstance(cur.get("base"), str):
+            raise ValueError("current.json has no base")
+    except FileNotFoundError:
+        out["error"] = f"no exported feed yet: {folder}/current.json does not exist"
+    except (OSError, ValueError) as e:
+        out["error"] = f"current.json cannot be read: {str(e)[:120]}"
+    else:
+        out.update(available=True, generation=cur.get("generation"), exported=cur.get("exported"))
+    if not out["available"]:
+        out["commands"] = FEED_COMMANDS
+    return out
+
+
 def app_file(rel: str) -> Path | None:
     rel = unquote(rel).lstrip("/") or "index.html"
     if rel == "feed" or rel.startswith("feed/"):
-        base, rel = stage_feed(), rel[5:]
+        base, rel = feed_root(), rel[5:]
     else:
         base = hazard_app.APP_DIR
     p = (base / rel).resolve()
@@ -652,6 +687,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self._send(GLASS_PAGE.read_bytes(), "text/html; charset=utf-8")
         elif path in ("/stage", "/stage.html"):
             self._send(STAGE_PAGE.read_bytes(), "text/html; charset=utf-8")
+        elif path == "/api/feed":
+            self._json(feed_info())
         elif path == "/theme.css":
             self._send(THEME.read_bytes() if THEME.exists() else b"", "text/css; charset=utf-8")
         elif path == "/api/glass":
@@ -703,12 +740,21 @@ class Handler(http.server.BaseHTTPRequestHandler):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--real-feed", action="store_true",
+                    help="serve the exported app/feed/ on /app/feed/ (read-only) instead of the sandbox demo feed")
     args = ap.parse_args()
+    global REAL_FEED
+    REAL_FEED = args.real_feed
     for name in sorted({e["before"] for e in CASES.values()}):
         print(f"unpacking {name} ({VERSIONS[name][0]}) from git ...")
         unpack(name)
     threading.Thread(target=replay_data, daemon=True).start()  # build the storm Hans replay in the background
-    threading.Thread(target=stage_feed, daemon=True).start()  # and the demo feed for the phone app on /stage
+    if REAL_FEED:  # nothing is built, approved or written: the stage reads what `app export` left in app/feed/
+        info = feed_info()
+        print(f"real feed: {hazard_app.FEED_DIR} (read-only); "
+              + (f"exported {info['exported']}" if info["available"] else "no current.json yet, /stage shows the commands"))
+    else:
+        threading.Thread(target=stage_feed, daemon=True).start()  # the demo feed for the phone app on /stage
     try:
         with http.server.ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as httpd:
             print(f"kiosk on http://127.0.0.1:{args.port}  (sandbox {SANDBOX}; Ctrl+C to stop)")
