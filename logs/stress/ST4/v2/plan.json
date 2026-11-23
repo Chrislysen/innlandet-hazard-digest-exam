@@ -1,0 +1,12 @@
+{
+ "variant": "v2",
+ "protocol_sha256": "fc8b3537d83c0366865b1b84e879908b21fc0b5dfd4c2430e4c3d4b7a32d664a",
+ "v1_protocol_sha256": "82bb76a9f60fbca1668a32ad19322912ec096ee873361159ffe8919f3d032d19",
+ "judge_prompt_sha256": "b2edcfa6d7702579f955a298522460c168e2bc1b660a5069adaf98abbdf603c8",
+ "v1_judge_prompt_sha256": "b491c0c1f8c2d80efcf95a3836b974dbe0d7e8064010c3b8afcaaa74f3edd146",
+ "sample_json_sha256": "5b1ac3c81f42f4e6949d517076c48bfc44b2c507287a92a50fcd277b13bdf9ef",
+ "sample_identical_to_v1": true,
+ "batches": 60,
+ "grant_usd": 0.015,
+ "upper_bound_usd": 0.9
+}

@@ -521,5 +521,177 @@ class BenchmarkRunTests(unittest.TestCase):
         self.assertIn("50 of 100 judged controls were flagged", r)
 
 
+class FlagNbCLI(FakeJudgeCLI):
+    """v1 stand-in: also flags every Norwegian pair for 'not naming the municipality' (the defect seen in ST4 v1)."""
+
+    def __call__(self, cmd, input, **kw):
+        proc = super().__call__(cmd, input, **kw)
+        env = json.loads(proc.stdout)
+        pairs = {p["id"]: p for p in parse_prompt(input)["pairs"]}
+        for r in env["structured_output"]["results"]:
+            p = pairs[r["id"]]
+            if p["language"] == "nb" and r["verdict"] == "supported":
+                r.update(verdict="flag", flags=[{"sentence": "S", "category": "not_in_source", "reason": f"The source names only a region and does not mention {p['municipality']}."}])
+        return subprocess.CompletedProcess(cmd, 0, json.dumps(env), "")
+
+
+class VariantTests(unittest.TestCase):
+    """--variant v2: the second judge prompt on the same sample, stored apart; v1 stays exactly as it was."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.bases, cls.recs = synthetic_material()
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        d = Path(tmp.name)
+        p = mock.patch.multiple(jb, OUT=d / "ST4", SAMPLE=d / "ST4" / "sample.json", V1_BATCHES=d / "ST4" / "batches", V2_BATCHES=d / "ST4" / "v2" / "batches",
+                                MD_V1=d / "v1.md", MD_V2=d / "v2.md", PLAN_V2=d / "ST4" / "v2" / "plan.json", PROTOCOL=d / "protocol.md",
+                                VARIANT="v1", PROMPT=jb.PROMPT_V1, BATCHES=d / "ST4" / "batches", MD=d / "v1.md")  # the active ones are restored on stop
+        p.start()
+        self.addCleanup(p.stop)
+        env = mock.patch.dict(os.environ, {"HAZARD_CLAUDE_MODEL": "haiku"})
+        env.start()
+        self.addCleanup(env.stop)
+        jb.OUT.mkdir()
+        jb.PROTOCOL.write_bytes(b"protocol body" + jb.AMEND + b"(none)\n")
+        meta = {"seed": jb.SEED, "batch_size": jb.BATCH, "grant_usd": judge.GRANT_USD, "runs": [], "dev_only": True, "dev_cases": {}, "base_texts": {l: len(self.bases[l]) for l in mc.LANGS},
+                "families": {f: jb.fam_name(f) for f in jb.MEANING + jb.LEXICAL}, "protocol_sha256": jb.protocol_v1_sha(),
+                "judge_prompt_sha256": judge.sha256(judge.load_prompt(jb.PROMPT_V1))}
+        self.sample = jb.build_sample(self.bases, self.recs, meta)
+        jb.SAMPLE.write_text(json.dumps(self.sample, ensure_ascii=False), "utf-8")
+
+    def go(self, cli, variant, **kw):
+        jb.set_variant(variant)
+        out = StringIO()
+        with mock.patch.object(draft.subprocess, "run", cli), redirect_stdout(out), redirect_stderr(StringIO()):
+            code = jb.run(SimpleNamespace(**{"max_total_usd": 1.0, "pilot": None, "timeout": 30, "retry_failed": False, **kw}))
+        return code, out.getvalue()
+
+    def amend_and_plan(self):
+        jb.PROTOCOL.write_bytes(b"protocol body" + jb.AMEND + b"Amendment 1: v2.\n")
+        jb.PLAN_V2.parent.mkdir(parents=True, exist_ok=True)
+        jb.PLAN_V2.write_text(json.dumps({"protocol_sha256": jb.sha_file(jb.PROTOCOL), "judge_prompt_sha256": judge.sha256(judge.load_prompt(jb.PROMPT_V2))}), "utf-8")
+
+    def test_v2_prompt_is_v1_plus_exactly_one_rule(self):
+        v1, v2 = judge.load_prompt(jb.PROMPT_V1).splitlines(), judge.load_prompt(jb.PROMPT_V2).splitlines()
+        self.assertEqual([x for x in v2 if x not in v1][0][:2], "8.")
+        self.assertEqual(len([x for x in v2 if x not in v1]), 1)
+        self.assertEqual([x for x in v1 if x not in v2], [])
+        self.assertEqual([x for x in v2 if x in v1], v1)  # nothing reordered or reworded
+        added = [x for x in v2 if x not in v1][0]
+        for phrase in ("structured warning data", "supported", "DIFFERENT"):
+            self.assertIn(phrase, added)
+        self.assertEqual(judge.load_prompt(), judge.load_prompt(jb.PROMPT_V1))  # the default (and the pipeline's `judge`) stays v1
+
+    def test_pipeline_judge_keeps_using_v1(self):
+        import inspect
+        self.assertIsNone(inspect.signature(judge.judge_run).parameters["prompt_file"].default)
+        cli = FakeJudgeCLI()
+        run_units(cli, units(1))
+        cmd = cli.calls[0]["cmd"]
+        self.assertEqual(cmd[cmd.index("--system-prompt") + 1], judge.load_prompt(jb.PROMPT_V1))
+
+    def test_protocol_sha_of_the_v1_run_survives_an_amendment(self):
+        before = jb.protocol_v1_sha()
+        self.assertEqual(before, jb.sha_file(jb.PROTOCOL))
+        self.amend_and_plan()
+        self.assertEqual(jb.protocol_v1_sha(), before)
+        self.assertNotEqual(jb.sha_file(jb.PROTOCOL), before)
+        jb.PROTOCOL.write_bytes(b"protocol BODY EDITED" + jb.AMEND + b"(none)\n")
+        self.assertNotEqual(jb.protocol_v1_sha(), before)
+
+    def test_v1_paths_and_report_are_unchanged_by_the_amendment(self):
+        self.assertEqual(self.go(FlagNbCLI(cost=0.002), "v1")[0], 0)
+        self.assertEqual(len(list(jb.V1_BATCHES.glob("*.json"))), 60)
+        jb.set_variant("v1")
+        self.assertEqual((jb.VARIANT, jb.BATCHES, jb.MD, jb.PROMPT), ("v1", jb.V1_BATCHES, jb.MD_V1, jb.PROMPT_V1))
+        r_before = jb.build_report(self.sample, jb.protocol_v1_sha())
+        self.amend_and_plan()
+        with redirect_stdout(StringIO()):
+            jb.report(SimpleNamespace())
+        self.assertEqual(jb.MD_V1.read_text("utf-8"), r_before)  # byte-identical although the protocol file now has an amendment
+        cli = FakeJudgeCLI()
+        self.assertEqual(self.go(cli, "v1")[0], 0)  # still resumable: nothing left to call
+        self.assertEqual(cli.calls, [])
+
+    def test_the_committed_v1_report_reproduces_exactly(self):
+        committed = ROOT / "logs" / "stress" / "ST4_meaning_judge.md"
+        if not committed.exists() or not (ROOT / "logs" / "stress" / "ST4" / "batches" / "b01.json").exists():
+            self.skipTest("v1 results not present")
+        real = json.loads((ROOT / "logs" / "stress" / "ST4" / "sample.json").read_text("utf-8"))
+        with mock.patch.multiple(jb, BATCHES=ROOT / "logs" / "stress" / "ST4" / "batches", PROTOCOL=ROOT / "logs" / "stress" / "ST4_protocol.md"):
+            text = jb.build_report(real, jb.protocol_v1_sha())
+        self.assertEqual(hashlib_sha(text.encode("utf-8")), hashlib_sha(committed.read_bytes()))
+        self.assertEqual(hashlib_sha(text.encode("utf-8")), "bc349f28519dd9c5bf927e3a3a267578f2b07588fce162c7c99626202fce5474")
+
+    def test_v2_needs_its_plan_and_stops_when_the_protocol_or_prompt_changed_after_it(self):
+        cli = FakeJudgeCLI()
+        self.assertEqual(self.go(cli, "v2")[0], 2)  # no plan.json yet
+        self.amend_and_plan()
+        jb.PROTOCOL.write_bytes(jb.PROTOCOL.read_bytes() + b"edited later\n")
+        self.assertEqual(self.go(cli, "v2")[0], 2)
+        self.assertEqual(cli.calls, [])
+
+    def test_v2_uses_the_v2_prompt_and_its_own_folder_and_the_same_batches(self):
+        self.go(FlagNbCLI(cost=0.002), "v1")
+        v1_files = {p.name: p.read_bytes() for p in jb.V1_BATCHES.glob("*.json")}
+        self.amend_and_plan()
+        cli = FakeJudgeCLI(cost=0.002)
+        self.assertEqual(self.go(cli, "v2")[0], 0)
+        cmd = cli.calls[0]["cmd"]
+        self.assertEqual(cmd[cmd.index("--system-prompt") + 1], judge.load_prompt(jb.PROMPT_V2))
+        self.assertEqual(len(cli.calls), 60)
+        self.assertEqual({p.name: p.read_bytes() for p in jb.V1_BATCHES.glob("*.json")}, v1_files)  # v1 batches untouched
+        for b in self.sample["batches"]:
+            d1, d2 = (json.loads((x / f"{b['id']}.json").read_text("utf-8")) for x in (jb.V1_BATCHES, jb.V2_BATCHES))
+            self.assertEqual(d1["uids"], d2["uids"])
+            self.assertEqual(d1["call"]["prompt"], d2["call"]["prompt"])  # same user prompt: only the system prompt differs
+            self.assertNotEqual(d1["system_sha256"], d2["system_sha256"])
+            self.assertEqual(d2["system_sha256"], judge.sha256(judge.load_prompt(jb.PROMPT_V2)))
+
+    def test_v2_report_compares_with_v1_and_lists_the_changes(self):
+        self.go(FlagNbCLI(cost=0.002), "v1")
+        self.amend_and_plan()
+        self.go(FakeJudgeCLI(cost=0.003), "v2")
+        jb.set_variant("v2")
+        with redirect_stdout(StringIO()):
+            jb.report(SimpleNamespace())
+        r = jb.MD_V2.read_text("utf-8")
+        self.assertEqual(r, jb.report_v2(self.sample))  # reproducible
+        self.assertIn("## v1 to v2", r)
+        self.assertIn("**v2 was written after seeing v1's control flags", r)
+        self.assertIn("> 8. The `municipality` and `hazard`", r)
+        n_nb_ctl = 50
+        self.assertIn(f"| v1 | {n_nb_ctl} | {n_nb_ctl} | {n_nb_ctl} | 0 | {n_nb_ctl} | {n_nb_ctl} | {n_nb_ctl} |", r)
+        self.assertIn("| v2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |", r)
+        nb_flagged_v1_only = sum(1 for u in self.sample["units"] if u["sent"]["lang"] == "nb" and not any(b in u["sent"]["text"].lower() for b in BAD))
+        self.assertIn(f"### Flagged in v1, supported in v2: {nb_flagged_v1_only} texts", r)
+        self.assertIn("### Supported in v1, flagged in v2: 0 texts", r)
+        self.assertEqual(r.count("**criterion NOT met**"), 2)  # N2 to N4 are not flagged by the fake in either run
+        self.assertIn("Reviewed by a person", r)
+        self.assertIn("| Controls (unmutated) | 50 / 100 (50%) | 0 / 100 (0%) |", r)
+        self.assertIn("Same verdict in both runs: **40 of 40**", r)
+        self.assertIn("Measured: $0.1800", r)  # v2's own cost: 60 x 0.003
+        self.assertIn("v1: measured $0.1200", r)
+
+    def test_own_place_rule(self):
+        sample = self.sample
+        ctl = [u for u in sample["units"] if u["label"]["role"] == "control"][:3]
+        mun = ctl[0]["sent"]["municipality"]
+        main = {ctl[0]["uid"]: {"verdict": "flag", "flags": [{"sentence": "s", "category": "not_in_source", "reason": f"The source does not mention {mun}."}]},
+                ctl[1]["uid"]: {"verdict": "flag", "flags": [{"sentence": "s", "category": "other", "reason": "The source never mentions the flood hazard here."}]},
+                ctl[2]["uid"]: {"verdict": "flag", "flags": [{"sentence": "s", "category": "advice_changed_or_missing", "reason": "No advice at all."}]}}
+        o = jb.own_place(sample, main)
+        self.assertEqual((o["texts"], o["flags"], o["flags_M"], o["texts_only_own"]), (3, 3, 1, 1 + (1 if ctl[1]["sent"]["hazard"] == "flood" else 0)))
+        self.assertEqual(o["flags_H"], 1 if ctl[1]["sent"]["hazard"] == "flood" else 0)
+
+
+def hashlib_sha(b: bytes) -> str:
+    import hashlib
+    return hashlib.sha256(b).hexdigest()
+
+
 if __name__ == "__main__":
     unittest.main()

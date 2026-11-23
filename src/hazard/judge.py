@@ -49,8 +49,13 @@ class Unit:
     lang: str     # "nb" | "en"
 
 
-def load_prompt() -> str:
-    return (config.CONTEXT_DIR / "judge_prompt.md").read_text(encoding="utf-8").strip()
+# The pipeline's `python -m hazard judge` keeps using v1 until the students decide between v1 and v2 (ST4, see
+# logs/stress/ST4_protocol.md, amendment); v2 differs by one rule and is used only by scripts/judge_benchmark.py --variant v2.
+PROMPT_V1 = config.CONTEXT_DIR / "judge_prompt.md"
+
+
+def load_prompt(path: Path | None = None) -> str:
+    return (path or PROMPT_V1).read_text(encoding="utf-8").strip()
 
 
 def sha256(s: str) -> str:
@@ -135,11 +140,12 @@ def lenient(rec: dict) -> dict | None:
     return None
 
 
-def judge_batch(units: list[Unit], grant: float = GRANT_USD, timeout_s: float = CALL_TIMEOUT_S) -> tuple[dict[str, dict], dict]:
+def judge_batch(units: list[Unit], grant: float = GRANT_USD, timeout_s: float = CALL_TIMEOUT_S,
+                prompt_file: Path | None = None) -> tuple[dict[str, dict], dict]:
     """One model call for these units. Returns ({unit key: entry}, call record); never raises on a failed call: every
     unit then gets a judge_error. record["cost_usd"] is None when the CLI reported no usable cost."""
     prompt, id_map = build_prompt(units)
-    system = load_prompt()
+    system = load_prompt(prompt_file)
     rec = draft.new_record(list(id_map), prompt, grant)
     rec.update(keys=[u.key for u in units], id_map=id_map, prompt_sha256=sha256(prompt), system_sha256=sha256(system))
     try:
@@ -162,7 +168,8 @@ def affordable(spent: float, grant: float, cap: float | None) -> bool:
 
 
 def judge_units(units: list[Unit], batch_size: int = DEFAULT_BATCH, max_total_usd: float | None = None,
-                grant: float = GRANT_USD, timeout_s: float = CALL_TIMEOUT_S, deadline: float | None = None) -> dict:
+                grant: float = GRANT_USD, timeout_s: float = CALL_TIMEOUT_S, deadline: float | None = None,
+                prompt_file: Path | None = None) -> dict:
     """Judge every unit in batches. Units that could not be judged (cap or deadline reached, failed call) are
     judge_errors. A call without a usable cost report is counted at its full grant."""
     verdicts, calls, measured, assumed, stopped = {}, [], 0.0, 0.0, None
@@ -176,7 +183,7 @@ def judge_units(units: list[Unit], batch_size: int = DEFAULT_BATCH, max_total_us
         if stopped:
             verdicts.update({u.key: judge_error(f"not judged: {stopped}") for u in chunk})
             continue
-        got, rec = judge_batch(chunk, grant, min(timeout_s, left) if left is not None else timeout_s)
+        got, rec = judge_batch(chunk, grant, min(timeout_s, left) if left is not None else timeout_s, prompt_file)
         rec["batch"] = len(calls) + 1
         calls.append(rec)
         verdicts.update(got)
@@ -195,7 +202,7 @@ def summarize(entries: list[dict]) -> dict:
 
 
 def judge_run(run_dir: Path, batch_size: int = DEFAULT_BATCH, max_total_usd: float | None = None,
-              grant: float = GRANT_USD, rerun: bool = False) -> dict | None:
+              grant: float = GRANT_USD, rerun: bool = False, prompt_file: Path | None = None) -> dict | None:
     """Judge the summaries of a validated run and write judge.json next to its files. Reads items.json and draft.json
     (verified against the hashes of log.json first), changes nothing else, and is never read by approve's checks."""
     from . import pipeline  # late: pipeline does not import this module
@@ -210,7 +217,7 @@ def judge_run(run_dir: Path, batch_size: int = DEFAULT_BATCH, max_total_usd: flo
         return None  # fixed wording or nothing to say: no model-written text to judge
     units = [Unit(f"{e['id']}.{f}", items[e["id"]], e[f], f[-2:]) for e in dr["entries"] if e.get("id") in items
              for f in FIELDS if isinstance(e.get(f), str)]
-    res = judge_units(units, batch_size, max_total_usd, grant)
+    res = judge_units(units, batch_size, max_total_usd, grant, prompt_file=prompt_file)
     entries = [{"item": u.key.rsplit(".", 1)[0], "field": u.key.rsplit(".", 1)[1], **res["verdicts"][u.key]} for u in units]
     log = json.loads((run_dir / "log.json").read_text("utf-8"))
     doc = {"advisory": "Advisory only: these flags are pointers for the person who approves; the judge can be wrong in both "

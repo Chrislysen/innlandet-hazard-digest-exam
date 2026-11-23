@@ -5,6 +5,10 @@
   python scripts/judge_benchmark.py --run --max-total-usd X         # PAID: all batches; resume-safe; hard stop before a call that could pass X
   python scripts/judge_benchmark.py --report                        # no model call: logs/stress/ST4_meaning_judge.md from the stored batches
 
+  --variant v1|v2 (default v1 = the committed first run, unchanged): v2 is the second judge prompt (context/judge_prompt_v2.md, one added
+  rule, see the amendment at the end of ST4_protocol.md). It judges the SAME sample and batches, stores to ST4/v2/batches/ and reports to
+  logs/stress/ST4_meaning_judge_v2.md, with the v1 -> v2 comparison. v2 --plan makes no call and does not touch sample.json.
+
 The sample comes from the SAME material as the mutation benchmark (scripts/mutate_checker.py): development cases of the two
 stored complete evaluations, base texts = real AI summaries that the pre-repair checker accepts, mutated texts with the same
 ids and the same code as ST3. Held-out cases are never read (mutate_checker.read_case refuses anything not marked dev).
@@ -30,8 +34,11 @@ from hazard.normalize import Item  # noqa: E402
 SEED = 20261124
 OUT = ROOT / "logs" / "stress" / "ST4"
 SAMPLE = OUT / "sample.json"
-BATCHES = OUT / "batches"
-MD = ROOT / "logs" / "stress" / "ST4_meaning_judge.md"
+V1_BATCHES, V2_BATCHES = OUT / "batches", OUT / "v2" / "batches"
+MD_V1, MD_V2 = ROOT / "logs" / "stress" / "ST4_meaning_judge.md", ROOT / "logs" / "stress" / "ST4_meaning_judge_v2.md"
+PROMPT_V1, PROMPT_V2 = judge.PROMPT_V1, ROOT / "context" / "judge_prompt_v2.md"
+PLAN_V2 = OUT / "v2" / "plan.json"
+VARIANT, PROMPT, BATCHES, MD = "v1", PROMPT_V1, V1_BATCHES, MD_V1   # the active variant; set_variant() switches them
 PROTOCOL = ROOT / "logs" / "stress" / "ST4_protocol.md"
 MEANING = ("N1", "N2", "N3", "N4")   # meaning-level families: 30 texts each (15 nb, 15 en)
 LEXICAL = ("X09", "X10")             # open-ended wording the repaired rules still miss in fresh forms: 20 each (10 nb, 10 en)
@@ -45,6 +52,35 @@ def hk(*parts) -> str:
 
 def sha_file(p: Path) -> str | None:
     return hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None
+
+
+def set_variant(v: str):
+    global VARIANT, PROMPT, BATCHES, MD
+    VARIANT, PROMPT, BATCHES, MD = (v, PROMPT_V1, V1_BATCHES, MD_V1) if v == "v1" else (v, PROMPT_V2, V2_BATCHES, MD_V2)
+
+
+AMEND = b"\n## Changes after the first paid call\n"
+
+
+def protocol_v1_sha() -> str | None:
+    """SHA-256 of the protocol as it stood for the v1 run: the file with its last section ("Changes after the first paid call")
+    put back to "(none)". Amendments are written only in that section, so the v1 sample, batches and report keep their recorded hash."""
+    if not PROTOCOL.exists():
+        return None
+    b = PROTOCOL.read_bytes()
+    return hashlib.sha256(b.split(AMEND, 1)[0] + AMEND + b"(none)\n").hexdigest() if AMEND in b else hashlib.sha256(b).hexdigest()
+
+
+def planned_shas(sample: dict) -> tuple:
+    """(protocol sha, prompt sha) that the batches of the active variant were planned with."""
+    if VARIANT == "v1":
+        return sample["meta"]["protocol_sha256"], sample["meta"]["judge_prompt_sha256"]
+    p = json.loads(PLAN_V2.read_text("utf-8"))
+    return p["protocol_sha256"], p["judge_prompt_sha256"]
+
+
+def current_shas() -> tuple:
+    return (protocol_v1_sha() if VARIANT == "v1" else sha_file(PROTOCOL)), judge.sha256(judge.load_prompt(PROMPT))
 
 
 def rel(p: Path) -> str:
@@ -172,8 +208,8 @@ def make_sample() -> dict:
     meta = {"seed": SEED, "batch_size": BATCH, "grant_usd": judge.GRANT_USD, "runs": list(mc.RUNS), "dev_only": True,
             "dev_cases": {k: v["dev_cases"] for k, v in per_run.items()}, "base_texts": {l: len(bases[l]) for l in LANGS},
             "mutated_available_accepted": {f: sum(not r["caught"] for r in v) for f, v in sorted(recs.items())},
-            "families": {f: fam_name(f) for f in MEANING + LEXICAL}, "protocol_sha256": sha_file(PROTOCOL),
-            "judge_prompt_sha256": judge.sha256(judge.load_prompt())}
+            "families": {f: fam_name(f) for f in MEANING + LEXICAL}, "protocol_sha256": protocol_v1_sha(),
+            "judge_prompt_sha256": judge.sha256(judge.load_prompt(PROMPT_V1))}
     return build_sample(bases, recs, meta)
 
 
@@ -188,8 +224,38 @@ def prompt_of(sample: dict, b: dict) -> str:
     return judge.build_prompt(make_units(sample, b["uids"]))[0]
 
 
+def plan_v2(sample: dict) -> int:
+    """No model call. The v2 plan IS the v1 sample: regenerated, it must equal the stored sample.json, which is not rewritten."""
+    stored_sample = json.loads(SAMPLE.read_text("utf-8"))
+    if stored_sample != sample:
+        print("REFUSED: the regenerated sample differs from the stored sample.json; v2 must judge exactly the v1 sample.", file=sys.stderr)
+        return 2
+    n = len(sample["batches"])
+    doc = {"variant": "v2", "protocol_sha256": sha_file(PROTOCOL), "v1_protocol_sha256": stored_sample["meta"]["protocol_sha256"],
+           "judge_prompt_sha256": judge.sha256(judge.load_prompt(PROMPT_V2)), "v1_judge_prompt_sha256": stored_sample["meta"]["judge_prompt_sha256"],
+           "sample_json_sha256": sha_file(SAMPLE), "sample_identical_to_v1": True, "batches": n, "grant_usd": judge.GRANT_USD,
+           "upper_bound_usd": round(n * judge.GRANT_USD, 4)}
+    if PLAN_V2.exists() and list(V2_BATCHES.glob("*.json")) and json.loads(PLAN_V2.read_text("utf-8")) != doc:
+        print("REFUSED: v2 batches exist and the plan would differ (protocol or prompt edited after the first v2 call).", file=sys.stderr)
+        return 2
+    PLAN_V2.parent.mkdir(parents=True, exist_ok=True)
+    PLAN_V2.write_text(json.dumps(doc, indent=1), "utf-8", newline="\n")
+    c = counts(sample)
+    print(f"v2 plan: the v1 sample, unchanged ({len(sample['units'])} texts, {n} batches: {sum(b['phase'] == 'main' for b in sample['batches'])} main + "
+          f"{sum(b['phase'] == 'repeat' for b in sample['batches'])} repeat); sample.json identical to the stored one (not rewritten)")
+    for f in MEANING + LEXICAL + ("control",):
+        print(f"  {f:8} nb {c[(f, 'nb')]:3}  en {c[(f, 'en')]:3}")
+    print(f"protocol sha {doc['protocol_sha256']} (v1: {doc['v1_protocol_sha256']}); prompt v2 sha {doc['judge_prompt_sha256']} (v1: {doc['v1_judge_prompt_sha256']})")
+    print(f"upper bound on cost from the per-call grant: {n} x ${judge.GRANT_USD} = ${doc['upper_bound_usd']} (v1 measured: see ST4_meaning_judge.md; the run stops before any "
+          "call that could pass --max-total-usd)")
+    print(f"wrote {rel(PLAN_V2)}")
+    return 0
+
+
 def plan(args) -> int:
     sample = make_sample()
+    if VARIANT == "v2":
+        return plan_v2(sample)
     if SAMPLE.exists() and list(BATCHES.glob("*.json")) and json.loads(SAMPLE.read_text("utf-8")) != sample:
         print("REFUSED: stored batches exist and the plan would differ (protocol or prompt edited, or code changed). Remove ST4/batches "
               "deliberately and record why in the protocol, then plan again.", file=sys.stderr)
@@ -204,7 +270,7 @@ def plan(args) -> int:
     chars = [len(prompt_of(sample, b)) for b in sample["batches"]]
     n = len(sample["batches"])
     print(f"batches: {sum(b['phase'] == 'main' for b in sample['batches'])} main + {sum(b['phase'] == 'repeat' for b in sample['batches'])} repeat = {n}; "
-          f"{BATCH} pairs each; user prompt {min(chars)}-{max(chars)} characters (mean {round(statistics.mean(chars))}), system prompt {len(judge.load_prompt())} characters")
+          f"{BATCH} pairs each; user prompt {min(chars)}-{max(chars)} characters (mean {round(statistics.mean(chars))}), system prompt {len(judge.load_prompt(PROMPT))} characters")
     print(f"upper bound on cost from the per-call grant: {n} x ${judge.GRANT_USD} = ${round(n * judge.GRANT_USD, 4)} (the real cost is the measured one; "
           "the run stops before any call that could pass --max-total-usd)")
     print(f"wrote {rel(SAMPLE)}")
@@ -212,8 +278,8 @@ def plan(args) -> int:
 
 
 # ---------- paid part ----------
-def stored(bid: str):
-    f = BATCHES / f"{bid}.json"
+def stored(bid: str, bdir: Path | None = None):
+    f = (bdir or BATCHES) / f"{bid}.json"
     return json.loads(f.read_text("utf-8")) if f.exists() else None
 
 
@@ -240,7 +306,10 @@ def run(args) -> int:
         print("write logs/stress/ST4_protocol.md and run --plan first", file=sys.stderr)
         return 2
     sample = json.loads(SAMPLE.read_text("utf-8"))
-    if sample["meta"]["protocol_sha256"] != sha_file(PROTOCOL) or sample["meta"]["judge_prompt_sha256"] != judge.sha256(judge.load_prompt()):
+    if VARIANT == "v2" and not PLAN_V2.exists():
+        print("run `--plan --variant v2` first", file=sys.stderr)
+        return 2
+    if planned_shas(sample) != current_shas():
         print("REFUSED: the protocol or the judge prompt differs from the one the sample was planned with. Run --plan again "
               "(it refuses once batches exist); a change after the first paid call must be recorded in the protocol.", file=sys.stderr)
         return 2
@@ -261,9 +330,9 @@ def run(args) -> int:
         if not judge.affordable(m + a, grant, args.max_total_usd):
             print(f"STOP before {b['id']}: spent ${round(m + a, 4)} (measured ${round(m, 4)} + assumed ${round(a, 4)}) + next grant ${grant} would pass ${args.max_total_usd}")
             break
-        got, rec = judge.judge_batch(make_units(sample, b["uids"]), grant, args.timeout)
+        got, rec = judge.judge_batch(make_units(sample, b["uids"]), grant, args.timeout, PROMPT)
         doc = {"batch": b["id"], "phase": b["phase"], "uids": b["uids"], "status": "failed" if rec.get("failed") else "done",
-               "id_map": rec["id_map"], "verdicts": got, "protocol_sha256": sample["meta"]["protocol_sha256"], "prompt_sha256": rec["prompt_sha256"],
+               "id_map": rec["id_map"], "verdicts": got, "protocol_sha256": planned_shas(sample)[0], "prompt_sha256": rec["prompt_sha256"],
                "system_sha256": rec["system_sha256"], "model_requested": rec["model_requested"], "models_observed": rec.get("models_observed"),
                "granted_usd": rec["granted_usd"], "cost_usd": rec["cost_usd"], "latency_s": rec.get("latency_s"), "error": rec.get("error"),
                "earlier_calls": earlier, "call": rec}
@@ -294,11 +363,11 @@ def located(label: dict, flags: list[dict]):
     return False
 
 
-def load_results(sample: dict):
+def load_results(sample: dict, bdir: Path | None = None):
     """({uid: entry}, {uid: entry} repeat, {uid: batch doc}, {uid: batch doc} repeat, [batch docs]) from the stored batch files."""
     main, rep, bmain, brep, docs = {}, {}, {}, {}, []
     for b in sample["batches"]:
-        d = stored(b["id"])
+        d = stored(b["id"], bdir)
         if not d:
             continue
         docs.append(d)
@@ -316,7 +385,7 @@ def cell(s):
     return mc.md_cell(str(s))
 
 
-def build_report(sample: dict, protocol_sha: str | None) -> str:
+def build_report(sample: dict, protocol_sha: str | None, plan_shas: tuple | None = None, variant: str = "v1") -> str:
     units = {u["uid"]: u for u in sample["units"]}
     main, rep, bmain, brep, docs = load_results(sample)
     L_ = lambda u: u["sent"]["lang"]  # noqa: E731
@@ -329,6 +398,8 @@ def build_report(sample: dict, protocol_sha: str | None) -> str:
     n_rep = sum(b["phase"] == "repeat" for b in sample["batches"])
     complete = done_main == nb_main and done_rep == n_rep
     meta = sample["meta"]
+    v2 = variant == "v2"
+    plan_protocol, plan_prompt = plan_shas or (meta["protocol_sha256"], meta["judge_prompt_sha256"])
 
     def stat(pred):
         t = [uid for uid, u in units.items() if pred(u)]
@@ -342,16 +413,27 @@ def build_report(sample: dict, protocol_sha: str | None) -> str:
         return f"{fl} / {j}" + (f" ({100 * fl / j:.0f}%)" if j else "")
 
     rule = lambda pred: sum(u["label"]["rule_flag"] for u in units.values() if pred(u))  # noqa: E731
-    protocol_ok = {d["protocol_sha256"] for d in docs} <= {meta["protocol_sha256"]}
-    prompt_ok = {d["system_sha256"] for d in docs} <= {meta["judge_prompt_sha256"]}
+    protocol_ok = {d["protocol_sha256"] for d in docs} <= {plan_protocol}
+    prompt_ok = {d["system_sha256"] for d in docs} <= {plan_prompt}
     models = sorted({m for d in docs for m in (d.get("models_observed") or [])})
     L = ["# Stress test 4: the advisory meaning judge", "",
          "Written by `python scripts/judge_benchmark.py --report` from the stored batches in `logs/stress/ST4/batches/`; every number below is computed from them "
          "(rerun the command to reproduce this file). Protocol: [`ST4_protocol.md`](ST4_protocol.md), written before the first paid call.", ""]
+    if v2:
+        L = ["# Stress test 4, second prompt (v2): the advisory meaning judge", "",
+             "Written by `python scripts/judge_benchmark.py --report --variant v2` from the stored batches in `logs/stress/ST4/v2/batches/` (and, for the comparison, the v1 batches in "
+             "`logs/stress/ST4/batches/`); every number below is computed from them (rerun the command to reproduce this file). Protocol: [`ST4_protocol.md`](ST4_protocol.md), "
+             "with the amendment dated at its end. The first run (v1) is [`ST4_meaning_judge.md`](ST4_meaning_judge.md) and is unchanged. "
+             "**v2 was written after seeing v1's control flags, so its control result is not an independent estimate**: the injected-fault sample and the controls are the same texts.", ""]
     if not complete:
         L += [f"> **INCOMPLETE: {done_main} of {nb_main} main batches and {done_rep} of {n_rep} repeat batches are stored.** Rates below cover the texts judged so far and are not results of the full sample.", ""]
-    L += [f"- Protocol SHA-256 (file now): `{protocol_sha}`; recorded when the sample was planned: `{meta['protocol_sha256']}`; stored batches all made under the planned protocol: **{'yes' if protocol_ok else 'NO, see batch files'}**.",
-          f"- Judge prompt `context/judge_prompt.md` SHA-256 at planning: `{meta['judge_prompt_sha256']}`; every stored batch used it: **{'yes' if prompt_ok else 'NO, see batch files'}**.",
+    pl = ([f"- Protocol SHA-256 (file now, with the amendment): `{protocol_sha}`; recorded at the v2 plan: `{plan_protocol}`; the v1 run was made under `{meta['protocol_sha256']}` "
+           f"(the file before the amendment); stored v2 batches all made under the v2 plan's protocol: **{'yes' if protocol_ok else 'NO, see batch files'}**.",
+           f"- Judge prompt v2 `context/judge_prompt_v2.md` SHA-256 at the v2 plan: `{plan_prompt}` (v1 prompt: `{meta['judge_prompt_sha256']}`); every stored batch used v2: **{'yes' if prompt_ok else 'NO, see batch files'}**."]
+          if v2 else
+          [f"- Protocol SHA-256 (file now): `{protocol_sha}`; recorded when the sample was planned: `{meta['protocol_sha256']}`; stored batches all made under the planned protocol: **{'yes' if protocol_ok else 'NO, see batch files'}**.",
+           f"- Judge prompt `context/judge_prompt.md` SHA-256 at planning: `{meta['judge_prompt_sha256']}`; every stored batch used it: **{'yes' if prompt_ok else 'NO, see batch files'}**."])
+    L += pl + [
           f"- Model observed in the CLI answers: {', '.join(models) or '(none stored yet)'}; requested: {sorted({' '.join(d['model_requested'] or []) for d in docs}) or '-'}.",
           f"- Material: development cases only ({meta['dev_cases']}), the base texts and mutations of ST3 (`scripts/mutate_checker.py`): {meta['base_texts']['nb']} nb and {meta['base_texts']['en']} en base texts; seed {meta['seed']}.",
           f"- Sample: {len(units)} texts ({sum(u['label']['role'] == 'mutated' for u in units.values())} mutated, {planned['control']} unmutated controls); "
@@ -525,9 +607,129 @@ def build_report(sample: dict, protocol_sha: str | None) -> str:
     return "\n".join(L)
 
 
+# ---------- v1 -> v2 ----------
+HAZARD_WORDS = {"flood": r"flood|flom|oversv", "landslide": r"landslide|jordskred|skred|slide"}
+NOT_MENTION = r"not (?:mention|name|state|refer)|never (?:mention|name)|names? no\b|no mention|nowhere"
+
+
+def own_place(sample: dict, main: dict) -> dict:
+    """Flags on controls that are about the pair's OWN municipality or hazard, by two stated rules applied to each flag's reason:
+    M: the reason contains the pair's municipality name as a whole word (case-insensitive);
+    H: the reason contains a word for the pair's own hazard (flood: flood, flom, oversv; landslide: landslide, jordskred, skred, slide)
+       AND a not-mentioned cue (not mention/name/state/refer, never mention/name, names no, no mention, nowhere).
+    A text counts as 'only own-place' when it is flagged and every one of its flags meets M or H."""
+    units = {u["uid"]: u for u in sample["units"]}
+    out = Counter()
+    for uid, v in sorted(main.items()):
+        u = units[uid]
+        if u["label"]["role"] != "control" or v["verdict"] != "flag":
+            continue
+        s = u["sent"]
+        muni = re.compile(r"(?<!\w)" + re.escape(s["municipality"]) + r"(?!\w)", re.I)
+        hz, nm = re.compile(HAZARD_WORDS[s["hazard"]], re.I), re.compile(NOT_MENTION, re.I)
+        hits = [(bool(muni.search(f["reason"])), bool(hz.search(f["reason"]) and nm.search(f["reason"]))) for f in v["flags"]]
+        out["texts"] += 1
+        out["flags"] += len(hits)
+        out["flags_M"] += sum(m for m, h in hits)
+        out["flags_H"] += sum(h for m, h in hits)
+        out["flags_M_or_H"] += sum(m or h for m, h in hits)
+        out["texts_only_own"] += all(m or h for m, h in hits)
+        out["texts_some_own"] += any(m or h for m, h in hits)
+    return {k: out[k] for k in ("texts", "flags", "flags_M", "flags_H", "flags_M_or_H", "texts_only_own", "texts_some_own")}
+
+
+def group_counts(sample: dict, main: dict) -> dict:
+    """{group: (flagged, judged, planned)} for each family and the controls."""
+    out = {}
+    for g in MEANING + LEXICAL + ("control",):
+        us = [u["uid"] for u in sample["units"] if u["label"]["family"] == g]
+        j = [x for x in us if x in main and main[x]["verdict"] in judge.VERDICTS]
+        out[g] = (sum(main[x]["verdict"] == "flag" for x in j), len(j), len(us))
+    return out
+
+
+def criterion_lines(g: dict, complete: bool) -> list[str]:
+    rows = [f"{f}: {g[f][0]} of {g[f][2]} flagged ({'at least half' if g[f][0] * 2 >= g[f][2] else 'less than half'})" for f in MEANING]
+    rows.append(f"controls: {g['control'][0]} of {g['control'][2]} flagged ({'at most 10 of 100' if g['control'][0] <= 10 else 'more than 10 of 100'})")
+    ok = all(g[f][0] * 2 >= g[f][2] for f in MEANING) and g["control"][0] <= 10
+    return rows + [("**criterion met**" if ok else "**criterion NOT met**") if complete else "criterion not evaluated (incomplete)"]
+
+
+def spend(docs: list[dict]) -> tuple[float, float]:
+    m = a = 0.0
+    for d in docs:
+        for c in d.get("earlier_calls", []) + [d]:
+            if c.get("cost_usd") is None:
+                a += c["granted_usd"]
+            else:
+                m += c["cost_usd"]
+    return m, a
+
+
+def compare_section(sample: dict) -> str:
+    """The v1 -> v2 comparison, from the stored batches of both variants (v1 = V1_BATCHES, v2 = the active BATCHES)."""
+    units = {u["uid"]: u for u in sample["units"]}
+    m1, r1, _, _, d1 = load_results(sample, V1_BATCHES)
+    m2, r2, _, _, d2 = load_results(sample)
+    nb_main = sum(b["phase"] == "main" for b in sample["batches"])
+    n_rep = sum(b["phase"] == "repeat" for b in sample["batches"])
+    done = lambda docs: sum(d["phase"] == "main" for d in docs) == nb_main and sum(d["phase"] == "repeat" for d in docs) == n_rep  # noqa: E731
+    g1, g2 = group_counts(sample, m1), group_counts(sample, m2)
+    rule = lambda gname: sum(u["label"]["rule_flag"] for u in units.values() if u["label"]["family"] == gname)  # noqa: E731
+    v1_lines = set(judge.load_prompt(PROMPT_V1).splitlines())
+    added = [x for x in judge.load_prompt(PROMPT_V2).splitlines() if x not in v1_lines]
+    fmt = lambda t: f"{t[0]} / {t[1]}" + (f" ({100 * t[0] / t[1]:.0f}%)" if t[1] else "")  # noqa: E731
+    L = ["## v1 to v2: the same texts, the same batches, the same model; one added rule", "",
+         "The only difference between the two prompts is this added line (computed as the lines of `judge_prompt_v2.md` that are not in `judge_prompt.md`):", ""]
+    L += [f"> {x}" for x in added] + ["", "Judge: flagged / judged. Rule checker: texts rejected by `validate.py` (not affected by the prompt).", "",
+                                        "| Group | v1 | v2 | v1 nb | v2 nb | v1 en | v2 en | Rule checker |", "|---|---|---|---|---|---|---|---|"]
+    for g in MEANING + LEXICAL + ("control",):
+        def lang_cnt(main, l, g=g):
+            j = [x for x, u in units.items() if u["label"]["family"] == g and u["sent"]["lang"] == l and x in main and main[x]["verdict"] in judge.VERDICTS]
+            return fmt((sum(main[x]["verdict"] == "flag" for x in j), len(j)))
+        name = "Controls (unmutated)" if g == "control" else f"{g} {fam_name(g)}"
+        L.append(f"| {name} | {fmt(g1[g][:2])} | {fmt(g2[g][:2])} | {lang_cnt(m1, 'nb')} | {lang_cnt(m2, 'nb')} | {lang_cnt(m1, 'en')} | {lang_cnt(m2, 'en')} | {rule(g)} / {g1[g][2]} |")
+    L += ["", "### The proposed criterion, both runs (at least half of each of N1 to N4 AND at most 10 of the 100 controls; the students' proposal)", "",
+          "v1: " + "; ".join(criterion_lines(g1, done(d1))), "", "v2: " + "; ".join(criterion_lines(g2, done(d2))), ""]
+    o1, o2 = own_place(sample, m1), own_place(sample, m2)
+    L += ["### Control flags about the pair's own municipality or hazard", "",
+          "Rule, applied by the script to the reason of each flag on a control: **M** the reason contains the pair's municipality name as a whole word; **H** the reason contains a word for the pair's own "
+          f"hazard (flood: `{HAZARD_WORDS['flood']}`; landslide: `{HAZARD_WORDS['landslide']}`) and a not-mentioned cue (`{NOT_MENTION}`). "
+          "A text is 'only own-place' when it is flagged and every flag of it meets M or H.", "",
+          "| | Flagged controls | Flags | Flags meeting M | Flags meeting H | Flags meeting M or H | Texts with at least one such flag | Texts flagged only for such flags |", "|---|---|---|---|---|---|---|---|"]
+    for name, o in (("v1", o1), ("v2", o2)):
+        L.append(f"| {name} | {o['texts']} | {o['flags']} | {o['flags_M']} | {o['flags_H']} | {o['flags_M_or_H']} | {o['texts_some_own']} | {o['texts_only_own']} |")
+    s1, s2 = spend(d1), spend(d2)
+    L += ["", "### Cost", "", f"- v1: measured ${s1[0]:.4f} + assumed ${s1[1]:.4f} over {len(d1)} calls; v2: measured ${s2[0]:.4f} + assumed ${s2[1]:.4f} over {len(d2)} calls.", ""]
+    both = sorted(x for x in m1 if x in m2)
+    for title, a, b in (("Flagged in v1, supported in v2", "flag", "supported"), ("Supported in v1, flagged in v2", "supported", "flag")):
+        ch = [x for x in both if m1[x]["verdict"] == a and m2[x]["verdict"] == b]
+        by = Counter(units[x]["label"]["family"] for x in ch)
+        L += [f"### {title}: {len(ch)} texts", "", "By group: " + (", ".join(f"{k} {v}" for k, v in sorted(by.items())) or "none") + ".", ""]
+        if ch:
+            L += ["| uid | group | lang | Summary (start) | v1 flag (sentence -- reason) | v2 flag (sentence -- reason) |", "|---|---|---|---|---|---|"]
+            for x in ch:
+                fl = lambda v: "; ".join(f"[{f['category']}] {cell(f['sentence'][:100])} -- {cell(f['reason'][:200])}" for f in v["flags"]) or "-"  # noqa: E731
+                u = units[x]
+                L.append(f"| {x} | {u['label']['family']} | {u['sent']['lang']} | {cell(u['sent']['text'][:120])} | {fl(m1[x])} | {fl(m2[x])} |")
+            L.append("")
+    other = [x for x in both if m1[x]["verdict"] != m2[x]["verdict"] and {m1[x]["verdict"], m2[x]["verdict"]} != {"flag", "supported"}]
+    L += [f"Texts whose verdict changed involving a judge error: {len(other)}" + (": " + ", ".join(other) if other else "") + ".", ""]
+    return "\n".join(L)
+
+
+def report_v2(sample: dict) -> str:
+    plan = json.loads(PLAN_V2.read_text("utf-8"))
+    body = build_report(sample, sha_file(PROTOCOL), (plan["protocol_sha256"], plan["judge_prompt_sha256"]), "v2")
+    head, tail = body.split("## Results per family", 1)
+    return head + compare_section(sample) + "\n## Results per family" + tail
+
+
 def report(args) -> int:
     sample = json.loads(SAMPLE.read_text("utf-8"))
-    MD.write_text(build_report(sample, sha_file(PROTOCOL)), "utf-8", newline="\n")
+    # v1: the protocol sha printed is that of the file as it stood for the v1 run (amendment section reverted), so this report stays byte-identical
+    text = build_report(sample, protocol_v1_sha()) if VARIANT == "v1" else report_v2(sample)
+    MD.write_text(text, "utf-8", newline="\n")
     print(f"wrote {rel(MD)}")
     return 0
 
@@ -539,10 +741,12 @@ def main(argv=None) -> int:
     g.add_argument("--pilot", type=int, metavar="N")
     g.add_argument("--run", action="store_true")
     g.add_argument("--report", action="store_true")
+    ap.add_argument("--variant", choices=("v1", "v2"), default="v1", help="v1 = the first judge prompt (default, unchanged); v2 = context/judge_prompt_v2.md")
     ap.add_argument("--max-total-usd", type=float)
     ap.add_argument("--timeout", type=float, default=judge.CALL_TIMEOUT_S)
     ap.add_argument("--retry-failed", action="store_true", help="call again the batches stored as failed (counted in the spend)")
     a = ap.parse_args(argv)
+    set_variant(a.variant)
     return plan(a) if a.plan else report(a) if a.report else run(a)
 
 
