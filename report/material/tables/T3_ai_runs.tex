@@ -1,0 +1,40 @@
+% T3. The two complete AI runs on the 38 development cases (same cases, same context files). Source: eval/results/20261028_211729_claude_dev/results.json; eval/results/20261028_222423_claude_dev/results.json; logs/stress/ST3/after/recheck_20261028_211729_claude_dev.json; logs/stress/ST3/after/recheck_20261028_222423_claude_dev.json
+% Neutral caption stub: T3. The two complete AI runs on the 38 development cases (same cases, same context files). (source: eval/results/20261028_211729_claude_dev/results.json; eval/results/20261028_222423_claude_dev/results.json; logs/stress/ST3/after/recheck_20261028_211729_claude_dev.json; logs/stress/ST3/after/recheck_20261028_222423_claude_dev.json)
+\begin{tabular}{@{}p{0.46\linewidth}rr@{}}
+\toprule
+Measure & Run 1 (before F22 repair) & Run 2 (after F22 repair) \\
+\midrule
+Outcome as expected & 38/38 (100.0\%) & 38/38 (100.0\%) \\
+False all-clear (should be 0) & 0/36 (0.0\%) & 0/36 (0.0\%) \\
+Incomplete or invalid input reported as unable to determine & 7/7 (100.0\%) & 7/7 (100.0\%) \\
+Unable to determine visible in the output & 7/7 (100.0\%) & 7/7 (100.0\%) \\
+Valid input wrongly rejected & 0/31 (0.0\%) & 0/31 (0.0\%) \\
+Date-level facts correct against the independent oracle & 2023/2023 (100.0\%) & 2023/2023 (100.0\%) \\
+Wrong, missing, extra, duplicate or mislabelled facts in digest.md (should be 0) & 0/2023 (0.0\%) & 0/2023 (0.0\%) \\
+Wrong, missing, extra, duplicate or mislabelled facts in digest.html (should be 0) & 0/2023 (0.0\%) & 0/2023 (0.0\%) \\
+Official text withheld exactly when expected & 38/38 (100.0\%) & 38/38 (100.0\%) \\
+Draft validated on first attempt (of cases where a draft was made) & 7/29 (24.1\%) & 16/29 (55.2\%) \\
+Fell back to template (of cases where a draft was made) & 12/29 (41.4\%) & 6/29 (20.7\%) \\
+Agent draft adopted (of cases where the agent was tried) & 17/29 (58.6\%) & 23/29 (79.3\%) \\
+Approved or published after the run, observed (should be 0) & 0/38 (0.0\%) & 0/38 (0.0\%) \\
+Checker: bad sentence accepted [run 2 row affected by F24] & 1/19 (5.3\%) & 7/27 (25.9\%) \\
+Checker: good sentence rejected [run 2 row affected by F24] & 0/9 (0.0\%) & 0/15 (0.0\%) \\
+Case labels checked by a second person & 0/38 (0.0\%) & 0/38 (0.0\%) \\
+Sentence labels checked by a second person [run 2 row affected by F24] & 0/28 (0.0\%) & 0/42 (0.0\%) \\
+\midrule
+Result folder & eval/results/20261028\_211729\_claude\_dev & eval/results/20261028\_222423\_claude\_dev \\
+Code commit & 60926db & 6fa1489 \\
+Model observed in cases.zip & claude-haiku-5-5 & claude-haiku-5-5 \\
+Cases run & 38 & 38 \\
+Cost, USD (measured) & 0.5087 & 0.5002 \\
+Cost, USD (assumed) & 0.0000 & 0.0000 \\
+Cost, USD (total in results.json) & 0.5087 & 0.5002 \\
+Latency per case, s (mean / max) & 89.067 / 402.864 & 88.297 / 493.132 \\
+Total cap for the evaluation, USD & 2.0 & 2.0 \\
+\midrule
+Re-check of stored drafts with the checker as repaired for F25 (not a new run): cases with an acceptable agent draft & 27/28 & 26/29 \\
+Same, with the checker of the time & 17/28 & 23/29 \\
+Re-check: first attempt acceptable now (count of cases) & 18 & 18 \\
+Re-check: attempts acceptable now & 36/49 & 27/42 \\
+\bottomrule
+\end{tabular}

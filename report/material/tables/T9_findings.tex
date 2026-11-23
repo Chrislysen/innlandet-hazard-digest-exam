@@ -1,0 +1,22 @@
+% T9. Findings F12-F25: what, stage where it showed, status, evidence paths. Source: logs/failures.md (titles); stage, status and paths entered by hand in scripts/make_paper_material.py (FINDINGS) and checked for existence
+% Neutral caption stub: T9. Findings F12-F25: what, stage where it showed, status, evidence paths. (source: logs/failures.md (titles); stage, status and paths entered by hand in scripts/make_paper_material.py (FINDINGS) and checked for existence)
+\begin{tabular}{@{}lp{0.3\linewidth}p{0.17\linewidth}p{0.17\linewidth}p{0.22\linewidth}@{}}
+\toprule
+Id & What (heading in failures.md) & Stage where it showed & Status & Evidence \\
+\midrule
+F12 & the highest level was applied to every day & 3 draft (template) and 4 validate & repaired; the repair was replaced by the F15 contract & logs/failures.md; tests/test\_pipeline.py; data/fixtures/synthetic\_mixed \\
+F13 & in replay mode a missing middle day silently dropped out of the digest & 2 normalize / data-quality guard (replay coverage) & repaired & logs/stress/F13\_F14\_before; logs/stress/ST2\_dependency\_failure.md; tests/test\_pipeline.py \\
+F14 & the validator rejected correct dates written without a leading zero & 4 validate (numbers check) & repaired & logs/stress/F13\_F14\_before; tests/test\_validate\_repairs.py \\
+F15 & the colour–day pairing in free text was unreliable (repaired by a contract change) & 4 validate (colour-day pairing in free text) & repaired by a contract change (days and levels only in code-rendered facts line) & logs/stress/F15\_before; tests/test\_pipeline.py \\
+F16 & the AI agent ran out of budget on most real windows (repair prepared, not yet run) & 3 draft (agent call budget on large windows) & repaired; cause confirmed by a paid test & eval/results/20261028\_193421\_claude\_dev; eval/results/20261028\_211358\_claude\_dev; logs/stress/F18\_F19\_before/probe.json; tests/test\_draft\_chunks.py \\
+F17 & contradictory official text is shown unaltered (open) & 5 human gate (contradictory official text shown unaltered) & open; guard is the person at approval & logs/stress/ST1\_input\_perturbation.md; eval/cases.json \\
+F18 & contract v2 screen missed several forms of dates, levels and colours & 4 validate (summary screen) & repaired & logs/stress/F18\_F19\_before/probe.json; eval/validator\_cases.json \\
+F19 & no separate entry in logs/failures.md (paths named F18\_F19\_before hold the F18 evidence) &  &  & logs/stress/F18\_F19\_before \\
+F20 & evaluation process faults: hidden held-out runs, truncated counts, lost artifacts & evaluation harness (process) & repaired; earlier result folders hold summaries only & tests/test\_eval\_integrity.py; eval/cases.json; eval/results/20261028\_211729\_claude\_dev/manifest.json \\
+F21 & app export could serve a mix of two exports & app export (phone feed) & repaired & tests/test\_app.py; tests/test\_pipeline.py \\
+F22 & the checker rejected correct Norwegian landslide terms in real agent text & 4 validate (hazard words rejected correct agent text) & repaired; stored drafts re-checked offline & logs/stress/F22; eval/results/20261028\_211729\_claude\_dev; scripts/recheck\_attempts.py \\
+F23 & the checker accepted text saying the danger is over & 4 validate (accepted 'danger is over') & repaired; limit stated in the log & logs/stress/F22; eval/validator\_cases.json \\
+F24 & the checker rows of this summary are wrong & evaluation harness (checker rows of run 2 summary) & repaired in code; stored summary left as it was & eval/results/20261028\_222423\_claude\_dev/summary.md; tests/test\_eval\_integrity.py \\
+F25 & the checker's lexical screens were easy to slip past (mutation benchmark ST3) & 4 validate (lexical screens easy to slip past) & repaired for known forms; fresh forms and meaning-level faults still pass (measured) & logs/stress/ST3\_checker\_mutation.md; logs/stress/ST3\_after\_repair.md; logs/stress/ST3/after/mutations.json; tests/test\_validate\_repairs.py; tests/test\_mutation.py \\
+\bottomrule
+\end{tabular}

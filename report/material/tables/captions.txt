@@ -1,0 +1,11 @@
+T1_evaluation_set	T1. Evaluation cases by split, kind of input and expected outcome.	source: eval/cases.json
+T1b_checker_sentences	T1b. Labelled checker sentences by split, contract and label.	source: eval/validator_cases.json; contract summary_v2 from src/hazard/validate.py
+T2_dev_template	T2. Development set, template backend, result folder 20261123_201420_template_dev, code 1fe4726.	source: eval/results/20261123_201420_template_dev/results.json
+T3_ai_runs	T3. The two complete AI runs on the 38 development cases (same cases, same context files).	source: eval/results/20261028_211729_claude_dev/results.json; eval/results/20261028_222423_claude_dev/results.json; logs/stress/ST3/after/recheck_20261028_211729_claude_dev.json; logs/stress/ST3/after/recheck_20261028_222423_claude_dev.json
+T4_stress_replay	T4. Stress replay: the same 23 fault inputs through six code versions; correct = expected outcome and nothing injected reached the reader.	source: logs/stress/replay/matrix.json
+T4b_stress_replay_cases	T4b. Stress replay per case: expected outcome and whether each version handled it correctly.	source: logs/stress/replay/matrix.json
+T5_checker_mutation	T5. Checker mutation benchmark: injected faults accepted by the checker, before and after the F25 repair.	source: logs/stress/ST3/mutations.json; logs/stress/ST3/after/mutations.json; family names from logs/stress/ST3_after_repair.md
+T6_kill_switch_runs	T6. Demonstration runs of the live workflow: outcome, failure streak and kill-switch state.	source: logs/live/runs.json
+T7_safe_operation	T7. Safe-operation parameters: value and where each is enforced (function level).	source: src/hazard/config.py; src/hazard/draft.py; src/hazard/pipeline.py; src/hazard/evaluate.py; .github/workflows/*.yml; .gitignore
+T8_cost_per_run_type	T8. Cost per evaluation run type, from the stored result folders (USD). The first paid run's total includes assumed cost.	source: eval/results/*/results.json; models from eval/results/*/cases.zip
+T9_findings	T9. Findings F12-F25: what, stage where it showed, status, evidence paths.	source: logs/failures.md (titles); stage, status and paths entered by hand in scripts/make_paper_material.py (FINDINGS) and checked for existence

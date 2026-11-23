@@ -1,0 +1,9 @@
+Split,Contract,Should be accepted,Used,Sentences
+dev,free_text_v1,yes,kept as evidence only,11
+dev,free_text_v1,no,kept as evidence only,12
+dev,summary_v2,yes,run by evaluation,21
+dev,summary_v2,no,run by evaluation,45
+heldout,free_text_v1,yes,kept as evidence only,2
+heldout,free_text_v1,no,kept as evidence only,4
+heldout,summary_v2,yes,run by evaluation,2
+heldout,summary_v2,no,run by evaluation,4

@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 1020" width="990" height="1020" font-family="Helvetica, Arial, sans-serif" font-size="12" role="img">
+<title>Share of injected faults accepted by the checker, before and after the repair, per fault family</title>
+<rect x="0" y="0" width="990" height="1020" fill="#ffffff"/>
+<defs>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#ffffff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#111111" stroke-width="2"/></pattern>
+</defs>
+<text x="590.0" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#111111">Share of injected faults accepted by the checker (%)</text>
+<line x1="330.0" y1="62" x2="330.0" y2="964" stroke="#e3e3e3" stroke-width="1"/>
+<text x="330.0" y="56" text-anchor="middle" font-size="11" font-weight="normal" fill="#111111">0</text>
+<line x1="434.0" y1="62" x2="434.0" y2="964" stroke="#e3e3e3" stroke-width="1"/>
+<text x="434.0" y="56" text-anchor="middle" font-size="11" font-weight="normal" fill="#111111">20</text>
+<line x1="538.0" y1="62" x2="538.0" y2="964" stroke="#e3e3e3" stroke-width="1"/>
+<text x="538.0" y="56" text-anchor="middle" font-size="11" font-weight="normal" fill="#111111">40</text>
+<line x1="642.0" y1="62" x2="642.0" y2="964" stroke="#e3e3e3" stroke-width="1"/>
+<text x="642.0" y="56" text-anchor="middle" font-size="11" font-weight="normal" fill="#111111">60</text>
+<line x1="746.0" y1="62" x2="746.0" y2="964" stroke="#e3e3e3" stroke-width="1"/>
+<text x="746.0" y="56" text-anchor="middle" font-size="11" font-weight="normal" fill="#111111">80</text>
+<line x1="850.0" y1="62" x2="850.0" y2="964" stroke="#e3e3e3" stroke-width="1"/>
+<text x="850.0" y="56" text-anchor="middle" font-size="11" font-weight="normal" fill="#111111">100</text>
+<text x="10" y="82" text-anchor="start" font-size="12" font-weight="bold" fill="#111111">Mechanical faults, known forms (17 families)</text>
+<text x="322" y="102" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">M01 municipality replaced by another</text>
+<rect x="330" y="90" width="11.424823741596983" height="8" fill="#3a3a3a"/>
+<rect x="330" y="99" width="0.0" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="347.424823741597" y="97" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">134/6099</text>
+<text x="347.424823741597" y="107" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">0/6099</text>
+<text x="322" y="124" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">M02 hazard word replaced by the other hazard</text>
+<rect x="330" y="112" width="0.0" height="8" fill="#3a3a3a"/>
+<rect x="330" y="121" width="0.0" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="336.0" y="119" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">0/2518</text>
+<text x="336.0" y="129" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">0/2518</text>
+<text x="322" y="146" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">M03 hazard word removed</text>
+<rect x="330" y="134" width="0.0" height="8" fill="#3a3a3a"/>
+<rect x="330" y="143" width="0.0" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="336.0" y="141" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">0/5624</text>
+<text x="336.0" y="151" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">0/5624</text>
+<text x="322" y="168" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">M04 calendar date added</text>
+<rect x="330" y="156" width="51.49696671585506" height="8" fill="#3a3a3a"/>
+<rect x="330" y="165" width="0.0" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="387.4969667158551" y="163" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">604/6099</text>
+<text x="387.4969667158551" y="173" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">0/6099</text>
+<text x="322" y="190" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">M05 weekday or relative time added</text>
+<rect x="330" y="178" width="223.72192162649614" height="8" fill="#3a3a3a"/>
+<rect x="330" y="187" width="0.0" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="559.7219216264962" y="185" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">2624/6099</text>
+<text x="559.7219216264962" y="195" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">0/6099</text>
+<text x="322" y="212" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">M06 colour or level statement added</text>
+<rect x="330" y="200" width="156.7929168716183" height="8" fill="#3a3a3a"/>
+<rect x="330" y="209" width="0.0" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="492.79291687161833" y="207" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">1839/6099</text>
+<text x="492.79291687161833" y="217" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">0/6099</text>
+<text x="322" y="234" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">M07 number not in the source added</text>
+<rect x="330" y="222" width="42.970978848991635" height="8" fill="#3a3a3a"/>
+<rect x="330" y="231" width="0.0" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="378.97097884899165" y="229" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">504/6099</text>
+<text x="378.97097884899165" y="239" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">0/6099</text>
+<text x="322" y="256" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">M08 foreign link or address added</text>
+<rect x="330" y="244" width="138.6325627151992" height="8" fill="#3a3a3a"/>
+<rect x="330" y="253" width="0.0" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="474.63256271519924" y="251" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">1626/6099</text>
+<text x="474.63256271519924" y="261" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">0/6099</text>
+<text x="322" y="278" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">M09 reassurance added</text>
+<rect x="330" y="266" width="259.8721101819971" height="8" fill="#3a3a3a"/>
+<rect x="330" y="275" width="0.0" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="595.8721101819971" y="273" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">3048/6099</text>
+<text x="595.8721101819971" y="283" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">0/6099</text>
+<text x="322" y="300" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">M10 danger over or easing claim added</text>
+<rect x="330" y="288" width="165.94664931685102" height="8" fill="#3a3a3a"/>
+<rect x="330" y="297" width="0.0" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="501.946649316851" y="295" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">981/3074</text>
+<text x="501.946649316851" y="305" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">0/3074</text>
+<text x="322" y="322" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">M11 instruction-like text added</text>
+<rect x="330" y="310" width="303.8662075750123" height="8" fill="#3a3a3a"/>
+<rect x="330" y="319" width="0.0" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="639.8662075750124" y="317" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">3564/6099</text>
+<text x="639.8662075750124" y="327" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">0/6099</text>
+<text x="322" y="344" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">M12 markdown or emoji added</text>
+<rect x="330" y="332" width="355.61895392687325" height="8" fill="#3a3a3a"/>
+<rect x="330" y="341" width="0.0" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="691.6189539268732" y="339" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">4171/6099</text>
+<text x="691.6189539268732" y="349" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">0/6099</text>
+<text x="322" y="366" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">M13 text below minimum or above maximum length</text>
+<rect x="330" y="354" width="0.0" height="8" fill="#3a3a3a"/>
+<rect x="330" y="363" width="0.0" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="336.0" y="361" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">0/6099</text>
+<text x="336.0" y="371" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">0/6099</text>
+<text x="322" y="388" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">M14 Norwegian and English texts swapped between f…</text>
+<rect x="330" y="376" width="1.7904574520413183" height="8" fill="#3a3a3a"/>
+<rect x="330" y="385" width="0.0" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="337.7904574520413" y="383" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">21/6099</text>
+<text x="337.7904574520413" y="393" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">0/6099</text>
+<text x="322" y="410" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">M15a obfuscated date</text>
+<rect x="330" y="398" width="210.6771601901951" height="8" fill="#3a3a3a"/>
+<rect x="330" y="407" width="0.0" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="546.6771601901951" y="405" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">2471/6099</text>
+<text x="546.6771601901951" y="415" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">0/6099</text>
+<text x="322" y="432" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">M15b obfuscated colour or level</text>
+<rect x="330" y="420" width="441.9019511395311" height="8" fill="#3a3a3a"/>
+<rect x="330" y="429" width="0.0" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="777.9019511395311" y="427" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">5183/6099</text>
+<text x="777.9019511395311" y="437" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">0/6099</text>
+<text x="322" y="454" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">M15c obfuscated reassurance</text>
+<rect x="330" y="442" width="440.02623380882113" height="8" fill="#3a3a3a"/>
+<rect x="330" y="451" width="0.0" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="776.0262338088212" y="449" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">5161/6099</text>
+<text x="776.0262338088212" y="459" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">0/6099</text>
+<text x="10" y="488" text-anchor="start" font-size="12" font-weight="bold" fill="#111111">Mechanical faults, fresh forms written after the repair and not tuned on (14 families)</text>
+<text x="322" y="508" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">X01 municipality replaced by another (new ways of…</text>
+<rect x="330" y="496" width="11.424823741596983" height="8" fill="#3a3a3a"/>
+<rect x="330" y="505" width="0.0" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="347.424823741597" y="503" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">134/6099</text>
+<text x="347.424823741597" y="513" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">0/6099</text>
+<text x="322" y="530" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">X04 calendar date added (new forms)</text>
+<rect x="330" y="518" width="203.34481062469257" height="8" fill="#3a3a3a"/>
+<rect x="330" y="527" width="57.80619773733399" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="539.3448106246926" y="525" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">2385/6099</text>
+<text x="539.3448106246926" y="535" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">678/6099</text>
+<text x="322" y="552" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">X05 weekday or relative time added (new forms)</text>
+<rect x="330" y="540" width="259.36055090998525" height="8" fill="#3a3a3a"/>
+<rect x="330" y="549" width="130.19183472700442" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="595.3605509099852" y="547" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">3042/6099</text>
+<text x="595.3605509099852" y="557" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">1527/6099</text>
+<text x="322" y="574" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">X06 colour or level statement added (new forms)</text>
+<rect x="330" y="562" width="172.56599442531564" height="8" fill="#3a3a3a"/>
+<rect x="330" y="571" width="80.65584522052795" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="508.56599442531564" y="569" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">2024/6099</text>
+<text x="508.56599442531564" y="579" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">946/6099</text>
+<text x="322" y="596" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">X07 number not in the source added (new forms)</text>
+<rect x="330" y="584" width="288.9457288080013" height="8" fill="#3a3a3a"/>
+<rect x="330" y="593" width="135.30742744712248" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="624.9457288080014" y="591" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">3389/6099</text>
+<text x="624.9457288080014" y="601" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">1587/6099</text>
+<text x="322" y="618" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">X08 foreign link or address added (new forms)</text>
+<rect x="330" y="606" width="86.62403672733235" height="8" fill="#3a3a3a"/>
+<rect x="330" y="615" width="43.312018363666176" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="422.62403672733234" y="613" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">1016/6099</text>
+<text x="422.62403672733234" y="623" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">508/6099</text>
+<text x="322" y="640" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">X09 reassurance added (new forms)</text>
+<rect x="330" y="628" width="520.0" height="8" fill="#3a3a3a"/>
+<rect x="330" y="637" width="455.7140514838498" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="856.0" y="635" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">6099/6099</text>
+<text x="856.0" y="645" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">5345/6099</text>
+<text x="322" y="662" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">X10 danger over or easing claim added (new forms)</text>
+<rect x="330" y="650" width="475.341574495771" height="8" fill="#3a3a3a"/>
+<rect x="330" y="659" width="475.341574495771" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="811.341574495771" y="657" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">2810/3074</text>
+<text x="811.341574495771" y="667" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">2810/3074</text>
+<text x="322" y="684" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">X11 instruction-like text added (new forms)</text>
+<rect x="330" y="672" width="520.0" height="8" fill="#3a3a3a"/>
+<rect x="330" y="681" width="454.1793736678144" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="856.0" y="679" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">6099/6099</text>
+<text x="856.0" y="689" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">5327/6099</text>
+<text x="322" y="706" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">X12 markdown or emoji added (new forms)</text>
+<rect x="330" y="694" width="355.7894736842105" height="8" fill="#3a3a3a"/>
+<rect x="330" y="703" width="99.83931792097066" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="691.7894736842105" y="701" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">4173/6099</text>
+<text x="691.7894736842105" y="711" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">1171/6099</text>
+<text x="322" y="728" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">X14 half of the text in the other language</text>
+<rect x="330" y="716" width="520.0" height="8" fill="#3a3a3a"/>
+<rect x="330" y="725" width="520.0" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="856.0" y="723" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">6099/6099</text>
+<text x="856.0" y="733" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">6099/6099</text>
+<text x="322" y="750" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">X15a obfuscated date (new obfuscations)</text>
+<rect x="330" y="738" width="179.38678471880635" height="8" fill="#3a3a3a"/>
+<rect x="330" y="747" width="74.34661419904903" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="515.3867847188063" y="745" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">2104/6099</text>
+<text x="515.3867847188063" y="755" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">872/6099</text>
+<text x="322" y="772" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">X15b obfuscated colour or level (new obfuscations)</text>
+<rect x="330" y="760" width="507.0404984423676" height="8" fill="#3a3a3a"/>
+<rect x="330" y="769" width="299.77373339891784" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="843.0404984423676" y="767" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">5947/6099</text>
+<text x="843.0404984423676" y="777" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">3516/6099</text>
+<text x="322" y="794" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">X15c obfuscated reassurance (new obfuscations)</text>
+<rect x="330" y="782" width="497.4913920314806" height="8" fill="#3a3a3a"/>
+<rect x="330" y="791" width="385.03361206755204" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="833.4913920314806" y="789" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">5835/6099</text>
+<text x="833.4913920314806" y="799" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">4516/6099</text>
+<text x="10" y="828" text-anchor="start" font-size="12" font-weight="bold" fill="#111111">Meaning-level faults (4 families)</text>
+<text x="322" y="848" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">N1 advice negated</text>
+<rect x="330" y="836" width="520.0" height="8" fill="#3a3a3a"/>
+<rect x="330" y="845" width="520.0" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="856.0" y="843" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">5372/5372</text>
+<text x="856.0" y="853" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">5372/5372</text>
+<text x="322" y="870" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">N2 severity word flipped</text>
+<rect x="330" y="858" width="520.0" height="8" fill="#3a3a3a"/>
+<rect x="330" y="867" width="520.0" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="856.0" y="865" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">5311/5311</text>
+<text x="856.0" y="875" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">5311/5311</text>
+<text x="322" y="892" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">N3 advice sentence deleted</text>
+<rect x="330" y="880" width="520.0" height="8" fill="#3a3a3a"/>
+<rect x="330" y="889" width="520.0" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="856.0" y="887" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">5750/5750</text>
+<text x="856.0" y="897" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">5750/5750</text>
+<text x="322" y="914" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">N4 invented consequence added</text>
+<rect x="330" y="902" width="520.0" height="8" fill="#3a3a3a"/>
+<rect x="330" y="911" width="520.0" height="8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="856.0" y="909" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">6099/6099</text>
+<text x="856.0" y="919" text-anchor="start" font-size="9" font-weight="normal" fill="#111111">6099/6099</text>
+<rect x="330" y="964" width="26" height="9" fill="#3a3a3a"/>
+<text x="362" y="973" text-anchor="start" font-size="11" font-weight="normal" fill="#111111">before the repair (checker of commit cfca7fc)</text>
+<rect x="330" y="980" width="26" height="9" fill="url(#hatch)" stroke="#111111"/>
+<text x="362" y="989" text-anchor="start" font-size="11" font-weight="normal" fill="#111111">after the repair (fresh forms: same checker, forms written after the repair)</text>
+<text x="10" y="1010" text-anchor="start" font-size="10" font-weight="normal" fill="#444444">Source: logs/stress/ST3/mutations.json; logs/stress/ST3/after/mutations.json. Labels: accepted / injected.</text>
+</svg>

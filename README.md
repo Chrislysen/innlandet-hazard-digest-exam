@@ -226,7 +226,7 @@ checker problems, measured and assumed cost, fallback). Optional settings in the
 - **No tools for the agent:** `--tools "" --strict-mcp-config --setting-sources ""`; only the harness reads files and
   the network. Warning text is passed as untrusted data, and official text containing links or instructions is
   withheld (`approve --allow-flagged` is then required).
-- **Cost:** one $0.25 cap per run shared by at most two attempts; a total cap per evaluation (`--max-total-usd`).
+- **Cost:** one $0.60 cap per run (`config.MAX_BUDGET_USD`) shared by at most two attempts; a total cap per evaluation (`--max-total-usd`).
   A failed call without a cost report counts as the whole remainder spent.
 - **Human gate and hashes:** nothing is published or exported to the phone without `approve`, and nothing that changed
   after validation.
@@ -258,10 +258,17 @@ No NVE or Kartverket endorsement is implied. The licence terms for the map layer
 still have to be checked against the providers' own pages before the final release.
 
 ## Limits and what is next
-- The AI-versus-template comparison waits on F16 (budget per run) and on a reader test with real people.
-- Expected outcomes and sentence labels were written by the team and still need a second review: 0 of 48 cases and
-  0 of 23 sentences so far ([`eval/REVIEW.md`](eval/REVIEW.md), recorded with `scripts/record_review.py`).
-- The checker cannot judge meaning (1 of 12 bad sentences gets through); the human gate is the safeguard.
+- Not yet measured: whether the AI text is more useful than the template. The blind rating protocol is fixed
+  ([`eval/compare/PROTOCOL.md`](eval/compare/PROTOCOL.md)); no ratings yet. The reader test has no participants yet.
+- The held-out set (cases and sentences) has not been run; it is run once, at the end. One held-out window was used by
+  stress cases, and the held-out sentences were seen during the F25 repair (both recorded), so it is a weaker unseen
+  measure than planned.
+- Expected outcomes and sentence labels were written by the team and still need a second review: 0 of 38 cases and
+  0 of 66 sentences so far ([`eval/REVIEW.md`](eval/REVIEW.md), recorded with `scripts/record_review.py`).
+- The checker is a lexical screen. It catches the injected faults it was repaired for, about 6 in 10 of new forms, and
+  none of the meaning-level faults (F25); the human gate is the safeguard.
+- Not tested on a real phone; the 3D view was checked in headless Chrome only. Licence terms for the map layers still
+  have to be checked against the providers' own pages.
 - Meeting reports: 1 of at least 8 so far (`logs/meetings/`). White paper and tag `exam` by 3 Dec.
 
 ## Layout

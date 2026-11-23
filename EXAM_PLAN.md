@@ -82,27 +82,42 @@ source facts and detecting incomplete warning data?
 - Held-out set: not run. Run once, at the end.
 - Automation (branch `ci`): `tests.yml` runs the tests and the template development evaluation on Linux and Windows on every push; `live.yml` runs the live pipeline daily up to the human gate and keeps the kill-switch state between days (evidence in `logs/live/`).
 
-## Where to continue (paused 28 Oct 2026)
-Missing, in priority order. **Hard requirements** are marked; the rest is points.
+## Where to continue (updated 23 Nov 2026)
+**Deadlines:** recording of the group presentation **Thursday 26 Nov 2026** (the lecturer allowed a recording); white
+paper (7–8 pages) 3 Dec 2026, 11:59, Wiseflow; repository tagged `exam`; at least 8 meeting reports.
 
-**People (only Christian and Sindre can do these):**
-1. **Hard requirement: at least 8 meeting reports.** 1 so far. Write them as meetings happen; never reconstruct.
-2. Agree `eval/compare/PROTOCOL.md` (thresholds are a proposal). Then generate the blind sheet:
+**Done since 28 Oct (git log):** kiosk and storm Hans replay (4 Nov); demonstration site `/stage`, `/glass`, `/replay`,
+real approved feed and NVE landslide events (23 Nov); `tests.yml` and a daily `live.yml` with the kill switch shown in
+7 demonstration runs (`logs/live/`); "Stand here" 3D view with landslide layers; mutation benchmark of the checker
+(119,134 faults; `logs/stress/ST3_*.md`) and the F25 repair; template evaluation re-run at 1fe4726 (38/38, 236 tests);
+material for the white paper in `report/material/` (`python scripts/make_paper_material.py`). Not done: the items under
+"People" below (items 6 and 7 have candidates or evidence maps only).
+
+**Hard requirements, in this order:**
+1. **Recording by Thursday 26 Nov.** Take list in `docs/DEMO.md`; approve or reject the demo digests written on 23 Nov
+   (agent-written, local, git-ignored; one says "moderat fare for flom", read it against NVE's text first).
+2. **At least 8 meeting reports.** 1 so far. Write them as meetings happen; never reconstruct.
+3. **White paper, due 3 Dec 11:59:** LaTeX, NeurIPS preprint, 7–8 pages, written by us (agent output is not
+   acceptable as report text). Appendices: prompt logs (choose from `report/material/prompt_log_candidates.md`), raw
+   output of one full evaluation run, meeting reports. Departures from Compulsory 2 must be stated and justified.
+4. **At the end:** run the held-out set once (cases and sentences; no held-out run exists); tag `exam`; make the
+   repository public (the course requires a publicly accessible repository).
+
+**People (only Christian and Sindre can do these), points rather than pass/fail:**
+1. Agree `eval/compare/PROTOCOL.md` (a proposal). Then generate the blind sheet:
    `python scripts/make_comparison_sheet.py eval/results/20261028_222423_claude_dev`, rate separately, score with
-   `python scripts/score_comparison.py eval/compare/20261028_222423_claude_dev`.
-3. Reader test with about 12 real people in weeks 46–47 (`eval/reader_test/PROTOCOL.md`).
-4. Sindre: label review in `eval/REVIEW.md` (`scripts/record_review.py`), so his work is visible in the repo.
-5. Decide: F17 (reassuring official text); whether held-out window 2025-10-10 stays held out (it was exposed).
-6. Collect prompt-log examples where agent output was corrected, challenged or rejected (appendix requirement).
+   `python scripts/score_comparison.py eval/compare/20261028_222423_claude_dev`. No ratings exist.
+2. Reader test (`eval/reader_test/PROTOCOL.md`): `responses.csv` has no rows; run it or say in the paper that it was not.
+3. Sindre: label review in `eval/REVIEW.md` (`scripts/record_review.py`): 0 of 38 cases and 0 of 66 sentences so far.
+4. Decide: F17 (reassuring official text); whether held-out window 2025-10-10 stays held out (it was exposed); whether
+   the API keys pasted in the chat are rotated.
+5. Fix stale text before the tag: `README.md` says USD 0.25 per run (code: 0.60) and old review counts; `docs/DEMO.md`
+   says 133 tests (236); frozen report and this repository spell an author name differently (`changes_since_compulsory2.md`).
+6. Collect prompt-log examples (`report/material/prompt_log_candidates.md`, candidates only; confirm the wording).
+7. Reflection section for the white paper (what we would specify differently; where human judgment was needed): none
+   written. Evidence map with what is missing: `report/material/rubric_evidence_map.md`.
 
-**Demo (weeks 46–47, mandatory):** rehearse `docs/DEMO.md`; approve the scenario runs; test on a real phone
-(`python -m hazard app serve --lan`). Feedback from the demo must be addressed in the white paper.
-
-**White paper (due 3 Dec 2026, 11:59, Wiseflow):** LaTeX, NeurIPS preprint, 7–8 pages, written by us (agent output is
-not acceptable as report text). Appendices: prompt logs, raw output of one full evaluation run, meeting reports.
-
-**At the end:** run the held-out set once (cases and sentences); tag `exam`; make the repository public (the course
-requires a publicly accessible repository).
+**Feedback from the presentation** (including any failure seen on the recording) must be addressed in the white paper.
 
 ## Open questions
 1. ~~Height datum~~ resolved: NN1954 + 0.21 m.

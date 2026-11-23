@@ -95,3 +95,17 @@ Take URLs (one scenario each, `lang=nb|en`):
 - `http://127.0.0.1:8765/stage?s=gran&lang=en`, `?s=hans`, `?s=broken`, `?s=injection`, `?s=hamar`
 - the phone app alone: `http://127.0.0.1:8765/app/#s=hamar-2023&w=3403-flood&stand=hamar&lang=en&frame=1`
 - `/glass`, `/replay` and `/` work as before.
+
+## Take list for the recording
+Start `python scripts/kiosk.py` (add `--real-feed` after approving and exporting, see above) and keep one browser
+window at 16:9. Base `http://127.0.0.1:8765`; add `&lang=nb` for Norwegian.
+
+| Take | URL | Note |
+|---|---|---|
+| Stage | `/stage?s=gran&lang=en` | Phone app and pipeline rail; keys 1 to 5 switch scenario |
+| Behind the glass | `/glass` (also `/glass?beat=4`, `/glass?story=f22`) | Stored AI run replayed, no model call |
+| Break it | `/` | Kiosk: pick a fault, run it through the old and the current code; kill switch |
+| Replay | `/replay` (also `/replay?beat=2023-08-13&still=1`) | Storm Hans, about 90 s loop |
+| Stand here | `/app/#s=hamar-2023&w=3403-flood&stand=hamar&lang=en&frame=1` (also `/stage?s=hamar`) | Position in Hamar, mapped flood zones |
+| Landslide warning | `/app/#s=gran-2025-10-03&w=3449-landslide&lang=en&frame=1` | NVE landslide layers and registered events |
+| Broken feed | `/stage?s=broken&lang=en` (phone alone: `/app/#s=truncated&lang=en&frame=1`) | "Unable to determine", never "all clear" |

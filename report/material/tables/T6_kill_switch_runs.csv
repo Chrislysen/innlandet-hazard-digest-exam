@@ -1,0 +1,8 @@
+#,Run id,Created (UTC),Trigger,Outcome,Items,Streak,KILL,Commit,Note
+1,45229168544,2026-11-23 17:34:38,push,all_clear,0,0 -> 0,off,7958505,
+2,45229299123,2026-11-23 17:35:20,push,unable_to_determine,,0 -> 1,off,350b708,simulated outage
+3,45229468844,2026-11-23 17:36:16,push,unable_to_determine,,1 -> 2,off,a29a7f3,simulated outage
+4,45229614267,2026-11-23 17:37:06,push,unable_to_determine,,2 -> 3,off -> ENGAGED,b67aa78,simulated outage
+5,45229723904,2026-11-23 17:37:43,push,halted,,3 -> 3,ENGAGED,eb38f8f,
+6,45229811290,2026-11-23 17:38:13,push,all_clear,0,3 -> 0,ENGAGED -> off,87662b2,human reset
+7,45229879024,2026-11-23 17:38:37,push,all_clear,0,0 -> 0,off,a128248,

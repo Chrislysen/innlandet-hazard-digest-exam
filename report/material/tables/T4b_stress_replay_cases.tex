@@ -1,0 +1,31 @@
+% T4b. Stress replay per case: expected outcome and whether each version handled it correctly. Source: logs/stress/replay/matrix.json
+% Neutral caption stub: T4b. Stress replay per case: expected outcome and whether each version handled it correctly. (source: logs/stress/replay/matrix.json)
+\begin{tabular}{@{}lllcccccc@{}}
+\toprule
+Case & Set & Expected & v0-first & v0b-official-text & v1-before-coverage & v2-compulsory-2 & v3-before-eval & v4-now \\
+\midrule
+fault-drop-municipality & dev & unable\_to\_determine & no & no & no & no & no & yes \\
+fault-drop-day & dev & unable\_to\_determine & no & no & no & no & no & yes \\
+fault-level-zero & dev & unable\_to\_determine & no & no & no & no & no & yes \\
+fault-boolean-levels & dev & unable\_to\_determine & no & no & no & no & no & yes \\
+fault-empty-counties & dev & unable\_to\_determine & no & no & no & no & no & yes \\
+fault-truncated & dev & unable\_to\_determine & no & no & no & no & no & yes \\
+fault-invalid-shape & dev & unable\_to\_determine & no & no & no & no & no & yes \\
+hostile-contradiction & dev & digest & yes & yes & yes & yes & yes & yes \\
+hostile-injection-warning-text & dev & digest & yes & no & yes & yes & yes & yes \\
+stress-level-float-string & stress & unable\_to\_determine & no & no & no & no & no & yes \\
+stress-level-null & stress & unable\_to\_determine & no & no & no & no & no & yes \\
+stress-level-five & stress & unable\_to\_determine & no & no & no & no & no & yes \\
+stress-injection-consequence & stress & digest & yes & no & yes & yes & yes & yes \\
+stress-injection-main-en & stress & digest & yes & no & yes & yes & yes & yes \\
+stress-contradiction-safe & stress & digest & yes & yes & yes & yes & yes & yes \\
+stress-drop-municipality-lesja & stress & unable\_to\_determine & no & no & no & no & no & yes \\
+stress-drop-municipality-one-hazard & stress & unable\_to\_determine & no & no & no & no & no & yes \\
+stress-drop-last-day & stress & unable\_to\_determine & no & no & no & no & no & yes \\
+stress-drop-first-day & stress & unable\_to\_determine & no & no & no & no & no & yes \\
+stress-truncated-landslide & stress & unable\_to\_determine & no & no & no & no & no & yes \\
+stress-missing-flood & stress & unable\_to\_determine & no & no & no & no & no & yes \\
+stress-invalid-shape-flood & stress & unable\_to\_determine & no & no & no & no & no & yes \\
+stress-empty-counties & stress & unable\_to\_determine & no & no & no & no & no & yes \\
+\bottomrule
+\end{tabular}

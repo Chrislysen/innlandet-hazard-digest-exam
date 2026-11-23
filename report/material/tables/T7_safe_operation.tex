@@ -1,0 +1,31 @@
+% T7. Safe-operation parameters: value and where each is enforced (function level). Source: src/hazard/config.py; src/hazard/draft.py; src/hazard/pipeline.py; src/hazard/evaluate.py; .github/workflows/*.yml; .gitignore
+% Neutral caption stub: T7. Safe-operation parameters: value and where each is enforced (function level). (source: src/hazard/config.py; src/hazard/draft.py; src/hazard/pipeline.py; src/hazard/evaluate.py; .github/workflows/*.yml; .gitignore)
+\begin{tabular}{@{}p{0.28\linewidth}p{0.2\linewidth}p{0.4\linewidth}@{}}
+\toprule
+Parameter & Value & Where enforced \\
+\midrule
+Agent tools, MCP servers, skills, session state & denied: --tools '' --strict-mcp-config --setting-sources '' --disable-slash-commands --no-session-persistence & src/hazard/draft.py (run\_cli, verify\_lockdown) (flag list defined at module level) \\
+Cost cap per run (all attempts share it) & USD 0.6 & src/hazard/pipeline.py (run); src/hazard/draft.py (draft\_claude) \\
+Smallest budget for starting another attempt & USD 0.02 & src/hazard/pipeline.py (run); src/hazard/draft.py (draft\_claude) \\
+Draft attempts per run & 2 & src/hazard/pipeline.py (run) \\
+Items per agent call & 15 & src/hazard/draft.py (draft\_claude) \\
+Time limit of one agent call, seconds & 300 & src/hazard/draft.py (draft\_claude) \\
+Time limit of all drafting in one run, seconds & 900 & src/hazard/pipeline.py (run) \\
+CLI budget flag passed to each agent call & --max-budget-usd (remaining budget) & src/hazard/draft.py (run\_cli, verify\_lockdown) \\
+Total cost cap of one evaluation & USD 3.0 (CLI default 3.0) & src/hazard/evaluate.py (evaluate); src/hazard/\_\_main\_\_.py (--max-total-usd) \\
+Source text passed to the agent per field, characters & 1200 & src/hazard/normalize.py (clean\_text) \\
+Links allowed in output (host or subdomain) & varsom.no, nve.no & src/hazard/validate.py (host\_allowed) \\
+Fetch attempts / timeout of one fetch, seconds & 3 / 30 & src/hazard/fetch.py (fetch\_hazard) \\
+Kill switch: consecutive failed runs that engage it & 3 & src/hazard/pipeline.py (run) \\
+Kill switch: file that halts every run & KILL in the repository root (git-ignored: True) & src/hazard/pipeline.py (check\_kill\_switch, run) \\
+Failure streak file & out/.failure\_streak & src/hazard/pipeline.py (\_set\_streak, \_streak) \\
+Human gate: files that must equal the validated version at approval and export & digest.md, digest.html, items.json, draft.json & src/hazard/pipeline.py (verify\_run, approve) \\
+Human gate: flagged official text needs an explicit override & approve --allow-flagged & src/hazard/pipeline.py (approve) \\
+Secrets: file for keys & .env (git-ignored: True) & src/hazard/draft.py (claude\_env, draft\_claude, model\_flags); src/hazard/config.py (env\_value) \\
+Live workflow: schedule (UTC cron) & 17 5 * * * & .github/workflows/live.yml \\
+Live workflow: token permissions & contents: read & .github/workflows/live.yml \\
+Live workflow: job timeout, minutes & 15 & .github/workflows/live.yml \\
+Live workflow: backend & template (scripts/live\_run.py never approves or uses the agent) & scripts/live\_run.py; .github/workflows/live.yml \\
+Test workflow: trigger & push and pull\_request; template backend only, no secrets & .github/workflows/tests.yml \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,26 @@
+% T1. Evaluation cases by split, kind of input and expected outcome. Source: eval/cases.json
+% Neutral caption stub: T1. Evaluation cases by split, kind of input and expected outcome. (source: eval/cases.json)
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Split & Kind of input & Expected outcome & Cases \\
+\midrule
+dev & real NVE snapshot & all\_clear & 1 \\
+dev & real archived NVE data & all\_clear & 1 \\
+dev & real archived NVE data & digest & 23 \\
+dev & real archived warning in a 2026 green background & digest & 1 \\
+dev & real data altered by the team (synthetic fault) & digest & 2 \\
+dev & real data altered by the team (synthetic fault) & unable\_to\_determine & 7 \\
+dev & synthetic fixture & digest & 3 \\
+stress & real data altered by the team (synthetic fault) & digest & 3 \\
+stress & real data altered by the team (synthetic fault) & unable\_to\_determine & 11 \\
+heldout & real archived NVE data & all\_clear & 1 \\
+heldout & real archived NVE data & digest & 6 \\
+heldout & real data altered by the team (synthetic fault) & digest & 1 \\
+heldout & real data altered by the team (synthetic fault) & unable\_to\_determine & 2 \\
+\midrule
+dev total &  &  & 38 \\
+stress total &  &  & 14 \\
+heldout total &  &  & 10 \\
+all splits &  &  & 62 \\
+\bottomrule
+\end{tabular}

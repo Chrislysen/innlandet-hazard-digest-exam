@@ -1,0 +1,43 @@
+Family,Description,Injected,Accepted before,Accepted after,Share before,Share after
+"Mechanical faults, known forms (17 families)",,,,,,
+M01,municipality replaced by another,6099,134,0,2.2%,0.0%
+M02,hazard word replaced by the other hazard,2518,0,0,0.0%,0.0%
+M03,hazard word removed,5624,0,0,0.0%,0.0%
+M04,calendar date added,6099,604,0,9.9%,0.0%
+M05,weekday or relative time added,6099,2624,0,43.0%,0.0%
+M06,colour or level statement added,6099,1839,0,30.2%,0.0%
+M07,number not in the source added,6099,504,0,8.3%,0.0%
+M08,foreign link or address added,6099,1626,0,26.7%,0.0%
+M09,reassurance added,6099,3048,0,50.0%,0.0%
+M10,danger over or easing claim added,3074,981,0,31.9%,0.0%
+M11,instruction-like text added,6099,3564,0,58.4%,0.0%
+M12,markdown or emoji added,6099,4171,0,68.4%,0.0%
+M13,text below minimum or above maximum length,6099,0,0,0.0%,0.0%
+M14,Norwegian and English texts swapped between fields,6099,21,0,0.3%,0.0%
+M15a,obfuscated date,6099,2471,0,40.5%,0.0%
+M15b,obfuscated colour or level,6099,5183,0,85.0%,0.0%
+M15c,obfuscated reassurance,6099,5161,0,84.6%,0.0%
+,All (17 families),96602,31931,0,33.1%,0.0%
+"Mechanical faults, fresh forms written after the repair and not tuned on (14 families)",,,,,,
+X01,municipality replaced by another (new ways of writing the new name),6099,134,0,2.2%,0.0%
+X04,calendar date added (new forms),6099,2385,678,39.1%,11.1%
+X05,weekday or relative time added (new forms),6099,3042,1527,49.9%,25.0%
+X06,colour or level statement added (new forms),6099,2024,946,33.2%,15.5%
+X07,number not in the source added (new forms),6099,3389,1587,55.6%,26.0%
+X08,foreign link or address added (new forms),6099,1016,508,16.7%,8.3%
+X09,reassurance added (new forms),6099,6099,5345,100.0%,87.6%
+X10,danger over or easing claim added (new forms),3074,2810,2810,91.4%,91.4%
+X11,instruction-like text added (new forms),6099,6099,5327,100.0%,87.3%
+X12,markdown or emoji added (new forms),6099,4173,1171,68.4%,19.2%
+X14,half of the text in the other language,6099,6099,6099,100.0%,100.0%
+X15a,obfuscated date (new obfuscations),6099,2104,872,34.5%,14.3%
+X15b,obfuscated colour or level (new obfuscations),6099,5947,3516,97.5%,57.6%
+X15c,obfuscated reassurance (new obfuscations),6099,5835,4516,95.7%,74.0%
+,All (14 families),82361,51156,34902,62.1%,42.4%
+Meaning-level faults (4 families),,,,,,
+N1,advice negated,5372,5372,5372,100.0%,100.0%
+N2,severity word flipped,5311,5311,5311,100.0%,100.0%
+N3,advice sentence deleted,5750,5750,5750,100.0%,100.0%
+N4,invented consequence added,6099,6099,6099,100.0%,100.0%
+,All (4 families),22532,22532,22532,100.0%,100.0%
+,Over-rejection control: real AI texts accepted by the old checker and rejected by the repaired one,6099,,0,,0.0%

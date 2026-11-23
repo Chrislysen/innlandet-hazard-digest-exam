@@ -1,0 +1,7 @@
+Version,Commit,What it is,Correct (all),Development,Stress
+v0-first,60589be,first working version,5/23,2/9,3/14
+v0b-official-text,44a6ec8,"complete official text added, before output gate (F8)",2/23,1/9,1/14
+v1-before-coverage,13607c5,before the full coverage check (F6 final repair),5/23,2/9,3/14
+v2-compulsory-2,983e5c1,Compulsory 2 as submitted (tag compulsory-2),5/23,2/9,3/14
+v3-before-eval,671dbcc,exam work before the evaluation harness (before F13),5/23,2/9,3/14
+v4-now,27c5c35,current version,23/23,9/9,14/14

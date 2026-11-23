@@ -1,0 +1,18 @@
+Split,Kind of input,Expected outcome,Cases
+dev,real NVE snapshot,all_clear,1
+dev,real archived NVE data,all_clear,1
+dev,real archived NVE data,digest,23
+dev,real archived warning in a 2026 green background,digest,1
+dev,real data altered by the team (synthetic fault),digest,2
+dev,real data altered by the team (synthetic fault),unable_to_determine,7
+dev,synthetic fixture,digest,3
+stress,real data altered by the team (synthetic fault),digest,3
+stress,real data altered by the team (synthetic fault),unable_to_determine,11
+heldout,real archived NVE data,all_clear,1
+heldout,real archived NVE data,digest,6
+heldout,real data altered by the team (synthetic fault),digest,1
+heldout,real data altered by the team (synthetic fault),unable_to_determine,2
+dev total,,,38
+stress total,,,14
+heldout total,,,10
+all splits,,,62
