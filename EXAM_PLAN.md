@@ -80,6 +80,7 @@ source facts and detecting incomplete warning data?
   first attempt 16/29. Its checker rows are wrong (F24, see failures.md).
 - API spend so far about $1.13 of $5 (including a $0.12 Sonnet test).
 - Held-out set: not run. Run once, at the end.
+- Automation (branch `ci`): `tests.yml` runs the tests and the template development evaluation on Linux and Windows on every push; `live.yml` runs the live pipeline daily up to the human gate and keeps the kill-switch state between days (evidence in `logs/live/`).
 
 ## Where to continue (paused 28 Oct 2026)
 Missing, in priority order. **Hard requirements** are marked; the rest is points.

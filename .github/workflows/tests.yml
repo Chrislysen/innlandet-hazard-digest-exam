@@ -1,0 +1,62 @@
+name: tests
+
+# Every push and pull request: the test suite on Linux and Windows, then the free development evaluation
+# (template backend). Never the held-out split, never the AI backend, no secrets.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: ${{ matrix.os }} / python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: "3.11"}
+          - {os: ubuntu-latest, python: "3.13"}
+          - {os: windows-latest, python: "3.13"}
+    env:
+      PYTHONPATH: src
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # tests unpack older commits with git archive
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      # The pipeline is standard library only. tests/test_map_data.py imports shapely (build-time dependency)
+      # and skips its checks without it, so install it to run them.
+      - name: Install build-time requirements
+        run: python -m pip install -r requirements-build.txt
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: JavaScript tests
+        if: ${{ hashFiles('tests/js/**/*.js') != '' }}
+        run: node --test tests/js/
+
+      - name: Development evaluation (template backend, free)
+        shell: bash
+        run: |
+          python -m hazard eval --backend template --split dev | tee eval_output.txt
+          dir=$(sed -n 's/^WROTE //p' eval_output.txt | tr -d '\r')
+          test -n "$dir"
+          echo "result folder: $dir"
+          python -m hazard eval-verify "$dir"
+          cp "$dir/summary.md" ci_eval_summary.md
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-summary-${{ matrix.os }}-py${{ matrix.python }}
+          path: ci_eval_summary.md
+          retention-days: 30
