@@ -4,6 +4,8 @@ the code that got it wrong and through today's code, then shows what each one wr
   python scripts/kiosk.py              # then open http://127.0.0.1:8765 full screen
   http://127.0.0.1:8765/?run=fault-drop-day,fault-truncated   # optional: run these cases on load (&prove=1 too)
   http://127.0.0.1:8765/replay         # storm Hans replay for a second screen (loops; space pauses, arrows step)
+  http://127.0.0.1:8765/glass          # "Behind the glass": one stored window stepping through the pipeline
+  http://127.0.0.1:8765/stage          # one 16:9 screen for recording: the phone app plus a pipeline rail
 
 Start it with the Python you run the tests with: "Prove the repair holds" runs the unit tests with the same
 interpreter, and without shapely the map-data tests show as skipped.
@@ -31,12 +33,13 @@ import time
 import zipfile
 from contextlib import contextmanager
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
-from hazard import config, evaluate, fetch, normalize, pipeline  # noqa: E402
+from hazard import app as hazard_app, config, evaluate, fetch, normalize, pipeline, validate  # noqa: E402
+import recheck_attempts  # noqa: E402
 import stress_replay  # noqa: E402
 
 PAGE = ROOT / "kiosk" / "index.html"
@@ -414,6 +417,200 @@ def replay_data() -> dict:
         return _REPLAY
 
 
+# --- Behind the glass (/glass): one stored window stepping through the pipeline ------------------------------------------
+# Read from the cases.zip of the two stored paid runs, never re-run. Only development cases are served: every request
+# checks the case's own split, and a case that is not "dev" (or has no case.json) is refused. The one thing computed
+# here is today's checker (validate.validate) applied to the stored text, so the page can show it beside the stored
+# verdict (F22).
+GLASS_PAGE = ROOT / "kiosk" / "glass.html"
+STAGE_PAGE = ROOT / "kiosk" / "stage.html"
+THEME = ROOT / "kiosk" / "theme.css"  # shared look, written by another file; served empty if missing
+RESULTS = ROOT / "eval" / "results"
+GLASS_RUNS = AI_RUNS
+GLASS_STORIES = [  # default first: attempt 1 rejected for a reason that holds today, attempt 2 passed
+    {"id": "window", "title": "One window through the pipeline", "run": AI_RUNS[1], "case": "real-2024-05-28"},
+    {"id": "f22", "title": "When the checker was wrong (F22)", "run": AI_RUNS[0], "case": "real-2025-10-03"}]
+SHOW_REJECTED, SHOW_ACCEPTED, SHOW_REPAIRED = 5, 3, 3
+_PROBLEM_OF = re.compile(r"^([\w-]+)(?:\.text_(?:nb|en))?: ")
+_FACTS = re.compile(r"^## (.+?) — (flood|landslide) \(highest level \d\)\n\*\*Facts from source data:\*\* (.+)$", re.M)
+_ATTEMPT = re.compile(r"^cases/([\w.-]+)/run/attempts/attempt_(\d+)\.json$")
+_GLASS: dict = {}
+
+
+class GlassError(Exception):
+    def __init__(self, code: int, message: str):
+        super().__init__(message)
+        self.code = code
+
+
+def _glass_zip(run: str) -> zipfile.ZipFile:
+    path = RESULTS / run / "cases.zip" if run in GLASS_RUNS else None
+    if not path or not path.exists():
+        raise GlassError(404, "unknown run")
+    return zipfile.ZipFile(path)
+
+
+def _dev_meta(z: zipfile.ZipFile, cid: str) -> dict:
+    """The case.json of a development case; anything else is refused before any other file is opened."""
+    if not re.fullmatch(r"[\w.-]+", cid or ""):
+        raise GlassError(400, "bad case id")
+    try:
+        meta = json.loads(z.read(f"cases/{cid}/case.json"))
+    except KeyError:
+        raise GlassError(404, "unknown case") from None
+    if meta.get("split") != "dev":
+        raise GlassError(403, "refused: only development cases are served")
+    return meta
+
+
+def _by_entry(problems: list[str]) -> dict[str, list[str]]:
+    out: dict[str, list[str]] = {}
+    for p in problems:
+        m = _PROBLEM_OF.match(p)
+        if m:
+            out.setdefault(m.group(1), []).append(p)
+    return out
+
+
+def _glass_attempt(a: dict, n: int, items: list, by_id: dict, prev_rejected: list[str]) -> dict:
+    entries = [e for e in a.get("entries") or [] if isinstance(e, dict) and "id" in e]
+    ents = {e["id"]: e for e in entries}
+    stored = _by_entry(a.get("problems") or [])
+    now = validate.validate(items, {"entries": entries}) if entries else None
+    now_by = _by_entry(now.problems) if now else {}
+    order = [e["id"] for e in entries] + [i for i in stored if i not in ents]
+    rejected = [i for i in order if i in stored]
+    repaired = [i for i in prev_rejected if i in ents and i not in stored]
+    pick = rejected[:SHOW_REJECTED]
+    pick += repaired[:SHOW_REPAIRED] if prev_rejected else [i for i in order if i not in stored][:SHOW_ACCEPTED]
+    rows = []
+    for i in sorted(pick, key=lambda i: (i not in stored, order.index(i))):  # rejected entries first
+        e, it = ents.get(i), by_id.get(i, {})
+        rows.append({"id": i, "municipality": it.get("municipality_name"), "hazard": it.get("hazard"),
+                     "nb": e and e.get("text_nb"), "en": e and e.get("text_en"), "problems": stored.get(i, []),
+                     "now": now_by.get(i, []) if now else None,
+                     "status": "rejected" if i in stored else "repaired" if i in prev_rejected else "accepted"})
+    calls = [{"chunk": c.get("chunk"), "entries": len(c.get("ids") or []), "model": (c.get("models_observed") or
+             c.get("model_requested") or [None])[0], "cost_usd": c.get("cost_usd"), "latency_s": c.get("latency_s"),
+             "exit_code": c.get("exit_code"), "subtype": c.get("subtype"), "is_error": c.get("is_error")}
+             for c in a.get("call_log") or []]
+    return {"n": n, "ok": a.get("ok"), "error": a.get("error"), "feedback": a.get("feedback"), "granted_usd": a.get("granted_usd"),
+            "entries": len(entries), "rejected": len(rejected), "problems": a.get("problems") or [],
+            "rows": rows, "shown": len(rows), "calls": calls,
+            "cost_usd": round(sum(c["cost_usd"] or 0 for c in calls), 6),
+            "latency_s": round(sum(c["latency_s"] or 0 for c in calls), 2),
+            "now": None if now is None else {"ok": now.ok, "problems": len(now.problems), "rejected": len(
+                [i for i in order if i in now_by])}, "rejected_ids": rejected}
+
+
+def glass_case(run: str, cid: str) -> dict:
+    key = (run, cid)
+    if key in _GLASS:
+        return _GLASS[key]
+    with _glass_zip(run) as z:
+        meta = _dev_meta(z, cid)
+        base = f"cases/{cid}/"
+        names = set(z.namelist())
+        rd = lambda n, d=None: json.loads(z.read(base + n)) if base + n in names else d  # noqa: E731
+        raw, log, draft, record = rd("run/items.json", []), rd("run/log.json", {}), rd("run/draft.json", {}), rd("record.json", {})
+        md = z.read(base + "run/digest.md").decode("utf-8") if base + "run/digest.md" in names else ""
+        attempt_files = sorted((int(m.group(2)), m.group(0)) for n in names if (m := _ATTEMPT.match(n)) and m.group(1) == cid)
+        stored_attempts = [(n, json.loads(z.read(f))) for n, f in attempt_files]
+    items = [recheck_attempts.item_from_dict(d) for d in raw]
+    by_id = {d["id"]: d for d in raw}
+    facts = {(m.group(1), m.group(2)): m.group(3) for m in _FACTS.finditer(md)}
+    attempts, prev = [], []
+    for n, a in stored_attempts:
+        att = _glass_attempt(a, n, items, by_id, prev)
+        prev = att["rejected_ids"]
+        attempts.append(att)
+    shown = {r["id"] for a in attempts for r in a["rows"]} or {d["id"] for d in raw[:SHOW_ACCEPTED]}
+    rows = [{"id": d["id"], "municipality": d["municipality_name"], "hazard": d["hazard"], "max_level": d["max_level"],
+             "days": d["days"], "headline": d["texts"][0] if d.get("texts") else None,
+             "facts": facts.get((d["municipality_name"], d["hazard"]))} for d in raw if d["id"] in shown]
+    final = next((x for x in log.get("attempts") or [] if x.get("ok")), None)
+    out = {"run": run, "case": cid, "purpose": meta.get("purpose"),
+           "source": {"zip": f"eval/results/{run}/cases.zip", "folder": f"cases/{cid}/run/"},
+           "label": log.get("label"), "days": log.get("covered_days") or [],
+           "window": {"items": len(raw), "municipalities": len({d["municipality_id"] for d in raw}),
+                      "hazards": sorted({d["hazard"] for d in raw}), "shown": len(rows)},
+           "items": rows, "attempts": attempts,
+           "outcome": ("fallback" if final and final.get("n") == "fallback" else final and final.get("n")),
+           "draft_backend": draft.get("backend"), "status": log.get("status"), "run_outcome": log.get("outcome"),
+           "published": record.get("published"), "total_cost_usd": log.get("total_cost_usd"),
+           "checker": _git("describe", "--always", "--dirty") or "working copy"}
+    _GLASS[key] = out
+    return out
+
+
+def glass_index() -> dict:
+    runs = []
+    for run in GLASS_RUNS:
+        cases = []
+        try:
+            z = _glass_zip(run)
+        except GlassError:
+            continue
+        with z:
+            names = set(z.namelist())
+            for n in sorted(names):
+                m = re.fullmatch(r"cases/([\w.-]+)/case\.json", n)
+                if not m or json.loads(z.read(n)).get("split") != "dev":
+                    continue
+                cid = m.group(1)
+                n_att = sum(1 for x in names if (a := _ATTEMPT.match(x)) and a.group(1) == cid)
+                if n_att:  # a case the agent never drafted has nothing to step through
+                    items = json.loads(z.read(f"cases/{cid}/run/items.json"))
+                    log = json.loads(z.read(f"cases/{cid}/run/log.json"))
+                    final = next((x for x in log.get("attempts") or [] if x.get("ok")), None)
+                    cases.append({"id": cid, "items": len(items), "attempts": n_att,
+                                  "outcome": "fallback" if final and final.get("n") == "fallback" else final and final.get("n")})
+        runs.append({"run": run, "cases": cases})
+    return {"runs": runs, "stories": GLASS_STORIES}
+
+
+# --- Stage (/stage) and the phone app under /app/ --------------------------------------------------------------------
+# The app's feed is built in a sandbox of its own: the eight scenarios run with the template backend and are approved
+# there (never in the real out/), then exported to a temporary feed folder that /app/feed/ serves.
+STAGE_ROOT = TMP / "stage"
+_STAGE: list = []
+MIME = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
+        ".json": "application/json; charset=utf-8", ".geojson": "application/geo+json", ".svg": "image/svg+xml",
+        ".png": "image/png", ".txt": "text/plain; charset=utf-8", ".md": "text/plain; charset=utf-8"}
+
+
+def stage_feed() -> Path:
+    with LOCK:
+        if _STAGE:
+            return _STAGE[0]
+        shutil.rmtree(STAGE_ROOT, ignore_errors=True)
+        with sandboxed(STAGE_ROOT):
+            old = hazard_app.FEED_DIR
+            hazard_app.FEED_DIR = STAGE_ROOT / "feed"
+            try:
+                for _, run_dir, _ in hazard_app.run_scenarios("template"):
+                    if run_dir:
+                        try:
+                            pipeline.approve(run_dir, allow_flagged=True)
+                        except pipeline.Halted:
+                            pass  # an all-clear or failed run stays as it is
+                hazard_app.export()
+            finally:
+                hazard_app.FEED_DIR = old
+        _STAGE.append(STAGE_ROOT / "feed")
+        return _STAGE[0]
+
+
+def app_file(rel: str) -> Path | None:
+    rel = unquote(rel).lstrip("/") or "index.html"
+    if rel == "feed" or rel.startswith("feed/"):
+        base, rel = stage_feed(), rel[5:]
+    else:
+        base = hazard_app.APP_DIR
+    p = (base / rel).resolve()
+    return p if p.is_relative_to(base.resolve()) and p.is_file() else None
+
+
 def state() -> dict:
     faults = []
     for cid, e in CASES.items():
@@ -451,6 +648,30 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self._send(REPLAY_PAGE.read_bytes(), "text/html; charset=utf-8")
         elif path == "/api/replay":
             self._json(replay_data())
+        elif path in ("/glass", "/glass.html"):
+            self._send(GLASS_PAGE.read_bytes(), "text/html; charset=utf-8")
+        elif path in ("/stage", "/stage.html"):
+            self._send(STAGE_PAGE.read_bytes(), "text/html; charset=utf-8")
+        elif path == "/theme.css":
+            self._send(THEME.read_bytes() if THEME.exists() else b"", "text/css; charset=utf-8")
+        elif path == "/api/glass":
+            self._json(glass_index())
+        elif path == "/api/glass/case":
+            q = parse_qs(urlsplit(self.path).query)
+            try:
+                self._json(glass_case((q.get("run") or [""])[0], (q.get("id") or [""])[0]))
+            except GlassError as e:
+                self._json({"error": str(e)}, e.code)
+        elif path == "/app":
+            self.send_response(302)
+            self.send_header("Location", "/app/")
+            self.end_headers()
+        elif path.startswith("/app/"):
+            f = app_file(path[5:])
+            if f:
+                self._send(f.read_bytes(), MIME.get(f.suffix, "application/octet-stream"))
+            else:
+                self._json({"error": "not found"}, 404)
         else:
             self._json({"error": "not found"}, 404)
 
@@ -487,10 +708,12 @@ def main():
         print(f"unpacking {name} ({VERSIONS[name][0]}) from git ...")
         unpack(name)
     threading.Thread(target=replay_data, daemon=True).start()  # build the storm Hans replay in the background
+    threading.Thread(target=stage_feed, daemon=True).start()  # and the demo feed for the phone app on /stage
     try:
         with http.server.ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as httpd:
             print(f"kiosk on http://127.0.0.1:{args.port}  (sandbox {SANDBOX}; Ctrl+C to stop)")
             print(f"storm Hans replay on http://127.0.0.1:{args.port}/replay")
+            print(f"behind the glass on http://127.0.0.1:{args.port}/glass, stage on http://127.0.0.1:{args.port}/stage")
             httpd.serve_forever()
     except KeyboardInterrupt:
         pass

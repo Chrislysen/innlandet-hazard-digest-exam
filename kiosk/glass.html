@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Behind the glass</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/theme.css">
+<style>
+:root{--ink:#0b1220;--panel:#111a2e;--line:#22304d;--text:#e8eefb;--muted:#93a4c4;--accent:#2dd4bf;--reject:#ff6b6b;
+  --lvl2:#f2c94c;--lvl3:#f2994a;--lvl4:#eb5757;--line2:#34466b;--sunk:#080e1b;--ease:cubic-bezier(.2,.7,.2,1);
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+*{box-sizing:border-box}
+html{font-size:clamp(15px,.95vw,19px)}
+[hidden]{display:none!important}
+body{margin:0;height:100vh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;background:var(--ink);color:var(--text);
+  font-family:var(--sans);line-height:1.45}
+a{color:inherit}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--text);outline-offset:2px;border-radius:6px}
+.g-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.g-header{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;padding:.55rem 1.5rem;border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--panel) 70%,var(--ink))}
+.g-brand{display:inline-flex;align-items:center;gap:.7rem;font-weight:800;font-size:1.1rem;text-decoration:none;white-space:nowrap}
+.g-mark{width:1.3rem;height:1.3rem;border-radius:5px;background:linear-gradient(var(--lvl4),var(--lvl4)) 100% 100%/.37rem 100% no-repeat,
+  linear-gradient(var(--lvl3),var(--lvl3)) 50% 100%/.37rem 68% no-repeat,linear-gradient(var(--lvl2),var(--lvl2)) 0 100%/.37rem 38% no-repeat}
+.g-nav{display:flex;gap:.25rem;flex-wrap:wrap}
+.g-nav a{display:inline-flex;align-items:center;min-height:2.2rem;padding:.3rem .85rem;border:1px solid transparent;border-radius:9px;color:var(--muted);
+  font-size:.92rem;font-weight:600;text-decoration:none;white-space:nowrap;transition:color .2s var(--ease),background .2s var(--ease)}
+.g-nav a:hover{color:var(--text);background:color-mix(in srgb,var(--text) 8%,transparent)}
+.g-nav a[aria-current="page"]{color:var(--text);border-color:color-mix(in srgb,var(--accent) 55%,var(--line));background:color-mix(in srgb,var(--accent) 12%,transparent)}
+
+.g-bar{display:flex;align-items:center;gap:.8rem 1.2rem;flex-wrap:wrap;padding:.6rem 1.5rem}
+.g-tabs{display:flex;gap:.4rem}
+.g-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.6rem;padding:.4rem 1rem;border-radius:10px;border:2px solid var(--line2);
+  background:transparent;color:var(--text);font:700 .95rem/1.1 var(--sans);cursor:pointer;transition:background .2s var(--ease),border-color .2s var(--ease)}
+.g-btn:hover{background:color-mix(in srgb,var(--text) 8%,transparent);border-color:var(--muted)}
+.g-btn[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.g-btn.go{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.g-btn.go:hover{background:color-mix(in srgb,var(--accent) 86%,#fff)}
+.g-btn:disabled{opacity:.5;cursor:default}
+.g-ctl{display:flex;gap:.4rem;align-items:center}
+.g-sel{min-height:2.6rem;max-width:28rem;padding:.4rem .7rem;border-radius:10px;border:2px solid var(--line2);background:var(--panel);color:var(--text);font:600 .9rem var(--sans)}
+.g-keys{color:var(--muted);font-size:.85rem;margin-left:auto}
+.g-keys kbd{font:700 .8rem var(--mono);border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:.05rem .35rem;background:var(--panel)}
+.g-badge{font:700 .75rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line2);border-radius:99px;padding:.25rem .7rem}
+
+main{display:grid;grid-template-columns:minmax(15rem,21rem) minmax(0,1fr);gap:1rem;padding:0 1.5rem .8rem;min-height:0}
+.g-rail{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.45rem;overflow:auto}
+.g-rail button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:2rem 1fr;gap:.2rem .7rem;width:100%;padding:.55rem .75rem;border:1px solid var(--line);
+  border-radius:10px;background:var(--panel);cursor:pointer;transition:border-color .25s var(--ease),background .25s var(--ease),opacity .25s var(--ease)}
+.g-rail button:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+.g-rail .n{grid-row:span 2;align-self:start;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;border:2px solid var(--line2);font:800 .9rem var(--mono);color:var(--muted)}
+.g-rail .t{font-weight:700;font-size:.95rem}
+.g-rail .s{font-size:.82rem;color:var(--muted);min-height:1.2em}
+.g-rail li:not(.reached) button{opacity:.55}
+.g-rail li.done .n{border-color:var(--accent);color:var(--accent)}
+.g-rail li.cur button{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel));opacity:1}
+.g-rail li.cur .n{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+
+.g-stage{display:flex;flex-direction:column;min-height:0;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.g-head{padding:.9rem 1.3rem .7rem;border-bottom:1px solid var(--line)}
+.g-head h1{margin:0;font-size:1.6rem;font-weight:800;letter-spacing:-.01em}
+.g-head p{margin:.2rem 0 0;color:var(--muted);font-size:.98rem}
+.g-src{margin-top:.5rem;display:flex;gap:.4rem;flex-wrap:wrap}
+.g-chip{font:.75rem/1.3 var(--mono);color:var(--muted);border:1px solid var(--line2);border-radius:6px;padding:.1rem .45rem;background:var(--sunk);word-break:break-all}
+.g-chip b{color:var(--text);font-weight:700}
+.g-body{flex:1;overflow:auto;padding:1rem 1.3rem 1.2rem;scroll-behavior:smooth}
+
+.g-r{opacity:0;transform:translateY(6px);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.g-r.on{opacity:1;transform:none}
+.g-row{border:1px solid var(--line);border-left:6px solid var(--line2);border-radius:10px;padding:.7rem .95rem;margin-bottom:.7rem;background:var(--sunk);
+  transition:border-color .3s var(--ease)}
+.g-row.rej{border-left-color:var(--reject)}
+.g-row.acc{border-left-color:var(--accent)}
+.g-rh{display:flex;flex-wrap:wrap;gap:.3rem .7rem;align-items:baseline;margin-bottom:.4rem}
+.g-rh strong{font-size:1.05rem}
+.g-id{font:.78rem var(--mono);color:var(--muted)}
+.g-tag{font:700 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line2);border-radius:5px;padding:.05rem .4rem;color:var(--muted)}
+.g-days{display:flex;gap:.35rem;flex-wrap:wrap;margin:.2rem 0}
+.g-day{display:inline-flex;gap:.4rem;align-items:center;padding:.15rem .55rem;border-radius:7px;border:1px solid var(--line2);font:.82rem var(--mono);background:var(--panel)}
+.g-day i{width:.75rem;height:.75rem;border-radius:3px;background:var(--muted)}
+.g-day.l2 i{background:var(--lvl2)}.g-day.l3 i{background:var(--lvl3)}.g-day.l4 i{background:var(--lvl4)}
+.g-head2{color:var(--muted);font-size:.9rem;margin:.2rem 0 0}
+.g-cols{display:grid;grid-template-columns:1fr 1fr;gap:.4rem 1.2rem}
+.g-col p{margin:.15rem 0 0;font-size:1rem}
+.g-lang{font:700 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.g-s{display:inline;transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.g-s:not(.on){display:inline-block;opacity:0;transform:translateY(5px);width:0;height:0;overflow:hidden}
+mark{background:color-mix(in srgb,var(--lvl2) 22%,transparent);color:inherit;text-decoration:underline;text-decoration-color:var(--lvl2);text-underline-offset:3px;border-radius:3px;padding:0 2px}
+.g-v{display:inline-flex;align-items:center;gap:.4rem;font:800 .78rem var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:.2rem .65rem;border-radius:99px;border:1px solid currentColor}
+.g-v.rej{color:var(--reject)}
+.g-v.acc{color:var(--accent)}
+.g-v.wait{color:var(--lvl2)}
+.g-vbox{margin-top:.55rem}
+.g-prob{margin:.4rem 0 0;padding:.45rem .7rem;font:.84rem/1.5 var(--mono);color:#ffd0d0;background:color-mix(in srgb,var(--reject) 12%,var(--sunk));
+  border:1px solid color-mix(in srgb,var(--reject) 45%,var(--line));border-left:4px solid var(--reject);border-radius:6px;word-break:break-word}
+.g-prob.good{color:#c9f7f0;background:color-mix(in srgb,var(--accent) 10%,var(--sunk));border-color:color-mix(in srgb,var(--accent) 40%,var(--line));border-left-color:var(--accent)}
+.g-pre{margin:.3rem 0 0;padding:.6rem .8rem;font:.84rem/1.55 var(--mono);color:#d3def3;background:var(--sunk);border:1px solid var(--line);border-radius:8px;white-space:pre-wrap;word-break:break-word}
+.g-pre.fact{color:var(--text)}
+.g-note{margin:.2rem 0 .8rem;color:var(--muted);font-size:.92rem}
+.g-banner{margin:.4rem 0 .8rem;padding:.7rem .95rem;border-radius:10px;border:1px solid var(--line2);background:var(--sunk);font-size:1.02rem}
+.g-banner.ok{border-color:var(--accent)}.g-banner.bad{border-color:var(--reject)}.g-banner.wait{border-color:var(--lvl2)}
+.g-banner strong{font-weight:800}
+.g-two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+.g-card{border:1px solid var(--line);border-radius:10px;padding:.7rem .95rem;background:var(--sunk);min-width:0}
+.g-card h3{margin:0 0 .3rem;font-size:1rem}
+.g-card .g-chip{display:inline-block;margin:.1rem 0 .4rem}
+.g-ghost{border-style:dashed;color:var(--muted);display:grid;place-items:center;text-align:center;min-height:6rem}
+.g-big{font-size:1.5rem;font-weight:800;margin:.4rem 0}
+.g-kv{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem;font:.9rem var(--mono);margin:.6rem 0}
+.g-kv dt{color:var(--muted)}.g-kv dd{margin:0}
+
+.g-ledger{display:flex;flex-direction:column;gap:.3rem;padding:.55rem 1.5rem;border-top:1px solid var(--line);font:.8rem var(--mono);color:var(--muted);min-height:3rem}
+.g-lrow{display:flex;flex-wrap:wrap;gap:.3rem .5rem;align-items:center}
+.g-call{border:1px solid var(--line2);border-radius:6px;padding:.12rem .5rem;background:var(--panel);color:var(--text);animation:g-in .35s var(--ease)}
+.g-call.err{border-color:var(--reject)}
+.g-sum{font-weight:700;color:var(--text)}
+@keyframes g-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.g-end{margin-left:auto}
+@media (max-width:1100px){main{grid-template-columns:1fr}.g-rail{flex-direction:row;overflow:auto}.g-rail li{min-width:13rem}.g-two,.g-cols{grid-template-columns:1fr}}
+.snap .g-r,.snap .g-s{transition:none!important}
+@media (prefers-reduced-motion:reduce){.g-r,.g-s,.g-call,.g-rail button,.g-row,.g-btn,.g-nav a{transition:none!important;animation:none!important;transform:none!important}.g-body{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="g-header">
+  <a class="g-brand" href="/stage"><span class="g-mark" aria-hidden="true"></span>Farevarsel Innlandet</a>
+  <nav class="g-nav" aria-label="Demo pages">
+    <a href="/stage">Stage</a><a href="/glass" aria-current="page">Behind the glass</a><a href="/">Break it</a><a href="/replay">Storm Hans replay</a>
+  </nav>
+</header>
+<div class="g-bar">
+  <div class="g-tabs" role="group" aria-label="Story" id="tabs"></div>
+  <label class="g-sr" for="pick">Case</label>
+  <select class="g-sel" id="pick"></select>
+  <div class="g-ctl" role="group" aria-label="Playback">
+    <button class="g-btn" id="b-restart" type="button" aria-label="Restart (R)">&#8634; Restart</button>
+    <button class="g-btn" id="b-back" type="button" aria-label="Previous beat (left arrow)">&#9664; Back</button>
+    <button class="g-btn go" id="b-play" type="button" aria-label="Play or pause (space)">Play</button>
+    <button class="g-btn" id="b-step" type="button" aria-label="Next (right arrow)">Step &#9654;</button>
+  </div>
+  <span class="g-keys"><kbd>Space</kbd> play/pause &middot; <kbd>&larr;</kbd><kbd>&rarr;</kbd> step &middot; <kbd>R</kbd> restart</span>
+  <span class="g-badge">Stored evidence &middot; no live model call</span>
+</div>
+<main>
+  <ol class="g-rail" id="rail" aria-label="Pipeline beats"></ol>
+  <section class="g-stage" aria-labelledby="beat-title">
+    <div class="g-head"><h1 id="beat-title"></h1><p id="beat-sub"></p><div class="g-src" id="beat-src"></div></div>
+    <div class="g-body" id="body" tabindex="0" aria-live="polite"></div>
+  </section>
+</main>
+<footer class="g-ledger" id="ledger" aria-label="Recorded cost and latency per call"></footer>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const h = (tag, attrs, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v; else if (k === "dataset") Object.assign(e.dataset, v); else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat(2)) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return e;
+};
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const T = { first: 300, sentence: 380, row: 750, verdict: 1000, dwell: 2800 };
+const LV = { 1: ["green", "grønt"], 2: ["yellow", "gult"], 3: ["orange", "oransje"], 4: ["red", "rødt"] };
+const money = x => x == null ? "n/a" : "$" + (x < 0.1 ? x.toFixed(4) : x.toFixed(2));
+const secs = x => x == null ? "n/a" : x.toFixed(1) + " s";
+const plural = (n, w, pl) => `${n} ${n === 1 ? w : pl || w + "s"}`;
+const sentences = t => t.split(/(?<=[.!?])\s+(?=[A-ZÆØÅ"«(])/);
+const MARK = /(jord- og flomskred|flood[- ]slides?|flomskred)/gi;
+
+const S = { index: null, story: "window", run: null, caseId: null, D: null, beat: 0, playing: false, loop: false, still: false,
+            items: [], revealed: 0, timer: null, next: null };
+let BEATS = [];
+
+// ---- small renderers -------------------------------------------------------------------------------------------
+function src(...parts) { return parts.map(p => h("span", { class: "g-chip" }, p.label ? [p.label + ": ", h("b", null, p.text)] : p)); }
+function srcFiles(D, file, extra) {
+  return src({ label: "run", text: D.run }, { label: "case", text: D.case }, { label: "file", text: file }, ...(extra ? [extra] : []));
+}
+const shownOf = (shown, total, what) => `${shown} of ${total} ${what} shown`;
+function level(d) { const [en] = LV[d.level] || ["?"]; return h("span", { class: `g-day l${d.level}` }, h("i"), `${d.date} · level ${d.level} ${en}`); }
+function hazard(r) { return h("span", { class: "g-tag" }, (r.hazard === "flood" ? "flood" : "landslide")); }
+function mark(text, on) {
+  if (!on) return text;
+  const out = []; let last = 0; MARK.lastIndex = 0;
+  for (let m; (m = MARK.exec(text));) { out.push(text.slice(last, m.index), h("mark", null, m[0])); last = m.index + m[0].length; }
+  out.push(text.slice(last)); return out;
+}
+function cols(row, ri, opt) {
+  const col = (lang, text, k) => h("div", { class: "g-col", lang },
+    h("div", { class: "g-lang" }, lang === "nb" ? "Norsk" : "English"),
+    text == null ? h("p", { class: "g-note" }, "(no text: the entry is missing from the draft)")
+      : h("p", null, sentences(text).flatMap((s, i) => [h("span", { class: opt.reveal ? "g-s g-r" : "g-s on", dataset: { o: ri * 1000 + i * 2 + k, t: T.sentence } }, mark(s, opt.mark)), " "])));
+  return h("div", { class: "g-cols" }, col("nb", row.nb, 0), col("en", row.en, 1));
+}
+function rowHead(r) { return h("div", { class: "g-rh" }, h("strong", null, r.municipality || r.id), hazard(r), h("span", { class: "g-id" }, r.id)); }
+function verdict(r, o, opt) {
+  const rej = r.status === "rejected";
+  const probs = opt && opt.now ? r.now : r.problems;
+  return h("div", { class: "g-vbox g-r", dataset: { o, t: T.verdict, mark: rej ? "rej" : "acc" } },
+    h("span", { class: `g-v ${rej ? "rej" : "acc"}` }, rej ? "✕ Rejected by the checker" : (r.status === "repaired" ? "✓ Accepted after repair" : "✓ Accepted")),
+    (probs || []).map(p => h("div", { class: "g-prob" }, p)));
+}
+const note = t => h("p", { class: "g-note" }, t);
+const banner = (kind, ...k) => h("div", { class: `g-banner ${kind}` }, ...k);
+const att = (D, i) => D.attempts[i];
+function errorBox(a) { return banner("bad", h("strong", null, "✕ No usable draft. "), "Recorded error: ", h("span", { style: "font-family:var(--mono)" }, a.error || "unknown")); }
+
+// ---- beats -----------------------------------------------------------------------------------------------------
+function beatRaw(D) {
+  const w = D.window;
+  const b = [h("p", { class: "g-note" }, D.label || ""),
+    h("p", null, h("strong", null, plural(w.items, "warning entry", "warning entries")), ` in ${plural(w.municipalities, "municipality", "municipalities")} · ${w.hazards.join(" + ")} · ${D.days.length} days (${D.days[0] || "?"} to ${D.days[D.days.length - 1] || "?"})`,
+      " ", h("span", { class: "g-tag" }, shownOf(w.shown, w.items, "entries")))];
+  D.items.forEach((r, i) => b.push(h("div", { class: "g-row g-r", dataset: { o: i, t: T.row } }, rowHead(r),
+    h("div", { class: "g-days" }, r.days.map(level)), r.headline ? h("p", { class: "g-head2", lang: "nb" }, "NVE: " + r.headline) : null)));
+  return b;
+}
+function beatFacts(D) {
+  const b = [note("Each line below is produced by code from the data in the previous step. The agent never writes it."), h("p", null, h("span", { class: "g-tag" }, shownOf(D.items.length, D.window.items, "entries")))];
+  D.items.forEach((r, i) => b.push(h("div", { class: "g-row g-r acc", dataset: { o: i, t: T.row } }, rowHead(r),
+    h("div", { class: "g-pre fact" }, r.facts ? "Facts from source data: " + r.facts : "(facts line not in digest.md)"))));
+  return b;
+}
+function beatDraft(D, f22) {
+  const a = att(D, 0), b = [];
+  if (!a) return [banner("wait", "No agent attempt was recorded for this case.")];
+  if (a.error && !a.entries) return [errorBox(a), ...a.calls.length ? [note("Calls recorded before the error are in the ledger below.")] : []];
+  b.push(h("p", null, h("strong", null, `Attempt ${a.n}: ${plural(a.entries, "entry", "entries")} drafted`), " ", h("span", { class: "g-tag" }, shownOf(a.shown, a.entries, "entries"))));
+  a.rows.forEach((r, i) => b.push(h("div", { class: "g-row" }, rowHead(r), cols(r, i, { reveal: true, mark: f22 }))));
+  return b;
+}
+function beatCheck(D) {
+  const a = att(D, 0), b = [];
+  if (!a || (a.error && !a.entries)) return [banner("wait", "Nothing to check: no draft came back from the agent.")];
+  const bad = a.rejected;
+  b.push(h("div", { class: `g-banner g-r ${bad ? "bad" : "ok"}`, dataset: { o: 1e6, t: T.verdict } },
+    bad ? h("strong", null, `✕ ${bad} of ${a.entries} entries rejected`) : h("strong", null, `✓ All ${a.entries} entries accepted`),
+    ` (${plural(a.problems.length, "recorded problem")}). `,
+    a.now ? `Today's checker on the same text: ${a.now.rejected} rejected, ${plural(a.now.problems, "problem")}${a.now.rejected === bad && a.now.problems === a.problems.length ? ", the same verdict." : ", a different verdict."}` : "",
+    " ", h("span", { class: "g-tag" }, shownOf(a.shown, a.entries, "entries"))));
+  a.rows.forEach((r, i) => b.push(h("div", { class: `g-row` }, rowHead(r), cols(r, i, {}), verdict(r, i, {}))));
+  return b;
+}
+function feedbackBlock(a) {
+  const lines = (a.feedback || "").split("\n").filter(Boolean), more = Math.max(0, lines.length - 8);
+  return h("div", { class: "g-card" }, h("h3", null, "Feedback sent to the agent"), src("attempt_" + a.n + ".json › feedback (verbatim)"),
+    h("div", { class: "g-pre" }, lines.length ? lines.slice(0, 8).join("\n") + (more ? `\n… and ${more} more lines` : "") : "(no feedback recorded)"));
+}
+function outcomeBanner(D) {
+  if (D.outcome === "fallback") return banner("bad", h("strong", null, "✕ Neither attempt passed. "), "The code falls back to the template text for the whole window.");
+  if (D.outcome == null) return banner("bad", h("strong", null, "No accepted draft is recorded for this case."));
+  return banner("ok", h("strong", null, `✓ Attempt ${D.outcome} passed the checker. `), `The agent's draft (backend: ${D.draft_backend}) is used.`);
+}
+function beatRepair(D, f22) {
+  const a1 = att(D, 0), a2 = att(D, 1), b = [];
+  if (!a1) return [banner("wait", "No agent attempt was recorded for this case.")];
+  if (!a2) {
+    b.push(note(a1.error && !a1.entries ? "The first call failed, so there was no draft to repair." : "No repair attempt was recorded: the first draft needed none, or the budget did not allow one."));
+    b.push(h("div", { class: "g-r", dataset: { o: 1e6, t: T.verdict } }, outcomeBanner(D)));
+    return b;
+  }
+  const right = h("div", { class: "g-card" }, h("h3", null, `The agent's repair (attempt ${a2.n})`),
+    src(`attempt_${a2.n}.json › entries`), h("p", { class: "g-note" }, shownOf(a2.shown, a2.entries, "entries")));
+  if (a2.error && !a2.entries) right.append(errorBox(a2));
+  a2.rows.forEach((r, i) => right.append(h("div", { class: `g-row ${r.status === "rejected" ? "rej" : "acc"}` }, rowHead(r), cols(r, i, { mark: f22 }), verdict(r, i, {}))));
+  const extra = f22 && a1.now && a1.now.ok
+    ? `That repair call cost ${money(a2.cost_usd)} and ${secs(a2.latency_s)}. Today's checker accepts attempt 1 as written, so this call would not have been made.` : "";
+  b.push(h("div", { class: "g-r", dataset: { o: 1e6, t: T.verdict } }, outcomeBanner(D), extra ? note(extra) : null));
+  b.push(h("div", { class: "g-two g-r", dataset: { o: 0, t: T.row } }, feedbackBlock(a2), right));
+  return b;
+}
+function beatGate(D) {
+  const ap = D.status === "approved";
+  return [h("div", { class: "g-r", dataset: { o: 0, t: T.row } },
+      h("span", { class: `g-v ${ap ? "acc" : "wait"}` }, ap ? "✓ Approved (as stored)" : "… Waiting for a person"),
+      h("p", { class: "g-big" }, ap ? "The stored run says: approved" : "Nobody has approved this. Nothing is published."),
+      h("dl", { class: "g-kv" }, h("dt", null, "status (log.json)"), h("dd", null, String(D.status)),
+        h("dt", null, "published (record.json)"), h("dd", null, String(D.published)),
+        h("dt", null, "draft source"), h("dd", null, D.outcome === "fallback" ? "template (fallback)" : `${D.draft_backend} (agent draft)`),
+        h("dt", null, "run cost (log.json)"), h("dd", null, money(D.total_cost_usd)))),
+    h("div", { class: "g-r", dataset: { o: 1, t: T.verdict } }, banner(ap ? "ok" : "wait",
+      "Evaluation runs are never approved and never reach the phone app. In a real run a person reads the digest, then approves it with a command; only then does the app receive the text.")),
+    h("p", { class: "g-note g-r", dataset: { o: 2, t: T.row } }, "Source: " + D.source.zip + " › " + D.source.folder + "log.json, record.json")];
+}
+function beatThen(D) {  // F22: the stored verdict of the checker of that day
+  const a = att(D, 0), rej = a.rows.filter(r => r.status === "rejected"), b = [];
+  b.push(h("p", null, h("strong", null, `The checker of the first AI run rejected ${a.rejected} of ${a.entries} entries`), " ", h("span", { class: "g-tag" }, shownOf(rej.length, a.rejected, "rejected entries"))));
+  rej.forEach((r, i) => b.push(h("div", { class: "g-row rej" }, rowHead(r), cols(r, i, { mark: true }),
+    h("div", { class: "g-two" },
+      h("div", { class: "g-r", dataset: { o: i * 10, t: T.verdict } }, h("div", { class: "g-card" }, h("h3", null, "Then: the stored verdict"), src("attempt_1.json › problems (verbatim)"),
+        h("span", { class: "g-v rej" }, "✕ Rejected"), r.problems.map(p => h("div", { class: "g-prob" }, p)))),
+      h("div", { class: "g-card g-ghost", id: "now-" + i }, "Today's checker is asked on the next beat.")))));
+  b.push(note("Background: NVE's landslide warnings cover jord-, flom- and sørpeskred. The checker of that run looked for the exact word “jordskred” (logs/failures.md, F22)."));
+  return b;
+}
+function beatNow(D) {  // F22: side by side with today's checker on the same stored text
+  const a = att(D, 0), rej = a.rows.filter(r => r.status === "rejected"), b = [];
+  b.push(h("p", null, h("strong", null, "Same stored text, two checkers"), " ", h("span", { class: "g-tag" }, shownOf(rej.length, a.rejected, "rejected entries"))));
+  rej.forEach((r, i) => {
+    const ok = !(r.now && r.now.length);
+    b.push(h("div", { class: `g-row ${ok ? "acc" : "rej"}` }, rowHead(r), cols(r, i, { mark: true }),
+      h("div", { class: "g-two" },
+        h("div", { class: "g-card" }, h("h3", null, "Then: the stored verdict"), src("attempt_1.json › problems"),
+          h("span", { class: "g-v rej" }, "✕ Rejected"), r.problems.map(p => h("div", { class: "g-prob" }, p))),
+        h("div", { class: "g-r", dataset: { o: i * 10, t: T.verdict, mark: ok ? "acc" : "rej" } }, h("div", { class: "g-card" },
+          h("h3", null, "Now: today's checker"), src(`validate.validate, ${D.checker}, run just now on the stored text`),
+          h("span", { class: `g-v ${ok ? "acc" : "rej"}` }, ok ? "✓ Accepted" : "✕ Rejected"),
+          ok ? h("div", { class: "g-prob good" }, "No problems found.") : r.now.map(p => h("div", { class: "g-prob" }, p)))))));
+  });
+  b.push(h("div", { class: "g-r", dataset: { o: 1e6, t: T.verdict } }, banner(a.now && a.now.ok ? "ok" : "wait",
+    a.now ? `Across all ${a.entries} entries of attempt 1, today's checker finds ${plural(a.now.problems, "problem")}. The text did not change; the checker did (F22).` : "")));
+  return b;
+}
+
+const STORIES = {
+  window: () => [
+    { key: "a", title: "Raw NVE data in", sub: "The warning data as the pipeline received it: municipality, hazard and level per day. Plain code, no AI yet.",
+      src: D => srcFiles(D, "items.json"), render: beatRaw, calls: 0,
+      sum: D => `${plural(D.window.items, "entry", "entries")}, ${D.days.length} days` },
+    { key: "b", title: "Facts line, written by code", sub: "Days and levels are rendered by code from that data, never by the AI.",
+      src: D => srcFiles(D, "digest.md", "the facts line of each entry"), render: beatFacts, calls: 0, sum: D => "written by code" },
+    { key: "c", title: "The agent's first draft", sub: "The agent writes a short summary in Norwegian and English for each entry. It writes no days or levels.",
+      src: D => srcFiles(D, "attempts/attempt_1.json", "entries"), render: D => beatDraft(D, false), calls: 1,
+      sum: D => att(D, 0) ? (att(D, 0).error && !att(D, 0).entries ? "call failed" : `${att(D, 0).entries} entries drafted`) : "no agent attempt" },
+    { key: "d", title: "The checker's verdict", sub: "The rule checker (validate.py, no AI) tests every entry. Rejected entries carry the recorded problem text.",
+      src: D => srcFiles(D, "attempts/attempt_1.json", "problems"), render: beatCheck, calls: 1,
+      sum: D => att(D, 0) ? `${att(D, 0).rejected} of ${att(D, 0).entries} rejected` : "n/a" },
+    { key: "e", title: "Repair attempt and outcome", sub: "The agent gets the checker's feedback once. If the second draft also fails, the code uses the template instead.",
+      src: D => srcFiles(D, "attempts/attempt_2.json", "feedback, entries, problems"), render: D => beatRepair(D, false), calls: 2,
+      sum: D => D.outcome === "fallback" ? "template fallback" : D.outcome == null ? "no accepted draft" : `attempt ${D.outcome} accepted` },
+    { key: "f", title: "The human gate", sub: "Nothing reaches the phone app until a person approves it.",
+      src: D => srcFiles(D, "log.json, record.json"), render: beatGate, calls: 2, sum: D => D.status === "approved" ? "approved (as stored)" : "waiting for a person" },
+  ],
+  f22: () => [
+    { key: "a", title: "Raw NVE data in", sub: "NVE itself calls this warning a landslide warning for jord- og flomskred. Read the headline.",
+      src: D => srcFiles(D, "items.json"), render: beatRaw, calls: 0, sum: D => `${plural(D.window.items, "entry", "entries")}, ${D.days.length} days` },
+    { key: "b", title: "The agent's draft, correct text", sub: "The agent names the hazard the way NVE does.",
+      src: D => srcFiles(D, "attempts/attempt_1.json", "entries"), render: D => beatDraft(D, true), calls: 1,
+      sum: D => `${att(D, 0).entries} entries drafted` },
+    { key: "c", title: "The checker of that day said no", sub: "The stored verdict of the first AI run, word for word.",
+      src: D => srcFiles(D, "attempts/attempt_1.json", "problems"), render: beatThen, calls: 1, sum: D => `${att(D, 0).rejected} of ${att(D, 0).entries} rejected` },
+    { key: "d", title: "Today's checker, same text", sub: "The stored text is run through today's validate.validate. Left: what was recorded. Right: what the checker says now.",
+      src: D => srcFiles(D, "attempts/attempt_1.json", "entries re-validated live"), render: beatNow, calls: 1,
+      sum: D => D.attempts[0].now.ok ? "now accepted" : `still ${D.attempts[0].now.rejected} rejected` },
+    { key: "e", title: "What the wrong rejection cost", sub: "The agent was asked to repair text that was not wrong.",
+      src: D => srcFiles(D, "attempts/attempt_2.json", "feedback, entries"), render: D => beatRepair(D, true), calls: 2,
+      sum: D => D.outcome === "fallback" ? "template fallback" : `attempt ${D.outcome} used` },
+    { key: "f", title: "The human gate", sub: "Nothing reaches the phone app until a person approves it.",
+      src: D => srcFiles(D, "log.json, record.json"), render: beatGate, calls: 2, sum: D => D.status === "approved" ? "approved (as stored)" : "waiting for a person" },
+  ],
+};
+
+// ---- player ----------------------------------------------------------------------------------------------------
+const last = () => BEATS.length - 1;
+function stopTimers() { clearTimeout(S.timer); clearTimeout(S.next); S.timer = S.next = null; }
+function show(el, scroll) {
+  el.classList.add("on");
+  const m = el.dataset.mark; if (m) el.closest(".g-row")?.classList.add(m);
+  if (scroll) el.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
+}
+function scheduleNext() {
+  if (!S.playing) return;
+  S.next = setTimeout(() => { if (S.beat < last()) goBeat(S.beat + 1); else finished(); }, T.dwell);
+}
+function finished() {
+  S.playing = false; paintControls();
+  if (S.loop) { S.next = setTimeout(() => { S.playing = true; goBeat(0); }, 5000); }
+}
+function startReveal() {
+  const step = () => {
+    if (S.revealed >= S.items.length) { S.timer = null; scheduleNext(); return; }
+    show(S.items[S.revealed++], true);
+    const nxt = S.items[S.revealed];
+    S.timer = setTimeout(step, nxt ? +nxt.dataset.t || T.row : 0);
+  };
+  const nxt = S.items[S.revealed];
+  S.timer = setTimeout(step, S.revealed === 0 ? T.first : (nxt ? +nxt.dataset.t || T.row : 0));
+}
+function finishReveal() { while (S.revealed < S.items.length) show(S.items[S.revealed++], false); }
+function goBeat(i, instant) {
+  stopTimers();
+  S.beat = i;
+  const B = BEATS[i], body = $("#body");
+  body.replaceChildren(...B.render(S.D));
+  body.scrollTop = 0;
+  S.items = [...body.querySelectorAll(".g-r")].map((e, k) => (e.dataset.o == null && (e.dataset.o = k * 10), e)).sort((a, b) => +a.dataset.o - +b.dataset.o);
+  S.revealed = 0;
+  paintBeat();
+  if (instant || reduced || S.still) {
+    document.body.classList.add("snap"); finishReveal(); scheduleNext();
+    setTimeout(() => document.body.classList.remove("snap"), 80);
+  } else startReveal();
+  syncUrl();
+}
+function advance() {
+  S.playing = false; paintControls();
+  if (S.revealed < S.items.length) { stopTimers(); finishReveal(); } else if (S.beat < last()) goBeat(S.beat + 1, false);
+  syncUrl();
+}
+function back() { S.playing = false; paintControls(); goBeat(Math.max(0, S.beat - 1), true); }
+function restart() { S.playing = true; paintControls(); goBeat(0, false); }
+function togglePlay() {
+  S.playing = !S.playing; paintControls();
+  if (!S.playing) { stopTimers(); syncUrl(); return; }
+  if (S.revealed < S.items.length) startReveal(); else if (S.beat < last()) scheduleNext(); else restart();
+}
+
+// ---- painting --------------------------------------------------------------------------------------------------
+function paintControls() { const b = $("#b-play"); b.textContent = S.playing ? "Pause" : "Play"; b.setAttribute("aria-pressed", String(S.playing)); }
+function paintBeat() {
+  const B = BEATS[S.beat], D = S.D;
+  $("#beat-title").textContent = `${S.beat + 1} of ${BEATS.length} · ${B.title}`;
+  $("#beat-sub").textContent = B.sub;
+  $("#beat-src").replaceChildren(...B.src(D));
+  [...$("#rail").children].forEach((li, i) => {
+    li.className = (i < S.beat ? "done reached " : i === S.beat ? "cur reached " : "").trim();
+    li.querySelector(".s").textContent = i <= S.beat ? BEATS[i].sum(D) : "";
+    li.querySelector("button").setAttribute("aria-current", i === S.beat ? "step" : "false");
+  });
+  const calls = BEATS[S.beat].calls, box = $("#ledger"), rows = [];
+  D.attempts.slice(0, calls).forEach(a => {
+    const r = h("div", { class: "g-lrow" }, h("span", { class: "g-sum" }, `Attempt ${a.n}:`));
+    a.calls.slice(0, 6).forEach(c => r.append(h("span", { class: "g-call" + (c.is_error ? " err" : ""), title: `exit ${c.exit_code}, ${c.subtype}` },
+      `call ${c.chunk ?? 1} · ${c.entries} entries · ${c.model || "model n/a"} · ${money(c.cost_usd)} · ${secs(c.latency_s)}${c.is_error ? " · error" : ""}`)));
+    if (a.calls.length > 6) r.append(h("span", null, `+${a.calls.length - 6} more calls`));
+    r.append(h("span", { class: "g-sum" }, `= ${money(a.cost_usd)}, ${secs(a.latency_s)} (sum of ${plural(a.calls.length, "call")})`));
+    rows.push(r);
+  });
+  if (!rows.length) rows.push(h("div", { class: "g-lrow" }, "Recorded cost and latency per call appear here once the agent is called (call_log in attempt_N.json)."));
+  rows[0].append(h("span", { class: "g-end" }, `${D.source.zip} › ${D.case}`));
+  box.replaceChildren(...rows);
+}
+function buildRail() {
+  $("#rail").replaceChildren(...BEATS.map((B, i) => h("li", null, h("button", { type: "button", onclick: () => { S.playing = false; paintControls(); goBeat(i, true); } },
+    h("span", { class: "n", "aria-hidden": "true" }, B.key.toUpperCase()), h("span", { class: "t" }, B.title), h("span", { class: "s" })))));
+}
+function syncUrl() {
+  const q = new URLSearchParams();
+  if (S.story !== "window") q.set("story", S.story);
+  else { q.set("run", S.run); q.set("case", S.caseId); }
+  if (!S.playing) q.set("beat", S.beat + 1);
+  if (S.still) q.set("still", "1");
+  if (S.loop) q.set("loop", "1");
+  history.replaceState(null, "", "?" + q.toString());
+}
+
+// ---- data ------------------------------------------------------------------------------------------------------
+async function getJSON(u) { const r = await fetch(u); if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); }
+async function loadCase(run, id) {
+  S.D = await getJSON(`/api/glass/case?run=${encodeURIComponent(run)}&id=${encodeURIComponent(id)}`);
+  S.run = run; S.caseId = id;
+  BEATS = STORIES[S.story](); buildRail();
+}
+function outcomeText(c) { return c.outcome === "fallback" ? "template fallback" : c.outcome == null ? "no accepted draft" : `attempt ${c.outcome} accepted`; }
+function buildPicker() {
+  const sel = $("#pick"); sel.replaceChildren();
+  for (const r of S.index.runs) {
+    const g = h("optgroup", { label: `${r.run} (${r.run.includes("222423") ? "second" : "first"} AI run)` });
+    for (const c of r.cases) g.append(h("option", { value: `${r.run}|${c.id}` }, `${c.id} · ${plural(c.items, "entry", "entries")} · ${outcomeText(c)}`));
+    sel.append(g);
+  }
+  sel.value = `${S.run}|${S.caseId}`; sel.disabled = S.story !== "window";
+  sel.setAttribute("aria-label", "Case: " + (S.story === "window" ? "pick a stored window" : "fixed for this story"));
+}
+function buildTabs() {
+  $("#tabs").replaceChildren(...S.index.stories.map(st => h("button", { class: "g-btn", type: "button", "aria-pressed": String(st.id === S.story),
+    onclick: () => openStory(st.id) }, st.title)));
+}
+async function openStory(id, run, caseId) {
+  const st = S.index.stories.find(x => x.id === id) || S.index.stories[0];
+  S.story = st.id; S.playing = false;
+  await loadCase(id === "window" && run ? run : st.run, id === "window" && caseId ? caseId : st.case);
+  buildTabs(); buildPicker();
+  S.playing = true; paintControls(); goBeat(0, false);
+}
+
+async function boot() {
+  const P = new URLSearchParams(location.search);
+  S.index = await getJSON("/api/glass");
+  S.story = S.index.stories.some(s => s.id === P.get("story")) ? P.get("story") : "window";
+  S.still = P.get("still") === "1"; S.loop = P.get("loop") === "1";
+  const st = S.index.stories.find(s => s.id === S.story);
+  const run = S.story === "window" && S.index.runs.some(r => r.run === P.get("run")) ? P.get("run") : st.run;
+  const known = S.index.runs.find(r => r.run === run).cases.some(c => c.id === P.get("case"));
+  await loadCase(run, S.story === "window" && known ? P.get("case") : st.case);
+  buildTabs(); buildPicker();
+  const bp = P.get("beat"), bi = /^[1-9]$/.test(bp || "") ? +bp - 1 : "abcdef".indexOf((bp || "").toLowerCase());
+  const at = bp && bi >= 0 && bi <= last() ? bi : 0;
+  S.playing = P.get("paused") === "1" ? false : (bp ? P.get("play") === "1" : true);
+  paintControls(); goBeat(at, !!bp);
+  if (!S.playing) syncUrl();
+}
+
+$("#pick").addEventListener("change", e => { const [run, id] = e.target.value.split("|"); openStory("window", run, id); });
+$("#b-restart").addEventListener("click", restart);
+$("#b-back").addEventListener("click", back);
+$("#b-step").addEventListener("click", advance);
+$("#b-play").addEventListener("click", togglePlay);
+addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.tagName === "SELECT") return;
+  const k = e.key;
+  if (k === " ") { e.preventDefault(); togglePlay(); }
+  else if (k === "ArrowRight") { e.preventDefault(); advance(); }
+  else if (k === "ArrowLeft") { e.preventDefault(); back(); }
+  else if (k === "r" || k === "R") { e.preventDefault(); restart(); }
+});
+addEventListener("keyup", e => { if (e.key === " " && e.target.tagName !== "SELECT") e.preventDefault(); });
+boot().catch(e => { $("#body").replaceChildren(banner("bad", h("strong", null, "Could not load the stored evidence. "), String(e.message || e), " Start the kiosk with: python scripts/kiosk.py")); });
+</script>
+</body>
+</html>

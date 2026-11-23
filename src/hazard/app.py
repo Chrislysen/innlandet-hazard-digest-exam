@@ -5,11 +5,16 @@ What reaches the app for a run:
   pending                      only the fact that a digest is waiting at the human gate, never its text
   unable to determine          the fixed notice and the reason
   failed                       only that no digest was produced
+
+"Show source": for each summary sentence the closest NVE sentences by word overlap, computed here with fixed rules
+(no model). It is a pointer to similar wording, not a check of meaning. Spans index into the exported official text.
 """
 import functools
 import http.server
 import json
+import math
 import os
+import re
 import shutil
 from datetime import datetime
 from pathlib import Path
@@ -53,6 +58,94 @@ def _load(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+EVIDENCE_MIN_SCORE, EVIDENCE_MIN_SHARED, EVIDENCE_MAX = 0.30, 2, 3
+_BOUNDARY = re.compile(r"(?<=[.!?])\s+(?=[A-ZÆØÅ0-9«“\"(])")
+_WORD = re.compile(r"[a-zæøåéèü0-9]+")
+_SUFFIXES = ("ende", "ene", "ane", "ere", "est", "er", "et", "en", "a", "e", "s")
+_STOP = frozenset("""også eller slik hvor etter under over ikke skal vært være blir ved her der denne dette disse mellom
+    kommer kunne ville måtte både noen noe alle andre samme siden mens fordi derfor bare mange flere mest lenger
+    nivå varsel varsler varselet varslet varslede varsle warning warnings level
+    there with that this have been from which where when some into than also other their will would could should about
+    after before while these those they them were what your you are for the and""".split())
+
+
+def _sentences(text: str) -> list[tuple[int, int]]:
+    spans, start = [], 0
+    for m in _BOUNDARY.finditer(text):
+        spans.append((start, m.start()))
+        start = m.end()
+    spans.append((start, len(text)))
+    out = []
+    for a, b in spans:
+        seg = text[a:b]
+        if seg.strip():
+            out.append((a + len(seg) - len(seg.lstrip()), b - (len(seg) - len(seg.rstrip()))))
+    return out
+
+
+def _stem(w: str) -> str:
+    for suf in _SUFFIXES:
+        if w.endswith(suf) and len(w) - len(suf) >= 4:
+            return w[: -len(suf)]
+    return w
+
+
+def _terms(s: str) -> frozenset:
+    return frozenset(_stem(w) for w in _WORD.findall(s.lower()) if w not in _STOP and (len(w) >= 4 or w.isdigit() and len(w) >= 2))
+
+
+def _round(x: float) -> float:
+    return round(x, 2)
+
+
+def build_evidence(text_nb: str, text_en: str, official: list[dict]) -> dict | None:
+    """Closest official sentences per summary sentence: [group index, field, sentence index, score, start, end].
+    Score = shared word stems / sqrt(summary stems * official stems), kept at >= EVIDENCE_MIN_SCORE with >= 2 shared
+    stems, best EVIDENCE_MAX only. English is mapped sentence by sentence only when both summaries have the same
+    number of sentences (en_by_sentence); otherwise the whole English text points at the union of the Norwegian matches."""
+    pool, seen = [], set()
+    for g, o in enumerate(official):
+        for _, key in pipeline.OFFICIAL_LABELS:
+            if not o.get(key):
+                continue
+            for i, (a, b) in enumerate(_sentences(o[key])):
+                norm = " ".join(o[key][a:b].lower().split())
+                if norm not in seen:  # the same sentence repeated for several days is listed once, in its first group
+                    seen.add(norm)
+                    pool.append((g, key, i, a, b, _terms(o[key][a:b])))
+
+    def per_sentence(text):
+        spans = _sentences(text)
+        if " ".join(text[a:b] for a, b in spans) != " ".join(text.split()):
+            return None
+        rows = []
+        for a, b in spans:
+            terms, scored = _terms(text[a:b]), []
+            for g, key, i, sa, sb, ot in pool:
+                shared = len(terms & ot)
+                if shared >= EVIDENCE_MIN_SHARED:
+                    score = shared / math.sqrt(len(terms) * len(ot))
+                    if score >= EVIDENCE_MIN_SCORE:
+                        scored.append([g, key, i, _round(score), sa, sb])
+            scored.sort(key=lambda m: (-m[3], m[0], m[2]))
+            top = scored[:EVIDENCE_MAX]
+            rows.append({"text": text[a:b], "matches": [m for m in top if m[3] >= 0.6 * top[0][3]]})
+        return rows
+
+    nb, en = per_sentence(text_nb), per_sentence(text_en)
+    if not nb or not pool:
+        return None
+    by_sentence = bool(en) and len(en) == len(nb)
+    whole = {}
+    for r in nb:
+        for m in r["matches"]:
+            if (m[0], m[1], m[2]) not in whole or whole[(m[0], m[1], m[2])][3] < m[3]:
+                whole[(m[0], m[1], m[2])] = m
+    return {"nb": nb, "en_by_sentence": by_sentence,
+            "en": [{"text": e["text"], "matches": n["matches"]} for e, n in zip(en, nb)] if by_sentence else None,
+            "whole": sorted(whole.values(), key=lambda m: (m[0], m[1], m[2]))}
+
+
 def export_run(run_dir: Path) -> dict:
     log = _load(run_dir / "log.json")
     out = {"run": run_dir.name, "started": log.get("started"), "source": log.get("source"), "label": log.get("label"),
@@ -77,15 +170,16 @@ def export_run(run_dir: Path) -> dict:
         levels = {}
         for d in it["days"]:
             levels[d["date"]] = max(levels.get(d["date"], 0), d["level"])
+        official = [] if flags.get(it["id"]) else \
+            [{"dates": o["dates"], **{k: o[k] for _, k in pipeline.OFFICIAL_LABELS if o.get(k)}} for o in it["official"]]
         warnings.append({
             "id": it["id"], "municipality_id": it["municipality_id"], "municipality": it["municipality_name"],
             "hazard": it["hazard"], "max_level": it["max_level"],
             "days": [{"date": d, "level": lv, "nb": config.LEVEL_COLORS[lv][0], "en": config.LEVEL_COLORS[lv][1]}
                      for d, lv in sorted(levels.items())],
             "text_nb": e["text_nb"], "text_en": e["text_en"], "unofficial_en": pipeline.UNOFFICIAL_EN,
-            "withheld": bool(flags.get(it["id"])),
-            "official": [] if flags.get(it["id"]) else
-            [{"dates": o["dates"], **{k: o[k] for _, k in pipeline.OFFICIAL_LABELS if o.get(k)}} for o in it["official"]],
+            "withheld": bool(flags.get(it["id"])), "official": official,
+            "evidence": build_evidence(e["text_nb"], e["text_en"], official) if official else None,
             "attribution": config.ATTRIBUTION[it["hazard"]],
         })
     warnings.sort(key=lambda w: (-w["max_level"], w["municipality"], w["hazard"]))

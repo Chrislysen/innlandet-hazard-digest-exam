@@ -44,3 +44,30 @@ Draft running order. Rehearse with a timer; cut step 5 first if time is short.
   never re-run. The fault beat runs `stress-drop-last-day` through the last version that got it wrong and through
   today's code.
 - 6 and 13 August have no archived warnings in our data and are shown grey with that label, never as "no danger".
+
+## Behind the glass (`/glass`)
+- `http://127.0.0.1:8765/glass`: one real warning window stepping through the pipeline, replayed from the stored
+  evidence of `eval/results/20261028_211729_claude_dev` and `20261028_222423_claude_dev` (`cases.zip`). No model is
+  called. Six beats: raw NVE data, the facts line written by code, the agent's first draft (sentence by sentence), the
+  checker's verdict with the recorded problem text, the repair attempt and its outcome, the human gate.
+- Default story: `real-2024-05-28` from the second run (17 flood entries; attempt 1 rejected `3440-flood` because the
+  summary never says flood, which today's checker also rejects; attempt 2 passed). Second tab, "When the checker was
+  wrong (F22)": `real-2025-10-03` from the first run, where correct text ("jord- og flomskred") was rejected, shown
+  beside today's `validate.validate` run live on the same stored text. The case picker offers every development case
+  that has an agent attempt; held-out cases are refused by the server (each case's `split` is checked).
+- Controls: space plays or pauses, arrow keys step, `R` restarts. URL options for video takes: `?beat=4` (1 to 6, or
+  a to f) opens that beat paused and fully drawn, `&play=1` plays on from there, `?story=f22`,
+  `?run=<run>&case=<id>`, `?still=1` (no animation), `?loop=1`.
+- Large windows show a subset (rejected entries first, then a few accepted); every panel says "N of M shown" and names
+  its source file. The human gate shows the stored status: evaluation runs stay `pending_approval`, never approved.
+- Cost and latency per call come from `call_log` in each `attempt_N.json`.
+
+## Stage (`/stage`)
+- `http://127.0.0.1:8765/stage`: one 16:9 screen for recording. Left: the phone app in a phone frame (`/app/`, the
+  files of `app/`). Right: a scenario switcher (keys 1 to 4: Gran level change, storm Hans, broken feed, injection),
+  one line on what each shows, a pipeline rail built from the scenario's own feed file, NO/EN (key `L`) and links to
+  `/glass`, `/` and `/replay`. `?s=gran|hans|broken|injection&lang=nb|en` opens one scenario.
+- The phone app reads a demo feed built when the server starts, in a temporary sandbox: the eight app scenarios run with
+  the template backend and are approved there only. The real `out/`, `KILL` and `app/feed` are never written. The stage
+  says so: "Demo feed: template text, approved in a sandbox for this demonstration".
+- `python scripts/kiosk.py --port 8800` picks another port. `/theme.css` serves `kiosk/theme.css` (empty if missing).

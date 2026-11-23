@@ -101,10 +101,12 @@ export function createMapView(host, onIssue) {
 
   view.frame = async (id, animate) => {
     await view.loadMunicipalities();
+    map.resize();  // the panel may just have become visible; framing needs its real size
     const b = (id && bboxOf(id)) || INNLANDET;
     const narrow = host.clientWidth < 520;
     const pitch = view.mode === "3d" ? (narrow ? 30 : 40) : 0;
-    const cam = map.cameraForBounds(b, { padding: narrow ? 24 : 48, bearing: 0 });
+    const pad = narrow ? 24 : 48, below = (view.inset || 0) + (view.inset ? 8 : 0);  // below: the bottom sheet covers the map
+    const cam = map.cameraForBounds(b, { padding: { top: pad + (narrow ? 40 : 0), left: pad, right: pad, bottom: pad + below }, bearing: 0 });
     if (!cam) return;
     const target = { center: cam.center, zoom: cam.zoom - (pitch ? 0.3 : 0), pitch, bearing: 0 };
     map.stop();  // a new selection interrupts an earlier flight

@@ -1,7 +1,10 @@
 // Geographic briefing of the hazard digest. Every warning fact comes from the exported feed (feed/…, written by
 // `python -m hazard app export`) or app/data (scripts/fetch_map_data.py). Nothing is computed from free text.
+// URL hash flags (all optional, combined with &): s=<scenario> w=<warning id> day=<yyyy-mm-dd> lang=nb|en notify=1 (open the
+// phone-notification demo) nomap=1 (test the no-WebGL path) frame=1 (the app runs inside an iframe that already is the phone
+// frame: the notification demo fills the iframe instead of drawing its own bezel, and no safe-area padding is added).
 import { T } from "./i18n.js";
-import { h, getJSON, HttpError, fmtDay, fmtDayLong, fmtTime, fmtShort, fmtDate, LEVEL_HEX, LEVEL_LINE, ZONE_HEX, ZONE_PERIODS } from "./util.js";
+import { h, getJSON, HttpError, fmtDay, fmtDayLong, fmtTime, fmtShort, fmtDate, prefersReducedMotion, LEVEL_HEX, LEVEL_LINE, ZONE_HEX, ZONE_PERIODS } from "./util.js";
 import { loadIndex, scenarioLoader } from "./feed.js";
 import { createMapView } from "./mapview.js";
 import { gauge } from "./gauge.js";
@@ -10,6 +13,7 @@ const S = {
   lang: "nb", feedInfo: null, bootError: null, slug: null, feed: null, loading: null, loadError: null,
   warningId: null, day: null, filter: "all", listDay: "all", query: "", expanded: false, listOpen: false,
   sources: null, mjosa: null, zonesIndex: undefined, zoneCache: {}, zoneOff: new Set(), mapIssues: new Set(),
+  ev: null, offOpen: false, frame: false,
 };
 const $ = id => document.getElementById(id);
 const t = key => T[S.lang][key];
@@ -49,7 +53,9 @@ function announce(msg) { const el = $("live"); el.textContent = ""; setTimeout((
 async function boot() {
   const q = new URLSearchParams(location.hash.slice(1));
   if (q.get("lang") in T) S.lang = q.get("lang");
-  view = createMapView($("map-host"), kind => { S.mapIssues.add(kind); renderMapOverlay(); if (kind === "mapFailed") document.body.classList.add("no-map"); });
+  S.frame = q.get("frame") === "1";
+  document.documentElement.classList.toggle("frame", S.frame);
+  view =createMapView($("map-host"), kind => { S.mapIssues.add(kind); renderMapOverlay(); if (kind === "mapFailed") document.body.classList.add("no-map"); });
   bindStatic();
   const side = [["sources", "data/sources.json"], ["mjosa", "data/mjosa.json"]].map(async ([k, f]) => {
     try { S[k] = await getJSON(f); } catch (e) { S[k] = null; }
@@ -83,7 +89,7 @@ async function choose(slug, want = {}) {
   renderNotice(); renderDrawer(); announce(t("loading")(S.loading));
   await load(slug, (s, feed) => {  // committed together, and only if this is still the latest request
     Object.assign(S, { slug: s, feed, loading: null, loadError: null, warningId: null, day: null, filter: "all",
-      listDay: "all", query: "", expanded: false, listOpen: false });
+      listDay: "all", query: "", expanded: false, listOpen: false, ev: null, offOpen: false });
     $("q").value = "";
     const w = want.warning && warnings().find(x => x.id === want.warning);
     if (w) { S.warningId = w.id; S.day = w.days.some(d => d.date === want.day) ? want.day : maxDay(w); }
@@ -99,7 +105,7 @@ async function choose(slug, want = {}) {
 function selectWarning(id, opts = {}) {
   const w = warnings().find(x => x.id === id);
   if (!w) return;
-  S.warningId = id; S.expanded = false; S.listOpen = false;
+  S.warningId = id; S.expanded = false; S.listOpen = false; S.ev = null; S.offOpen = false;
   S.day = S.listDay !== "all" && w.days.some(d => d.date === S.listDay) ? S.listDay : maxDay(w);
   render();
   syncMap(true);
@@ -110,7 +116,7 @@ function selectWarning(id, opts = {}) {
 function deselect() {
   const id = S.warningId;
   if (!id) return;
-  S.warningId = null; S.day = null; S.expanded = false;
+  S.warningId = null; S.day = null; S.expanded = false; S.ev = null; S.offOpen = false;
   render();
   syncMap(true);
   announce(t("overview"));
@@ -146,6 +152,14 @@ function bindStatic() {
     if (S.warningId) deselect();
   });
   window.matchMedia("(max-width: 759px)").addEventListener("change", () => render());
+  new ResizeObserver(syncSheetVar).observe($("details"));
+}
+
+const peekInset = () => (!isPhone() || !selected() ? 0 : Math.min($("details").offsetHeight, Math.round($("shell").clientHeight * 0.52)));
+function syncSheetVar() {  // map overlays on the phone sit above the bottom sheet; with little map left (big text) they are dropped
+  const sh = $("shell"), sheet = isPhone() && selected() ? $("details").offsetHeight : 0;
+  sh.style.setProperty("--sheet-h", `${sheet}px`);
+  sh.classList.toggle("tight", isPhone() && sh.clientHeight - Math.min(sheet, sh.clientHeight * 0.52) < 240);
 }
 
 // ---- rendering ------------------------------------------------------------------------------------------------
@@ -169,6 +183,7 @@ function renderShell() {
   $("btn-list").hidden = !selected();
   $("btn-list").setAttribute("aria-expanded", String(S.listOpen));
   $("btn-list").textContent = `☰ ${t("list")}`;
+  syncSheetVar();
 }
 
 function updateHash() {
@@ -177,13 +192,14 @@ function updateHash() {
   if (S.warningId) { q.set("w", S.warningId); if (S.day) q.set("day", S.day); }
   q.set("lang", S.lang);
   if ($("demo").open) q.set("notify", "1");
+  if (S.frame) q.set("frame", "1");
   history.replaceState(null, "", "#" + q.toString());
 }
 
 function langToggle() {
   return h("div", { class: "lang", role: "group", "aria-label": t("language") },
     ...["nb", "en"].map(l => h("button", { type: "button", "data-key": `lang:${l}`, lang: l, "aria-pressed": String(S.lang === l),
-      "aria-label": l === "nb" ? "Norsk" : "English", onclick: () => { S.lang = l; render(); } }, l === "nb" ? "NO" : "EN")));
+      "aria-label": l === "nb" ? "Norsk" : "English", onclick: () => { S.lang = l; S.ev = null; render(); } }, l === "nb" ? "NO" : "EN")));
 }
 
 function stateBadge(f) {
@@ -320,6 +336,7 @@ function renderDetails() {
   const showGauge = S.mjosa && w.hazard === "flood" && (S.mjosa.municipalities || []).includes(w.municipality_id);
   const wide = !isPhone();
   el.replaceChildren(...[
+    isPhone() ? grip() : null,
     h("div", { class: "det-head" },
       h("button", { type: "button", class: "back", "data-key": "back", "aria-label": t("back"), onclick: deselect }, "‹"),
       h("h2", { id: "det-h", tabindex: "-1" }, `${w.municipality} · ${hz(w.hazard)}`)),
@@ -329,14 +346,9 @@ function renderDetails() {
       h("p", { class: `fact-line l${d.level}`, "aria-live": "off" },
         h("span", { class: "sw", style: `background:${LEVEL_HEX[d.level]};border-color:${LEVEL_LINE[d.level]}` }),
         dayFactText(w, d.date))),
-    h("section", { class: "card summary", "aria-labelledby": "sum-h" }, h("h3", { id: "sum-h" }, t("summary")),
-      h("p", { lang: S.lang }, S.lang === "nb" ? w.text_nb : w.text_en),
-      S.lang === "en" ? h("p", { class: "small muted", lang: "en" }, w.unofficial_en) : null,
-      h("p", { class: "small muted" }, t("reviewNote")),
-      h("p", null, h("a", { href: f.source_url, target: "_blank", rel: "noopener" }, t("officialLink"), " ↗"))),
+    summaryCard(f, w),
     isPhone() ? h("button", { type: "button", class: "expand-btn", "data-key": "expand", "aria-expanded": String(S.expanded),
-      onclick: () => { S.expanded = !S.expanded; renderDetails(); renderShell(); $("details").querySelector("[data-key=expand]").focus(); } },
-    S.expanded ? t("lessDetails") : t("moreDetails")) : null,
+      onclick: () => setExpanded(!S.expanded) }, S.expanded ? t("lessDetails") : t("moreDetails")) : null,
     h("div", { class: "more" },
       w.withheld ? h("div", { class: "card withheld", role: "note" }, h("b", null, f.withheld_text)) : officialText(f, w),
       w.hazard === "flood" ? h("details", { class: "card", open: wide }, h("summary", null, t("layers")), zoneInfo(w, zs)) : null,
@@ -364,12 +376,143 @@ function overviewCard(f) {
     h("p", null, h("a", { href: f.source_url, target: "_blank", rel: "noopener" }, t("officialLink"), " ↗")));
 }
 
+// ---- bottom sheet (phone) -------------------------------------------------------------------------------------
+function setExpanded(v) {
+  S.expanded = v; renderShell();
+  const d = $("details"), eb = d.querySelector("[data-key=expand]"), g = d.querySelector("[data-key=grip]");
+  if (eb) { eb.textContent = v ? t("lessDetails") : t("moreDetails"); eb.setAttribute("aria-expanded", String(v)); }
+  if (g) g.setAttribute("aria-expanded", String(v));
+  if (!v) d.scrollTop = 0;
+}
+
+function grip() {
+  const g = h("button", { type: "button", class: "grip", "data-key": "grip", "aria-expanded": String(S.expanded), "aria-label": t("sheet") },
+    h("span", { class: "bar", "aria-hidden": "true" }));
+  const sheet = $("details");
+  let id = null, y0 = 0, h0 = 0, moved = 0;
+  g.addEventListener("pointerdown", e => {
+    if (e.button) return;
+    id = e.pointerId; y0 = e.clientY; h0 = sheet.offsetHeight; moved = 0; g.setPointerCapture(id);
+  });
+  g.addEventListener("pointermove", e => {
+    if (e.pointerId !== id) return;
+    const dy = y0 - e.clientY;
+    moved = Math.max(moved, Math.abs(dy));
+    if (moved < 6) return;
+    sheet.classList.add("dragging");
+    sheet.style.maxHeight = `${Math.round(Math.min($("shell").clientHeight - 52, Math.max(120, h0 + dy)))}px`;
+  });
+  const end = e => {
+    if (e.pointerId !== id) return;
+    const dy = y0 - e.clientY;
+    id = null;
+    sheet.classList.remove("dragging"); sheet.style.maxHeight = "";
+    if (e.type === "pointercancel") return;
+    if (moved < 6) setExpanded(!S.expanded);
+    else if (Math.abs(dy) > 40) setExpanded(dy > 0);
+  };
+  g.addEventListener("pointerup", end); g.addEventListener("pointercancel", end);
+  g.addEventListener("click", e => { if (e.detail === 0) setExpanded(!S.expanded); });  // keyboard; pointers are handled above
+  return g;
+}
+
+// ---- show source: closest matching NVE text, by word overlap (computed at export; see src/hazard/app.py) -------
+const evRows = w => (S.lang === "nb" ? w.evidence.nb : w.evidence.en);  // null when English is not mapped sentence by sentence
+function activeMatches(w) {
+  if (!w.evidence || !S.ev) return [];
+  if (S.ev.all) return w.evidence.whole;
+  const rows = evRows(w);
+  return (rows && rows[S.ev.i] && rows[S.ev.i].matches) || [];
+}
+
+function summaryCard(f, w) {
+  const ev = w.evidence, rows = ev && evRows(w), text = S.lang === "nb" ? w.text_nb : w.text_en;
+  const body = rows
+    ? h("div", { class: "sents", lang: S.lang, role: "group", "aria-label": t("evHint") }, ...rows.map((r, i) => h("button", {
+      type: "button", class: "sent", "data-key": `sent:${i}`, "aria-pressed": String(!!S.ev && !S.ev.all && S.ev.i === i),
+      "aria-label": `${t("sentenceN")(i + 1, rows.length)}: ${r.text}. ${t("evTitle")}`, onclick: () => showSource({ i }) },
+    h("span", { class: "sent-text" }, r.text), h("span", { class: "sent-src", "aria-hidden": "true" }, t("source")))))
+    : h("p", { lang: S.lang }, text);
+  return h("section", { class: "card summary", id: "sum-card", "aria-labelledby": "sum-h" }, h("h3", { id: "sum-h" }, t("summary")),
+    body,
+    ev && !rows ? h("button", { type: "button", class: "small-btn ghost", "data-key": "sent:all", "aria-pressed": String(!!S.ev && !!S.ev.all),
+      onclick: () => showSource({ all: true }) }, t("evWhole")) : null,
+    ev ? evStatus(w, rows) : (w.withheld ? h("p", { class: "small muted" }, t("evOff")) : null),
+    S.lang === "en" ? h("p", { class: "small muted", lang: "en" }, w.unofficial_en) : null,
+    h("p", { class: "small muted" }, t("reviewNote")),
+    h("p", null, h("a", { href: f.source_url, target: "_blank", rel: "noopener" }, t("officialLink"), " ↗")));
+}
+
+function evStatus(w, rows) {
+  const box = h("div", { class: S.ev ? "ev-status on" : "ev-status", role: "status" });
+  if (!S.ev) {
+    box.append(h("p", { class: "small muted" }, rows ? t("evHint") : t("evEnWhole")));    return box;
+  }
+  const ms = activeMatches(w);
+  box.append(...[h("p", { class: "ev-title" }, h("b", null, t("evTitle"))),
+    h("p", { class: ms.length ? "ev-found" : "ev-none" }, ms.length ? t("evFound")(ms.length) : t("evNone")),
+    S.lang === "en" && rows ? h("p", { class: "small muted" }, t("evEnSentence")) : null,
+    S.lang === "en" && !rows ? h("p", { class: "small muted" }, t("evEnWhole")) : null,
+    h("p", { class: "small muted" }, t("evNote")),
+    h("div", { class: "row" },
+      ms.length ? h("button", { type: "button", class: "small-btn", "data-key": "ev-go", onclick: () => scrollToMark(true) }, t("evGo")) : null,
+      h("button", { type: "button", class: "small-btn ghost", "data-key": "ev-clear", onclick: () => { S.ev = null; refreshEvidence("sent:0"); } }, t("evClear")))].filter(Boolean));
+  return box;
+}
+
+function refreshEvidence(focusKey) {
+  const w = selected();
+  if (!w) return;
+  const sum = $("sum-card"), off = $("off-card");
+  if (sum) sum.replaceWith(summaryCard(S.feed, w));
+  if (off) off.replaceWith(officialText(S.feed, w));
+  const el = focusKey && $("details").querySelector(`[data-key="${CSS.escape(focusKey)}"]`);
+  if (el) el.focus({ preventScroll: true });
+}
+
+function showSource(sel) {
+  const w = selected();
+  if (!w || !w.evidence) return;
+  const wasPeek = isPhone() && !S.expanded;
+  S.ev = sel; S.offOpen = true;
+  if (wasPeek) setExpanded(true);
+  refreshEvidence(sel.all ? "sent:all" : `sent:${sel.i}`);
+  const n = activeMatches(w).length;
+  announce(n ? `${t("evTitle")}: ${t("evFound")(n)}` : t("evNone"));
+  if (n) setTimeout(() => scrollToMark(false), wasPeek && !prefersReducedMotion() ? 300 : 30);
+}
+
+function scrollToMark(focus) {
+  const sheet = $("details"), m = sheet.querySelector("mark.ev-mark");
+  if (!m) return;
+  const top = sheet.scrollTop + m.getBoundingClientRect().top - sheet.getBoundingClientRect().top - sheet.clientHeight / 3;
+  sheet.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  if (focus) { m.setAttribute("tabindex", "-1"); m.focus({ preventScroll: true }); }
+}
+
+function marked(text, ranges) {
+  if (!ranges) return text;
+  const out = [];
+  let pos = 0;
+  for (const [a, b] of [...ranges].sort((x, y) => x[0] - y[0])) {
+    if (a < pos) continue;
+    out.push(text.slice(pos, a), h("mark", { class: "ev-mark" }, h("span", { class: "sr-only" }, t("evMatch")), text.slice(a, b)));
+    pos = b;
+  }
+  out.push(text.slice(pos));
+  return out;
+}
+
 function officialText(f, w) {
   if (!w.official.length) return null;
-  return h("details", { class: "card official" }, h("summary", null, t("official")),
-    ...w.official.map(o => h("div", { class: "og" }, h("h4", null, o.dates.map(x => fmtDay(x, S.lang)).join(", ")),
+  const ms = activeMatches(w), by = new Map();
+  for (const [g, k, , , a, b] of ms) { const key = `${g}:${k}`; if (!by.has(key)) by.set(key, []); by.get(key).push([a, b]); }
+  return h("details", { class: "card official", id: "off-card", open: S.offOpen, ontoggle: e => { S.offOpen = e.target.open; } },
+    h("summary", null, t("official")),
+    ms.length ? h("p", { class: "small ev-legend" }, h("mark", { class: "ev-sample" }, t("evTitle"))) : null,
+    ...w.official.map((o, g) => h("div", { class: "og" }, h("h4", null, o.dates.map(x => fmtDay(x, S.lang)).join(", ")),
       h("dl", null, ...Object.entries(f.official_labels).filter(([k]) => o[k]).flatMap(([k, lbl]) =>
-        [h("dt", { lang: "en" }, lbl), h("dd", { lang: "nb" }, o[k])])))));
+        [h("dt", { lang: "en" }, lbl), h("dd", { lang: "nb" }, marked(o[k], by.get(`${g}:${k}`)))])))));
 }
 
 function provenance(f, w) {
@@ -456,6 +599,7 @@ async function syncMap(animate) {
   const w = selected();
   if (w) {
     const req = ++zoneReq;
+    view.inset = peekInset();
     await view.setLevels({ [w.municipality_id]: levelOn(w, S.day) }, w.municipality_id);
     view.setZones(null, []);
     if (animate || !view.framedId || view.framedId !== w.municipality_id) { view.frame(w.municipality_id, animate); view.framedId = w.municipality_id; }
@@ -465,6 +609,7 @@ async function syncMap(animate) {
     renderDetailsZones(w);
   } else {
     zoneReq++;
+    view.inset = 0;
     const lv = {};
     for (const x of filtered()) {
       const l = S.listDay === "all" ? x.max_level : levelOn(x, S.listDay);
@@ -523,7 +668,7 @@ function renderMapOverlay() {
   $("btn-3d").setAttribute("aria-pressed", String(view.mode === "3d"));
   $("btn-3d").disabled = S.mapIssues.has("terrainDown");
   $("btn-3d").title = view.mode === "3d" ? t("terrainNote") : "";
-  $("btn-reset").textContent = t("reset");
+  $("btn-reset").replaceChildren(h("span", { class: "ico", "aria-hidden": "true" }, "↺"), h("span", { class: "rt" }, t("reset")));
   $("btn-reset").setAttribute("aria-label", w ? t("resetLabel") : t("overviewLabel"));
   $("map-tools").setAttribute("aria-label", t("map"));
   $("terrain-note").hidden = view.mode !== "3d";
@@ -568,7 +713,10 @@ function notification() {
 
 function openDemo(notified) {
   const dlg = $("demo"), now = new Date(), n = notified ? notification() : null;
-  const goApp = () => { dlg.close(); if (S.warningId) deselect(); $("q").focus(); };
+  const goApp = () => {  // focus the list, not the search box: that would open the keyboard on a phone
+    dlg.close(); if (S.warningId) deselect();
+    $("list-items").focus({ preventScroll: true });
+  };
   $("demo-screen").replaceChildren(
     h("div", { class: "clock" }, now.toLocaleTimeString("nb-NO", { hour: "2-digit", minute: "2-digit" })),
     h("div", { class: "date" }, now.toLocaleDateString(S.lang === "nb" ? "nb-NO" : "en-GB", { weekday: "long", day: "numeric", month: "long" })),
@@ -577,6 +725,7 @@ function openDemo(notified) {
       : h("p", { class: "quiet" }, S.feed && S.feed.status === "pending" ? t("pendingTitle") : t("noNew")),
     h("button", { type: "button", class: "ghost light", onclick: goApp }, t("openApp")),
     h("p", { class: "hint" }, n ? t("demoHint") : ""));
+  dlg.classList.toggle("full", S.frame || window.matchMedia("(max-width: 519px)").matches);
   if (!dlg.open) dlg.showModal();
   updateHash();
 }

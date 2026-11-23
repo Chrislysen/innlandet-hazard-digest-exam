@@ -1,0 +1,108 @@
+/* Farevarsel Innlandet: shared look for every demo page (Stage, Behind the glass, Break it, Storm Hans replay).
+   System fonts only. No external requests. Class prefix: fv-.
+   Pages should also carry an inline copy of the :root block below, so they still work if this file is not served. */
+
+:root {
+  --ink: #0b1220;      /* page background */
+  --panel: #111a2e;    /* cards, panels */
+  --line: #22304d;     /* borders, dividers */
+  --text: #e8eefb;     /* primary text */
+  --muted: #93a4c4;    /* secondary text (at least 4.5:1 on --ink and --panel) */
+  --accent: #2dd4bf;   /* verified / caught / accepted */
+  --reject: #ff6b6b;   /* wrong / failed */
+  --lvl2: #f2c94c;     /* warning level 2, yellow */
+  --lvl3: #f2994a;     /* warning level 3, orange */
+  --lvl4: #eb5757;     /* warning level 4, red */
+
+  --fv-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fv-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --fv-radius: 12px;
+  --fv-ease: cubic-bezier(.2, .7, .2, 1);
+  --fv-line2: #34466b;   /* stronger border */
+  --fv-sunk: #080e1b;    /* sunken blocks (evidence, terminals) */
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--ink); color: var(--text); font-family: var(--fv-sans); }
+[hidden] { display: none !important; }
+a { color: inherit; }
+.fv-mono { font-family: var(--fv-mono); }
+.fv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* visible keyboard focus, on every interactive element */
+:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; border-radius: 6px; }
+.fv-btn:focus-visible { border-radius: 10px; }
+
+/* ---------- page header: product name + small nav ---------- */
+.fv-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 10px 28px;
+  border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 70%, var(--ink)); }
+.fv-brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 19px; letter-spacing: .005em;
+  color: var(--text); text-decoration: none; white-space: nowrap; }
+.fv-mark { width: 22px; height: 22px; flex: none; border-radius: 5px; background:
+  linear-gradient(var(--lvl4), var(--lvl4)) 100% 100% / 6px 100% no-repeat,
+  linear-gradient(var(--lvl3), var(--lvl3)) 50% 100% / 6px 68% no-repeat,
+  linear-gradient(var(--lvl2), var(--lvl2)) 0 100% / 6px 38% no-repeat; }
+.fv-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.fv-nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border: 1px solid transparent;
+  border-radius: 9px; color: var(--muted); font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap;
+  transition: color .2s var(--fv-ease), background .2s var(--fv-ease), border-color .2s var(--fv-ease); }
+.fv-nav a:hover { color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); }
+.fv-nav a[aria-current="page"] { color: var(--text); border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  background: color-mix(in srgb, var(--accent) 12%, transparent); }
+
+/* ---------- footer line ---------- */
+.fv-footer { padding: 10px 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; line-height: 1.4; }
+
+/* ---------- headings, panels, cards ---------- */
+.fv-kicker { font: 700 12.5px/1.2 var(--fv-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.fv-title { margin: 0; font-weight: 800; letter-spacing: -.01em; line-height: 1.05; }
+.fv-panel, .fv-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--fv-radius); }
+.fv-card { padding: 16px 18px; }
+
+/* ---------- buttons ---------- */
+.fv-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 10px 20px;
+  border-radius: 10px; border: 2px solid var(--fv-line2); background: transparent; color: var(--text); font: 700 17px/1.1 var(--fv-sans);
+  cursor: pointer; touch-action: manipulation; transition: background .2s var(--fv-ease), border-color .2s var(--fv-ease), transform .2s var(--fv-ease); }
+.fv-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--text) 8%, transparent); border-color: var(--muted); }
+.fv-btn:active:not(:disabled) { transform: translateY(1px); }
+.fv-btn:disabled { cursor: default; opacity: .55; }
+.fv-btn-primary { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.fv-btn-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 86%, #fff); border-color: color-mix(in srgb, var(--accent) 86%, #fff); }
+.fv-btn-quiet { border-color: var(--line); color: var(--muted); }
+.fv-btn-quiet:hover:not(:disabled) { color: var(--text); }
+.fv-btn-danger { background: var(--reject); border-color: var(--reject); color: var(--ink); }
+
+/* ---------- status pills: icon + word, never colour alone ---------- */
+.fv-pill { --c: var(--muted); display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 9px; border-radius: 99px;
+  border: 1px solid color-mix(in srgb, var(--c) 70%, transparent); background: color-mix(in srgb, var(--c) 14%, var(--panel));
+  color: var(--c); font: 700 12.5px/1.1 var(--fv-mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.fv-pill::before { content: "?"; display: inline-grid; place-items: center; width: 17px; height: 17px; flex: none; border-radius: 50%;
+  background: var(--c); color: var(--ink); font: 800 11px/1 var(--fv-sans); letter-spacing: 0; }
+.fv-pill.fv-ok { --c: var(--accent); }
+.fv-pill.fv-ok::before { content: "\2713"; }
+.fv-pill.fv-fail { --c: var(--reject); }
+.fv-pill.fv-fail::before { content: "\2715"; }
+.fv-pill.fv-waiting { --c: var(--lvl2); }
+.fv-pill.fv-waiting::before { content: "\2026"; padding-bottom: 3px; }
+.fv-pill.fv-warn { --c: var(--lvl3); }
+.fv-pill.fv-warn::before { content: "!"; }
+.fv-pill.fv-unknown { --c: var(--muted); border-style: dashed; }
+.fv-pill.fv-unknown::before { content: "?"; }
+.fv-pill-lg { font-size: 16px; padding: 8px 16px 8px 12px; gap: 10px; }
+.fv-pill-lg::before { width: 22px; height: 22px; font-size: 14px; }
+
+/* ---------- monospace evidence blocks ---------- */
+.fv-evidence { margin: 0; padding: 12px 14px; background: var(--fv-sunk); border: 1px solid var(--line); border-radius: 10px;
+  color: #d3def3; font: 13.5px/1.55 var(--fv-mono); white-space: pre-wrap; word-break: break-word; overflow: auto; }
+.fv-evidence mark { background: color-mix(in srgb, var(--reject) 80%, #000); color: #fff; padding: 0 3px; border-radius: 3px; }
+.fv-evidence .fv-hit { display: block; border-left: 3px solid var(--accent); padding-left: 8px; margin-left: -11px; color: var(--text); }
+
+/* ---------- warning-level swatches ---------- */
+.fv-lvl2 { background: var(--lvl2); } .fv-lvl3 { background: var(--lvl3); } .fv-lvl4 { background: var(--lvl4); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+@media (max-width: 760px) { .fv-header { flex-wrap: wrap; padding: 10px 16px; } .fv-footer { padding: 10px 16px; } }

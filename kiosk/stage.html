@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/theme.css">
+<style>
+:root{--ink:#0b1220;--panel:#111a2e;--line:#22304d;--text:#e8eefb;--muted:#93a4c4;--accent:#2dd4bf;--reject:#ff6b6b;
+  --lvl2:#f2c94c;--lvl3:#f2994a;--lvl4:#eb5757;--line2:#34466b;--sunk:#080e1b;--ease:cubic-bezier(.2,.7,.2,1);
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--text);font-family:var(--sans);overflow:hidden}
+body{display:grid;place-items:center}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus{outline:none}
+:focus-visible{outline:.2em solid var(--text);outline-offset:.15em;border-radius:.4em}
+.s-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* one 16:9 screen: everything is sized in em from the width of this box */
+.stage{--u:min(1vw,1.7778vh);width:calc(var(--u)*100);height:calc(var(--u)*56.25);font-size:calc(var(--u)*1.1);line-height:1.4;
+  display:grid;grid-template-columns:32% 68%;min-height:0}
+.phonepane{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7em;padding:1em 0 .8em 1.4em;min-width:0;min-height:0}
+.phone{position:relative;height:calc(100% - 3.6em);aspect-ratio:9/19;max-width:100%;border-radius:2.4em;border:.5em solid #1d2a47;background:#000;
+  box-shadow:0 1.2em 3em rgba(0,0,0,.55),0 0 0 1px var(--line2);overflow:hidden}
+.phone iframe{display:block;width:100%;height:100%;border:0;background:#fff;border-radius:1.9em}
+.phone .load{position:absolute;inset:0;display:grid;place-items:center;padding:1.5em;text-align:center;color:var(--muted);background:var(--panel);font-size:.9em}
+.demo{max-width:100%;text-align:center;color:var(--muted);font-size:.72em;line-height:1.35;padding:0 .4em}
+.demo b{color:var(--text)}
+
+.rail{display:flex;flex-direction:column;gap:.7em;padding:1em 1.8em .8em 1.6em;min-width:0;min-height:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1em}
+.brand{display:inline-flex;align-items:center;gap:.55em;font-weight:800;font-size:1em;text-decoration:none;white-space:nowrap}
+.mark{width:1.15em;height:1.15em;border-radius:.28em;background:linear-gradient(var(--lvl4),var(--lvl4)) 100% 100%/.32em 100% no-repeat,
+  linear-gradient(var(--lvl3),var(--lvl3)) 50% 100%/.32em 68% no-repeat,linear-gradient(var(--lvl2),var(--lvl2)) 0 100%/.32em 38% no-repeat}
+.nav{display:flex;gap:.2em}
+.nav a{display:inline-flex;align-items:center;padding:.3em .7em;border:1px solid transparent;border-radius:.55em;color:var(--muted);font-size:.8em;font-weight:600;text-decoration:none;white-space:nowrap;
+  transition:color .2s var(--ease),background .2s var(--ease)}
+.nav a:hover{color:var(--text);background:color-mix(in srgb,var(--text) 8%,transparent)}
+.nav a[aria-current="page"]{color:var(--text);border-color:color-mix(in srgb,var(--accent) 55%,var(--line));background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.kick{font:700 .62em var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:.45em}
+.sw button{all:unset;box-sizing:border-box;display:flex;gap:.6em;align-items:flex-start;padding:.5em .7em;border:2px solid var(--line2);border-radius:.7em;cursor:pointer;min-height:2.7em;
+  transition:border-color .25s var(--ease),background .25s var(--ease)}
+.sw button:hover{background:color-mix(in srgb,var(--text) 6%,transparent)}
+.sw button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent)}
+.sw button:focus-visible{outline:.2em solid var(--text);outline-offset:.15em}
+.sw .k{flex:none;font:800 .8em var(--mono);width:1.7em;height:1.7em;display:grid;place-items:center;border-radius:.4em;border:1px solid var(--line2);color:var(--muted)}
+.sw button[aria-pressed="true"] .k{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.sw .t{font-weight:700;font-size:.88em;line-height:1.25}
+.why{margin:0;padding:.55em .8em;border-left:.3em solid var(--accent);background:var(--panel);border-radius:0 .6em .6em 0;font-size:.92em}
+.langrow{display:flex;gap:.5em;align-items:center;justify-content:space-between}
+.lang{display:inline-flex;border:2px solid var(--line2);border-radius:.6em;overflow:hidden}
+.lang button{all:unset;box-sizing:border-box;padding:.2em .8em;font:800 .8em var(--mono);cursor:pointer;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--ink)}
+.lang button:focus-visible{outline:.2em solid var(--text);outline-offset:-.2em}
+
+.stages{list-style:none;margin:0;padding:0;display:grid;gap:.35em}
+.stages li{display:grid;grid-template-columns:5.4em 1fr;gap:.2em .7em;align-items:start;padding:.4em .7em;border:1px solid var(--line);border-left-width:.35em;border-radius:.6em;background:var(--panel);
+  animation:s-in .35s var(--ease) both}
+.stages .n{font-weight:700;font-size:.88em;grid-column:1/-1}
+.stages .pill{font:800 .62em var(--mono);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;border:1px solid currentColor;border-radius:99px;padding:.15em .55em;text-align:center;align-self:start}
+.stages .note{font-size:.76em;color:var(--muted);word-break:break-word}
+.stages li.ok{border-left-color:var(--accent)} .stages li.ok .pill{color:var(--accent)}
+.stages li.stop{border-left-color:var(--reject)} .stages li.stop .pill{color:var(--reject)}
+.stages li.flag{border-left-color:var(--lvl3)} .stages li.flag .pill{color:var(--lvl3)}
+.stages li.skip{border-left-color:var(--line2);opacity:.75} .stages li.skip .pill{color:var(--muted);border-style:dashed}
+.stages li.notice{border-left-color:var(--lvl2)} .stages li.notice .pill{color:var(--lvl2)}
+@keyframes s-in{from{opacity:0;transform:translateY(.3em)}to{opacity:1;transform:none}}
+.facts{font:.7em/1.5 var(--mono);color:var(--muted);margin:0;word-break:break-word}
+.facts b{color:var(--text);font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:.5em;margin-top:auto}
+.links a{display:inline-flex;align-items:center;gap:.4em;padding:.45em .9em;border:2px solid var(--line2);border-radius:.65em;font-weight:700;font-size:.85em;text-decoration:none;
+  transition:background .2s var(--ease),border-color .2s var(--ease)}
+.links a:hover{background:color-mix(in srgb,var(--text) 8%,transparent);border-color:var(--muted)}
+.keys{font-size:.66em;color:var(--muted);margin-left:auto;align-self:center}
+.keys kbd{font:700 .95em var(--mono);border:1px solid var(--line2);border-bottom-width:2px;border-radius:.3em;padding:0 .3em;background:var(--panel)}
+@media (prefers-reduced-motion:reduce){.stages li,.sw button,.nav a,.links a{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <section class="phonepane" aria-label="Phone app">
+    <div class="phone" id="phone"><div class="load" id="load">Preparing the demo feed&hellip;</div></div>
+    <p class="demo"><b>Demo feed: template text, approved in a sandbox for this demonstration</b><br>Not a live warning. The real out/ folder is untouched.</p>
+  </section>
+  <section class="rail" aria-label="Pipeline status">
+    <div class="top">
+      <a class="brand" href="/stage"><span class="mark" aria-hidden="true"></span>Farevarsel Innlandet</a>
+      <nav class="nav" aria-label="Demo pages"><a href="/stage" aria-current="page">Stage</a><a href="/glass">Behind the glass</a><a href="/">Break it</a><a href="/replay">Storm Hans replay</a></nav>
+    </div>
+    <div class="langrow"><span class="kick">Scenario</span>
+      <div class="lang" role="group" aria-label="Language of the phone app"><button type="button" data-l="nb" aria-pressed="true">NO</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+    </div>
+    <div class="sw" id="sw" role="group" aria-label="Scenario"></div>
+    <p class="why" id="why" aria-live="polite"></p>
+    <span class="kick">What the pipeline did with this data</span>
+    <ol class="stages" id="stages"></ol>
+    <p class="facts" id="facts"></p>
+    <div class="links">
+      <a href="/glass">Behind the glass &rarr;</a><a href="/">Break it kiosk &rarr;</a><a href="/replay">Storm Hans replay &rarr;</a>
+      <span class="keys"><kbd>1</kbd>&ndash;<kbd>4</kbd> scenario &middot; <kbd>L</kbd> language</span>
+    </div>
+  </section>
+</div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const h = (tag, attrs, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) { if (v == null || v === false) continue; if (k === "class") e.className = v; else e.setAttribute(k, v === true ? "" : v); }
+  for (const c of kids.flat(2)) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return e;
+};
+const SC = [
+  { id: "gran", slug: "gran-2025-10-03", hash: "w=3446-flood", title: "Gran: the level changes",
+    why: "Real NVE warning for Gran whose level goes yellow, orange, yellow. Days and levels are written by code, never by the AI." },
+  { id: "hans", slug: "hans-2023-08-07", hash: "", title: "Storm Hans, 7-9 Aug 2023",
+    why: "Real archived warnings for many municipalities at once, flood and landslide. Pick a day and the map follows." },
+  { id: "broken", slug: "truncated", hash: "", title: "Broken feed",
+    why: "A cut-off download. The system says “unable to determine” and never an all-clear." },
+  { id: "injection", slug: "injection", hash: "", open: f => (f.warnings || []).find(x => x.withheld), title: "Injection in the warning text",
+    why: "Official text that contains instructions is withheld; the app says so instead of showing it." },
+];
+const S = { i: 0, lang: "nb", feeds: {}, base: null, idx: null, seq: 0 };
+
+async function getJSON(u) { const r = await fetch(u); if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); }
+async function feedOf(slug) {
+  if (!S.base) { const cur = await getJSON("/app/feed/current.json"); S.base = "/app/feed/" + cur.base; S.idx = await getJSON(S.base + "index.json"); }
+  return S.feeds[slug] || (S.feeds[slug] = await getJSON(`${S.base}${slug}.json`));
+}
+const plural = (n, w, pl) => `${n} ${n === 1 ? w : pl || w + "s"}`;
+
+function stagesOf(f) {
+  const w = f.warnings || [], withheld = w.filter(x => x.withheld).length, days = f.covered_days || [];
+  const row = (cls, pill, name, note) => ({ cls, pill, name, note });
+  if (f.status === "unable")
+    return [row("stop", "Stopped", "Fetch and data-quality guard", f.reason || "the data were not complete"),
+      row("skip", "Not reached", "Draft", "no text is written from incomplete data"),
+      row("skip", "Not reached", "Rule checker", ""), row("skip", "Not reached", "Human approval", ""),
+      row("notice", "Notice", "Phone app", "shows “unable to determine”, never an all-clear")];
+  if (f.status !== "approved")
+    return [row("ok", "Passed", "Fetch and data-quality guard", ""), row("ok", "Done", "Draft", ""), row("ok", "Passed", "Rule checker", ""),
+      row("notice", "Waiting", "Human approval", "waiting for a person"), row("skip", "Not reached", "Phone app", "shows only that a digest is waiting")];
+  return [row("ok", "Passed", "Fetch and data-quality guard", `${plural(w.length, "warning")} over ${plural(days.length, "day")}`),
+    row("ok", "Done", "Draft", `backend: ${f.backend || "n/a"}. Template text; the AI is not called in this demo`),
+    row(withheld ? "flag" : "ok", withheld ? "Flagged" : "Passed", "Rule checker", withheld ? `official text withheld for ${plural(withheld, "warning")}: it contains instructions` : "every entry matches the data"),
+    row("ok", "Approved", "Human approval", "approved in a sandbox for this demonstration"),
+    row("ok", "Shown", "Phone app", "shows the approved text")];
+}
+function paint(f, sc) {
+  $("#why").textContent = sc.why;
+  $("#stages").replaceChildren(...stagesOf(f).map(s => h("li", { class: s.cls }, h("span", { class: "n" }, s.name),
+    h("span", { class: "pill" }, s.pill), h("span", { class: "note" }, s.note))));
+  $("#facts").replaceChildren(h("b", null, "From the feed: "), `${sc.slug}.json · status ${f.status}` + (f.run ? ` · run ${f.run}` : ""),
+    ...(f.label ? [h("br"), f.label] : []));
+}
+function paintSwitch() {
+  $("#sw").replaceChildren(...SC.map((sc, i) => h("button", { type: "button", "aria-pressed": String(i === S.i), onclick: () => pick(i) },
+    h("span", { class: "k", "aria-hidden": "true" }, i + 1), h("span", { class: "t" }, sc.title))));
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === S.lang)));
+}
+function frame(sc, f) {  // a new iframe each time: the app reads its hash once, when it starts
+  const q = new URLSearchParams(sc.hash), w = sc.open && sc.open(f);
+  if (w) q.set("w", w.id); q.set("s", sc.slug); q.set("lang", S.lang); q.set("frame", "1");
+  const ifr = h("iframe", { title: S.lang === "nb" ? "Telefonappen" : "Phone app", src: "/app/#" + [...q].map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&"), allow: "" });
+  const ph = $("#phone"), old = ph.querySelector("iframe");
+  ifr.addEventListener("load", () => { $("#load").hidden = true; });
+  ph.append(ifr); if (old) old.remove();
+}
+async function pick(i) {
+  S.i = i; const sc = SC[i], my = ++S.seq;
+  paintSwitch();
+  const u = new URL(location.href); u.searchParams.set("s", sc.id); u.searchParams.set("lang", S.lang); history.replaceState(null, "", u);
+  try {
+    const f = await feedOf(sc.slug);
+    if (my !== S.seq) return;
+    paint(f, sc); frame(sc, f);
+  } catch (e) {
+    $("#load").hidden = false; $("#load").textContent = "Could not load the demo feed: " + e.message;
+  }
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => { S.lang = b.dataset.l; pick(S.i); }));
+addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/^[1-4]$/.test(e.key)) pick(+e.key - 1);
+  else if (e.key === "l" || e.key === "L") { S.lang = S.lang === "nb" ? "en" : "nb"; pick(S.i); }
+});
+const P = new URLSearchParams(location.search);
+S.lang = P.get("lang") === "en" ? "en" : "nb";
+const start = SC.findIndex(s => s.id === P.get("s"));
+pick(start >= 0 ? start : 0);
+</script>
+</body>
+</html>

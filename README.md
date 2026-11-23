@@ -156,6 +156,22 @@ Deep links for the demo: `#s=gran-2025-10-03&w=3446-flood&lang=en`, `#s=hans-202
 Base map and terrain load online; offline the app still shows the outline and flood zones from `app/data/`
 (made by `scripts/fetch_map_data.py`; needs `pip install -r requirements-build.txt`, build time only).
 
+## Demonstration site
+One local server shows the whole project in one look (`python scripts/kiosk.py`, then http://127.0.0.1:8765/stage).
+It uses stored runs and the template backend only: no model call, no network needed except map tiles, no cost.
+
+<img src="docs/img/stage.png" width="100%" alt="Stage: the phone app in a phone frame next to what each pipeline stage did with the data, with four scenario buttons">
+
+| | |
+|---|---|
+| <img src="docs/img/glass.png" alt="Behind the glass: the checker's verdict on a stored agent draft, one entry rejected with the recorded problem text"> | <img src="docs/img/kiosk.png" alt="Break it: the same fault run through the last version that got it wrong and through today's code"> |
+| **Behind the glass** (`/glass`): one real warning window through the pipeline, replayed from the stored AI run: draft, the checker's recorded verdict, the repair, the human gate. A second story shows a case where the checker was wrong (F22). | **Break it** (`/`): pick a fault; it runs through the last version that got it wrong and through today's code. |
+| <img src="docs/img/replay.png" alt="Storm Hans replay: 7 August 2023, warning counts, Mjøsa level and today's pipeline"> | <img src="docs/img/phone_source.png" width="300" alt="Phone: NVE's official advice with the sentences closest to the tapped summary sentence highlighted"> |
+| **Storm Hans replay** (`/replay`): the archived August 2023 windows through today's code, with the Mjøsa gauge. | **Show source** (app): tap a summary sentence and the closest NVE sentences are highlighted. It is a word-overlap match, labelled as such, not a check of meaning. |
+
+The stage feed is template text approved inside a temporary sandbox and labelled as a demo; the real `out/` is never
+touched. Details and take URLs for recording: [`docs/DEMO.md`](docs/DEMO.md).
+
 ## Run it
 Python 3.11+, standard library only. Optional: [Claude Code CLI](https://claude.com/claude-code) for `--backend claude`.
 ```powershell
@@ -169,7 +185,7 @@ python -m hazard demo                                              # every stage
 python -m hazard eval                           # development set, template, free
 python -m hazard eval --backend claude --max-total-usd 2
 python -m hazard eval --split heldout           # held-out set: final evaluation only
-python -m unittest discover -s tests -v         # 133 tests (1 live test skipped)
+python -m unittest discover -s tests -v         # 157 tests (1 live test skipped)
 ```
 Each run writes `out/run_*/` with `items.json`, `draft.json`, `digest.md`, `digest.html` and `log.json` (attempts,
 checker problems, measured and assumed cost, fallback). Optional settings in the git-ignored `.env` (see

@@ -80,6 +80,68 @@ class AppExportTests(unittest.TestCase):
         self.assertTrue(w["withheld"])
         self.assertEqual(w["official"], [])
 
+    OFFICIAL = [{"dates": ["2026-10-29"],
+                 "main": "Varsel om flomfare, gult nivå for deler av Østlandet",
+                 "warning": "Kraftig snøsmelting vil føre til økende vannføring i vassdrag som drenerer områder der det "
+                            "fortsatt ligger snø. Reguleringer vil i noen tilfelle virke flomdempende.",
+                 "advice": "Hold deg oppdatert om situasjonen. Hold deg unna elver og bekker med stor vannføring.",
+                 "consequence": "Lokale oversvømmelser og erosjonsskader i bekker og elver."}]
+
+    def test_evidence_finds_the_source_sentence_for_copied_text(self):
+        copied = "Hold deg unna elver og bekker med stor vannføring."
+        ev = app.build_evidence(f"{copied} Dette handler om noe helt annet.", "Stay away from rivers. Something else.",
+                                self.OFFICIAL)
+        first, second = ev["nb"]
+        self.assertEqual(first["text"], copied)
+        g, field, idx, score, start, end = first["matches"][0]
+        self.assertEqual((g, field, idx), (0, "advice", 1))
+        self.assertEqual(self.OFFICIAL[g][field][start:end], copied)
+        self.assertGreaterEqual(score, 0.9)
+        self.assertEqual(second["matches"], [])
+        self.assertTrue(ev["en_by_sentence"])
+        self.assertEqual(ev["en"][0]["matches"], first["matches"])
+        self.assertEqual(ev["en"][1]["matches"], [])
+
+    def test_evidence_matches_a_reworded_sentence_and_stays_in_the_source(self):
+        ev = app.build_evidence("Kraftig snøsmelting gir økende vannføring i elver og bekker.", "Snowmelt raises water flow.",
+                                self.OFFICIAL)
+        self.assertEqual(ev["nb"][0]["matches"][0][:3], [0, "warning", 0])
+        for sent in ev["nb"]:
+            for g, field, _, _, a, b in sent["matches"]:
+                self.assertIn(self.OFFICIAL[g][field][a:b], self.OFFICIAL[g][field])
+
+    def test_evidence_is_empty_for_unrelated_text(self):
+        ev = app.build_evidence("Båtutleie åpner igjen i juni.", "Boat rental reopens in June.", self.OFFICIAL)
+        self.assertEqual([s["matches"] for s in ev["nb"]], [[]])
+        self.assertEqual(ev["whole"], [])
+
+    def test_evidence_english_whole_text_when_sentence_counts_differ(self):
+        copied = "Hold deg unna elver og bekker med stor vannføring."
+        ev = app.build_evidence(copied, "Stay away from rivers. Check the stream.", self.OFFICIAL)
+        self.assertFalse(ev["en_by_sentence"])
+        self.assertIsNone(ev["en"])
+        self.assertEqual(ev["whole"][0][:3], [0, "advice", 1])
+
+    def test_exported_evidence_only_points_into_exported_text(self):
+        d = self.run_fixture("historical_hamar_2023")
+        pipeline.approve(d)
+        w = app.export_run(d)["warnings"][0]
+        ev = w["evidence"]
+        self.assertEqual(" ".join(s["text"] for s in ev["nb"]), " ".join(w["text_nb"].split()))
+        for s in ev["nb"] + (ev["en"] or []):
+            self.assertIn(s["text"], w["text_nb"] + " " + w["text_en"])
+            for g, field, idx, score, a, b in s["matches"]:
+                self.assertTrue(w["official"][g][field][a:b].strip())
+                self.assertTrue(0 < score <= 1)
+
+    def test_withheld_official_text_has_no_evidence(self):
+        d = self.run_fixture("synthetic_injection")
+        pipeline.approve(d, allow_flagged=True)
+        w = app.export_run(d)["warnings"][0]
+        self.assertTrue(w["withheld"])
+        self.assertIsNone(w["evidence"])
+        self.assertNotIn("matches", json.dumps(w))
+
     def test_export_uses_latest_run_per_scenario(self):
         first = self.run_fixture("historical_hamar_2023")
         second = self.run_fixture("historical_hamar_2023")
