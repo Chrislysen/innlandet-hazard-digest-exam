@@ -196,10 +196,11 @@ class StageFeedTests(unittest.TestCase):
         with kiosk.LOCK:
             now = (snapshot(config.OUT_DIR), config.KILL_FILE.exists(), config.OUT_DIR, config.KILL_FILE,
                    config.FAILURE_STREAK_FILE, kiosk.hazard_app.FEED_DIR, snapshot(ROOT / "app" / "feed"))
-        self.assertEqual(now[2:6], b[2:6])
-        self.assertEqual(now[1], b[1])
-        self.assertEqual(now[0], b[0])
-        self.assertEqual(now[6], b[6])
+        self.assertEqual(now[2:6], b[2:6], "config paths differ from the ones at class set-up")
+        self.assertEqual(now[1], b[1], "KILL file appeared or disappeared")
+        diff = sorted(set(now[0]) ^ set(b[0]))[:6]  # named entries, so an intermittent failure says what changed
+        self.assertEqual(now[0], b[0], f"real out/ changed; first differing entries: {diff}")
+        self.assertEqual(now[6], b[6], f"app/feed changed: {sorted(set(now[6]) ^ set(b[6]))[:6]}")
 
     def test_feed_lives_in_the_sandbox(self):
         self.assertTrue(str(self.feed).startswith(self.tmp.name))
