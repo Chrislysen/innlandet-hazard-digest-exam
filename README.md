@@ -131,6 +131,21 @@ with the summary. The map starts in 2D; 3D is optional, at a modest tilt and nat
 tiles fail, the warning facts, summary and links stay usable. The lock-screen notification is a demo mode
 (`#notify=1`). Not yet measured: performance on a real phone, 200 % text zoom and widths below 500 px.
 
+### Stand here, and landslides
+<img src="docs/img/stand_hamar.png" width="100%" alt="Stand here: a low 3D view from the Hamar waterfront with NVE's flood zones in blue, a card with the municipality's warning level per day and whether the point is inside NVE's 20-, 200- and 1000-year zones, and a compass dial of the municipalities with warnings around the point">
+
+| | |
+|---|---|
+| <img src="docs/img/landslide_layers.jpg" alt="A landslide warning for Sør-Aurdal with NVE's landslide susceptibility map in brown and registered landslide events as purple dots"> | <img src="docs/img/phone_stand.png" width="260" alt="Stand here on a phone: 3D view and the sheet with the warning days for the municipality"> |
+| **Landslide warnings** open with two NVE layers: where soil and debris slides can occur (NVE's susceptibility map, loaded as NVE's own map image) and the landslides registered in NVE's register (1,668 in Innlandet of the kinds the warning covers; position, kind and year only). | **Stand here** (`#stand=hamar`, a tapped point, or your position on a secure origin): the warning for the municipality you stand in, NVE's zones at that point, registered slides within 1 and 5 km, and a compass of the warnings around you. |
+
+Rules this mode keeps: a warning colour always covers a whole municipality and is never drawn as a smaller zone; flood zones
+and the susceptibility map are labelled as mapped areas, not forecasts; a place without registered slides is not called
+safe; with a broken or unapproved feed the card says "unable to determine", never "no warning". The position is
+computed in the browser and is not stored or sent. The geometry (municipality, inside or outside a zone, distance) was
+checked against an independent shapely calculation for 74 points, all in agreement
+([`logs/standpoint_check.md`](logs/standpoint_check.md)).
+
 What the map may show, and what it may not:
 - **Warning colours come only from the warning itself.** Tap a day and the municipality takes that day's colour.
 - **Flood zones** (NVE, 20-, 200- and 1000-year) are labelled by return period, in blue, with a note that they are
@@ -210,6 +225,8 @@ checker problems, measured and assumed cost, fallback). Optional settings in the
 | Warnings | NVE Varsom API | "Varsler fra Flomvarslingen i Norge og www.varsom.no" / "Varsler fra Jordskredvarslingen i Norge og www.varsom.no"; NLOD |
 | Flood zones | NVE Flomsoner2 map service | Kilde: NVE; NLOD |
 | Lake level | NVE HydAPI, station 2.101.0 | Kilde: NVE; NLOD |
+| Landslide susceptibility (jord- og flomskred) | NVE JordFlomskredAktsomhet map service, shown as NVE's map image (online, not stored) | Kilde: NVE |
+| Registered landslide events | NVE Skredhendelser map service (`scripts/fetch_landslide_data.py`) | Kilde: NVE |
 | Flood levels for Mjøsa | NVE report 3/2025, Table 1-1 | NVE |
 | Municipality outlines, base map | Kartverket | © Kartverket (base map tiles loaded online, not bundled) |
 | Terrain | Terrarium elevation tiles (AWS Open Data) | Tilezen Joerd; includes data from Kartverket |

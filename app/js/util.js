@@ -2,6 +2,7 @@ export const LEVEL_HEX = { 1: "#cfe8d4", 2: "#f2c94c", 3: "#f2994a", 4: "#eb5757
 export const LEVEL_LINE = { 2: "#8a6d00", 3: "#9a4a00", 4: "#a11d1d" };
 export const ZONE_HEX = { 20: "#08519c", 200: "#4292c6", 1000: "#9ecae1" };
 export const ZONE_PERIODS = [20, 200, 1000];
+export const SLIDE_HEX = "#5b2a86";  // registered landslide events: not a warning colour and not a flood-zone blue
 
 export function h(tag, attrs, ...kids) {
   const el = document.createElement(tag);

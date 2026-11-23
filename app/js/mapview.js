@@ -1,15 +1,23 @@
 // One persistent MapLibre map. Selection, day and layer changes update sources, paint and feature state; the map is
 // never rebuilt for a language or day change. If WebGL is unavailable the app works without it.
-import { LEVEL_HEX, LEVEL_LINE, ZONE_HEX, ZONE_PERIODS, getJSON, prefersReducedMotion } from "./util.js";
+import { LEVEL_HEX, LEVEL_LINE, SLIDE_HEX, ZONE_HEX, ZONE_PERIODS, getJSON, prefersReducedMotion } from "./util.js";
 
 const TOPO = "https://cache.kartverket.no/v1/wmts/1.0.0/topo/default/webmercator/{z}/{y}/{x}.png";
 const DEM = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
+// NVE's own map image of "aktsomhetsområder for jord- og flomskred"; requested only while the layer is switched on
+const AKT = "https://kart.nve.no/enterprise/rest/services/JordFlomskredAktsomhet/MapServer/export?bbox={bbox-epsg-3857}"
+  + "&bboxSR=3857&imageSR=3857&size=256,256&format=png32&transparent=true&f=image";
 const INNLANDET = [[8.0, 59.8], [12.9, 62.7]];
 const EMPTY = { type: "FeatureCollection", features: [] };
 const levelColour = ["match", ["coalesce", ["feature-state", "level"], 0],
   2, LEVEL_HEX[2], 3, LEVEL_HEX[3], 4, LEVEL_HEX[4], "rgba(0,0,0,0)"];
 const levelLine = ["match", ["coalesce", ["feature-state", "level"], 0],
   2, LEVEL_LINE[2], 3, LEVEL_LINE[3], 4, LEVEL_LINE[4], "#1b2230"];
+
+let munisP = null;
+export function loadMunis() {  // fetched and parsed once; also used by the "Stand here" card when there is no map
+  return munisP || (munisP = getJSON("data/municipalities.geojson").catch(() => { munisP = null; return null; }));
+}
 
 export function createMapView(host, onIssue) {
   const view = { ok: false, mode: "2d", munis: null, issues: new Set() };
@@ -33,11 +41,14 @@ export function createMapView(host, onIssue) {
           dem2: { type: "raster-dem", tiles: [DEM], tileSize: 256, maxzoom: 14, encoding: "terrarium" },  // hillshade has its own source
           muni: { type: "geojson", data: EMPTY, promoteId: "id", attribution: "Kommunegrenser: © Kartverket" },
           zones: { type: "geojson", data: EMPTY, attribution: "Flomsoner: Kilde: NVE" },
+          akt: { type: "raster", tiles: [AKT], tileSize: 256, minzoom: 7, attribution: "Aktsomhetskart skred: Kilde: NVE" },
+          slides: { type: "geojson", data: EMPTY, attribution: "Skredhendelser: Kilde: NVE" },
         },
         layers: [
           { id: "bg", type: "background", paint: { "background-color": "#e9ece6" } },
           { id: "topo", type: "raster", source: "topo", paint: { "raster-saturation": -0.35, "raster-opacity": 0.9 } },
           { id: "shade", type: "hillshade", source: "dem2", paint: { "hillshade-exaggeration": 0.25 } },
+          { id: "akt", type: "raster", source: "akt", layout: { visibility: "none" }, paint: { "raster-opacity": 0.6 } },
           { id: "muni-fill", type: "fill", source: "muni", paint: { "fill-color": levelColour,
             "fill-opacity": ["case", ["boolean", ["feature-state", "selected"], false], 0.18, 0.24] } },
           ...[1000, 200, 20].map(y => ({ id: `z${y}`, type: "fill", source: "zones",
@@ -46,6 +57,9 @@ export function createMapView(host, onIssue) {
           { id: "muni-sel", type: "line", source: "muni", paint: { "line-color": levelLine,
             "line-width": ["case", ["boolean", ["feature-state", "selected"], false], 3, 0],
             "line-opacity": ["case", ["boolean", ["feature-state", "selected"], false], 1, 0] } },
+          { id: "slides", type: "circle", source: "slides", layout: { visibility: "none" }, paint: {
+            "circle-radius": ["interpolate", ["linear"], ["zoom"], 7, 2.2, 11, 4.5, 14, 7], "circle-color": SLIDE_HEX,
+            "circle-stroke-color": "#fff", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 7, 0.6, 12, 1.5] } },
         ],
       },
     });
@@ -60,6 +74,7 @@ export function createMapView(host, onIssue) {
   map.on("error", e => {
     const src = e && (e.sourceId || (e.source && e.source.id));
     if (src === "topo") issue("basemapDown");
+    else if (src === "akt") issue("aktDown");
     else if (src === "dem" || src === "dem2") { issue("terrainDown"); if (view.mode === "3d") view.setMode("2d"); }
   });
   map.on("webglcontextlost", () => issue("mapFailed"));
@@ -71,11 +86,11 @@ export function createMapView(host, onIssue) {
   // the inline style is ready long before tiles finish ("load" waits for tiles), so wait only for the style
   const loaded = new Promise(res => (map.style && map.style._loaded ? res() : map.once("style.load", res)));
 
-  let munisP = null, outlinesP = null;
-  view.loadMunicipalities = () => munisP || (munisP = (async () => {  // fetched and parsed once
-    try { view.munis = await getJSON("data/municipalities.geojson"); } catch (e) { view.munis = EMPTY; issue("outlinesDown"); }
+  let outlinesP = null;
+  view.loadMunicipalities = async () => {
+    if (!view.munis) { view.munis = await loadMunis(); if (!view.munis) { view.munis = EMPTY; issue("outlinesDown"); } }
     return view.munis;
-  })());
+  };
   const outlines = () => outlinesP || (outlinesP = (async () => {
     await view.loadMunicipalities();
     await loaded;
@@ -97,6 +112,14 @@ export function createMapView(host, onIssue) {
     await loaded;
     map.getSource("zones").setData(geojson || EMPTY);
     for (const y of ZONE_PERIODS) map.setLayoutProperty(`z${y}`, "visibility", periods.includes(y) ? "visible" : "none");
+  };
+
+  // landslide layers: NVE's susceptibility map image (online) and the registered events stored in app/data
+  view.setLandslide = async (on, geojson) => {
+    await loaded;
+    map.setLayoutProperty("akt", "visibility", on.akt ? "visible" : "none");
+    if (on.events && geojson) map.getSource("slides").setData(geojson);
+    map.setLayoutProperty("slides", "visibility", on.events && geojson ? "visible" : "none");
   };
 
   view.frame = async (id, animate) => {
@@ -128,6 +151,6 @@ export function createMapView(host, onIssue) {
 }
 
 function stub(view) {
-  return Object.assign(view, { loadMunicipalities: async () => null, setLevels: async () => {}, setZones: async () => {},
+  return Object.assign(view, { loadMunicipalities: async () => null, setLevels: async () => {}, setZones: async () => {}, setLandslide: async () => {},
     frame: async () => {}, setMode: () => {} });
 }

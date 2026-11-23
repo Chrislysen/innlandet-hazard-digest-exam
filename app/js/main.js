@@ -3,17 +3,23 @@
 // URL hash flags (all optional, combined with &): s=<scenario> w=<warning id> day=<yyyy-mm-dd> lang=nb|en notify=1 (open the
 // phone-notification demo) nomap=1 (test the no-WebGL path) frame=1 (the app runs inside an iframe that already is the phone
 // frame: the notification demo fills the iframe instead of drawing its own bezel, and no safe-area padding is added).
+// stand=<lat>,<lon> | hamar | hamar-centre | lillehammer | gran | lom | 1 opens the "Stand here" mode (position stays in the browser;
+// the address only ever holds a preset key or what the link already had).
 import { T } from "./i18n.js";
-import { h, getJSON, HttpError, fmtDay, fmtDayLong, fmtTime, fmtShort, fmtDate, prefersReducedMotion, LEVEL_HEX, LEVEL_LINE, ZONE_HEX, ZONE_PERIODS } from "./util.js";
+import { h, getJSON, HttpError, fmtDay, fmtDayLong, fmtTime, fmtShort, fmtDate, prefersReducedMotion, LEVEL_HEX, LEVEL_LINE, SLIDE_HEX, ZONE_HEX, ZONE_PERIODS } from "./util.js";
 import { loadIndex, scenarioLoader } from "./feed.js";
 import { createMapView } from "./mapview.js";
 import { gauge } from "./gauge.js";
+import { createStand } from "./standui.js";
+import { parseStand } from "./standpoint.js";
+import { loadSlides, slidesInMunicipality } from "./landslide.js";
 
 const S = {
   lang: "nb", feedInfo: null, bootError: null, slug: null, feed: null, loading: null, loadError: null,
   warningId: null, day: null, filter: "all", listDay: "all", query: "", expanded: false, listOpen: false,
   sources: null, mjosa: null, zonesIndex: undefined, zoneCache: {}, zoneOff: new Set(), mapIssues: new Set(),
   ev: null, offOpen: false, frame: false,
+  slide: { akt: false, events: false }, slides: undefined, slideFor: null,  // landslide layers; slides: undefined = not loaded, null = unreadable
 };
 const $ = id => document.getElementById(id);
 const t = key => T[S.lang][key];
@@ -22,7 +28,7 @@ const colour = d => (S.lang === "nb" ? d.nb : d.en);
 const stitle = s => (S.lang === "nb" && s.title_nb) || s.title;
 const snote = s => (S.lang === "nb" && s.note_nb) || s.note;
 const isPhone = () => window.matchMedia("(max-width: 759px)").matches;
-let load = null, view = null, zoneReq = 0;
+let load = null, view = null, zoneReq = 0, stand = null;
 
 // ---- derived state --------------------------------------------------------------------------------------------
 const warnings = () => (S.feed && S.feed.status === "approved" && S.feed.warnings) || [];
@@ -56,6 +62,11 @@ async function boot() {
   S.frame = q.get("frame") === "1";
   document.documentElement.classList.toggle("frame", S.frame);
   view =createMapView($("map-host"), kind => { S.mapIssues.add(kind); renderMapOverlay(); if (kind === "mapFailed") document.body.classList.add("no-map"); });
+  stand = createStand({ view, t, lang: () => S.lang, feed: () => S.feed, zonesIndex: () => S.zonesIndex, mjosa: () => S.mjosa,
+    loadZones, levelChip, dayFactText, fmtDay: (d, l) => fmtDay(d, l), fmtDayLong: (d, l) => fmtDayLong(d, l), hz,
+    announce, changed: () => updateHash(), notify: showStandNotice,
+    slide: () => S.slide, setSlide: (k, v) => { S.slide[k] = v; applyLandslide(); }, slides: ensureSlides,
+    onExit: () => { view.framedId = null; syncMap(true); render(); } });
   bindStatic();
   const side = [["sources", "data/sources.json"], ["mjosa", "data/mjosa.json"]].map(async ([k, f]) => {
     try { S[k] = await getJSON(f); } catch (e) { S[k] = null; }
@@ -68,9 +79,32 @@ async function boot() {
   await Promise.all([...side, zi]);
   const scen = (S.feedInfo && S.feedInfo.index.scenarios) || [];
   const first = scen.find(s => s.slug === q.get("s")) || scen[0];
-  if (!first) { render(); view.frame(null, false); return; }
+  if (!first) { render(); view.frame(null, false); openStandFromHash(q); return; }
   await choose(first.slug, { warning: q.get("w"), day: q.get("day") });
+  await syncing;
+  openStandFromHash(q);
   if (q.get("notify") === "1") openDemo(true);
+}
+
+function openStandFromHash(q) {
+  const spec = parseStand(q.get("stand"));
+  if (!spec) return;
+  if (q.get("day")) stand.setDay(q.get("day"));
+  stand.open({ ...spec, raw: q.get("stand") });
+}
+
+function showStandNotice(msg) {
+  const el = $("st-notice");
+  el.textContent = msg; el.hidden = false;
+  clearTimeout(showStandNotice.timer);
+  showStandNotice.timer = setTimeout(() => { el.hidden = true; }, 9000);
+}
+
+async function loadZones(id) {
+  const c = S.zoneCache[id];
+  if (c) { if (c.error) throw new Error(c.error); return c.geo; }
+  try { const geo = await getJSON(`data/floodzones/${id}.geojson`); S.zoneCache[id] = { geo }; return geo; }
+  catch (e) { S.zoneCache[id] = { error: String(e) }; throw e; }
 }
 
 async function startFeed() {
@@ -145,9 +179,11 @@ function bindStatic() {
   $("btn-2d").addEventListener("click", () => { view.setMode("2d"); renderMapOverlay(); });
   $("btn-3d").addEventListener("click", () => { view.setMode("3d"); renderMapOverlay(); });
   $("btn-reset").addEventListener("click", () => view.frame(S.warningId ? selected().municipality_id : null, true));
+  for (const id of ["btn-stand", "btn-stand-fab"]) $(id).addEventListener("click", () => stand.open({ blank: true }));
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape" || e.defaultPrevented) return;
     if ($("drawer").open || $("demo").open) return;  // dialogs close themselves
+    if (stand.active) { stand.close(); return; }
     if (S.listOpen) { S.listOpen = false; renderShell(); return; }
     if (S.warningId) deselect();
   });
@@ -168,6 +204,7 @@ function render() {
   document.documentElement.lang = S.lang;
   document.title = `${t("appName")} — ${S.lang === "nb" ? "geografisk oversikt" : "geographic briefing"}`;
   renderTop(); renderNotice(); renderBanner(); renderList(); renderDetails(); renderMapOverlay(); renderDrawer(); renderShell();
+  if (stand && stand.active) stand.refresh();
   if (key) {
     const el = document.querySelector(`[data-key="${CSS.escape(key)}"]`);
     if (el) el.focus({ preventScroll: true });
@@ -193,7 +230,9 @@ function updateHash() {
   q.set("lang", S.lang);
   if ($("demo").open) q.set("notify", "1");
   if (S.frame) q.set("frame", "1");
-  history.replaceState(null, "", "#" + q.toString());
+  const sv = stand && stand.hashParam();
+  if (sv) { q.set("stand", sv); if (stand.day()) q.set("day", stand.day()); }
+  history.replaceState(null, "", "#" + q.toString().replace(/%2C/gi, ","));
 }
 
 function langToggle() {
@@ -352,6 +391,7 @@ function renderDetails() {
     h("div", { class: "more" },
       w.withheld ? h("div", { class: "card withheld", role: "note" }, h("b", null, f.withheld_text)) : officialText(f, w),
       w.hazard === "flood" ? h("details", { class: "card", open: wide }, h("summary", null, t("layers")), zoneInfo(w, zs)) : null,
+      w.hazard === "landslide" ? h("details", { class: "card", open: wide }, h("summary", null, t("layers")), landslideInfo(w)) : null,
       showGauge ? gauge(S.mjosa, w, d.date, S.lang, t, wide) : null,
       provenance(f, w))].filter(Boolean));
 }
@@ -581,6 +621,39 @@ function zoneInfo(w, zs) {
     h("p", { class: "small muted" }, t("zoneNote")));
 }
 
+// ---- landslide layers (NVE): where slides can occur (map image) and registered events (stored points) -----------------
+async function ensureSlides() {
+  if (S.slides === undefined) S.slides = await loadSlides(getJSON);
+  return S.slides;
+}
+
+function applyLandslide() { return view.setLandslide(S.slide, S.slides && S.slides.geojson); }
+
+function landslideInfo(w) {
+  const sl = S.slides, tog = (k, sw, label) => h("label", null, h("input", { type: "checkbox", "data-key": `sl:${k}`, checked: S.slide[k],
+    onchange: e => { S.slide[k] = e.target.checked; applyLandslide(); renderMapOverlay(); } }), sw, label);
+  let count;
+  if (sl === undefined) count = h("p", { class: "small muted" }, "…");
+  else if (!sl) count = h("p", { class: "small warn-note" }, t("slidesUnreadable"));
+  else {
+    const c = slidesInMunicipality(sl, w.municipality_id);
+    count = h("p", { class: "small" }, c.n ? t("slidesInMuni")(w.municipality, c.n, c.first, c.latest) : t("slidesNoneInMuni")(w.municipality));
+  }
+  return h("div", { class: "slide-info" },
+    h("div", { class: "zone-toggles", role: "group", "aria-label": t("slideLayers") },
+      h("b", { class: "small" }, t("slideLayers")),
+      tog("akt", h("span", { class: "sw", style: "background:#732600" }), t("aktLayer")),
+      tog("events", h("span", { class: "sw dot", style: `background:${SLIDE_HEX}` }), t("slideEvents"))),
+    count,
+    h("p", { class: "small muted" }, t("slideNote")),
+    sl && sl.retrieved ? h("p", { class: "small muted" }, `${t("retrieved")}: ${fmtTime(sl.retrieved, S.lang)}`) : null);
+}
+
+function renderDetailsSlides(w) {
+  const sec = $("details").querySelector(".slide-info");
+  if (sec) sec.replaceWith(landslideInfo(w));
+}
+
 async function ensureZones(w) {
   const id = w.municipality_id, zs = zoneState(w);
   if (!zs || !HAS_ZONES.has(zs.status) || S.zoneCache[id]) return;  // only files the index says exist are fetched
@@ -595,18 +668,27 @@ function applyZones(w) {
 }
 
 // ---- map ------------------------------------------------------------------------------------------------------
-async function syncMap(animate) {
+let syncing = Promise.resolve();
+function syncMap(animate) { return (syncing = syncMapNow(animate)); }
+async function syncMapNow(animate) {
+  if (stand && stand.active) { stand.refresh(); return; }
   const w = selected();
   if (w) {
     const req = ++zoneReq;
     view.inset = peekInset();
     await view.setLevels({ [w.municipality_id]: levelOn(w, S.day) }, w.municipality_id);
+    if (stand.active) return;
     view.setZones(null, []);
+    if (w.hazard === "landslide") {  // a landslide warning opens with NVE's landslide layers on; a person can switch them off
+      if (S.slideFor !== w.id) { S.slideFor = w.id; S.slide = { akt: true, events: true }; }
+    } else { S.slideFor = null; S.slide = { akt: false, events: false }; }
+    applyLandslide();
     if (animate || !view.framedId || view.framedId !== w.municipality_id) { view.frame(w.municipality_id, animate); view.framedId = w.municipality_id; }
-    await ensureZones(w);
+    await Promise.all([ensureZones(w), w.hazard === "landslide" ? ensureSlides() : null]);
     if (req !== zoneReq || selected() !== w) return;  // the selection changed while zones were loading
     applyZones(w);
     renderDetailsZones(w);
+    if (w.hazard === "landslide") { applyLandslide(); renderDetailsSlides(w); }
   } else {
     zoneReq++;
     view.inset = 0;
@@ -616,7 +698,10 @@ async function syncMap(animate) {
       lv[x.municipality_id] = Math.max(lv[x.municipality_id] || 0, l);
     }
     await view.setLevels(lv, null);
+    if (stand.active) return;
     view.setZones(null, []);
+    S.slideFor = null; S.slide = { akt: false, events: false };
+    applyLandslide();
     if (animate || view.framedId !== "all") { view.frame(null, animate); view.framedId = "all"; }
   }
   renderMapOverlay();
@@ -653,6 +738,8 @@ function renderMapOverlay() {
         items.push(h("span", null, h("span", { class: "sw", style: `background:${ZONE_HEX[y]}` }), t("zone")(y)));
       }
     }
+    if (S.slide.akt) items.push(h("span", null, h("span", { class: "sw", style: "background:#732600" }), t("aktKey")));
+    if (S.slide.events && S.slides) items.push(h("span", null, h("span", { class: "sw dot", style: `background:${SLIDE_HEX}` }), t("slideEventsKey")));
   } else if (warnings().length) {
     for (const lv of [2, 3, 4]) items.push(h("span", null, h("span", { class: "sw", style: `background:${LEVEL_HEX[lv]};border-color:${LEVEL_LINE[lv]}` }),
       `${T[S.lang] === T.nb ? ["", "", "gult", "oransje", "rødt"][lv] : ["", "", "yellow", "orange", "red"][lv]} (${lv})`));
@@ -671,6 +758,8 @@ function renderMapOverlay() {
   $("btn-reset").replaceChildren(h("span", { class: "ico", "aria-hidden": "true" }, "↺"), h("span", { class: "rt" }, t("reset")));
   $("btn-reset").setAttribute("aria-label", w ? t("resetLabel") : t("overviewLabel"));
   $("map-tools").setAttribute("aria-label", t("map"));
+  $("btn-stand").textContent = t("standBtn");
+  $("btn-stand-fab").textContent = `📍 ${t("standBtn")}`;
   $("terrain-note").hidden = view.mode !== "3d";
   $("terrain-note").textContent = t("terrainNote");
 }
@@ -754,7 +843,7 @@ $("demo-close").addEventListener("click", () => $("demo").close());
 // for automated checks (rapid scenario switching); read-only view of the committed state
 window.hazardApp = { choose: slug => choose(slug), state: () => ({ slug: S.slug, run: S.feed && S.feed.run, loading: S.loading,
   title: $("scenario-title").textContent, warning: S.warningId, day: S.day, mapOk: view && view.ok,
-  camera: view && view.map ? { zoom: +view.map.getZoom().toFixed(2), pitch: Math.round(view.map.getPitch()),
+  camera: view && view.map ? { zoom: +view.map.getZoom().toFixed(2), pitch: Math.round(view.map.getPitch()), bearing: Math.round(view.map.getBearing()),
     center: view.map.getCenter().toArray().map(v => +v.toFixed(3)) } : null,
   canvases: document.querySelectorAll("#map-host canvas").length }) };
 

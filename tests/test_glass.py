@@ -173,8 +173,9 @@ class StageFeedTests(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.out = config.OUT_DIR
-        cls.before = (snapshot(config.OUT_DIR), config.KILL_FILE.exists(), config.OUT_DIR, config.KILL_FILE,
-                      config.FAILURE_STREAK_FILE, kiosk.hazard_app.FEED_DIR, snapshot(ROOT / "app" / "feed"))
+        with kiosk.LOCK:  # a background build from another test may hold the config paths swapped to its sandbox
+            cls.before = (snapshot(config.OUT_DIR), config.KILL_FILE.exists(), config.OUT_DIR, config.KILL_FILE,
+                          config.FAILURE_STREAK_FILE, kiosk.hazard_app.FEED_DIR, snapshot(ROOT / "app" / "feed"))
         cls.old = (kiosk.STAGE_ROOT, list(kiosk._STAGE))
         kiosk.STAGE_ROOT = Path(cls.tmp.name) / "stage"
         kiosk._STAGE.clear()
@@ -192,10 +193,13 @@ class StageFeedTests(unittest.TestCase):
 
     def test_real_out_kill_and_app_feed_are_untouched(self):
         b = self.before
-        self.assertEqual(snapshot(config.OUT_DIR), b[0])
-        self.assertEqual(config.KILL_FILE.exists(), b[1])
-        self.assertEqual((config.OUT_DIR, config.KILL_FILE, config.FAILURE_STREAK_FILE, kiosk.hazard_app.FEED_DIR), b[2:6])
-        self.assertEqual(snapshot(ROOT / "app" / "feed"), b[6])
+        with kiosk.LOCK:
+            now = (snapshot(config.OUT_DIR), config.KILL_FILE.exists(), config.OUT_DIR, config.KILL_FILE,
+                   config.FAILURE_STREAK_FILE, kiosk.hazard_app.FEED_DIR, snapshot(ROOT / "app" / "feed"))
+        self.assertEqual(now[2:6], b[2:6])
+        self.assertEqual(now[1], b[1])
+        self.assertEqual(now[0], b[0])
+        self.assertEqual(now[6], b[6])
 
     def test_feed_lives_in_the_sandbox(self):
         self.assertTrue(str(self.feed).startswith(self.tmp.name))
