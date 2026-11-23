@@ -4,6 +4,8 @@ name: live
 # The workflow never approves, publishes or exports anything. It keeps the kill-switch state (the KILL file and
 # out/.failure_streak) between days in the Actions cache and uploads the run folder and a record of the run.
 on:
+  push:                       # TEMPORARY (demonstration before merge; removed again): workflow_dispatch cannot be used
+    branches: [ci]            # until this file is on the default branch. Flags come from the commit message.
   schedule:
     - cron: "17 5 * * *"      # 05:17 UTC every day (off the busy full hours)
   workflow_dispatch:
@@ -56,8 +58,8 @@ jobs:
 
       - name: Live run (template backend, stops at the human gate)
         env:
-          RESET_KILL: ${{ inputs.reset_kill }}
-          SIMULATE_OUTAGE: ${{ inputs.simulate_outage }}
+          RESET_KILL: ${{ inputs.reset_kill || contains(github.event.head_commit.message, '[reset]') }}
+          SIMULATE_OUTAGE: ${{ inputs.simulate_outage || contains(github.event.head_commit.message, '[outage]') }}
         run: |
           args=""
           if [ "$RESET_KILL" = "true" ]; then args="$args --reset-kill"; fi
