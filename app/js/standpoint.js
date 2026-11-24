@@ -86,6 +86,26 @@ export function defaultDay(feed, muniId) {
   return best;
 }
 
+// What the feed says about one municipality over the days it covers, as one answer:
+//   kind "none" (no feed) | "unable" | "pending" | "failed": the feed says nothing, which is never "no warning"
+//   kind "outside": the point is in no municipality of the county
+//   kind "clear": approved, and no day at yellow level or above
+//   kind "now": a warning on the first covered day; kind "later": the first warning comes on a later day
+// days: [{ date, level, hazards }] (level 0 = below yellow); first: the first warned day; top: the day with the highest level
+export function outlook(feed, muniId) {
+  const kind = feedKind(feed);
+  if (kind !== "approved") return { kind, days: [] };
+  if (!muniId) return { kind: "outside", days: [] };
+  const days = feedDays(feed).map(date => {
+    const lv = levelsOnDay(feed, date).get(muniId);
+    return { date, level: lv ? lv.level : 0, hazards: lv ? [...lv.hazards].sort() : [] };
+  });
+  const first = days.find(d => d.level >= 2) || null;
+  if (!first) return { kind: "clear", days };
+  const top = days.reduce((a, d) => (d.level > a.level ? d : a), first);
+  return { kind: first.date === days[0].date ? "now" : "later", days, first, top };
+}
+
 // ---- flood zones --------------------------------------------------------------------------------------------------
 // ctx.zonesIndex: parsed app/data/floodzones/index.json (or { error } / null); ctx.loadZones(id) -> FeatureCollection (throws on failure)
 // Per return period: { kind: "inside" | "outside" | "empty" | "unavailable" | "unknown", d, bearing, far }

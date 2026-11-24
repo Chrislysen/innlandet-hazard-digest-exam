@@ -122,3 +122,9 @@ window at 16:9. Base `http://127.0.0.1:8765`; add `&lang=nb` for Norwegian.
    covers the town. Say: until 24 November the app answered "3 km away" here, because it held three of NVE's ten layers (F27).
 4. Press a municipality in "Around you" to move the pin there and read its warning.
 Link parameters: `stand=` a preset, `lat,lon` or `1`; `flood=20|200|1000`; `climate=1`; `day=`; `lang=`.
+
+The app now opens on the question "Where are you?" (`/app/` or `/app/#s=<scenario>`): search or tap, then the short
+answer for the place: the warning (also one that starts on a later day), the flood sentence and landslides nearby. Under
+it, "Change situation" switches between the archived and synthetic scenarios, and "See the phone alert for this place"
+shows the alert a phone would get. Links with `w=`, `frame=1` or `notify=1` open as before; add `&home=list` to any
+other link to open on the list of warnings (for example `#s=truncated&home=list` for the broken-feed step).

@@ -567,14 +567,33 @@ body.standing .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1) h
 .st-variant .st-chip { min-height: 38px; }
 .st-variant .st-chip:disabled { opacity: .5; }
 .st-controls .st-clim { margin-left: 6px; }
-/* stand-here on a phone: two rows of buttons on the map, the verdict as the first line of the sheet */
-.st-sheetverdict { display: none; }
+/* stand-here on a phone: two rows of buttons on the map */
 @media (max-width: 999px) {
   .st-controls { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; right: 56px; }
   .st-floodbar, .st-viewbar { display: contents; }
   .st-controls .st-barverdict, .st-viewbar [data-key="rotl"], .st-viewbar [data-key="rotr"] { display: none; }
   .st-controls .st-fl { box-shadow: 0 4px 16px rgba(0, 0, 0, .3); }
-  .st-sheetverdict { display: block; order: 0; margin: 0 0 4px; padding: 8px 12px; border-radius: 12px; background: #16223a; border: 1px solid #3a4a6b;
-    color: #fff; font-size: .92rem; line-height: 1.35; }
-  .st-sheetverdict.in { border-color: #6fb1ea; box-shadow: inset 5px 0 0 #6fb1ea; font-weight: 700; }
+}
+/* stand-here: the short answer for the place (warning, flood area, landslides), first in the panel and in the sheet */
+.st-answer { display: grid; gap: 10px; padding: 12px; border-radius: 14px; background: #0f1a30; border: 1px solid #3a4a6b; }
+.st-ans-place { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.st-ans-place .st-name { font-size: 1.25rem; line-height: 1.2; color: #fff; }
+.st-ans-place .st-muni { color: #e6edf7; font-size: .9rem; }
+.st-ans-rows { margin: 0; gap: 9px; }
+.st-ans { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 10px; align-items: start; font-size: .95rem; line-height: 1.35; color: #fff; }
+.st-ans small { display: block; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: #93a4c4; font-weight: 400; }
+.st-ans-dot { width: 14px; height: 14px; margin-top: 4px; border-radius: 50%; border: 2px solid #fff; background: transparent; }
+.st-ans.l2 .st-ans-dot { background: #f2c94c; } .st-ans.l3 .st-ans-dot { background: #f2994a; } .st-ans.l4 .st-ans-dot { background: #eb5757; }
+.st-ans.l2, .st-ans.l3, .st-ans.l4, .st-ans.in { font-weight: 700; }
+.st-ans.unk .st-ans-dot { border-style: dashed; border-color: #9aa7bd; }
+.st-ans.in .st-ans-dot { background: #4292c6; }
+.st-ans.out .st-ans-dot { border-color: #6fb1ea; }
+.st-ans.slide .st-ans-dot { background: #5b2a86; }
+.st-showing { display: grid; gap: 6px; }
+.st-showing p { margin: 0; font-size: .8rem; color: #b6c2d4; }
+.st-row2 { display: flex; flex-wrap: wrap; gap: 6px; }
+.st-row2 .st-chip { min-height: 36px; font-size: .8rem; }
+@media (max-width: 999px) {
+  .st-a > .st-answer { order: 0; } .st-a > .st-showing { order: 3; }
+  .st-answer { padding: 10px; }
 }

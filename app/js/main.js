@@ -61,6 +61,7 @@ async function boot() {
   const q = new URLSearchParams(location.hash.slice(1));
   if (q.get("lang") in T) S.lang = q.get("lang");
   S.frame = q.get("frame") === "1";
+  S.home = q.get("home") === "list" ? "list" : null;
   document.documentElement.classList.toggle("frame", S.frame);
   view =createMapView($("map-host"), kind => { S.mapIssues.add(kind); renderMapOverlay(); if (kind === "mapFailed") document.body.classList.add("no-map"); });
   stand = createStand({ view, t, lang: () => S.lang, feed: () => S.feed, zonesIndex: () => S.zonesIndex, mjosa: () => S.mjosa,
@@ -68,7 +69,9 @@ async function boot() {
     announce, changed: () => updateHash(), notify: showStandNotice,
     slide: () => S.slide, setSlide: (k, v) => { S.slide[k] = v; applyLandslide(); }, slides: ensureSlides,
     places: () => loadPlaces(getJSON), openWarning: id => { stand.close(); selectWarning(id, { focusDetails: true }); },
-    onExit: () => { view.framedId = null; syncMap(true); render(); } });
+    scenario: () => { const sc = ((S.feedInfo && S.feedInfo.index.scenarios) || []).find(x => x.slug === S.slug); return { title: sc ? stitle(sc) : "", kind: feedKind(S.feed) }; },
+    openScenarios: () => { renderDrawer(); $("drawer").showModal(); }, demo: id => openDemo(true, id),
+    onExit: () => { S.home = "list"; view.framedId = null; syncMap(true); render(); updateHash(); } });
   if (q.get("debug") === "1") window.__farevarsel = { view, stand, state: S };  // for inspecting the page from the console
   bindStatic();
   const side = [["sources", "data/sources.json"], ["mjosa", "data/mjosa.json"]].map(async ([k, f]) => {
@@ -86,6 +89,9 @@ async function boot() {
   await choose(first.slug, { warning: q.get("w"), day: q.get("day") });
   await syncing;
   openStandFromHash(q);
+  // The front door is the question "where are you?". A link to one warning, the stage's phone frame, the notification demo,
+  // home=list and a browser without the map open on the list of warnings, as before.
+  if (!q.get("stand") && !q.get("w") && !S.frame && q.get("notify") !== "1" && S.home !== "list" && view.ok) stand.open({ blank: true });
   if (q.get("notify") === "1") openDemo(true);
 }
 
@@ -243,6 +249,7 @@ function updateHash() {
   q.set("lang", S.lang);
   if ($("demo").open) q.set("notify", "1");
   if (S.frame) q.set("frame", "1");
+  if (S.home === "list" && !(stand && stand.active)) q.set("home", "list");
   const sv = stand && stand.hashParam();
   if (sv) { q.set("stand", sv); if (stand.day()) q.set("day", stand.day()); if (stand.flood()) q.set("flood", stand.flood()); if (stand.climate()) q.set("climate", "1"); }
   history.replaceState(null, "", "#" + q.toString().replace(/%2C/gi, ","));
@@ -813,10 +820,25 @@ function notification() {
   return { cls: "", title, body: body[0].toUpperCase() + body.slice(1) };
 }
 
-function openDemo(notified) {
-  const dlg = $("demo"), now = new Date(), n = notified ? notification() : null;
+// the alert for one municipality, as "Stand here" shows it for the chosen place; marked when the feed is an example
+function notificationFor(id) {
+  const f = S.feed;
+  if (!f || f.status !== "approved") return notification();
+  const ws = f.warnings.filter(w => w.municipality_id === id);
+  if (!ws.length) return null;
+  const top = Math.max(...ws.map(w => w.max_level)), w = ws.find(x => x.max_level === top), d = w.days.find(x => x.level === top);
+  const hzs = [...new Set(ws.map(x => hz(x.hazard).toLowerCase()))].join(S.lang === "nb" ? " og " : " and ");
+  const kind = feedKind(f), mark = kind === "synthetic" ? `${t("synthetic")} · ` : kind === "archived" ? `${t("archived")} · ` : "";
+  const body = `${t("highest")} ${colour(d)} (${top}), ${fmtDay(d.date, S.lang)}. ${t("tap")}.`;
+  return { cls: "", title: `${mark}${w.municipality}: ${hzs}`, body: body[0].toUpperCase() + body.slice(1) };
+}
+
+function openDemo(notified, muniId) {
+  const dlg = $("demo"), now = new Date(), n = notified ? (muniId ? notificationFor(muniId) : notification()) : null;
   const goApp = () => {  // focus the list, not the search box: that would open the keyboard on a phone
-    dlg.close(); if (S.warningId) deselect();
+    dlg.close();
+    if (stand && stand.active) return;
+    if (S.warningId) deselect();
     $("list-items").focus({ preventScroll: true });
   };
   $("demo-screen").replaceChildren(

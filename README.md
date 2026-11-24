@@ -188,8 +188,10 @@ tiles fail, the warning facts, summary and links stay usable. The lock-screen no
 ### Stand here, and landslides
 <img src="docs/img/stand_hamar.png" width="100%" alt="Stand here at street level on the Hamar waterfront: buildings in 3D, NVE's calculated 200-year flood area as water, the buildings that touch it in dark blue, a bar to choose the flood size with the sentence 'Where you stand is inside the area NVE has calculated to be under water in a 200-year flood', the warning for the municipality on the left and a compass of the warnings around on the right">
 
-**Stand here** answers one question for any place in Innlandet: what is known about this exact spot? Search a place
-(1,306 place names, searched in the browser), tap the map, or use your position. Then:
+**Stand here** is the first screen of the app. It asks "Where are you?" and answers one question for any place in
+Innlandet: what is known about this exact spot? Search a place (1,306 place names, searched in the browser), tap the
+map, or use your position. A short answer comes first, one line each: the warning (also one that starts on a later day),
+the flood sentence, and landslides nearby. Then:
 - **The warning** for the municipality, per day, with the approved summary and a button to the full warning.
 - **Flood:** choose a flood size (20-, 200- or 1000-year; each with its chance per year). NVE's calculated area for that
   flood is drawn as water between the buildings, the buildings that touch it turn dark, and one sentence says whether
@@ -213,13 +215,17 @@ Rules this mode keeps:
 - **A marked building touches the area on the map.** That is two map layers lying on top of each other (NVE's area,
   building outlines from OpenStreetMap), not a statement about damage.
 - **With a broken or unapproved feed** the card says "unable to determine", never "no warning".
+- **Every situation in this prototype is an example.** The line under the answer names it (real archived warnings, or
+  synthetic test data), "Change situation" switches it, and "See the phone alert for this place" shows the alert a
+  phone would get, marked as archived or synthetic.
 - **Privacy:** the position and the search stay in the browser. The map services (Kartverket, NVE, OpenFreeMap) see
   which part of the map is loaded, as with any web map.
 
 How it was checked: municipality, inside or outside an area, and distance agree with an independent shapely
 calculation for 85 points and 595 checks, covering both sets of zones
 ([`logs/standpoint_check.md`](logs/standpoint_check.md)); the building test agrees with the plain point-in-polygon test
-on NVE's stored zones (`tests/js/wet.test.mjs`). Three faults found while making it general are in the failure log:
+on NVE's stored zones (`tests/js/wet.test.mjs`); the panel itself is run without a browser against the bundled data, through
+every feed state (`tests/js/standui.test.mjs`). Three faults found while making it general are in the failure log:
 missing NVE layers at Otta (F27), landslides missing in the west (F28) and a 3D view that broke on high ground (F29).
 Not yet done: a test on a real phone, and an automated browser test of the 3D view.
 

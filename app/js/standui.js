@@ -5,7 +5,7 @@
 import { h, prefersReducedMotion, SLIDE_HEX, ZONE_HEX, ZONE_PERIODS, locale } from "./util.js";
 import { loadMunis } from "./mapview.js";
 import { BUILDING_HEX, createStandMap } from "./standmap.js";
-import { PRESETS, RADII_KM, around, availablePeriods, zonesNear, defaultDay, dialModel, feedDays, feedKind, levelsOnDay, parseStand, standFacts, warningsOf, validLatLon } from "./standpoint.js";
+import { PRESETS, RADII_KM, around, availablePeriods, zonesNear, outlook, defaultDay, dialModel, feedDays, feedKind, levelsOnDay, parseStand, standFacts, warningsOf, validLatLon } from "./standpoint.js";
 import { compassIndex, project, roundDistance } from "./geo.js";
 import { slidesNear } from "./landslide.js";
 import { search, typeLabel } from "./places.js";
@@ -69,7 +69,11 @@ export function createStand(ctx) {
     const s = spec || { blank: true };
     if (s.preset) { const p = PRESETS[s.preset]; await place(p.lat, p.lon, { key: s.preset, bearing: p.bearing, fly: true }); }
     else if (validLatLon(s.lat, s.lon)) await place(s.lat, s.lon, { given: s.raw, fly: true });
-    else if (sm) sm.overview(padding());  // no pin yet: look at the county
+    else {  // no pin yet: the county from above, with the municipalities that have a warning
+      st.day = st.day || defaultDay(ctx.feed(), null);
+      if (sm) { sm.overview(padding()); applyMap(); }
+      renderAll();
+    }
     ctx.changed();
   });
 
@@ -167,9 +171,15 @@ export function createStand(ctx) {
   }
 
   function labelItems() {
-    if (!st.pin || !st.munis) return [];
+    if (!st.munis) return [];
     const lv = levelsOnDay(ctx.feed(), st.day);
     const byId = new Map(st.munis.features.map(f => [f.properties.id, f.properties]));
+    if (!st.pin) {  // the overview: the highest levels first
+      return [...lv].sort((a, b) => b[1].level - a[1].level).slice(0, 10).map(([id, v]) => {
+        const p = byId.get(id);
+        return p ? { name: p.name, word: `${cap(lvWord(v.level))} (${v.level})`, level: v.level, lon: p.center[0], lat: p.center[1] } : null;
+      }).filter(Boolean);
+    }
     return around(st.pin.lat, st.pin.lon, st.munis, lv, 80000).sort((a, b) => a.d - b.d).slice(0, 8).map(it => {
       const p = byId.get(it.id);
       return { name: it.name, word: `${cap(lvWord(it.level))} (${it.level})`, level: it.level, lon: p.center[0], lat: p.center[1] };
@@ -222,7 +232,7 @@ export function createStand(ctx) {
     bar.replaceChildren(...[floodBar ? caption : null, floodBar, viewBar].filter(Boolean));
   }
 
-  // one line about the spot for the chosen flood size: on the map bar (wide screens) and at the top of the sheet (phones)
+  // one line about the spot for the chosen flood size, on the bar that changes it
   function verdictLine(cls) {
     const f = st.facts, z = st.step && f && f.muni ? Z(f).periods[st.step] : null;
     if (z && z.kind === "inside") return h("p", { class: `${cls} in` }, t("stVInside")(st.step, tail()));
@@ -238,41 +248,92 @@ export function createStand(ctx) {
   }
 
   function renderHead() {
-    const a = $("st-a"), f = st.facts;
+    const a = $("st-a"), f = st.facts, ready = !!st.pin && !!f && !st.busy;
     const kids = [];
     kids.push(h("div", { class: "st-title" },
       h("button", { type: "button", class: "st-grip", "data-key": "grip", "aria-expanded": String(st.expanded), "aria-label": t("sheet"),
         onclick: () => { st.expanded = !st.expanded; $("stand").classList.toggle("expanded", st.expanded); renderAll(); if (sm && st.pin) setTimeout(() => sm.recenter(st.pin.lat, st.pin.lon, padding()), 280); } },
       h("span", { class: "bar", "aria-hidden": "true" })),
-      h("h2", { id: "st-h" }, t("stTitle")),
+      h("h2", { id: "st-h" }, st.pin ? t("stTitle") : t("stWhere")),
       h("button", { type: "button", class: "tool st-dark", "data-key": "exit", "aria-label": t("stExitLabel"), onclick: () => api.close() }, t("stExit"))));
     if (st.msg) kids.push(h("p", { class: "st-msg", role: "status" }, st.msg));
-    if (!st.busy) kids.push(verdictLine("st-sheetverdict"));
+    if (ready) kids.push(answerCard(f));
+    else if (st.pin) kids.push(h("div", { class: "st-place" }, h("b", { class: "st-name" }, st.pin.label || t("stPinned")), h("span", { class: "st-hint" }, "…")));
     kids.push(finder());
     if (!st.pin) {
       kids.push(h("p", { class: "st-hint" }, ctx.view.ok ? t("stTap") : t("stNoMapHint")));
-      a.replaceChildren(...kids.filter(Boolean)); return;
-    }
-    const p = st.pin;
-    kids.push(h("div", { class: "st-place" },
-      h("b", { class: "st-name" }, p.label || t("stPinned")),
-      st.busy || !f ? null : h("span", { class: "st-muni" }, f.muni ? t("stMuni")(f.muni.name) : t("stOutside")),
-      h("span", { class: "st-coords" }, `${p.lat.toFixed(4)}° N, ${p.lon.toFixed(4)}° E`)));
-    if (st.busy || !f) { kids.push(h("p", { class: "st-hint" }, "…")); a.replaceChildren(...kids.filter(Boolean)); return; }
-    kids.push(warningSection(f));
+      kids.push(feedStatus());  // a feed that says nothing is said so on the first screen, before any place is chosen
+      kids.push(showing(null));
+    } else if (ready) kids.push(showing(f), warningSection(f));
     a.replaceChildren(...kids.filter(Boolean));
+  }
+
+  // ---- the short answer: the place, then one line each for the warning, the flood area and landslides -----------------
+  const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+  const dayPhrase = iso => `${iso === todayISO() ? `${t("stToday")}, ` : ""}${ctx.fmtDayLong(iso, L())}`;
+
+  function warningAnswer(f) {
+    const o = outlook(ctx.feed(), f.muni && f.muni.id);
+    if (o.kind === "now" || o.kind === "later") {
+      const said = t("stAnsWarn")(cap(lvWord(o.first.level)), t("stHazWarn")(o.first.hazards), dayPhrase(o.first.date));
+      const higher = o.top.level > o.first.level ? ` ${t("stAnsTop")(lvWord(o.top.level), dayPhrase(o.top.date))}` : "";
+      return { cls: `l${o.top.level}`, text: `${o.kind === "later" ? `${t("stAnsNotYet")(dayPhrase(o.days[0].date))} ` : ""}${said}${higher}` };
+    }
+    if (o.kind === "clear") {
+      const d0 = o.days[0], d1 = o.days[o.days.length - 1];
+      return { cls: "clear", text: d0 ? t("stAnsClear")(d0.date === d1.date ? ctx.fmtDay(d0.date, L()) : `${ctx.fmtDay(d0.date, L())}–${ctx.fmtDay(d1.date, L())}`) : t("stAnsNoFeed") };
+    }
+    return { cls: "unk", text: t({ unable: "stAnsUnable", pending: "stAnsPending", failed: "stAnsFailed", outside: "stAnsOutside" }[o.kind] || "stAnsNoFeed") };
+  }
+
+  function floodAnswer(f) {
+    if (!f.muni) return null;
+    const z = st.step ? Z(f).periods[st.step] : null;
+    if (z && z.kind === "inside") return { cls: "in", text: t("stVInside")(st.step, tail()) };
+    if (z && z.kind === "outside") return { cls: "out", text: `${t("stVOutside")(st.step, tail())} ${z.far ? t("stFar")(fmtDist(15000)) : t("stNearest")(fmtDist(z.d), dirWord(z.bearing))}` };
+    if (!zonesNear(f.zones) && !zonesNear(f.climate)) return { cls: "unk", text: t("stAnsNoZone") };
+    return { cls: "unk", text: t("stVPick") };
+  }
+
+  function slideAnswer() {
+    if (!st.slides || !st.pin) return null;
+    const near = slidesNear(st.slides, st.pin.lat, st.pin.lon);
+    return { cls: "slide", text: t("stSlidesNear")(1, near[1000].n, near[1000].latest) };
+  }
+
+  function answerCard(f) {
+    const p = st.pin, rows = [[t("stAnsW"), warningAnswer(f)], [t("stAnsF"), floodAnswer(f)], [t("stAnsS"), slideAnswer()]].filter(r => r[1]);
+    return h("section", { class: "st-answer", "aria-labelledby": "st-ans-h" },
+      h("div", { class: "st-ans-place", id: "st-ans-h" }, h("b", { class: "st-name" }, p.label || t("stPinned")),
+        h("span", { class: "st-muni" }, f.muni ? t("stMuni")(f.muni.name) : t("stOutside")),
+        h("span", { class: "st-coords" }, `${p.lat.toFixed(4)}° N, ${p.lon.toFixed(4)}° E`)),
+      h("ul", { class: "st-ans-rows plain" }, ...rows.map(([label, r]) => h("li", { class: `st-ans ${r.cls}` },
+        h("span", { class: "st-ans-dot", "aria-hidden": "true" }), h("span", null, h("small", null, label), r.text)))));
+  }
+  // replaces only the card, so a search being typed in the same panel is left alone
+  function syncAnswer() {
+    const old = $("st-a").querySelector(".st-answer");
+    if (old && st.facts && st.pin && !st.busy) old.replaceWith(answerCard(st.facts));
+  }
+
+  // which situation the warnings come from (every feed in this prototype is an archived or synthetic example), with the way
+  // to change it and, where the place has a warning, the alert a phone would show for it
+  function showing(f) {
+    const sc = ctx.scenario(), o = f ? outlook(ctx.feed(), f.muni && f.muni.id) : null;
+    if (!sc.title) return null;
+    return h("div", { class: "st-showing" },
+      h("p", null, t("stShowing")(sc.title, sc.kind)),
+      h("div", { class: "st-row2" },
+        h("button", { type: "button", class: "st-chip", "data-key": "scen", onclick: () => ctx.openScenarios() }, t("stSwitch")),
+        o && (o.kind === "now" || o.kind === "later") ? h("button", { type: "button", class: "st-chip", "data-key": "phone", onclick: () => ctx.demo(f.muni.id) }, t("stPhone")) : null,
+        !st.pin ? h("button", { type: "button", class: "st-chip", "data-key": "all", onclick: () => api.close() }, t("stAllWarnings")) : null));
   }
 
   function warningSection(f) {
     const feed = ctx.feed(), kind = feedKind(feed), days = feedDays(feed);
     const sec = h("section", { class: "st-sec", "aria-labelledby": "st-w-h" }, h("h3", { id: "st-w-h" }, t("stWarnings")));
-    if (kind === "unable") {
-      sec.append(h("div", { class: "st-unable", role: "status" }, h("b", null, t("unableTitle")),
-        h("p", { lang: L() }, L() === "nb" ? feed.text_nb : feed.text_en), h("p", null, t("stUnableNote"))));
-    } else if (kind !== "approved") {
-      sec.append(h("div", { class: "st-unable", role: "status" }, h("b", null, t(kind === "pending" ? "pendingTitle" : kind === "failed" ? "failedTitle" : "stNoFeedTitle")),
-        h("p", null, t(kind === "pending" ? "stPendingNote" : kind === "failed" ? "stFailedNote" : "stNoFeedNote"))));
-    } else {
+    if (kind !== "approved") sec.append(feedStatus());
+    else {
       const mine = f.muni ? warningsOf(feed, f.muni.id) : [];
       sec.append(h("div", { class: "days st-days", role: "group", "aria-label": t("stDay") }, ...days.map(d => {
         const best = mine.map(w => w.days.find(x => x.date === d)).filter(x => x && x.level >= 2).sort((x, y) => y.level - x.level)[0];
@@ -296,6 +357,16 @@ export function createStand(ctx) {
       } else sec.append(h("p", { class: "st-hint" }, t("stOutsideWarn")));
     }
     return sec;
+  }
+
+  // unable to determine, awaiting approval, failed or not loaded: stated as such, never as "no warning"; null for a usable feed
+  function feedStatus() {
+    const feed = ctx.feed(), kind = feedKind(feed);
+    if (kind === "approved") return null;
+    if (kind === "unable") return h("div", { class: "st-unable", role: "status" }, h("b", null, t("unableTitle")),
+      h("p", { lang: L() }, L() === "nb" ? feed.text_nb : feed.text_en), h("p", null, t("stUnableNote")));
+    return h("div", { class: "st-unable", role: "status" }, h("b", null, t(kind === "pending" ? "pendingTitle" : kind === "failed" ? "failedTitle" : "stNoFeedTitle")),
+      h("p", null, t(kind === "pending" ? "stPendingNote" : kind === "failed" ? "stFailedNote" : "stNoFeedNote")));
   }
 
   const setDay = d => { st.day = d; applyMap(); renderAll(); ctx.changed(); ctx.announce(ctx.fmtDayLong(d, L())); };
@@ -424,17 +495,10 @@ export function createStand(ctx) {
       lake ? h("p", { class: "st-note" }, t("stLakeNote")) : null);
   }
 
-  // replaces only that line, so a search being typed in the same panel is left alone
-  function syncSheetVerdict() {
-    const old = $("st-a").querySelector(".st-sheetverdict"), line = verdictLine("st-sheetverdict");
-    if (old && line) old.replaceWith(line); else if (old) old.remove();
-    else if (line) { const title = $("st-a").querySelector(".st-title"); if (title) title.after(line); }
-  }
-
   function setStep(y) {
     st.step = y; st.hidden = !y;
     if (sm && st.facts) sm.setStep(y, availablePeriods(Z(st.facts)));
-    renderBody(); renderControls(); syncSheetVerdict();
+    renderBody(); renderControls(); syncAnswer();
     const key = `step:${y}`, el = document.activeElement === document.body ? $("stand").querySelector(`[data-key="${key}"]`) : null;
     if (el) el.focus({ preventScroll: true });
     ctx.changed();
@@ -449,7 +513,7 @@ export function createStand(ctx) {
     const avail = availablePeriods(Z(f));
     if (!st.hidden && !avail.includes(st.step)) st.step = avail[0] || 0;
     if (sm) { sm.setZones(Z(f).geo); sm.setStep(st.step, avail); }
-    renderBody(); renderControls(); syncSheetVerdict();
+    renderBody(); renderControls(); syncAnswer();
     ctx.changed();
     ctx.announce(summaryText());
   }

@@ -137,3 +137,30 @@ test("zones calculated with a climate surcharge are a separate set with their ow
   const none = await S.standFacts(60.5, 10.5, munis, { zonesIndex: { error: "x" }, loadZones: ctx.loadZones });
   assert.deepEqual([none.zones.periods[20].kind, none.climate.periods[20].kind], ["unavailable", "unavailable"]);
 });
+
+test("the outlook for a municipality: a warning now, one coming later, none, and a feed that says nothing", () => {
+  const day = (date, level) => ({ date, level });
+  const w = (id, hazard, ...days) => ({ id: `${id}-${hazard}`, municipality_id: id, hazard, days, max_level: Math.max(...days.map(d => d.level)) });
+  const feed = { status: "approved", covered_days: ["2026-11-24", "2026-11-25", "2026-11-26"], warnings: [
+    w("A", "flood", day("2026-11-24", 3), day("2026-11-25", 4), day("2026-11-26", 2)),
+    w("A", "landslide", day("2026-11-24", 3), day("2026-11-25", 2)),
+    w("B", "flood", day("2026-11-24", 1), day("2026-11-25", 1), day("2026-11-26", 2)),
+    w("C", "landslide", day("2026-11-24", 1)) ] };
+  const a = S.outlook(feed, "A");
+  assert.equal(a.kind, "now");
+  assert.deepEqual(a.first, { date: "2026-11-24", level: 3, hazards: ["flood", "landslide"] });
+  assert.deepEqual(a.top, { date: "2026-11-25", level: 4, hazards: ["flood"] });         // the day with the highest level
+  assert.deepEqual(a.days.map(d => d.level), [3, 4, 2]);
+  const b = S.outlook(feed, "B");
+  assert.equal(b.kind, "later");                                                          // nothing on the first day, yellow on the third
+  assert.equal(b.first.date, "2026-11-26");
+  assert.deepEqual(b.days.map(d => d.level), [0, 0, 2]);                                  // green (1) is not a warning
+  assert.equal(S.outlook(feed, "C").kind, "clear");
+  assert.equal(S.outlook(feed, "D").kind, "clear");                                       // a municipality the feed does not mention
+  assert.equal(S.outlook(feed, null).kind, "outside");
+  // a feed that says nothing is never read as "no warning"
+  assert.deepEqual(S.outlook({ status: "unable" }, "A"), { kind: "unable", days: [] });
+  assert.equal(S.outlook({ status: "pending" }, "A").kind, "pending");
+  assert.equal(S.outlook({ status: "approved" }, "A").kind, "failed");                    // approved but without a warning list
+  assert.equal(S.outlook(null, "A").kind, "none");
+});
