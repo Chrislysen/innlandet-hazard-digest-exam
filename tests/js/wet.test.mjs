@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { MAX_CORNERS, growPolygon, growRing, insideZone, samplePoints, touchesZones, zoneIndex } from "../../app/js/wet.js";
+import { MAX_CORNERS, growPolygon, growRing, insideZone, reachedBy, samplePoints, touchesZones, zoneIndex } from "../../app/js/wet.js";
 import { distanceToEdges, pointInGeometry, pointInPolygon } from "../../app/js/geo.js";
 
 const square = (lon, lat, half = 0.0001) => ({ type: "Polygon", coordinates: [[[lon - half, lat - half], [lon + half, lat - half],
@@ -129,4 +129,17 @@ test("the banded test agrees with the plain point-in-polygon test on NVE's store
     }
   }
   assert.ok(checked > 5000 && inside > 500 && inside < checked - 500, `${inside} of ${checked} inside`);
+});
+
+test("a building stands in the band of the smallest flood that reaches it", () => {
+  const idx = zoneIndex(fc);                                             // a 20-year area inside a larger 200-year area
+  const inBoth = square(11.0, 60.8), in200only = square(11.002, 60.799), outside = square(11.01, 60.81);
+  assert.equal(reachedBy(inBoth, idx, 1000), 20);
+  assert.equal(reachedBy(inBoth, idx, 20), 20);
+  assert.equal(reachedBy(in200only, idx, 1000), 200);
+  assert.equal(reachedBy(in200only, idx, 20), 0);                        // the chosen flood is too small to reach it
+  assert.equal(reachedBy(outside, idx, 1000), 0);
+  assert.equal(reachedBy(inBoth, [...idx].reverse(), 1000), 20);         // whatever order the areas come in
+  assert.equal(reachedBy(inBoth, idx, 0), 0);
+  assert.equal(reachedBy(null, idx, 200), 0);
 });

@@ -116,14 +116,19 @@ window at 16:9. Base `http://127.0.0.1:8765`; add `&lang=nb` for Norwegian.
 ## Stand here in the recording (about 40 seconds)
 1. Open `/app/#s=hans-2023-08-10&stand=hamar&flood=20&lang=en`. Say: nothing here is simulated; the blue is the area NVE
    has calculated for a flood of the chosen size, and the warning colour still covers the whole municipality.
-2. Press **200 yr**, then **1000 yr**: the water grows, the buildings that touch it turn dark, and the sentence on the
-   bar says whether the pin is inside.
+2. Press **200 yr**, then **1000 yr**: lighter bands appear outside the darkest one, buildings take the shade of their
+   band, and the sentence on the bar says whether the pin is inside. The colours on the buttons are the legend. Say: these
+   are NVE's three flood sizes, so the lighter bands are where a bigger flood reaches next; they are blue, not yellow or
+   red, because those colours mean the warning level.
 3. Type `otta` in the search field, Enter. The app picks NVE's calculation with a climate surcharge because only that one
    covers the town. Say: until 24 November the app answered "3 km away" here, because it held three of NVE's ten layers (F27).
 4. Press a municipality in "Around you" to move the pin there and read its warning.
 5. On a warning card press **What does this mean?**: NVE's own words on what the level means, what can happen and what
    to do. Say: none of this is written by the model. Then **Show the area the warning covers**: the whole municipality,
    because that is what an NVE warning covers.
+6. Press **Show a synthetic test warning** (under the answer): the banner turns to "SYNTHETIC TEST DATA", the pin goes to
+   Hamar and the phone alert appears. Tap it. The answer reads "No warning on Wednesday ... Yellow flood warning on
+   Thursday ... The highest level is orange, on Friday": a warning that is coming.
 Link parameters: `stand=` a preset, `lat,lon` or `1`; `flood=20|200|1000`; `climate=1`; `day=`; `lang=`.
 
 The app now opens on the question "Where are you?" (`/app/` or `/app/#s=<scenario>`): search or tap, then the short

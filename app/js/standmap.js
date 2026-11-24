@@ -1,9 +1,9 @@
 // Map side of the "Stand here" mode: a street-level oblique view with buildings in 3D, NVE's calculated flood areas drawn
 // as water for the chosen flood size, the buildings that touch that water, warning colours for the chosen day, a pin and
 // name labels. Everything added here is removed again on exit.
-import { prefersReducedMotion, LEVEL_HEX, LEVEL_LINE, ZONE_PERIODS } from "./util.js";
+import { prefersReducedMotion, LEVEL_HEX, LEVEL_LINE, ZONE_HEX, ZONE_PERIODS } from "./util.js";
 import { polygonsOf, terrariumHeight, tileOf } from "./geo.js";
-import { growPolygon, touchesZones, zoneIndex } from "./wet.js";
+import { growPolygon, reachedBy, zoneIndex } from "./wet.js";
 
 const EMPTY = { type: "FeatureCollection", features: [] };
 const SKY_OFF = { "sky-color": "transparent", "horizon-color": "transparent", "fog-color": "transparent", "fog-ground-blend": 1, "atmosphere-blend": 0 };
@@ -16,10 +16,10 @@ const FLOMAKT = "https://kart.nve.no/enterprise/rest/services/Flomaktsomhet/MapS
   + "&bboxSR=3857&imageSR=3857&size=512,512&layers=show:1&format=png32&transparent=true&f=image";  // few large images, as for the landslide map
 // Measured at Hamar: at 62 degrees a frame took several times longer than at 30, because far more of the map is in view.
 export const VIEWS = { street: { zoom: 16.3, pitch: 56 }, area: { zoom: 13.2, pitch: 58 } };
-export const BUILDING_HEX = { dry: "#e4e8ee", wet: "#12355f" };
-// One colour for the water whatever the flood size. The areas for the chosen size and the smaller sizes are drawn on top of
-// each other, so ground that a smaller flood also reaches comes out darker.
-export const WATER_HEX = "#2f7fc4";
+// Flood sizes are bands: the area a 20-year flood reaches is darkest, what only a 200-year flood reaches is lighter, and
+// what only a 1000-year flood reaches lightest (ZONE_HEX). They are blues on purpose: yellow, orange and red mean NVE's
+// warning levels in this app, and a green zone would read as "safe". A building takes the shade of the band it stands in.
+export const BUILDING_HEX = { dry: "#e4e8ee", wet: { 20: "#0b2545", 200: "#2a4f7c", 1000: "#5d7fa6" } };
 const MAX_PITCH = 70, BUILDING_MINZOOM = 14, SHELL_M = 0.5, MAX_SEEN = 80000, LABEL_MAXZOOM = 12.5;
 const levelLine = ["match", ["coalesce", ["feature-state", "level"], 0], 2, LEVEL_LINE[2], 3, LEVEL_LINE[3], 4, LEVEL_LINE[4], "rgba(0,0,0,0)"];
 const levelFill = ["match", ["coalesce", ["feature-state", "level"], 0], 2, LEVEL_HEX[2], 3, LEVEL_HEX[3], 4, LEVEL_HEX[4], "rgba(0,0,0,0)"];
@@ -71,7 +71,7 @@ export function createStandMap(view, host) {
     map.addSource("stand-zones", { type: "geojson", data: EMPTY, attribution: "Flomsoner: Kilde: NVE" });
     for (const y of [1000, 200, 20]) {
       map.addLayer({ id: `sz${y}`, type: "fill", source: "stand-zones", filter: ["==", ["get", "return_period"], y],
-        paint: { "fill-color": WATER_HEX, "fill-opacity": 0, "fill-opacity-transition": { duration: dur(700) } } }, "muni-line");
+        paint: { "fill-color": ZONE_HEX[y], "fill-opacity": 0, "fill-opacity-transition": { duration: dur(700) } } }, "muni-line");
       map.addLayer({ id: `sl${y}`, type: "line", source: "stand-zones", filter: ["==", ["get", "return_period"], y],
         paint: { "line-color": "#eaf6ff", "line-width": 1, "line-opacity": 0, "line-opacity-transition": { duration: dur(700) } } }, "muni-line");
     }
@@ -88,7 +88,8 @@ export function createStandMap(view, host) {
         "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0] } });
       map.addSource("stand-wet", { type: "geojson", data: EMPTY, maxzoom: 15, buffer: 16 });
       map.addLayer({ id: "stand-wet", type: "fill-extrusion", source: "stand-wet", minzoom: BUILDING_MINZOOM, paint: {
-        "fill-extrusion-color": BUILDING_HEX.wet, "fill-extrusion-height": ["get", "h"], "fill-extrusion-base": ["get", "b"] } });
+        "fill-extrusion-color": ["match", ["get", "y"], 20, BUILDING_HEX.wet[20], 200, BUILDING_HEX.wet[200], BUILDING_HEX.wet[1000]],
+        "fill-extrusion-height": ["get", "h"], "fill-extrusion-base": ["get", "b"] } });
     });
     map.on("click", onClick);
     host.addEventListener("keydown", onKey, true);
@@ -300,7 +301,7 @@ export function createStandMap(view, host) {
     for (const y of ZONE_PERIODS) {
       const show = step > 0 && y <= step && periods.includes(y);
       if (!map.getLayer(`sz${y}`)) continue;
-      map.setPaintProperty(`sz${y}`, "fill-opacity", show ? 0.46 : 0);
+      map.setPaintProperty(`sz${y}`, "fill-opacity", show ? 0.74 : 0);
       map.setPaintProperty(`sl${y}`, "line-opacity", show && y === Math.max(...periods.filter(p => p <= step)) ? 0.95 : 0);
       map.setPaintProperty(`sl${y}`, "line-width", 1.6);
     }
@@ -361,9 +362,10 @@ export function createStandMap(view, host) {
     const t0 = performance.now();
     while (wet.queue.length && performance.now() - t0 < 10) {
       const [poly, h, base] = wet.queue.pop();
-      if (!touchesZones({ type: "Polygon", coordinates: poly }, zidx, sm.step)) continue;
+      const y = reachedBy({ type: "Polygon", coordinates: poly }, zidx, sm.step);
+      if (!y) continue;
       const shell = growPolygon(poly, SHELL_M);
-      if (shell) wet.shells.push({ type: "Feature", properties: { h: h + SHELL_M, b: base }, geometry: { type: "Polygon", coordinates: shell } });
+      if (shell) wet.shells.push({ type: "Feature", properties: { h: h + SHELL_M, b: base, y }, geometry: { type: "Polygon", coordinates: shell } });
     }
     if (wet.queue.length) wet.timer = setTimeout(workWet, 0);
     if (wet.shells.length !== wet.drawn && (!wet.queue.length || wet.shells.length - wet.drawn >= 150)) drawWet();

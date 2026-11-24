@@ -71,6 +71,7 @@ async function boot() {
     places: () => loadPlaces(getJSON), openWarning: id => { stand.close(); selectWarning(id, { focusDetails: true }); },
     scenario: () => { const sc = ((S.feedInfo && S.feedInfo.index.scenarios) || []).find(x => x.slug === S.slug); return { title: sc ? stitle(sc) : "", kind: feedKind(S.feed) }; },
     openScenarios: () => { renderDrawer(); $("drawer").showModal(); }, demo: id => openDemo(true, id),
+    hasSynthetic: () => !!syntheticScenario(), synthetic: async () => { const sc = syntheticScenario(); if (!sc) return false; await choose(sc.slug); return S.slug === sc.slug; },
     onExit: () => { S.home = "list"; view.framedId = null; syncMap(true); render(); updateHash(); } });
   if (q.get("debug") === "1") window.__farevarsel = { view, stand, state: S };  // for inspecting the page from the console
   bindStatic();
@@ -94,6 +95,9 @@ async function boot() {
   if (!q.get("stand") && !q.get("w") && !S.frame && q.get("notify") !== "1" && S.home !== "list" && view.ok) stand.open({ blank: true });
   if (q.get("notify") === "1") openDemo(true);
 }
+
+// the synthetic test situation with a warning in it ("mixed": a level that changes from day to day), if the feed has one
+const syntheticScenario = () => ((S.feedInfo && S.feedInfo.index.scenarios) || []).find(s => s.slug === "mixed" && s.status === "approved") || null;
 
 function openStandFromHash(q) {
   const spec = parseStand(q.get("stand"));
@@ -829,7 +833,7 @@ function notificationFor(id) {
   const top = Math.max(...ws.map(w => w.max_level)), w = ws.find(x => x.max_level === top), d = w.days.find(x => x.level === top);
   const hzs = [...new Set(ws.map(x => hz(x.hazard).toLowerCase()))].join(S.lang === "nb" ? " og " : " and ");
   const kind = feedKind(f), mark = kind === "synthetic" ? `${t("synthetic")} · ` : kind === "archived" ? `${t("archived")} · ` : "";
-  const body = `${t("highest")} ${colour(d)} (${top}), ${fmtDay(d.date, S.lang)}. ${t("tap")}.`;
+  const body = `${t("highest")} ${colour(d)} (${top}), ${fmtDay(d.date, S.lang).replace(/\.$/, "")}. ${t("tap")}.`;  // "fre. 30. okt." already ends in a full stop
   return { cls: "", title: `${mark}${w.municipality}: ${hzs}`, body: body[0].toUpperCase() + body.slice(1) };
 }
 

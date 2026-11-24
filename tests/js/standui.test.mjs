@@ -23,6 +23,10 @@ const FEED = { status: "approved", covered_days: ["2023-08-10", "2023-08-11", "2
   warning("3437", "Sel", "flood", [day("2023-08-10", 1), day("2023-08-11", 2), day("2023-08-12", 2)]),
   warning("3437", "Sel", "landslide", [day("2023-08-11", 2)]) ] };
 
+// the synthetic test situation: one warning for Hamar that starts on the second day and rises on the third
+const SYNTH = { status: "approved", label: "SYNTHETIC TEST DATA", covered_days: ["2026-10-28", "2026-10-29", "2026-10-30"],
+  warnings: [warning("3403", "Hamar", "flood", [day("2026-10-29", 2), day("2026-10-30", 3)])] };
+
 function make(feed, lang = "nb") {
   const seen = { notices: [], opened: [], demo: [], scenarios: 0, exits: 0 };
   const state = { feed, lang };
@@ -35,7 +39,8 @@ function make(feed, lang = "nb") {
     announce: () => {}, changed: () => {}, notify: m => seen.notices.push(m),
     slide: () => ({ akt: false, events: false }), setSlide: () => {}, slides: async () => prepareSlides(json("data/landslide/events.json")),
     places: async () => preparePlaces(json("data/places.json")), openWarning: id => seen.opened.push(id),
-    scenario: () => ({ title: "Etter Hans, 10.–12. aug. 2023", kind: "archived" }), openScenarios: () => { seen.scenarios++; },
+    scenario: () => (state.feed === SYNTH ? { title: "Syntetisk nivåendring", kind: "synthetic" } : { title: "Etter Hans, 10.–12. aug. 2023", kind: "archived" }),
+    openScenarios: () => { seen.scenarios++; }, hasSynthetic: () => true, synthetic: async () => { state.feed = SYNTH; return true; },
     demo: id => seen.demo.push(id), onExit: () => { seen.exits++; } });
   return { stand, seen, state };
 }
@@ -181,4 +186,51 @@ test("'What does this mean?' shows NVE's own text for the chosen day under plain
   assert.doesNotMatch(A().textContent, /NVE-RÅD|NVE varsler fare/);        // neither NVE's withheld text nor a summary of it
   second.stand.close();
   assert.deepEqual([...seen.notices, ...second.seen.notices], []);
+});
+
+test("one press shows a synthetic test warning: the situation, a place it applies to, and the phone alert, all marked synthetic", async () => {
+  const { stand, seen } = make(FEED);
+  await stand.open({ blank: true });
+  A().querySelector('[data-key="synth"]').click();                         // from the first screen, before any place is chosen
+  await until(() => seen.demo.length === 1, "the phone alert");
+  assert.deepEqual(seen.demo, ["3403"]);
+  assert.match(answer().textContent, /Hamar, ved Mjøsa.*Hamar kommune/);    // the pin went to where the warning applies
+  assert.match(rows()[0], /^VarselIngen varsel onsdag 28\. oktober 2026\. Gult flomvarsel torsdag 29\. oktober 2026\. Høyeste nivå er oransje, fredag 30\. oktober 2026\.$/);
+  assert.match(A().textContent, /Viser: Syntetisk nivåendring \(syntetiske testdata, ikke et ekte varsel\)\./);
+  assert.equal(A().querySelector('[data-key="synth"]'), null);              // already in the synthetic situation: no button
+  stand.close();
+
+  // from a place elsewhere: the pin moves to the municipality the synthetic warning is for
+  const far = make(FEED);
+  await far.stand.open({ preset: "lom" });
+  assert.match(answer().textContent, /Lom kommune/);
+  A().querySelector('[data-key="synth"]').click();
+  await until(() => far.seen.demo.length === 1, "the phone alert");
+  assert.match(answer().textContent, /Hamar kommune/);
+  far.stand.close();
+  assert.deepEqual([...seen.notices, ...far.seen.notices], []);
+});
+
+test("outside the chosen flood's area but inside a bigger flood's: the sentence names the bigger flood, and each size says where the spot stands", async () => {
+  const { stand, seen } = make(FEED);
+  const sizes = () => [20, 200, 1000].map(y => B().querySelector(`[data-key="step:${y}"]`).textContent);
+  // a spot in Hamar that NVE's 20-year area misses by a few metres and the 200-year area covers
+  await stand.open({ lat: 60.7912, lon: 11.0731, raw: "60.7912,11.0731" });
+  assert.match(sizes()[0], /20-årsflom5 % sjanse hvert årdu står utenfor, \d+ m fra kanten/);
+  assert.match(sizes()[1], /200-årsflom0,5 % sjanse hvert årdu står innenfor/);
+  assert.match(sizes()[2], /1000-årsflom0,1 % sjanse hvert årdu står innenfor/);
+  assert.match(rows()[1], /^FlomHer du står er utenfor området NVE har beregnet for en 20-årsflom\. Nærmeste kant av området er \d+ m mot \S+\. Området for en 200-årsflom dekker stedet\.$/);
+  B().querySelector('[data-key="step:200"]').click();
+  assert.match(rows()[1], /^FlomHer du står er innenfor området NVE har beregnet står under vann ved en 200-årsflom\.$/);
+  stand.close();
+  // a spot that only the 1000-year area covers
+  await stand.open({ lat: 60.7930, lon: 11.0737, raw: "60.7930,11.0737" });
+  assert.match(sizes()[1], /du står utenfor/);
+  assert.match(rows()[1], /utenfor området NVE har beregnet for en 20-årsflom\..* Området for en 1000-årsflom dekker stedet\.$/);
+  B().querySelector('[data-key="step:200"]').click();
+  assert.match(rows()[1], /utenfor området NVE har beregnet for en 200-årsflom\..* Området for en 1000-årsflom dekker stedet\.$/);
+  B().querySelector('[data-key="step:1000"]').click();
+  assert.match(rows()[1], /innenfor området NVE har beregnet står under vann ved en 1000-årsflom\.$/);
+  stand.close();
+  assert.deepEqual(seen.notices, []);
 });

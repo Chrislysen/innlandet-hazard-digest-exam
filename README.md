@@ -197,9 +197,11 @@ the flood sentence, and landslides nearby. Then:
   means, what can happen, what you should do, and the situation. It is NVE's text, unchanged; the app and the model write
   none of it. **"Show the area the warning covers"** pulls the map back to the whole municipality in the warning colour,
   with NVE's landslide layers for a landslide warning.
-- **Flood:** choose a flood size (20-, 200- or 1000-year; each with its chance per year). NVE's calculated area for that
-  flood is drawn as water between the buildings, the buildings that touch it turn dark, and one sentence says whether
-  the spot is inside it or how far the nearest edge is. Where NVE has two calculations, today's climate and one with a
+- **Flood zones:** choose a flood size (20-, 200- or 1000-year; each with its chance per year). NVE's calculated areas are
+  drawn as bands between the buildings: darkest where a 20-year flood reaches, lighter where only a larger flood does.
+  Buildings take the shade of the band they stand in, and one sentence says whether the spot is inside, how far the
+  nearest edge is, and which bigger flood's area covers it ("The area for a 200-year flood covers the spot"). The bands
+  are blues on purpose: yellow, orange and red mean NVE's warning levels here, and a green zone would read as "safe". Where NVE has two calculations, today's climate and one with a
   climate surcharge, the one that covers the spot is shown and the other is one press away.
 - **Landslides:** registered slides within 1 and 5 km (1,696 in Innlandet of the kinds the warning covers) and NVE's
   map of where slides can occur.
@@ -222,7 +224,9 @@ Rules this mode keeps:
 - **With a broken or unapproved feed** the card says "unable to determine", never "no warning".
 - **Every situation in this prototype is an example.** The line under the answer names it (real archived warnings, or
   synthetic test data), "Change situation" switches it, and "See the phone alert for this place" shows the alert a
-  phone would get, marked as archived or synthetic.
+  phone would get, marked as archived or synthetic. "Show a synthetic test warning" does it in one press: it loads the
+  synthetic situation (a warning that starts on the second day and rises on the third), puts the pin where it applies and
+  shows the phone alert.
 - **Privacy:** the position and the search stay in the browser. The map services (Kartverket, NVE, OpenFreeMap) see
   which part of the map is loaded, as with any web map.
 

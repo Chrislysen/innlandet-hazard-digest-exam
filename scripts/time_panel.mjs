@@ -25,7 +25,8 @@ const stand = createStand({
   dayFactText: (w, d) => `${d}: ${w.hazard}`, fmtDay, fmtDayLong, announce: () => {}, changed: () => {}, notify: m => console.error("notice:", m),
   slide: () => ({ akt: false, events: false }), setSlide: () => {}, slides: async () => once("sl", () => prepareSlides(json("data/landslide/events.json"))),
   places: async () => once("pl", () => preparePlaces(json("data/places.json"))), openWarning: () => {},
-  scenario: () => ({ title: "feed", kind: "archived" }), openScenarios: () => {}, demo: () => {}, onExit: () => {} });
+  scenario: () => ({ title: "feed", kind: "archived" }), openScenarios: () => {}, demo: () => {}, onExit: () => {},
+  hasSynthetic: () => false, synthetic: async () => false });
 
 const ms = async f => { const t0 = performance.now(); await f(); return performance.now() - t0; };
 const key = k => ids.get("stand").querySelector(`[data-key="${k}"]`);

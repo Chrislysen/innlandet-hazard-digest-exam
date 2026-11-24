@@ -617,3 +617,7 @@ body.standing .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1) h
   .st-chip, .st-step, .st-result, .tool.st-dark { transition: none; }
   .st-chip:active, .st-step:active, .st-result:active, .tool.st-dark:active { transform: none; }
 }
+/* stand-here: where the spot stands for each flood size */
+.st-where { display: block; }
+.st-where.inside { color: #9fd0ff; font-weight: 700; }
+.st-step[aria-pressed="true"] .st-where.inside { color: #fff; }

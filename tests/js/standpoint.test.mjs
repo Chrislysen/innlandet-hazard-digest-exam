@@ -202,3 +202,14 @@ test("the verdict for a flood size counts the areas for that size and the smalle
   assert.equal(S.floodVerdict(Z(empty, empty, empty), 0), null);                                             // no size chosen
   assert.equal(S.floodVerdict(null, 200), null);
 });
+
+test("the next bigger flood whose area covers the spot", () => {
+  const Z = (a, b, c) => ({ periods: { 20: { kind: a }, 200: { kind: b }, 1000: { kind: c } } });
+  assert.equal(S.nextReach(Z("outside", "inside", "inside"), 20), 200);
+  assert.equal(S.nextReach(Z("outside", "outside", "inside"), 20), 1000);
+  assert.equal(S.nextReach(Z("outside", "empty", "inside"), 200), 1000);
+  assert.equal(S.nextReach(Z("outside", "outside", "outside"), 20), null);
+  assert.equal(S.nextReach(Z("inside", "inside", "inside"), 1000), null);     // nothing larger than the largest
+  assert.equal(S.nextReach(Z("outside", "inside", "inside"), 0), null);
+  assert.equal(S.nextReach(null, 20), null);
+});

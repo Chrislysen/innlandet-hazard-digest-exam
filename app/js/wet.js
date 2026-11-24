@@ -73,18 +73,23 @@ export function samplePoints(geometry) {
   return pts.length ? { pts, bbox: bboxOfRing(pts) } : null;
 }
 
-// step 20 | 200 | 1000: areas of that return period and of the smaller ones count, as they are drawn on the map
-export function touchesZones(geometry, index, step) {
-  if (!geometry || !index || !index.length || !step) return false;
+// The smallest flood size whose area the building touches, among the sizes up to `step` (20 | 200 | 1000): the band the
+// building stands in. 0 when it touches none of them.
+export function reachedBy(geometry, index, step) {
+  if (!geometry || !index || !index.length || !step) return 0;
   const s = samplePoints(geometry);
-  if (!s) return false;
+  if (!s) return 0;
   const b = s.bbox;
+  let best = 0;
   for (const z of index) {
-    if (z.y > step || b[0] > z.bbox[2] || b[2] < z.bbox[0] || b[1] > z.bbox[3] || b[3] < z.bbox[1]) continue;
-    for (const p of s.pts) if (insideZone(z, p[0], p[1])) return true;
+    if (z.y > step || (best && z.y >= best) || b[0] > z.bbox[2] || b[2] < z.bbox[0] || b[1] > z.bbox[3] || b[3] < z.bbox[1]) continue;
+    for (const p of s.pts) if (insideZone(z, p[0], p[1])) { best = z.y; break; }
   }
-  return false;
+  return best;
 }
+
+// step 20 | 200 | 1000: areas of that return period and of the smaller ones count, as they are drawn on the map
+export const touchesZones = (geometry, index, step) => reachedBy(geometry, index, step) > 0;
 
 // A ring moved outwards by `m` metres (inwards for a negative `m`), corner by corner along the bisector of the two walls
 // that meet there. Sharp corners are limited so they are not shot far out. -> closed ring, or null for a shape without area

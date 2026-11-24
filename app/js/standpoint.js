@@ -190,6 +190,13 @@ export function floodVerdict(zones, step) {
   return { kind: own.kind, near: own.near };
 }
 
+// The next flood size, larger than the chosen one, whose area covers the spot: what to say to someone who stands outside
+// the chosen flood's area but inside a bigger flood's. null when there is none (or no size is chosen).
+export function nextReach(zones, step) {
+  if (!zones || !zones.periods || !step) return null;
+  return ZONE_PERIODS.find(y => y > step && zones.periods[y] && zones.periods[y].kind === "inside") || null;
+}
+
 // flood sizes with at least one loaded area (the municipality's own or a neighbour's nearby): what can be drawn and chosen
 export const availablePeriods = zones => ZONE_PERIODS.filter(y => ((zones && zones.geo && zones.geo.features) || []).some(f => f.properties.return_period === y));
 
