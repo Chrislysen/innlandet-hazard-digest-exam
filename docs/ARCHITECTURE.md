@@ -44,6 +44,31 @@ NVE API ─► fetch ─► normalize ─► data-quality guard ─► draft ─
 Each run is a folder (`out/run_*/`: `items.json`, `draft.json`, `digest.md`, `digest.html`, `log.json`), so every stage
 can be inspected and replayed, and an evaluation is the same pipeline run over fixed inputs.
 
+## The app, in three layers
+The app shows what the pipeline approved. It adds no facts about warnings; what it adds about a place (flood areas,
+landslides) comes from NVE's map data, bundled or loaded as NVE's own map images. Its code is split by what it may touch:
+
+| Layer | Modules (`app/js/`) | May touch | Tested by |
+|---|---|---|---|
+| Facts about a place (pure) | `geo.js`, `standpoint.js`, `wet.js`, `places.js`, `landslide.js` | numbers and data only: no page, no map, no network | node unit tests; `scripts/check_standpoint.py` against shapely (85 points, 595 checks) |
+| Panel | `standui.js` | the page, through one small helper | `tests/js/standui.test.mjs`: the panel run under node with a stand-in for the page and the real bundled data, through every feed state |
+| Map | `mapview.js`, `standmap.js` | the map library (MapLibre GL JS, vendored) | by eye; counts of what is loaded and drawn; no automated test |
+
+`main.js` wires them: it owns the feed, the hash parameters and the list view, and hands the panel a fixed set of
+functions. A test (`tests/js/layers.test.mjs`) fails if a module of the first layer starts to use the page, the map or
+the network, or if the panel starts to use the map library directly.
+
+Why it is cut this way: every sentence the app says about a place ("inside the area NVE has calculated for a 200-year
+flood", "a warning starts on Friday") is decided in the first layer, where it can be tested without a browser and
+checked against an independent calculation. Four faults were found exactly there or in the data it reads (F27 to F30).
+The map layer only draws what the first layer decided, and it is the part with the weakest evidence.
+
+Bundled data (`app/data/`): municipality outlines (Kartverket), NVE's flood zones for 20-, 200- and 1000-year floods in
+two sets (today's climate, and with a climate surcharge), registered landslides (NVE), place names (Kartverket), the
+Mjøsa series. Loaded as images while a layer is on: NVE's landslide and flood susceptibility maps. Online only: the base
+map, terrain and 3D building outlines. `app/data/sources.json` lists each source with what is stored and when it was
+fetched.
+
 ## How it is tested
 | Question | Tool | Where |
 |---|---|---|
@@ -52,6 +77,7 @@ can be inspected and replayed, and an evaluation is the same pipeline run over f
 | What does the checker miss, and what does it wrongly reject? | fault injection into real model text, with a control on unchanged text | `logs/stress/ST3_*`, `scripts/mutate_checker.py` |
 | Can a model help with meaning? | advisory judge against a bar fixed in advance; then on real unchanged text for people to review | `logs/stress/ST4_*`, `ST5_*` |
 | Does it run without us, on another machine? | tests on Linux and Windows on every push; a daily scheduled live run | `.github/workflows/`, `logs/live/` |
+| Does the app say the right thing about a place? | geometry against shapely; the panel under node with the real data; timing of the panel's own work | `scripts/check_standpoint.py`, `tests/js/`, `scripts/time_panel.mjs` |
 
 ## What can be swapped
 - **The model:** `HAZARD_CLAUDE_MODEL`; nothing else changes, because the model only writes text that is screened.
