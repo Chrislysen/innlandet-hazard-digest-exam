@@ -293,7 +293,8 @@ python -m hazard demo                                              # every stage
 python -m hazard eval                           # development set, template, free
 python -m hazard eval --backend claude --max-total-usd 2
 python -m hazard eval --split heldout           # held-out set: final evaluation only
-python -m unittest discover -s tests -v         # 301 tests (1 live test skipped)
+python -m unittest discover -s tests -v         # 331 tests (1 live test skipped)
+node --test tests/js/*.test.mjs                 # 68 tests of the app's logic (geometry, panel, layers)
 ```
 Each run writes `out/run_*/` with `items.json`, `draft.json`, `digest.md`, `digest.html` and `log.json` (attempts,
 checker problems, measured and assumed cost, fallback). Optional settings in the git-ignored `.env` (see
