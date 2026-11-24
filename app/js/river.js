@@ -11,7 +11,7 @@ const isNum = v => typeof v === "number" && Number.isFinite(v);
 const isText = v => typeof v === "string" && v.trim() !== "";
 const textOr = (v, other = null) => (isText(v) ? v.trim() : other);
 const validPos = (lat, lon) => isNum(lat) && isNum(lon) && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180;
-const SIZES = ["qm", "q5", "q50"];
+export const SIZES = Object.freeze(["qm", "q5", "q50"]);    // NVE's flood sizes for a station, smallest first: mean, 5-year, 50-year
 // the three sizes must be real flows that grow from one to the next; otherwise the station has no usable sizes
 const sizesOk = s => isObj(s) && isNum(s.qm) && isNum(s.q5) && isNum(s.q50) && s.qm > 0 && s.qm < s.q5 && s.q5 < s.q50;
 
@@ -99,5 +99,16 @@ export function flowBand(flow, station) {
     return { band, share: Math.round((flow / station.qm) * 100) / 100 };
   } catch (e) {
     return null;
+  }
+}
+
+// Has the flow reached the station's value for one of NVE's sizes (one of SIZES)? A flow exactly at the size has reached it.
+// false for a flow that is not a finite number, a size that is not one of SIZES, and a station without usable sizes.
+export function reached(flow, station, size) {
+  try {
+    if (!isNum(flow) || typeof size !== "string" || !SIZES.includes(size) || !sizesOk(station)) return false;
+    return flow >= station[size];
+  } catch (e) {
+    return false;
   }
 }

@@ -42,7 +42,8 @@ export async function run({ view, stand, state }) {
     const ownStore = localStorage.getItem(STORE_KEY);
     localStorage.setItem(STORE_KEY, JSON.stringify({ v: 1, seen: {}, places: [
       { id: "t1", name: "Testhytta", lat: 61.7712, lon: 9.5352, muni: "3437", muniName: "Sel", added: null },
-      { id: "t2", name: "Testhjem", lat: 61.1153, lon: 10.4662, muni: "3405", muniName: "Lillehammer", added: null }] }));
+      { id: "t2", name: "Testhjem", lat: 61.1153, lon: 10.4662, muni: "3405", muniName: "Lillehammer", added: null },
+      { id: "t3", name: "Testnabo", lat: 61.1163, lon: 10.4672, muni: "3405", muniName: "Lillehammer", added: null }] }));  // a hundred metres from the one before
     stand.setFlood("200");
     const opening = stand.open({ preset: "hamar" });
     // Read straight after the call, before the browser has had a turn to tell the map that its frame changed: opening the
@@ -54,7 +55,7 @@ export async function run({ view, stand, state }) {
     await moved();
     check("standing mode is on", stand.active && view.standing === true);
     const dots = () => [...document.querySelectorAll(".st-mine-pin")].map(e => e.textContent).sort().join(", ");
-    check("the saved places are on the map as named dots", dots() === "Testhjem, Testhytta", dots());
+    check("the saved places are on the map as named dots", dots() === "Testhjem, Testhytta, Testnabo", dots());
     check("its layers and sources are there", OWN_LAYERS.filter(id => id !== "stand-flomakt").every(id => map.getLayer(id)) && ["stand-zones", "stand-bld", "stand-wet"].every(id => map.getSource(id)));
     const order = map.getStyle().layers.map(l => l.id);
     check("water is drawn under the buildings and over the base map", order.indexOf("topo") < order.indexOf("sz1000") && order.indexOf("sz1000") < order.indexOf("sz200")
@@ -140,6 +141,31 @@ export async function run({ view, stand, state }) {
       check("phone: the page does not scroll sideways", document.documentElement.scrollWidth <= window.innerWidth + 1, `${document.documentElement.scrollWidth} of ${window.innerWidth}`);
       check("phone: the short answer is the first thing in the sheet", !!document.querySelector("#st-a .st-answer") && box(document.querySelector("#st-a .st-answer")).top < sheet.top + 140);
     }
+
+    // ---- the first screen, the whole county: two saved places a hundred metres apart are one spot at this scale
+    stand.close();
+    await stand.open({ blank: true });
+    await moved();
+    await sleep(400);
+    const names = [...document.querySelectorAll(".st-mine-pin b")].filter(e => e.offsetParent && e.getBoundingClientRect().width > 0).map(e => e.getBoundingClientRect());
+    const cross = names.some((a, i) => names.some((b, j) => j > i && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top));
+    check("on the first screen every saved place has its dot, and no name lies on another", document.querySelectorAll(".st-mine-pin").length === 3 && !cross,
+      `${document.querySelectorAll(".st-mine-pin").length} dots, ${names.length} names shown, ${document.querySelectorAll(".st-mine-at.flip").length} moved to the left, ${document.querySelectorAll(".st-mine-at.bare").length} dot only`);
+
+    // ---- a place with no calculated zone nearby (Sjusjøen): NVE's coarse map is drawn in purple by itself, and says what it is
+    stand.close();
+    await stand.open({ lat: 61.153, lon: 10.6918, raw: "61.153,10.6918" });
+    await moved();
+    await until(() => !!map.getLayer("stand-flomakt"), 6000);
+    const keys = () => ({ panel: document.querySelectorAll(".st-keyline").length, map: [...document.querySelectorAll(".st-mapkey")].filter(e => e.offsetParent).length });
+    const drawn = !!map.getLayer("stand-flomakt") && map.getLayoutProperty("stand-flomakt", "visibility") !== "none";
+    check("the purple layer is drawn where nothing is calculated nearby, with its key under the flood line", drawn && keys().panel === 1, `drawn ${drawn}, keys ${JSON.stringify(keys())}`);
+    check("on a wide window the key is on the map as well", !wide() || keys().map === 1, JSON.stringify(keys()));
+    const off = document.querySelector('[data-key="purple-off"]');
+    if (off) off.click(); else document.querySelector('[data-key="flomakt"]').click();
+    await sleep(300);
+    const shown = () => !!map.getLayer("stand-flomakt") && map.getLayoutProperty("stand-flomakt", "visibility") !== "none";
+    check("taking the purple layer away hides it and removes both keys", !shown() && keys().panel === 0 && keys().map === 0, `shown ${shown()}, keys ${JSON.stringify(keys())}`);
 
     // ---- out again: everything the mode added is gone and the ordinary map is as it was
     stand.close();

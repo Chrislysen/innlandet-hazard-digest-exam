@@ -750,7 +750,7 @@ body.standing .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1) h
 /* ---- one row per topic: picture, plain name, short answer, sentence, "?" ------------------------------------------- */
 .st-icon { flex: none; display: block; }
 .st-ans-rows { gap: 0; }
-.st-topic { display: grid; grid-template-columns: 36px minmax(0, 1fr) 30px; grid-template-areas: "ico title q" "ico short q" ". text text" ". what what" ". more more";
+.st-topic { display: grid; grid-template-columns: 36px minmax(0, 1fr) 30px; grid-template-areas: "ico title q" "ico short q" ". text text" ". note note" ". what what" ". more more";
   column-gap: 10px; align-items: start; padding: 9px 0 6px; border-top: 1px solid #26344f; }
 .st-topic:first-child { border-top: 0; padding-top: 2px; }
 .st-ico { grid-area: ico; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #16223a; color: #b6c2d4; border: 1px solid #2c3b59; }
@@ -806,3 +806,19 @@ body.standing .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1) h
 .demo-cap:empty { display: none; }
 .notif .mark { justify-self: start; padding: 1px 7px; border-radius: 4px; border: 1px solid #8a6d00; color: #4d3b00; background: #fff4cc; font-size: .68rem; letter-spacing: .04em; }
 .notif.l2 { border-left: 6px solid var(--l2); } .notif.l3 { border-left: 6px solid var(--l3); } .notif.l4 { border-left: 6px solid var(--l4); }
+/* the purple layer (NVE's coarse map of where flooding can occur) is named where it is seen */
+.st-purple { background: #8e44ad; border: 2px solid #fff; width: 14px; height: 14px; border-radius: 3px; flex: none; }
+.st-keyline { grid-area: note; display: flex; gap: 8px; align-items: flex-start; margin-top: 6px; font-size: .82rem; line-height: 1.4; color: #c9d3e3; }
+.st-keyline .st-purple { margin-top: 3px; }
+.st-mapkey { display: flex; gap: 8px; align-items: center; margin: 0; max-width: 100%; padding: 6px 10px; border-radius: 12px; background: rgba(11, 18, 32, .92);
+  border: 1px solid var(--line-dark); color: #e6edf7; font-size: .82rem; line-height: 1.35; box-shadow: 0 6px 22px rgba(0, 0, 0, .35); }
+.st-keyoff { flex: none; min-height: 28px; padding: 0 10px; border-radius: 99px; border: 1px solid #3a4a6b; background: #16223a; color: #e6edf7; font: inherit; font-size: .78rem; cursor: pointer; }
+@media (max-width: 999px) { .st-controls .st-mapkey { display: none; } }  /* on a phone the key is under the flood line in the sheet */
+@media (min-width: 1000px) { .st-keyline { display: none; } }  /* on a wide window it is on the map, once */
+#stand [hidden] { display: none !important; }
+/* a saved place on the map: a point of no size, with its button hung on it so that the dot sits on the place */
+.st-mine-at { width: 0; height: 0; overflow: visible; }
+.st-mine-at .st-mine-pin { position: absolute; top: 0; left: 0; transform: translate(-13px, -50%); }
+.st-mine-at.flip .st-mine-pin { left: auto; right: 0; transform: translate(13px, -50%); flex-direction: row-reverse; padding: 3px 4px 3px 10px; }
+.st-mine-at.bare .st-mine-pin { padding: 3px 4px; }
+.st-mine-at.bare .st-mine-pin b { display: none; }

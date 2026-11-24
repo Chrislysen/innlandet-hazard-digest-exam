@@ -101,6 +101,7 @@ export function createStandMap(view, host) {
     // tiles arrive and after each move
     map.on("idle", refreshWet);
     map.on("moveend", soonWet);
+    map.on("moveend", layoutMine);
     map.on("sourcedata", onBuildingData);
     map.on("movestart", onUserMove);
     // every new source reopens the credits box; it stays folded behind its (i) button unless the person opens it
@@ -124,6 +125,7 @@ export function createStandMap(view, host) {
     safe(() => map.off("idle", fold));
     safe(() => host.removeEventListener("click", onCredits, true));
     safe(() => map.off("moveend", soonWet));
+    safe(() => map.off("moveend", layoutMine));
     safe(() => map.off("sourcedata", onBuildingData));
     safe(() => map.off("movestart", onUserMove));
     clearTimeout(wet.soon); wet.soon = 0;
@@ -396,18 +398,36 @@ export function createStandMap(view, host) {
     return marker;
   }
   // the person's saved places: a small named dot each ({ id, lat, lon, name, level }); a press goes to the place
+  // The marker itself is a point of no size on the place; the button hangs on it with its dot on the point. That way a name
+  // can be moved to the other side of the dot (or left out) with a class, without touching how the map places the marker.
   let mine = [];
   sm.setMine = (items, go) => {
-    for (const m of mine) m.remove();
+    for (const m of mine) m.marker.remove();
     mine = !sm.on ? [] : (items || []).map(it => {
-      const el = document.createElement("button");
-      el.type = "button"; el.className = `st-mine-pin l${it.level}`;
-      el.innerHTML = '<i></i><b></b>';
-      el.lastChild.textContent = it.name;
-      el.addEventListener("click", e => { e.stopPropagation(); go(it.id); });
-      return always(new maplibregl.Marker({ element: el, anchor: "left", offset: [-12, 0], opacityWhenCovered: "1" })).setLngLat([it.lon, it.lat]).addTo(map);
+      const el = document.createElement("div"), btn = document.createElement("button");
+      el.className = "st-mine-at";
+      btn.type = "button"; btn.className = `st-mine-pin l${it.level}`; btn.title = it.name;
+      btn.innerHTML = '<i></i><b></b>';
+      btn.lastChild.textContent = it.name;
+      btn.addEventListener("click", e => { e.stopPropagation(); go(it.id); });
+      el.append(btn);
+      return { el, btn, marker: always(new maplibregl.Marker({ element: el, anchor: "center", opacityWhenCovered: "1" })).setLngLat([it.lon, it.lat]).addTo(map) };
     });
+    layoutMine();
   };
+  // Names give way: in the order given, a name that would lie on an earlier one moves to the left of its dot, and if it still
+  // does, only the dot is left (the name is then the button's title). Done after each move; a dozen places at most.
+  function layoutMine() {
+    if (!mine.length) return;
+    const hit = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top, taken = [];
+    for (const m of mine) m.el.classList.remove("flip", "bare");
+    for (const m of mine) {
+      let r = m.btn.getBoundingClientRect();
+      if (taken.some(b => hit(r, b))) { m.el.classList.add("flip"); r = m.btn.getBoundingClientRect(); }
+      if (taken.some(b => hit(r, b))) { m.el.classList.remove("flip"); m.el.classList.add("bare"); r = m.btn.getBoundingClientRect(); }
+      taken.push(r);
+    }
+  }
   // labels for warned municipalities: items [{ lon, lat, name, word, level }] in priority order; overlapping ones are hidden.
   // They name whole municipalities, so they are on the map only when it is zoomed out far enough for that to mean anything;
   // close to the ground they would be nine more things to move on every frame.

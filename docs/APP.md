@@ -72,6 +72,13 @@ the whole sentence under it, a "?" that says in two sentences what the topic is 
 appen?". The list of situations is in three groups with plain headings (now, real warnings from before, test data), and
 the phone alert names the place, the level and the hazard in its title, with "test data" or "archived" as a separate tag.
 
+The details of the four extra topics (weather, river, snow, avalanche) stay folded until "Se mer" is pressed, so a place
+reads as a handful of short answers first; the warning's own details and the flood sizes are always open. Where NVE has
+calculated nothing near the spot, its coarse nationwide map of where flooding can occur is drawn in purple by itself; a key
+on the map (under the flood line on a phone) says what the purple is and that it is not a calculation for the place, and
+lets it be taken away. On the map the names of saved places give way to each other: a name that would lie on another moves
+to the other side of its dot, and failing that only the dot is left.
+
 ### Today, straight from NVE
 When the app is served by its own server (`python -m hazard app serve`, or the demonstration site), the list of
 situations starts with the warnings NVE has out now, and the app opens on it.
@@ -103,6 +110,9 @@ river and distance, and the latest measured flow there beside NVE's own flood si
   stays on the server). It is drawn as one bar from zero to a little past the 50-year flood with the three sizes as
   marks, and the sentence under it names the largest size the flow has reached. A measurement older than six hours is
   shown as old, without the bar and without the comparison.
+- **The person's own limit:** a saved place can ask to be told when the flow at the station reaches one of NVE's three
+  sizes. The flow of those stations is asked for when the saved places are read, and reaching the size is told once. A
+  measurement older than six hours decides nothing. The limit is always one of NVE's sizes, never a number of the app's.
 - **What it does not say:** the nearest station may be on another river than the one nearest the spot, and a flow at a
   station says nothing about where the water stands elsewhere. Both are written under the numbers, and no state of the
   river is called safe.
@@ -179,7 +189,7 @@ every feed state (`tests/js/standui.test.mjs`). Three faults found while making 
 missing NVE layers at Otta (F27), landslides missing in the west (F28), a 3D view that broke on high ground (F29) and a
 verdict that ignored the smaller floods' areas (F30). The panel's own work is timed with `scripts/time_panel.mjs`.
 The map side has a scripted check in a real browser, `python scripts/check_map.py`: headless Chrome at desktop and phone
-size, with every outside service made unreachable, 30 and 35 checks (`logs/map_check.md`); it also runs on GitHub.
+size, with every outside service made unreachable, 34 and 39 checks (`logs/map_check.md`); it also runs on GitHub.
 The ordinary map uses the same two sets of NVE zones as "Stand here" and opens on the one NVE has for the municipality.
 Not yet done: a test on a real phone ([`docs/PHONE_CHECK.md`](PHONE_CHECK.md) is the list, with
 `python scripts/kiosk.py --lan` to open the app from a phone), and nothing automated judges how the map looks.

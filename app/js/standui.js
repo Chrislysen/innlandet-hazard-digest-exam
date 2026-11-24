@@ -9,10 +9,10 @@ import { PRESETS, RADII_KM, around, availablePeriods, zonesNear, floodVerdict, n
 import { compassIndex, project, roundDistance } from "./geo.js";
 import { slidesNear } from "./landslide.js";
 import { search, typeLabel } from "./places.js";
-import { MAX_PLACES, NAME_MAX, SNOW_LIMIT_MIN, SNOW_LIMIT_MAX, setSnowLimit, cleanName, parseStore, serialise, addPlace, renamePlace, removePlace, findNear, statusOf, changesSince, markSeen, seenOf, withSeen, byConcern } from "./myplaces.js";
+import { MAX_PLACES, NAME_MAX, SNOW_LIMIT_MIN, SNOW_LIMIT_MAX, setSnowLimit, setRiverLimit, cleanName, parseStore, serialise, addPlace, renamePlace, removePlace, findNear, statusOf, changesSince, markSeen, seenOf, withSeen, byConcern } from "./myplaces.js";
 import { alertsAt } from "./weather.js";
 import { cellOf, readSnow, snowSummary, firstOver } from "./snow.js";
-import { prepareRiver, stationsNear, readFlow, flowBand } from "./river.js";
+import { SIZES, prepareRiver, stationsNear, readFlow, flowBand, reached } from "./river.js";
 import { readAvalanche, avalancheToday, assessed } from "./avalanche.js";
 
 const NS = "http://www.w3.org/2000/svg";
@@ -57,6 +57,7 @@ export function createStand(ctx) {
     explain: null, areaOf: null,  // the warning whose explanation is open; the warning whose whole area the map shows
     climate: false, climateChosen: false, wantClimate: false,
     what: null,  // the topic whose explanation is open
+    open: new Set(),  // the topics whose details are unfolded (weather, river, snow, avalanche start folded)
     mine: null, news: [], naming: null, weather: null, snowOn: false, snow: new Map(), aval: new Map(),
     river: { index: undefined, flows: new Map(), pick: null } };  // snow: NVE's answers per square  // mine: the saved places; news: what is new for them; naming: the open name or remove form; weather: MET's warnings  // climate: draw NVE's areas calculated with a climate surcharge
   let sm = null;
@@ -155,7 +156,7 @@ export function createStand(ctx) {
   const place = guard(async (lat, lon, o = {}) => {
     const seq = ++st.seq;
     st.pin = { lat, lon, key: o.key || null, given: o.given || null, label: o.key ? PRESETS[o.key][L() === "nb" ? "nb" : "en"] : o.label || null };
-    st.msg = null; st.busy = true; st.orbitOff(); st.areaOf = null; st.explain = null; st.naming = null; st.river.pick = null;
+    st.msg = null; st.busy = true; st.orbitOff(); st.areaOf = null; st.explain = null; st.naming = null; st.river.pick = null; st.open.clear(); st.what = null;
     if (st.zoom === "area" && o.fly) st.zoom = "street";
     if (sm) { sm.setPin(lat, lon, t("stPinTag")); if (o.fly) sm.flyTo(lat, lon, o.bearing ?? 0, padding(), st.zoom); else sm.recenter(lat, lon, padding()); }
     renderAll();
@@ -300,7 +301,17 @@ export function createStand(ctx) {
         st.zoom === "street" ? t("stViewArea") : t("stViewStreet")) : null,
       st.pin ? h("button", { type: "button", class: "tool st-dark", "data-key": "topin", "aria-label": t("stBackToPin"), title: t("stBackToPin"),
         onclick: () => { if (!sm) return; if (st.areaOf) { st.areaOf = null; st.zoom = "street"; renderAll(); } sm.setView(st.zoom, st.pin.lat, st.pin.lon, padding()); } }, "◎") : null);
-    bar.replaceChildren(...[floodBar ? caption : null, floodBar, viewBar].filter(Boolean));
+    // NVE's coarse map of where flooding can occur is drawn in purple, by itself where nothing is calculated near the spot:
+    // the key says what the purple is, and lets it be taken away
+    const purple = st.flomakt && st.pin ? h("p", { class: "st-mapkey" }, h("span", { class: "sw st-purple", "aria-hidden": "true" }), h("span", null, t("stPurpleKey")),
+      h("button", { type: "button", class: "st-keyoff", "data-key": "purple-off", onclick: () => setPurple(false) }, t("stPurpleHide"))) : null;
+    bar.replaceChildren(...[purple, floodBar ? caption : null, floodBar, viewBar].filter(Boolean));
+  }
+
+  function setPurple(on) {
+    st.flomakt = on; st.flomaktChosen = true;
+    if (sm) sm.setFlomakt(on);
+    renderControls(); renderBody(); syncAnswer();
   }
 
   // one line about the spot for the chosen flood size, on the bar that changes it
@@ -340,7 +351,10 @@ export function createStand(ctx) {
       kids.push(h("p", { class: "st-hint" }, ctx.view.ok ? t("stTap") : t("stNoMapHint")));
       kids.push(feedStatus());  // a feed that says nothing is said so on the first screen, before any place is chosen
       kids.push(showing(null));
-    } else if (ready) kids.push(mineBlock(), showing(f), warningSection(f), metSection(f), riverSection(f), snowSection(f), avalSection(f));
+    } else if (ready) {
+      const fold = (key, sec) => { if (sec && !unfolded(key)) { sec.hidden = true; sec.setAttribute("hidden", ""); } return sec; };
+      kids.push(mineBlock(), showing(f), warningSection(f), fold("met", metSection(f)), fold("river", riverSection(f)), fold("snow", snowSection(f)), fold("aval", avalSection(f)));
+    }
     a.replaceChildren(...kids.filter(Boolean));
   }
 
@@ -397,7 +411,11 @@ export function createStand(ctx) {
 
   // Where a topic's details are in the panel: its heading. A press on "more" goes there.
   const DETAILS = { warn: "st-w-h", flood: "st-z-h", slide: "st-l-h", met: "st-met-h", river: "st-river-h", snow: "st-snow-h", aval: "st-aval-h" };
+  const FOLDED = ["met", "river", "snow", "aval"];
+  const unfolded = key => !FOLDED.includes(key) || st.open.has(key) || (key === "snow" && !st.snowOn);  // the snow switch is never hidden
   function jumpTo(key) {
+    if (FOLDED.includes(key) && st.open.has(key)) { st.open.delete(key); renderHead(); focusKey(`more:${key}`); return; }  // a second press folds it again
+    if (FOLDED.includes(key)) { st.open.add(key); renderHead(); focusKey(`more:${key}`); }
     const el = $(DETAILS[key]);
     if (!el) return;
     if (el.scrollIntoView) el.scrollIntoView({ block: "start", behavior: prefersReducedMotion() ? "auto" : "smooth" });
@@ -412,10 +430,12 @@ export function createStand(ctx) {
       h("span", { class: "st-ico" }, icon(key)),
       h("div", { class: `st-ans ${r.cls}` }, h("small", null, label), h("span", { class: "st-ans-text" }, r.text)),
       r.short ? h("b", { class: "st-short" }, r.short) : null,
+      key === "flood" && st.flomakt && sm ? h("span", { class: "st-keyline" }, h("span", { class: "sw st-purple", "aria-hidden": "true" }), h("span", null, t("stPurpleKey"))) : null,
       h("button", { type: "button", class: "st-q", "data-key": `what:${key}`, "aria-expanded": String(open), "aria-label": t("stWhatLabel")(label),
         onclick: () => { st.what = open ? null : key; syncAnswer(); focusKey(`what:${key}`); } }, "?"),
       open ? h("p", { class: "st-what" }, t("stWhat")[key]) : null,
-      more ? h("button", { type: "button", class: "st-more", "data-key": `more:${key}`, onclick: () => jumpTo(key) }, t("stMore")) : null);
+      more ? h("button", { type: "button", class: "st-more", "data-key": `more:${key}`, "aria-expanded": FOLDED.includes(key) ? String(st.open.has(key)) : null,
+        onclick: () => jumpTo(key) }, t(FOLDED.includes(key) && st.open.has(key) ? "stLess" : "stMore")) : null);
   }
 
   function answerCard(f) {
@@ -551,7 +571,7 @@ export function createStand(ctx) {
   function askRiver() {
     if (!ctx.riverStations || st.river.index !== undefined) return;
     st.river.index = null;
-    ctx.riverStations().then(doc => prepareRiver(doc), () => null).then(ix => { st.river.index = ix || false; if (st.active) renderHead(); });
+    ctx.riverStations().then(doc => prepareRiver(doc), () => null).then(ix => { st.river.index = ix || false; watchRivers(); if (st.active) renderHead(); });
   }
   function flowFor(id) {  // -> { kind: "loading" | "unable" | "ok", flow }
     const have = st.river.flows.get(id);
@@ -559,7 +579,7 @@ export function createStand(ctx) {
     const waiting = { kind: "loading" };
     st.river.flows.set(id, waiting);
     const read = doc => { const r = readFlow(doc, Date.now()); return r.ok ? { kind: "ok", flow: r } : { kind: "unable", at: Date.now() }; };
-    ctx.riverFlow(id).then(read, () => ({ kind: "unable", at: Date.now() })).then(v => { st.river.flows.set(id, v); if (st.active) renderHead(); });
+    ctx.riverFlow(id).then(read, () => ({ kind: "unable", at: Date.now() })).then(v => { st.river.flows.set(id, v); checkRiverLimits(); if (st.active) renderHead(); });
     return waiting;
   }
   const bandText = (b, s) => (b.band === "below" ? t("stRiverBelow")(flowNum(s.qm)) : b.band === "qm" ? t("stRiverQm")(flowNum(s.qm), flowNum(s.q5))
@@ -587,11 +607,57 @@ export function createStand(ctx) {
       : got.kind !== "ok" || got.flow.flow === null ? [h("p", { class: "st-note", role: "status" }, t("stRiverUnable"))]
       : (() => { const fl = got.flow, b = flowBand(fl.flow, s), when = new Date(fl.time).toLocaleString(locale(L()), { weekday: "short", hour: "2-digit", minute: "2-digit" });
         return [h("p", { class: "st-river-say" }, fl.stale ? t("stRiverOld")(flowNum(fl.flow), when) : t("stRiverSay")(flowNum(fl.flow), when)),
-          fl.stale ? null : flowMeter(fl.flow, s), fl.stale || !b ? null : h("p", { class: "st-river-band" }, stop(bandText(b, s)))]; })();
+          fl.stale ? null : flowMeter(fl.flow, s), fl.stale || !b ? null : h("p", { class: "st-river-band" }, stop(bandText(b, s))), riverLimitRow(savedHere(), s)]; })();
     return wrap(h("p", { class: "st-river-where" }, h("b", null, s.name), s.river ? ` · ${s.river}` : "", ` · ${t("stRiverAway")(fmtDist(s.d))}`), ...body,
       others.length ? h("div", { class: "st-row2" }, ...others.map(o => h("button", { type: "button", class: "st-chip", "data-key": `river:${o.id}`,
         onclick: () => { st.river.pick = o.id; renderHead(); } }, `${o.name} (${fmtDist(o.d)})`))) : null,
       h("p", { class: "st-note" }, `${t("stRiverNote")(s.river || s.name)} ${t("stRiverSizes")(flowNum(s.qm), flowNum(s.q5), flowNum(s.q50))} ${t("stRiverCredit")}`));
+  }
+
+  // ---- the person's own river limit for a saved place: one of NVE's sizes at a station, told once when the flow reaches it
+  // The flow of those stations is asked for when the saved places are read, so the news can come without opening the place.
+  function watchRivers() {
+    if (!st.mine || !ctx.riverStations || !ctx.riverFlow || !can("river") || !st.mine.places.some(p => p.river)) return;
+    askRiver();
+    if (!st.river.index) return;                                          // the station list is on its way and calls back here
+    for (const p of st.mine.places) if (p.river) flowFor(p.river.station);
+    checkRiverLimits();
+  }
+  function checkRiverLimits() {
+    if (!st.mine || !st.river.index) return;
+    const marks = {}, told = [];
+    for (const p of st.mine.places) {
+      if (!p.river) continue;
+      const s = st.river.index.stations.find(x => x.id === p.river.station), got = st.river.flows.get(p.river.station);
+      if (!s || !got || got.kind !== "ok" || got.flow.flow === null || got.flow.stale) continue;   // an old or missing measurement decides nothing
+      const over = reached(got.flow.flow, s, p.river.size), mark = over ? `${p.river.station}:${p.river.size}` : "under";
+      marks[p.id] = mark;
+      if (!over || seenOf(st.mine, "river", p.id) === mark) continue;
+      const item = { id: p.id, src: "river", kind: "river", level: 0, flow: got.flow.flow, station: s, size: p.river.size, scope: scope() };
+      st.news = st.news.filter(n => !(n.id === p.id && n.src === "river")).concat(item);
+      told.push(`${p.name}. ${newsText(item)}`);
+      ctx.sendAlert({ title: p.muniName ? `${p.name} · ${p.muniName}` : p.name, body: newsText(item) });
+    }
+    if (told.length) ctx.announce(`${t("stNews")}: ${told.join(" ")}`);
+    const next = withSeen(st.mine, "river", marks);
+    if (serialise(next) !== serialise(st.mine)) keepMine(next);
+  }
+  // under the flow of the station shown: which of NVE's sizes the person wants to hear about (a press on the chosen one clears it)
+  function riverLimitRow(here, s) {
+    if (!here) return h("p", { class: "st-note" }, t("stRiverSaveFirst"));
+    const cur = here.river, chosen = cur && cur.station === s.id ? cur.size : null;
+    const set = size => {
+      const r = setRiverLimit(st.mine, here.id, s.id, size);
+      if (r.error) return;
+      keepMine(r.store);
+      ctx.announce(size ? t("stRiverLimitSet")(t("stRiverSize")[size], s.name) : t("stRiverLimitOff"));
+      checkRiverLimits(); renderHead(); focusKey(`river-limit:${size || chosen}`);
+    };
+    const other = cur && cur.station !== s.id ? st.river.index.stations.find(x => x.id === cur.station) : null;
+    return h("div", { class: "st-limit-row" }, h("span", null, t("stRiverLimitAsk")),
+      ...SIZES.map(z => h("button", { type: "button", class: "st-chip", "data-key": `river-limit:${z}`, "aria-pressed": String(chosen === z),
+        onclick: () => set(chosen === z ? null : z) }, `${t("stRiverSize")[z]} (${flowNum(s[z])})`)),
+      other ? h("span", { class: "st-note" }, t("stRiverLimitElse")(t("stRiverSize")[cur.size], other.name)) : null);
   }
 
   // ---- NVE's avalanche warning for the region the square lies in ---------------------------------------------------------
@@ -834,6 +900,7 @@ export function createStand(ctx) {
   const wasLevel = c => (c.was && c.was.startsWith("w:") ? Number(c.was.split(":")[1]) || 0 : 0);
   function newsText(c) {
     if (c.kind === "met") return metText(c.alert);
+    if (c.kind === "river") return t("stNewsRiver")(flowNum(c.flow), c.station.name, t("stRiverSize")[c.size], flowNum(c.station[c.size]));
     if (c.kind === "snow") return t(c.ahead ? "stNewsSnowAhead" : "stNewsSnowNow")(cm(c.depth), c.limit, ctx.fmtDay(c.date, L()).replace(/[.]$/, ""));
     if (c.kind === "ended") return stop(t("stNewsEnded"));
     if (c.kind === "raised" || c.kind === "lowered") return stop(t(c.kind === "raised" ? "stNewsRaised" : "stNewsLowered")(lvWord(c.level), lvWord(wasLevel(c))));
@@ -856,6 +923,7 @@ export function createStand(ctx) {
     if (found.length) ctx.announce(`${t("stNews")}: ${found.map(c => `${placeById(c.id).name}. ${newsText(c)}`).join(" ")}`);
     const next = markSeen(st.mine, sc, now);
     if (serialise(next) !== serialise(st.mine)) keepMine(next);
+    watchRivers();
   }
 
   // With a pin down the news is a short block under the answer, one line per place; a press goes to the place. On the first
@@ -1053,7 +1121,7 @@ export function createStand(ctx) {
       verdict(f, avail),
       avail.length ? chooser(avail, f) : null,
       h("label", { class: "st-tog" }, h("input", { type: "checkbox", "data-key": "flomakt", checked: st.flomakt,
-        onchange: e => { st.flomakt = e.target.checked; st.flomaktChosen = true; if (sm) sm.setFlomakt(st.flomakt); renderBody(); } }),
+        onchange: e => setPurple(e.target.checked) }),
       h("span", null, t("stFlomakt"))),
       st.flomakt ? h("p", { class: "st-note" }, t("stFlomaktNote")) : null,
       h("p", { class: "st-note" }, t("stZoneNote")));

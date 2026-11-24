@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { STALE_HOURS, prepareRiver, stationsNear, readFlow, flowBand } from "../../app/js/river.js";
+import { STALE_HOURS, SIZES, prepareRiver, stationsNear, readFlow, flowBand, reached } from "../../app/js/river.js";
 import { haversine } from "../../app/js/geo.js";
 
 const COLUMNS = ["id", "name", "river", "municipality_id", "lat", "lon", "masl", "qm", "q5", "q50"];
@@ -324,5 +324,96 @@ test("flowBand is null with no usable flow or no usable sizes", () => {
 test("flowBand does not change the station it is given", () => {
   const s = deepFreeze({ ...ST });
   assert.doesNotThrow(() => flowBand(120, s));
+  assert.deepEqual(s, ST);
+});
+
+// ---- SIZES and reached --------------------------------------------------------------------------------------------------
+test("SIZES: NVE's three sizes, smallest first, and frozen", () => {
+  assert.deepEqual([...SIZES], ["qm", "q5", "q50"]);
+  assert.equal(Object.isFrozen(SIZES), true);
+  assert.throws(() => SIZES.push("q100"), TypeError);
+  assert.throws(() => { SIZES[0] = "x"; }, TypeError);
+  assert.deepEqual([...SIZES], ["qm", "q5", "q50"]);
+});
+
+test("reached: exactly at a size counts, just under does not, for each of the three sizes", () => {
+  const eps = 1e-9;
+  for (const [size, value] of [["qm", 100], ["q5", 150], ["q50", 220]]) {
+    assert.equal(reached(value, ST, size), true, size);
+    assert.equal(reached(value + eps, ST, size), true, size);
+    assert.equal(reached(value + 1000, ST, size), true, size);
+    assert.equal(reached(value - eps, ST, size), false, size);
+    assert.equal(reached(value - 1, ST, size), false, size);
+    assert.equal(reached(0, ST, size), false, size);
+  }
+  // a flow between two sizes has reached the smaller one only
+  assert.deepEqual(SIZES.map(size => reached(180, ST, size)), [true, true, false]);
+  assert.deepEqual(SIZES.map(size => reached(99.99, ST, size)), [false, false, false]);
+  assert.deepEqual(SIZES.map(size => reached(5000, ST, size)), [true, true, true]);
+});
+
+test("reached agrees with flowBand: the band is the largest size reached", () => {
+  for (const flow of [0, 45.2, 99.999, 100, 120, 149.999, 150, 180, 219.999, 220, 5000]) {
+    const band = flowBand(flow, ST).band;
+    const largest = SIZES.filter(size => reached(flow, ST, size)).pop() || "below";
+    assert.equal(band, largest, String(flow));
+  }
+});
+
+test("reached works on a station from prepareRiver, and ignores other fields of the station", () => {
+  const [losna] = prepareRiver(GOOD).stations;
+  assert.equal(reached(1100, losna, "qm"), true);
+  assert.equal(reached(1099.9, losna, "qm"), false);
+  assert.equal(reached(1500, losna, "q5"), true);
+  assert.equal(reached(2199, losna, "q50"), false);
+  assert.equal(reached(2200, losna, "q50"), true);
+});
+
+test("reached is false for a size that is not one of NVE's three", () => {
+  for (const size of ["q100", "Q5", "QM", " qm", "qm ", "q 5", "", "mean", "q500", "constructor", "__proto__", "toString", "length", "0", "1", 0, 1, 5,
+    null, undefined, true, false, [], ["qm"], {}, { size: "qm" }, 5n, () => "qm", Symbol("qm"), { toString: () => "qm" }, { valueOf: () => "qm" }]) {
+    assert.equal(reached(1000, ST, size), false, typeof size === "symbol" ? "symbol" : String(size));
+  }
+  assert.equal(reached(1000, ST), false);
+});
+
+test("reached is false for a flow that is not a finite number", () => {
+  for (const f of [null, undefined, NaN, Infinity, -Infinity, "500", "", "1e3", true, false, [], [500], {}, { valueOf: () => 500 }, 5n, () => 500, Symbol("f")]) {
+    for (const size of SIZES) assert.equal(reached(f, ST, size), false, typeof f === "symbol" ? "symbol" : String(f));
+  }
+  assert.equal(reached(), false);
+});
+
+test("reached is false for a station with bad or missing sizes", () => {
+  for (const s of [undefined, null, 5, "x", [], {}, { qm: 100 }, { qm: 100, q5: 150 }, { q5: 150, q50: 220 }, { qm: "100", q5: 150, q50: 220 },
+    { qm: 0, q5: 150, q50: 220 }, { qm: -1, q5: 150, q50: 220 }, { qm: 100, q5: 100, q50: 220 }, { qm: 100, q5: 150, q50: 150 },
+    { qm: 200, q5: 150, q50: 220 }, { qm: 100, q5: 300, q50: 220 }, { qm: NaN, q5: 150, q50: 220 }, { qm: 100, q5: 150, q50: Infinity },
+    { qm: null, q5: null, q50: null }, [100, 150, 220]]) {
+    for (const size of SIZES) assert.equal(reached(1e6, s, size), false, JSON.stringify(s));
+  }
+  // every size is refused when only one of the three is bad, even if the asked-for size is fine
+  assert.equal(reached(120, { qm: 100, q5: 150, q50: NaN }, "qm"), false);
+  assert.equal(reached(120, { qm: 100, q5: 90, q50: 220 }, "qm"), false);
+});
+
+test("reached never throws on hostile input", () => {
+  const boom = () => { throw new Error("no"); };
+  const hostile = [{ get qm() { return boom(); }, q5: 150, q50: 220 }, { qm: 100, get q5() { return boom(); }, q50: 220 },
+    { qm: 100, q5: 150, get q50() { return boom(); } }, new Proxy({}, { get: boom, has: boom, getPrototypeOf: boom }), new Proxy([], { get: boom }),
+    JSON.parse('{"__proto__": {"qm": 100}, "q5": 150, "q50": 220}'), () => 1, Symbol("s"), 5n];
+  for (const h of hostile) {
+    for (const size of [...SIZES, "x"]) {
+      let r;
+      assert.doesNotThrow(() => { r = reached(1e6, h, size); });
+      assert.equal(r, false);
+    }
+  }
+  const junk = [undefined, null, 0, NaN, "", "qm", true, [], {}, () => 1, Symbol("s"), 5n, { valueOf: boom, toString: boom }];
+  for (const a of junk) for (const b of junk) for (const c of junk) assert.doesNotThrow(() => reached(a, b, c));
+});
+
+test("reached does not change the station it is given", () => {
+  const s = deepFreeze({ ...ST });
+  assert.doesNotThrow(() => reached(120, s, "qm"));
   assert.deepEqual(s, ST);
 });

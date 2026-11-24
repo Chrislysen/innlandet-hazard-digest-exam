@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { STORE_KEY, MAX_PLACES, NAME_MAX, SAME_SPOT_M, SNOW_LIMIT_MIN, SNOW_LIMIT_MAX, emptyStore, parseStore, serialise, cleanName,
-  findNear, addPlace, renamePlace, setSnowLimit, removePlace, statusOf, signature, changesSince, markSeen, seenOf, withSeen,
+  findNear, addPlace, renamePlace, setSnowLimit, setRiverLimit, removePlace, statusOf, signature, changesSince, markSeen, seenOf, withSeen,
   byConcern } from "../../app/js/myplaces.js";
 
 const deepFreeze = o => {
@@ -123,9 +123,10 @@ test("parseStore: a name is stored cleaned; muniName and added are kept only as 
     { id: "b", name: "x".repeat(300), lat: 61, lon: 10, muni: "3405", muniName: "Lillehammer", added: T0 },
     { id: "c", name: "Hytta", lat: 61, lon: 10, muni: "3405", extra: "dropped" }];
   const [a, b, c] = parseStore(JSON.stringify({ v: 1, places: rows })).places;
-  assert.deepEqual(a, { id: "a", name: "Cabin house", lat: 61, lon: 10, muni: "3405", muniName: null, added: null, snowLimit: null });
-  assert.deepEqual(b, { id: "b", name: "x".repeat(NAME_MAX), lat: 61, lon: 10, muni: "3405", muniName: "Lillehammer", added: T0, snowLimit: null });
-  assert.deepEqual(c, { id: "c", name: "Hytta", lat: 61, lon: 10, muni: "3405", muniName: null, added: null, snowLimit: null });
+  assert.deepEqual(a, { id: "a", name: "Cabin house", lat: 61, lon: 10, muni: "3405", muniName: null, added: null, snowLimit: null, river: null });
+  assert.deepEqual(b, { id: "b", name: "x".repeat(NAME_MAX), lat: 61, lon: 10, muni: "3405", muniName: "Lillehammer", added: T0, snowLimit: null,
+    river: null });
+  assert.deepEqual(c, { id: "c", name: "Hytta", lat: 61, lon: 10, muni: "3405", muniName: null, added: null, snowLimit: null, river: null });
 });
 
 test("parseStore: a repeated id keeps the first row only", () => {
@@ -218,7 +219,7 @@ test("addPlace: saves the place with a clean name, the municipality and the time
   const r = addPlace(emptyStore(), { ...CABIN, name: "  My   cabin\u0007 " }, T0);
   assert.equal(r.error, undefined);
   assert.deepEqual(r.place, { id: T0_ID, name: "My cabin", lat: 61.1153, lon: 10.4662, muni: "3405", muniName: "Lillehammer", added: T0,
-    snowLimit: null });
+    snowLimit: null, river: null });
   assert.deepEqual(r.store, { v: 1, places: [r.place], seen: {} });
   const two = addPlace(r.store, HOUSE, "2026-11-24T10:00:01.000Z");
   assert.deepEqual(two.store.places.map(p => p.name), ["My cabin", "Parents"]);
@@ -446,6 +447,252 @@ test("the snow limit survives serialise and parseStore, rename, seen marks and r
   // a place saved later next to a place with a limit starts with none
   const more = addPlace(without, { name: "Third", lat: 50, lon: 10, muni: "3405" }, "2027-01-01T00:00:00Z");
   assert.deepEqual(more.store.places.map(p => p.snowLimit), [30, 1000, null]);
+});
+
+// ---- the river limit --------------------------------------------------------------------------------------------------------
+const LOSNA = "2.145.0";
+const STATIONS_OK = ["2.145.0", "12.70.0", "1.1.1", "0.0.0", "002.0145.00", "123.4.5", "1234567.1234567.1234"];                // the last has 20 characters
+const STATIONS_BAD = ["", " ", "2.145", "2.145.0.1", "2145", "2.145.", ".145.0", "2..0", "..", "a.b.c", "2.a.0", "2.145.0 ", " 2.145.0", "2.145.0\n",
+  "\n2.145.0", "2.145.0\n2.145.0", "-2.145.0", "+2.145.0", "2.-145.0", "2.1e2.0", "2.145.0x", "x2.145.0", "2,145,0", "2-145-0", "2/145/0", "2.145.0.",
+  "２.１４５.０", "٢.١.٠", "1234567.1234567.12345", "1".repeat(21) + ".1.1", "1." + "1".repeat(40) + ".1",
+  "constructor", "__proto__", "toString", 2.145, 2145, 0, NaN, null, undefined, true, false, [], [LOSNA], {}, { station: LOSNA }, { toString: () => LOSNA },
+  5n, () => LOSNA, Symbol("s")];
+const SIZES_OK = ["qm", "q5", "q50"];
+const SIZES_BAD = ["q100", "Q5", "QM", "Q50", " qm", "qm ", "q 5", "q5\n", "mean", "flood", "q500", "q1", "q", "0", "1", "constructor", "__proto__",
+  "toString", "length", "hasOwnProperty", 0, 1, 5, NaN, Infinity, true, false, [], ["qm"], [""], {}, { size: "qm" }, { toString: () => "qm" }, 5n, () => "qm",
+  Symbol("qm")];
+const label = v => (typeof v === "symbol" ? "symbol" : typeof v === "bigint" ? `${v}n` : typeof v === "function" ? "function" : JSON.stringify(v) ?? String(v));
+const riverRow = (id, river) => ({ ...place(id, "Cabin " + id), river });
+const parseRivers = rivers => parseStore(JSON.stringify({ v: 1, places: rivers.map((r, i) => riverRow("r" + i, r)), seen: {} })).places.map(p => p.river);
+
+test("a new place has no river limit", () => {
+  assert.equal(addPlace(emptyStore(), CABIN, T0).place.river, null);
+  assert.equal(Object.hasOwn(addPlace(emptyStore(), CABIN, T0).place, "river"), true);
+  assert.equal(many(3).places.every(p => p.river === null), true);
+});
+
+test("parseStore: a valid station and size is kept as a new object with exactly those two keys", () => {
+  const text = JSON.stringify({ v: 1, places: [riverRow("a", { station: LOSNA, size: "qm" }), riverRow("b", { station: "12.70.0", size: "q5" }),
+    riverRow("c", { station: "1234567.1234567.1234", size: "q50" })], seen: {} });
+  const got = parseStore(text).places.map(p => p.river);
+  assert.deepEqual(got, [{ station: LOSNA, size: "qm" }, { station: "12.70.0", size: "q5" }, { station: "1234567.1234567.1234", size: "q50" }]);
+  for (const r of got) assert.deepEqual(Object.keys(r), ["station", "size"]);
+  const doc = JSON.parse(text);
+  const parsed = parseStore(JSON.stringify(doc));
+  assert.notEqual(parsed.places[0].river, doc.places[0].river);
+  // other keys inside the limit are dropped
+  const extra = parseRivers([{ station: LOSNA, size: "q5", extra: 1, flow: 500 }])[0];
+  assert.deepEqual(extra, { station: LOSNA, size: "q5" });
+  assert.deepEqual(Object.keys(extra), ["station", "size"]);
+  assert.equal(Object.getPrototypeOf(extra), Object.prototype);
+});
+
+test("parseStore: a river limit that is not valid becomes null and the row stays", () => {
+  const bad = [undefined, null, "", "qm", LOSNA, `${LOSNA}:qm`, 0, 5, NaN, true, false, [], [LOSNA, "qm"], [{ station: LOSNA, size: "qm" }], {}, { station: LOSNA },
+    { size: "qm" }, { station: LOSNA, size: null }, { station: null, size: "qm" }, { station: LOSNA, size: "" }, { station: "", size: "qm" },
+    { station: 2145, size: "qm" }, { station: LOSNA, size: 1 }, { station: { id: LOSNA }, size: "qm" }, { station: LOSNA, size: { qm: true } },
+    { station: [LOSNA], size: ["qm"] }, { river: { station: LOSNA, size: "qm" } }, { stations: LOSNA, sizes: "qm" }];
+  const writable = v => !["bigint", "symbol", "function"].includes(typeof v);                  // JSON cannot hold the others
+  for (const s of STATIONS_BAD.filter(writable)) bad.push({ station: s, size: "qm" });
+  for (const z of SIZES_BAD.filter(writable)) bad.push({ station: LOSNA, size: z });
+  const first = parseStore(JSON.stringify({ v: 1, places: bad.map((r, i) => riverRow("r" + i, r)), seen: {} })).places;
+  assert.equal(first.length, MAX_PLACES);
+  for (const p of first) assert.equal(p.river, null, p.id);
+  // one at a time, so that the row limit does not hide any of them
+  for (const [i, r] of bad.entries()) {
+    const one = parseStore(JSON.stringify({ v: 1, places: [riverRow("x", r)], seen: {} }));
+    assert.equal(one.places.length, 1, String(i));
+    assert.equal(one.places[0].river, null, JSON.stringify(r));
+    assert.equal(one.places[0].name, "Cabin x");
+  }
+  const old = '{"v":1,"places":[{"id":"x","name":"A","lat":61,"lon":10,"muni":"3405","snowLimit":30}]}';             // a store from before the river limit
+  assert.deepEqual(parseStore(old).places[0], { id: "x", name: "A", lat: 61, lon: 10, muni: "3405", muniName: null, added: null, snowLimit: 30, river: null });
+});
+
+test("parseStore: a station id is digits.digits.digits of at most 20 characters, and a size is one of qm, q5, q50", () => {
+  for (const s of STATIONS_OK) assert.deepEqual(parseRivers([{ station: s, size: "qm" }])[0], { station: s, size: "qm" }, s);
+  assert.equal(STATIONS_OK.at(-1).length, 20);
+  for (const s of STATIONS_BAD) if (typeof s === "string") assert.equal(parseRivers([{ station: s, size: "qm" }])[0], null, JSON.stringify(s));
+  for (const z of SIZES_OK) assert.deepEqual(parseRivers([{ station: LOSNA, size: z }])[0], { station: LOSNA, size: z }, z);
+  for (const z of SIZES_BAD) if (typeof z === "string") assert.equal(parseRivers([{ station: LOSNA, size: z }])[0], null, JSON.stringify(z));
+});
+
+test("parseStore: a river limit with __proto__ or constructor keys is plain data and gives null unless it has its own two keys", () => {
+  const text = (river) => `{"v":1,"places":[{"id":"a","name":"A","lat":61,"lon":10,"muni":"3405","river":${river}}]}`;
+  assert.equal(parseStore(text('{"__proto__":{"station":"2.145.0","size":"qm"}}')).places[0].river, null);
+  assert.equal(parseStore(text('{"constructor":{"station":"2.145.0","size":"qm"}}')).places[0].river, null);
+  assert.deepEqual(parseStore(text('{"__proto__":{"x":1},"station":"2.145.0","size":"qm"}')).places[0].river, { station: LOSNA, size: "qm" });
+  assert.equal({}.station, undefined);
+  assert.equal({}.size, undefined);
+  assert.equal(parseStore(text('{"station":"__proto__","size":"constructor"}')).places[0].river, null);
+});
+
+test("setRiverLimit: a valid station and size sets the limit as a new object, nothing else changes", () => {
+  const s = many(2), [a, b] = s.places.map(p => p.id);
+  const r = setRiverLimit(s, a, LOSNA, "qm");
+  assert.equal(r.error, undefined);
+  assert.deepEqual(r.store.places.map(p => p.river), [{ station: LOSNA, size: "qm" }, null]);
+  assert.deepEqual(Object.keys(r.store.places[0].river), ["station", "size"]);
+  assert.deepEqual(r.store.places.map(p => p.name), s.places.map(p => p.name));
+  assert.deepEqual(r.store.places.map(p => p.snowLimit), s.places.map(p => p.snowLimit));
+  assert.equal(r.store.places[1], s.places[1]);                                                    // the other place is the same object
+  assert.deepEqual(r.store.seen, s.seen);
+  assert.equal(r.store.v, 1);
+  assert.notEqual(r.store, s);
+  assert.equal(s.places[0].river, null);
+  for (const station of STATIONS_OK) for (const size of SIZES_OK) {
+    const got = setRiverLimit(s, b, station, size);
+    assert.equal(got.error, undefined, `${station} ${size}`);
+    assert.deepEqual(got.store.places[1].river, { station, size });
+  }
+  // a new limit replaces the old one, the station and the size each
+  const q5 = setRiverLimit(r.store, a, LOSNA, "q5").store;
+  assert.deepEqual(q5.places[0].river, { station: LOSNA, size: "q5" });
+  assert.deepEqual(setRiverLimit(q5, a, "12.70.0", "q5").store.places[0].river, { station: "12.70.0", size: "q5" });
+  assert.deepEqual(r.store.places[0].river, { station: LOSNA, size: "qm" });                     // the earlier store is as it was
+});
+
+test("setRiverLimit: the limit does not share its object with the input or with an earlier limit", () => {
+  const s = many(2), [a, b] = s.places.map(p => p.id);
+  const one = setRiverLimit(s, a, LOSNA, "qm").store;
+  const two = setRiverLimit(one, b, LOSNA, "qm").store;
+  assert.notEqual(two.places[0].river, two.places[1].river);
+  two.places[1].river.size = "q50";
+  assert.deepEqual(two.places[0].river, { station: LOSNA, size: "qm" });
+  assert.deepEqual(one.places[0].river, { station: LOSNA, size: "qm" });
+});
+
+test("setRiverLimit: a null, undefined or empty size clears the limit, whatever the station is", () => {
+  const s = many(2), [a, b] = s.places.map(p => p.id);
+  const set = setRiverLimit(setRiverLimit(s, a, LOSNA, "qm").store, b, "12.70.0", "q50").store;
+  for (const clear of [null, undefined, ""]) {
+    for (const station of [LOSNA, "12.70.0", null, undefined, "", "x", 5, {}, [], "2.145", STATIONS_BAD[5]]) {
+      const r = setRiverLimit(set, a, station, clear);
+      assert.equal(r.error, undefined, `${label(clear)} ${label(station)}`);
+      assert.deepEqual(r.store.places.map(p => p.river), [null, { station: "12.70.0", size: "q50" }]);
+      assert.equal(r.store.places[1], set.places[1]);
+    }
+  }
+  assert.equal(setRiverLimit(set, a, LOSNA).error, undefined);                                    // no size at all clears
+  assert.equal(setRiverLimit(set, a, LOSNA).store.places[0].river, null);
+  assert.deepEqual(setRiverLimit(s, a, LOSNA, null).store, s);                                    // clearing what is not set changes nothing
+  assert.deepEqual(setRiverLimit(set, a, null, null).store.places[0].river, null);
+});
+
+test("setRiverLimit: a station that is not an id of the form digits.digits.digits is a limit error and gives the very same store", () => {
+  const s = many(1), id = s.places[0].id;
+  for (const station of STATIONS_BAD) {
+    for (const size of SIZES_OK) {
+      const r = setRiverLimit(s, id, station, size);
+      assert.deepEqual([r.error, r.store], ["limit", s], `${label(station)} ${size}`);
+    }
+  }
+  assert.equal(setRiverLimit(s, id, "1234567.1234567.1234", "qm").error, undefined);              // 20 characters
+  assert.equal(setRiverLimit(s, id, "1234567.1234567.12345", "qm").error, "limit");               // 21
+});
+
+test("setRiverLimit: a size that is not qm, q5 or q50 is a limit error and gives the very same store", () => {
+  const s = many(1), id = s.places[0].id;
+  for (const size of SIZES_BAD) {
+    for (const station of [LOSNA, "12.70.0"]) {
+      const r = setRiverLimit(s, id, station, size);
+      assert.deepEqual([r.error, r.store], ["limit", s], `${station} ${label(size)}`);
+    }
+  }
+  assert.deepEqual(setRiverLimit(s, id, "x", "q100").error, "limit");                              // both wrong
+  assert.deepEqual(setRiverLimit(s, id, undefined, undefined).error, undefined);                   // this is a clear, not a limit
+  assert.equal(setRiverLimit(s, id, LOSNA, "qm").store.places[0].river.size, "qm");
+});
+
+test("setRiverLimit: an unknown place is missing, and the limit is checked first", () => {
+  const s = many(2);
+  for (const id of ["nope", undefined, null, 5, {}, ""]) {
+    const r = setRiverLimit(s, id, LOSNA, "qm");
+    assert.deepEqual([r.error, r.store], ["missing", s]);
+    assert.equal(setRiverLimit(s, id, LOSNA, null).error, "missing");
+    assert.equal(setRiverLimit(s, id, null, "").error, "missing");
+    assert.equal(setRiverLimit(s, id, LOSNA, "q100").error, "limit");
+    assert.equal(setRiverLimit(s, id, "x", "qm").error, "limit");
+  }
+  for (const store of [undefined, null, 5, "x", [], {}, { places: "x" }]) {
+    const r = setRiverLimit(store, "a", LOSNA, "qm");
+    assert.deepEqual([r.error, r.store], ["missing", store]);
+    assert.deepEqual([setRiverLimit(store, "a", LOSNA, "nope").error, setRiverLimit(store, "a", LOSNA, "nope").store], ["limit", store]);
+    assert.equal(setRiverLimit(store, "a", LOSNA, null).error, "missing");
+  }
+});
+
+test("setRiverLimit: a place saved by an older version, with no river field, can be given one", () => {
+  const old = storeOf(place("a", "Cabin"), place("b", "House"));
+  assert.equal(Object.hasOwn(old.places[0], "river"), false);
+  const r = setRiverLimit(old, "a", LOSNA, "q50");
+  assert.deepEqual(r.store.places[0].river, { station: LOSNA, size: "q50" });
+  assert.equal(r.store.places[1], old.places[1]);
+  assert.equal(setRiverLimit(old, "a", LOSNA, null).store.places[0].river, null);
+});
+
+test("the river limit survives serialise and parseStore, rename, seen marks, the snow limit and removing another place", () => {
+  let s = many(3);
+  const [a, b, c] = s.places.map(p => p.id);
+  s = setRiverLimit(s, a, LOSNA, "qm").store;
+  s = setRiverLimit(s, c, "12.70.0", "q50").store;
+  const want = [{ station: LOSNA, size: "qm" }, null, { station: "12.70.0", size: "q50" }];
+  assert.deepEqual(s.places.map(p => p.river), want);
+  assert.deepEqual(parseStore(serialise(s)), s);
+  assert.deepEqual(parseStore(serialise(s)).places.map(p => p.river), want);
+  assert.deepEqual(parseStore(serialise(parseStore(serialise(s)))), s);
+  const renamed = renamePlace(s, a, "New name").store;
+  assert.deepEqual(renamed.places.map(p => p.river), want);
+  const marked = markSeen(withSeen(renamed, "alerts", { [b]: "a:1" }), "live", { [a]: { kind: "clear" } });
+  assert.deepEqual(marked.places.map(p => p.river), want);
+  const snowy = setSnowLimit(marked, a, 30).store;
+  assert.deepEqual(snowy.places.map(p => [p.snowLimit, p.river]), [[30, want[0]], [null, null], [null, want[2]]]);
+  const cleared = setSnowLimit(snowy, a, null).store;
+  assert.deepEqual(cleared.places.map(p => p.river), want);
+  const without = removePlace(snowy, b);
+  assert.deepEqual(without.places.map(p => [p.id, p.river]), [[a, want[0]], [c, want[2]]]);
+  assert.deepEqual(removePlace(snowy, a).places.map(p => p.river), [null, want[2]]);
+  assert.deepEqual(parseStore(serialise(without)), without);
+  // the river limit does not touch the snow limit, and a place saved later starts with none
+  const both = setRiverLimit(snowy, a, LOSNA, "q5").store;
+  assert.deepEqual(both.places.map(p => p.snowLimit), [30, null, null]);
+  assert.deepEqual(setRiverLimit(both, a, null, null).store.places.map(p => [p.snowLimit, p.river]), [[30, null], [null, null], [null, want[2]]]);
+  const more = addPlace(without, { name: "Third", lat: 50, lon: 10, muni: "3405" }, "2027-01-01T00:00:00Z");
+  assert.deepEqual(more.store.places.map(p => p.river), [want[0], want[2], null]);
+});
+
+test("a stored river limit that is hostile is dropped on reading, and the rest of the store is kept", () => {
+  const rows = [riverRow("a", { station: LOSNA, size: "qm" }), riverRow("b", { station: LOSNA, size: "huge" }), riverRow("c", "2.145.0"),
+    { ...place("d", "Plain"), river: undefined }, riverRow("e", { station: "12.70.0", size: "q5" })];
+  const s = parseStore(JSON.stringify({ v: 1, places: rows, seen: { live: { a: "clear", b: "clear" } } }));
+  assert.deepEqual(s.places.map(p => [p.id, p.river]), [["a", { station: LOSNA, size: "qm" }], ["b", null], ["c", null], ["d", null],
+    ["e", { station: "12.70.0", size: "q5" }]]);
+  assert.deepEqual(s.seen, { live: { a: "clear", b: "clear" } });
+  assert.deepEqual(parseStore(serialise(s)), s);
+});
+
+test("setRiverLimit does not change what it is given, and never throws", () => {
+  const s = markSeen(many(2), "live", { [many(2).places[0].id]: { kind: "clear" } });
+  const a = s.places[0].id;
+  const set = setRiverLimit(s, a, LOSNA, "qm").store;
+  const before = clone({ s, set });
+  deepFreeze(s); deepFreeze(set);
+  assert.doesNotThrow(() => {
+    setRiverLimit(s, a, LOSNA, "q5");
+    setRiverLimit(s, a, LOSNA, null);
+    setRiverLimit(s, a, "x", "qm");
+    setRiverLimit(s, "nope", LOSNA, "qm");
+    setRiverLimit(set, a, "12.70.0", "q50");
+    setRiverLimit(set, a, null, "");
+  });
+  assert.deepEqual(clone({ s, set }), before);
+  const boom = () => { throw new Error("no"); };
+  for (const bad of [{ toString: boom, valueOf: boom }, { get station() { return boom(); } }, new Proxy({}, { get: boom }), Symbol("s"), 10n, () => 1]) {
+    assert.doesNotThrow(() => setRiverLimit(s, a, bad, "qm"));
+    assert.doesNotThrow(() => setRiverLimit(s, a, LOSNA, bad));
+    assert.doesNotThrow(() => setRiverLimit(s, bad, LOSNA, "qm"));
+  }
+  for (const bad of [{ toString: boom, valueOf: boom }, Symbol("s"), 10n, () => 1]) assert.doesNotThrow(() => setRiverLimit(bad, a, LOSNA, "qm"));
 });
 
 test("removePlace: the place and what was seen about it, in every scope", () => {
@@ -833,6 +1080,10 @@ test("no function changes what it is given", () => {
     setSnowLimit(s, a, "");
     setSnowLimit(s, "nope", 40);
     setSnowLimit(s, a, 0);
+    setRiverLimit(s, a, "2.145.0", "qm");
+    setRiverLimit(s, a, "", null);
+    setRiverLimit(s, "nope", "2.145.0", "q5");
+    setRiverLimit(s, a, "x", "qm");
     removePlace(s, a);
     statusOf(s.places[0], f);
     signature(statuses[a]);
@@ -854,8 +1105,8 @@ test("no function changes what it is given", () => {
 
 test("nothing throws on bad input", () => {
   const junk = [undefined, null, 0, NaN, Infinity, "", "x", true, [], [null], {}, { places: [null] }, () => 1, Symbol("s"), 10n, { get id() { throw new Error("boom"); } }];
-  const fns = [parseStore, serialise, cleanName, findNear, addPlace, renamePlace, setSnowLimit, removePlace, statusOf, signature, changesSince, markSeen,
-    seenOf, withSeen, byConcern];
+  const fns = [parseStore, serialise, cleanName, findNear, addPlace, renamePlace, setSnowLimit, setRiverLimit, removePlace, statusOf, signature, changesSince,
+    markSeen, seenOf, withSeen, byConcern];
   for (const fn of fns) {
     for (const x of junk) {
       for (const y of junk) assert.doesNotThrow(() => fn(x, y, x), `${fn.name}(${String(typeof x)}, ${String(typeof y)})`);

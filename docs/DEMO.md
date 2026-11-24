@@ -3,9 +3,9 @@
 Draft running order. Rehearse with a timer; cut step 5 first if time is short.
 
 ## Before the session
-- `python scripts/check_map.py` (expect 30 of 30 and 35 of 35): the map side of "Stand here" in a headless browser.
+- `python scripts/check_map.py` (expect 34 of 34 and 39 of 39): the map side of "Stand here" in a headless browser.
 - A phone on the same network: `python scripts/kiosk.py --lan` prints the address to open; `docs/PHONE_CHECK.md` is the list.
-- `$env:PYTHONPATH = "src"`; `python -m unittest discover -s tests` (expect 501, 2 skipped) and `node --test tests/js/*.test.mjs` (expect 302).
+- `$env:PYTHONPATH = "src"`; `python -m unittest discover -s tests` (expect 501, 2 skipped) and `node --test tests/js/*.test.mjs` (expect 330).
 - `python -m hazard app run`, then read and `approve` each digest (the approval is real, not scripted), then
   `python -m hazard app export` and `python -m hazard app serve --lan`.
 - Open the app on the phone and on the laptop. Check the base map loads on the venue network; if not, open

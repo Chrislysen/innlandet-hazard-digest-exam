@@ -12,10 +12,13 @@ const MAX_TEXT = 200000;             // stored text longer than this is not read
 const SIG_MAX = 80;                  // a stored signature is short; anything longer is not one of ours
 export const SNOW_LIMIT_MIN = 1;     // the snow depth (cm) a person may ask to be told about: whole centimetres from 1 to 1000
 export const SNOW_LIMIT_MAX = 1000;
+const STATION_MAX = 20;              // a gauging station id such as "2.145.0" is short; anything longer is not one
+const RIVER_SIZES = ["qm", "q5", "q50"];   // NVE's flood sizes for a station, smallest first, as in river.js: mean, 5-year, 50-year
 
 // store: { v: 1, places: [place], seen: { [scope]: { [placeId]: signature } } }
-// place: { id, name, lat, lon, muni, muniName, added, snowLimit }   muni = municipality id, added = ISO time the place was saved,
+// place: { id, name, lat, lon, muni, muniName, added, snowLimit, river }   muni = municipality id, added = ISO time the place was saved,
 //   snowLimit = the depth in cm the person chose to be told about, or null (never set by us)
+//   river = { station, size } when the person chose one of NVE's flood sizes at a gauging station to be told about, else null
 const isObj = v => v !== null && typeof v === "object" && !Array.isArray(v);
 const isText = v => typeof v === "string" && v !== "";
 const getOwn = (o, k) => (isObj(o) && Object.hasOwn(o, k) ? o[k] : undefined);
@@ -24,6 +27,13 @@ const setOwn = (o, k, v) => Object.defineProperty(o, k, { value: v, enumerable: 
 const placesOf = store => (isObj(store) && Array.isArray(store.places) ? store.places.filter(p => isObj(p) && isText(p.id)) : []);
 const seenMap = store => (isObj(store) && isObj(store.seen) ? store.seen : {});
 const validLimit = v => Number.isInteger(v) && v >= SNOW_LIMIT_MIN && v <= SNOW_LIMIT_MAX;
+const validStation = v => typeof v === "string" && v.length <= STATION_MAX && /^\d+\.\d+\.\d+$/.test(v);
+const validSize = v => typeof v === "string" && RIVER_SIZES.includes(v);
+// a stored river limit -> a new { station, size }, or null for anything else
+const readRiver = r => {
+  const station = getOwn(r, "station"), size = getOwn(r, "size");
+  return validStation(station) && validSize(size) ? { station, size } : null;
+};
 
 export const emptyStore = () => ({ v: 1, places: [], seen: {} });
 
@@ -50,7 +60,7 @@ export function parseStore(text) {
     ids.add(r.id);
     out.places.push({ id: r.id, name, lat: r.lat, lon: r.lon, muni: r.muni,
       muniName: typeof r.muniName === "string" ? r.muniName : null, added: typeof r.added === "string" ? r.added : null,
-      snowLimit: validLimit(r.snowLimit) ? r.snowLimit : null });
+      snowLimit: validLimit(r.snowLimit) ? r.snowLimit : null, river: readRiver(r.river) });
   }
   if (isObj(doc.seen)) {
     for (const [scope, rows] of Object.entries(doc.seen)) {
@@ -110,7 +120,7 @@ export function addPlace(store, input, nowIso) {
   const places = placesOf(store);
   if (places.length >= MAX_PLACES) return { store, error: "full" };
   const place = { id: newId(store, nowIso), name: clean, lat, lon, muni,
-    muniName: typeof muniName === "string" ? muniName : null, added: typeof nowIso === "string" ? nowIso : null, snowLimit: null };
+    muniName: typeof muniName === "string" ? muniName : null, added: typeof nowIso === "string" ? nowIso : null, snowLimit: null, river: null };
   return { store: { v: 1, places: [...places, place], seen: seenMap(store) }, place };
 }
 
@@ -136,6 +146,20 @@ export function setSnowLimit(store, id, cm) {
   const places = placesOf(store);
   if (!places.some(p => p.id === id)) return { store, error: "missing" };
   return { store: { v: 1, places: places.map(p => (p.id === id ? { ...p, snowLimit: limit } : p)), seen: seenMap(store) } };
+}
+
+// The flood size the person wants to be told about, for one place: one of NVE's sizes at one gauging station.
+// size: null, undefined or "" clears the limit (whatever the station is); a station id of the form 2.145.0 with "qm", "q5" or "q50" sets it;
+// anything else is not a limit.
+// -> { store } or { store (the same object), error: "limit" | "missing" }; the limit is checked first
+export function setRiverLimit(store, id, station, size) {
+  let river;
+  if (size === null || size === undefined || size === "") river = null;
+  else if (validStation(station) && validSize(size)) river = { station, size };
+  else return { store, error: "limit" };
+  const places = placesOf(store);
+  if (!places.some(p => p.id === id)) return { store, error: "missing" };
+  return { store: { v: 1, places: places.map(p => (p.id === id ? { ...p, river } : p)), seen: seenMap(store) } };
 }
 
 // the place goes, and so does what was seen about it, in every scope

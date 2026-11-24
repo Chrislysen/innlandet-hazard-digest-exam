@@ -889,3 +889,80 @@ test("the first screen says what the app shows, topic by topic, in the same word
   assert.match(guide.textContent, /Hvor mye snø som ligger på bakken, beregnet av NVE for kvadratkilometeren stedet ligger i\./);
   assert.doesNotMatch(guide.textContent, /trygg|ufarlig/i);
 });
+
+test("the details of weather, river, snow and avalanche stay folded until 'see more', and fold again on a second press", async () => {
+  const { stand, seen } = make(CALM, "nb", null, live(metDoc()), async (x, y) => snowDoc(x, y), { stations: STATIONS, flow: flowAt(47.5) }, async () => avalDoc([3, 2, 0]));
+  seen.snowOn = true;
+  await stand.open({ preset: "hamar" });
+  await until(() => riverSec() && /målt/.test(riverSec().textContent) && snowSec() && /6 cm nå/.test(snowSec().textContent) && avalSec() && A().querySelector(".st-met"), "the details");
+  const sections = () => ({ met: A().querySelector(".st-met").hidden, river: riverSec().hidden, snow: snowSec().hidden, aval: avalSec().hidden });
+  assert.deepEqual(sections(), { met: true, river: true, snow: true, aval: true });   // the short answers are what is seen first
+  assert.equal(A().querySelector(".st-sec").hidden, false);               // the warning's own details are always there
+  assert.equal(key("more:snow").textContent, "Se mer");
+  key("more:snow").click();
+  assert.deepEqual(sections(), { met: true, river: true, snow: false, aval: true });
+  assert.equal(key("more:snow").textContent, "Skjul");
+  assert.equal(key("more:snow").getAttribute("aria-expanded"), "true");
+  key("more:river").click();                                              // one does not close another
+  assert.deepEqual(sections(), { met: true, river: false, snow: false, aval: true });
+  key("more:snow").click();
+  assert.deepEqual(sections(), { met: true, river: false, snow: true, aval: true });
+  assert.deepEqual(seen.squares.length, 1);                               // folding and unfolding asks NVE for nothing more
+  await stand.close();
+  await stand.open({ preset: "lillehammer" });                            // a new spot starts folded again
+  await until(() => riverSec(), "the next spot");
+  assert.equal(riverSec().hidden, true);
+});
+
+test("with snow depth off the switch is never folded away", async () => {
+  const { stand } = make(CALM, "nb", null, undefined, async (x, y) => snowDoc(x, y));
+  await stand.open({ preset: "hamar" });
+  assert.equal(snowSec().hidden, false);
+  assert.ok(key("snow-on"), "the switch is there to press");
+});
+
+// ---- the person's own river limit ------------------------------------------------------------------------------------------
+test("a saved place can ask to be told when the flow reaches one of NVE's sizes, and is told once", async () => {
+  const { stand, seen } = make(CALM, "nb", HYTTA, undefined, undefined, { stations: STATIONS, flow: flowAt(47.5) });
+  await stand.open({ blank: true });
+  key("mine:a").click();
+  await until(() => riverSec() && /målt/.test(riverSec().textContent), "the flow");
+  assert.match(riverSec().textContent, /Si fra når vannføringen her nårmiddelflom \(40\)5-årsflom \(60\)50-årsflom \(90\)/);
+  const before = seen.alerts.length;
+  key("river-limit:q5").click();                                          // 47.5 is under the 5-year flood (60): nothing to tell yet
+  assert.deepEqual(saved(seen).places.find(x => x.id === "a").river, { station: "2.1.0", size: "q5" });
+  assert.equal(key("river-limit:q5").getAttribute("aria-pressed"), "true");
+  assert.equal(seen.alerts.length, before);
+  key("river-limit:qm").click();                                          // the mean flood (40) is already reached
+  assert.equal(seen.alerts.length, before + 1);
+  assert.equal(seen.alerts[before].title, "Hytta · Hamar");
+  assert.equal(seen.alerts[before].body, "Vannføringen ved Nærbekken er 47,5 m³/s, over middelflom (40 m³/s).");
+  stand.refresh();
+  assert.equal(seen.alerts.length, before + 1);                           // the same thing is not told twice
+  key("river-limit:qm").click();                                          // a press on the chosen size removes the limit
+  assert.equal(saved(seen).places.find(x => x.id === "a").river, null);
+  assert.match(seen.said[seen.said.length - 1], /Grensen for vannføring er fjernet\./);
+});
+
+test("the river limit is checked when the saved places are read, without opening the place, and an old measurement decides nothing", async () => {
+  const withLimit = JSON.stringify({ v: 1, seen: {}, places: [{ id: "a", name: "Hytta", lat: 60.7945, lon: 11.0679, muni: "3403", muniName: "Hamar", added: null,
+    river: { station: "2.1.0", size: "q5" } }] });
+  const a = make(CALM, "nb", withLimit, undefined, undefined, { stations: STATIONS, flow: flowAt(75) });
+  await a.stand.open({ blank: true });
+  await until(() => a.seen.alerts.length === 1, "the news");
+  assert.deepEqual(a.seen.stations, ["2.1.0"]);                           // only the station the person asked about
+  assert.equal(a.seen.alerts[0].body, "Vannføringen ved Nærbekken er 75 m³/s, over 5-årsflom (60 m³/s).");
+  assert.match(mine().querySelectorAll(".st-mine-row")[0].textContent, /^HyttaHamarNytt/);
+  a.stand.close();
+  const b = make(CALM, "nb", withLimit, undefined, undefined, { stations: STATIONS, flow: flowAt(75, 30) });   // thirty hours old
+  await b.stand.open({ blank: true });
+  await until(() => b.seen.stations.length === 1, "the lookup");
+  await new Promise(r => setTimeout(r, 30));
+  assert.deepEqual(b.seen.alerts, []);
+  b.stand.close();
+  const c = make(CALM, "nb", null, undefined, undefined, { stations: STATIONS, flow: flowAt(75) });             // an unsaved spot cannot carry a limit
+  await c.stand.open({ preset: "hamar" });
+  await until(() => riverSec() && /målt/.test(riverSec().textContent), "the flow");
+  assert.match(riverSec().textContent, /Lagre stedet for å få beskjed når vannføringen når en av NVEs flomstørrelser\./);
+  assert.equal(key("river-limit:qm"), null);
+});
