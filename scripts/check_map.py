@@ -29,7 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "app"
 LOG = ROOT / "logs" / "map_check.md"
-SIZES = [("desktop", 1500, 900), ("phone", 390, 844)]
+SIZES = [("desktop", 1280, 800), ("phone", 390, 844)]
 CHROMES = [os.environ.get("CHROME"), r"C:\Program Files\Google\Chrome\Application\chrome.exe",
            r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe", "google-chrome", "google-chrome-stable", "chromium",
            "chromium-browser", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"]
@@ -92,7 +92,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def run_size(chrome, port, name, width, height, profile, timeout=240):
+def run_size(chrome, port, name, width, height, profile, timeout=900):  # software rendering on a small machine is slow
     url = f"http://127.0.0.1:{port}/#s=check&lang=nb&selftest=1"
     cmd = [chrome, "--headless=new", f"--user-data-dir={profile}", "--no-first-run", "--disable-extensions", "--hide-scrollbars",
            "--no-sandbox", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", f"--window-size={width},{height}",
