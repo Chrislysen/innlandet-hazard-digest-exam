@@ -1,6 +1,6 @@
 # Architecture
 
-One page on how the system is put together and why. Results are in the [README](../README.md); every failure and
+One page on how the system is put together and why. Results are in [RESULTS.md](RESULTS.md), the app in [APP.md](APP.md); every failure and
 repair is in [`logs/failures.md`](../logs/failures.md).
 
 ## Five rules, and where each one lives

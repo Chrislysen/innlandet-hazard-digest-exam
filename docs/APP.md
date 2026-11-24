@@ -1,0 +1,135 @@
+# The app and the demonstration site
+
+What the phone and map view shows, the rules it keeps, how it was checked, and where its data come from. How the code is cut is in [ARCHITECTURE.md](ARCHITECTURE.md); the running order for a demonstration is in [DEMO.md](DEMO.md).
+
+## Phone and map view
+<table>
+<tr>
+<td align="center"><img src="img/phone_list.png" width="230" alt="List of 92 warnings during storm Hans with search and filters"><br><sub>Storm Hans, Aug 2023: 92 warnings</sub></td>
+<td align="center"><img src="img/phone_map_hamar.png" width="230" alt="Hamar flood warning with the municipality map and NVE flood zones along Lake Mjøsa"><br><sub>Hamar: outline in the warning's colour, NVE flood zones in blue</sub></td>
+<td align="center"><img src="img/gauge_hans.png" width="300" alt="Lake Mjøsa gauge for the Hamar warning of 10 August 2023: daily mean 124.63 m on the selected day, highest daily mean 125.35 m on 13 August, latest saved observation 123.15 m, with NVE's statistical flood levels"><br><sub>Mjøsa on the selected day (10 Aug 2023), the highest daily mean in 1 Aug–15 Sep 2023 and the latest saved value</sub></td>
+</tr>
+</table>
+
+On a desktop the app is a briefing: warning list, large map and a details panel; on a phone the map shares the screen
+with the summary. The map starts in 2D; 3D is optional, at a modest tilt and natural terrain height. If the map or its
+tiles fail, the warning facts, summary and links stay usable. The lock-screen notification is a demo mode
+(`#notify=1`). Not yet measured: performance on a real phone, 200 % text zoom and widths below 500 px.
+
+### Stand here, and landslides
+<img src="img/stand_hamar.png" width="100%" alt="Stand here at street level on the Hamar waterfront: buildings in 3D, NVE's calculated 200-year flood area as water, the buildings that touch it in dark blue, a bar to choose the flood size with the sentence 'Where you stand is inside the area NVE has calculated to be under water in a 200-year flood', the warning for the municipality on the left and a compass of the warnings around on the right">
+
+**Stand here** is the first screen of the app. It asks "Where are you?" and answers one question for any place in
+Innlandet: what is known about this exact spot? Search a place (1,306 place names, searched in the browser), tap the
+map, or use your position. A short answer comes first, one line each: the warning (also one that starts on a later day),
+the flood sentence, and landslides nearby. Then:
+- **The warning** for the municipality, per day, with the approved summary and a button to the full warning.
+- **"What does this mean?"** on each warning opens NVE's own text for that day under four plain headings: what the level
+  means, what can happen, what you should do, and the situation. It is NVE's text, unchanged; the app and the model write
+  none of it. **"Show the area the warning covers"** pulls the map back to the whole municipality in the warning colour,
+  with NVE's landslide layers for a landslide warning.
+- **Flood zones:** choose a flood size (20-, 200- or 1000-year; each with its chance per year). NVE's calculated areas are
+  drawn as bands between the buildings: darkest where a 20-year flood reaches, lighter where only a larger flood does.
+  Buildings take the shade of the band they stand in, and one sentence says whether the spot is inside, how far the
+  nearest edge is, and which bigger flood's area covers it ("The area for a 200-year flood covers the spot"). The bands
+  are blues on purpose: yellow, orange and red mean NVE's warning levels here, and a green zone would read as "safe". Where NVE has two calculations, today's climate and one with a
+  climate surcharge, the one that covers the spot is shown and the other is one press away.
+- **Landslides:** registered slides within 1 and 5 km (1,696 in Innlandet of the kinds the warning covers) and NVE's
+  map of where slides can occur.
+- **Around you:** a compass of the municipalities with a warning; press one to move there and read its warning.
+
+| | | |
+|---|---|---|
+| <img src="img/stand_otta.png" alt="Stand here in Otta: NVE's 200-year flood area with a climate surcharge covers most of the town centre; the sentence says the spot is outside it and that the nearest edge is 10 m to the west"> | <img src="img/phone_stand.png" width="230" alt="Stand here on a phone: two rows of buttons for flood size and view on the map, the pin, and the sentence about the spot as the first line of the sheet"> | <img src="img/landslide_layers.jpg" alt="A landslide warning for Sør-Aurdal with NVE's landslide susceptibility map in brown and registered landslide events as purple dots"> |
+| Otta: only NVE's calculation with a climate surcharge covers the town (finding F27). | On a phone the sentence about the spot is the first line of the sheet. | A landslide warning opens with NVE's two landslide layers. |
+
+Rules this mode keeps:
+- **Nothing is simulated.** The water is NVE's calculated area for the chosen flood size and the smaller sizes (a larger
+  flood covers at least what a smaller one covers, and NVE's layers are not always drawn that way, F30), not a forecast
+  for the warning and not a depth. A warning colour always covers a whole municipality and is never drawn as a smaller zone.
+- **"Outside" is never "safe".** NVE has calculated zones for selected stretches only, and the app holds six of NVE's
+  ten zone layers (F27). Where NVE has calculated nothing near the spot, the app says so and shows NVE's coarse
+  nationwide flood susceptibility map instead. A place without registered slides is not called safe.
+- **A marked building touches the area on the map.** That is two map layers lying on top of each other (NVE's area,
+  building outlines from OpenStreetMap), not a statement about damage.
+- **With a broken or unapproved feed** the card says "unable to determine", never "no warning".
+- **Every situation in this prototype is an example.** The line under the answer names it (real archived warnings, or
+  synthetic test data), "Change situation" switches it, and "See the phone alert for this place" shows the alert a
+  phone would get, marked as archived or synthetic. "Show a synthetic test warning" does it in one press: it loads the
+  synthetic situation (a warning that starts on the second day and rises on the third), puts the pin where it applies and
+  shows the phone alert.
+- **Privacy:** the position and the search stay in the browser. The map services (Kartverket, NVE, OpenFreeMap) see
+  which part of the map is loaded, as with any web map.
+
+How it was checked: municipality, inside or outside an area, and distance agree with an independent shapely
+calculation for 85 points and 595 checks, covering both sets of zones
+([`logs/standpoint_check.md`](../logs/standpoint_check.md)); the building test agrees with the plain point-in-polygon test
+on NVE's stored zones (`tests/js/wet.test.mjs`); the panel itself is run without a browser against the bundled data, through
+every feed state (`tests/js/standui.test.mjs`). Three faults found while making it general are in the failure log:
+missing NVE layers at Otta (F27), landslides missing in the west (F28), a 3D view that broke on high ground (F29) and a
+verdict that ignored the smaller floods' areas (F30). The panel's own work is timed with `scripts/time_panel.mjs`.
+The map side has a scripted check in a real browser, `python scripts/check_map.py`: headless Chrome at desktop and phone
+size, with every outside service made unreachable, 27 and 32 checks (`logs/map_check.md`); it also runs on GitHub.
+The ordinary map uses the same two sets of NVE zones as "Stand here" and opens on the one NVE has for the municipality.
+Not yet done: a test on a real phone ([`docs/PHONE_CHECK.md`](PHONE_CHECK.md) is the list, with
+`python scripts/kiosk.py --lan` to open the app from a phone), and nothing automated judges how the map looks.
+
+What the map may show, and what it may not:
+- **Warning colours come only from the warning itself.** Tap a day and the municipality takes that day's colour.
+- **Flood zones** (NVE, 20-, 200- and 1000-year) are labelled by return period, in blue, with a note that they are
+  modelled areas and not a forecast. Warning levels are set from river flow per area, so a yellow or orange warning
+  does not correspond to a flood zone. A zone is stored for a municipality only if its geometry intersects the
+  municipality polygon (tested with shapely at build time; zones are stored whole, not clipped).
+  `app/data/floodzones/index.json` records per municipality and return period whether zones are *available*,
+  *verified-empty* (NVE answered, none intersect) or *unavailable* (the request failed), with the retrieval time.
+  "Verified-empty" means no zone in this dataset and area, not that NVE has never mapped the place.
+- **Mjøsa at Hamar** (HydAPI station 2.101.0, converted NN1954 → NN2000 with +0.21 m) is shown against NVE's statistical
+  flood levels (NVE report 3/2025): the daily mean on the warning's own days when NVE has them, the 13 Aug 2023 peak and
+  the latest measurement saved when the data was fetched (not a live value; `mjosa.json` records the observation and
+  retrieval times and how many requested days have a value), labelled as a comparison and not the warning.
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m hazard app run              # demo scenarios (real archived windows + fixtures) up to the human gate
+python -m hazard approve out/run_...  # a person approves each digest after reading it
+python -m hazard app export           # app/feed/ (git-ignored): approved text, waiting status, or unable to determine
+python -m hazard app serve            # http://127.0.0.1:8000   (--lan: open it on a phone on the same network)
+```
+Deep links for the demo: `#s=gran-2025-10-03&w=3446-flood&lang=en`, `#s=hans-2023-08-07&notify=1`.
+Base map and terrain load online; offline the app still shows the outline and flood zones from `app/data/`
+(made by `scripts/fetch_map_data.py`; needs `pip install -r requirements-build.txt`, build time only).
+
+
+## Demonstration site
+One local server shows the whole project in one look (`python scripts/kiosk.py`, then http://127.0.0.1:8765/stage).
+It uses stored runs and the template backend only: no model call, no network needed except map tiles, no cost.
+
+<img src="img/stage.png" width="100%" alt="Stage: the phone app in a phone frame next to what each pipeline stage did with the data, with four scenario buttons">
+
+| | |
+|---|---|
+| <img src="img/glass.png" alt="Behind the glass: the checker's verdict on a stored agent draft, one entry rejected with the recorded problem text"> | <img src="img/kiosk.png" alt="Break it: the same fault run through the last version that got it wrong and through today's code"> |
+| **Behind the glass** (`/glass`): one real warning window through the pipeline, replayed from the stored AI run: draft, the checker's recorded verdict, the repair, the human gate. A second story shows a case where the checker was wrong (F22). | **Break it** (`/`): pick a fault; it runs through the last version that got it wrong and through today's code. |
+| <img src="img/replay.png" alt="Storm Hans replay: 7 August 2023, warning counts, Mjøsa level and today's pipeline"> | <img src="img/phone_source.png" width="300" alt="Phone: NVE's official advice with the sentences closest to the tapped summary sentence highlighted"> |
+| **Storm Hans replay** (`/replay`): the archived August 2023 windows through today's code, with the Mjøsa gauge. | **Show source** (app): tap a summary sentence and the closest NVE sentences are highlighted. It is a word-overlap match, labelled as such, not a check of meaning. |
+
+The stage feed is template text approved inside a temporary sandbox and labelled as a demo; the real `out/` is never
+touched. Details and take URLs for recording: [`docs/DEMO.md`](DEMO.md).
+
+
+## Data sources and credits
+| Data | Source | Credit / licence |
+|---|---|---|
+| Warnings | NVE Varsom API | "Varsler fra Flomvarslingen i Norge og www.varsom.no" / "Varsler fra Jordskredvarslingen i Norge og www.varsom.no"; NLOD |
+| Flood zones | NVE Flomsoner2 map service | Kilde: NVE; NLOD |
+| Lake level | NVE HydAPI, station 2.101.0 | Kilde: NVE; NLOD |
+| Landslide susceptibility (jord- og flomskred) | NVE JordFlomskredAktsomhet map service, shown as NVE's map image (online, not stored) | Kilde: NVE |
+| Registered landslide events | NVE Skredhendelser map service (`scripts/fetch_landslide_data.py`) | Kilde: NVE |
+| Flood levels for Mjøsa | NVE report 3/2025, Table 1-1 | NVE |
+| Municipality outlines, base map | Kartverket | © Kartverket (base map tiles loaded online, not bundled) |
+| Terrain | Terrarium elevation tiles (AWS Open Data) | Tilezen Joerd; includes data from Kartverket |
+| Map library | MapLibre GL JS 4.7.1 (`app/vendor/`) | BSD-3-Clause |
+
+The complete official Norwegian text is shown unabridged (only whitespace is normalised); the English text is an unofficial summary and labelled so.
+No NVE or Kartverket endorsement is implied. The licence terms for the map layers come from an external review and
+still have to be checked against the providers' own pages before the final release.

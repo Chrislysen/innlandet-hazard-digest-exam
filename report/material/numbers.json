@@ -449,7 +449,7 @@
   "t6.approved_runs": {
    "value": 0,
    "source": "logs/live/runs.json",
-   "of": 7
+   "of": 8
   },
   "t6.kill_engaged_after_run": {
    "value": [
@@ -473,24 +473,26 @@
     "unable_to_determine",
     "halted",
     "all_clear",
+    "all_clear",
     "all_clear"
    ],
    "source": "logs/live/runs.json"
   },
   "t6.runs": {
-   "value": 7,
+   "value": 8,
    "source": "logs/live/runs.json"
   },
   "t6.triggers": {
    "value": {
-    "push": 7
+    "push": 7,
+    "workflow_dispatch": 1
    },
    "source": "logs/live/runs.json",
    "detail": "no run with trigger 'schedule' is recorded"
   },
   "t6.workflow_conclusions": {
    "value": {
-    "success": 7
+    "success": 8
    },
    "source": "logs/live/runs.json"
   },
@@ -499,7 +501,7 @@
    "source": "src/hazard/evaluate.py"
   },
   "t7.live_cron_utc": {
-   "value": "17 5 * * *",
+   "value": "17 5 * * *, 23 14 * * *",
    "source": ".github/workflows/live.yml"
   },
   "t7.max_budget_usd": {
@@ -740,10 +742,10 @@
   {
    "claim": "README (Safe operation): cap per run in USD",
    "claim_source": "README.md",
-   "claimed": 0.25,
+   "claimed": 0.6,
    "from_data": 0.6,
    "data_source": "src/hazard/config.py",
-   "agree": false
+   "agree": true
   },
   {
    "claim": "report/main.tex (Compulsory 2 copy): cap per run in USD",

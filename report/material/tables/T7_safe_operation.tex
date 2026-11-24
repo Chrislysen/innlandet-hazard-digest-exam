@@ -22,7 +22,7 @@ Failure streak file & out/.failure\_streak & src/hazard/pipeline.py (\_set\_stre
 Human gate: files that must equal the validated version at approval and export & digest.md, digest.html, items.json, draft.json & src/hazard/pipeline.py (verify\_run, approve) \\
 Human gate: flagged official text needs an explicit override & approve --allow-flagged & src/hazard/pipeline.py (approve) \\
 Secrets: file for keys & .env (git-ignored: True) & src/hazard/draft.py (claude\_env, draft\_claude, model\_flags); src/hazard/config.py (env\_value) \\
-Live workflow: schedule (UTC cron) & 17 5 * * * & .github/workflows/live.yml \\
+Live workflow: schedule (UTC cron) & 17 5 * * *, 23 14 * * * & .github/workflows/live.yml \\
 Live workflow: token permissions & contents: read & .github/workflows/live.yml \\
 Live workflow: job timeout, minutes & 15 & .github/workflows/live.yml \\
 Live workflow: backend & template (scripts/live\_run.py never approves or uses the agent) & scripts/live\_run.py; .github/workflows/live.yml \\
