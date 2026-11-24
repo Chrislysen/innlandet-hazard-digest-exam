@@ -64,6 +64,14 @@ Rules this mode keeps:
   about the places. Snow depth is the one thing that says where a place is, to the nearest kilometre square, and only
   when the person has turned it on.
 
+### How a place is read
+Each topic the app knows about a place is one row: a small picture that takes the colour of the state, the topic's plain
+name ("Flomsone", "Snø på bakken"), a short answer in bold ("Innenfor (20-årsflom)", "6 cm, opptil 12 cm tir. 1. des"),
+the whole sentence under it, a "?" that says in two sentences what the topic is and where the numbers come from, and
+"Se mer", which goes to the topic's details further down. The first screen has the same explanations under "Hva viser
+appen?". The list of situations is in three groups with plain headings (now, real warnings from before, test data), and
+the phone alert names the place, the level and the hazard in its title, with "test data" or "archived" as a separate tag.
+
 ### Today, straight from NVE
 When the app is served by its own server (`python -m hazard app serve`, or the demonstration site), the list of
 situations starts with the warnings NVE has out now, and the app opens on it.

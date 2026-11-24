@@ -747,3 +747,62 @@ body.standing .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1) h
   .st-viewbar { flex-wrap: wrap; justify-content: center; max-width: 100%; }
 }
 @media (min-width: 1000px) and (max-width: 1399px) { .st-floodbar .st-barlabel { display: none; } }
+/* ---- one row per topic: picture, plain name, short answer, sentence, "?" ------------------------------------------- */
+.st-icon { flex: none; display: block; }
+.st-ans-rows { gap: 0; }
+.st-topic { display: grid; grid-template-columns: 36px minmax(0, 1fr) 30px; grid-template-areas: "ico title q" "ico short q" ". text text" ". what what" ". more more";
+  column-gap: 10px; align-items: start; padding: 9px 0 6px; border-top: 1px solid #26344f; }
+.st-topic:first-child { border-top: 0; padding-top: 2px; }
+.st-ico { grid-area: ico; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #16223a; color: #b6c2d4; border: 1px solid #2c3b59; }
+.st-topic .st-ans { display: contents; font-weight: 400; }
+.st-topic .st-ans small { grid-area: title; display: block; font-size: .8rem; line-height: 1.25; letter-spacing: 0; text-transform: none; color: #b6c2d4; font-weight: 600; }
+.st-short { grid-area: short; font-size: 1.02rem; line-height: 1.3; color: #fff; font-weight: 700; overflow-wrap: anywhere; }
+.st-ans-text { grid-area: text; margin-top: 4px; font-size: .86rem; line-height: 1.4; color: #c9d3e3; font-weight: 400; }
+.st-q { grid-area: q; width: 30px; height: 30px; border-radius: 50%; border: 1px solid #3a4a6b; background: transparent; color: #b6c2d4; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
+.st-q:hover, .st-q[aria-expanded="true"] { border-color: var(--teal); color: var(--teal); }
+.st-what { grid-area: what; margin: 8px 0 0; padding: 9px 11px; border-radius: 10px; background: #16223a; color: #e6edf7; font-size: .86rem; line-height: 1.45; }
+.st-more { grid-area: more; justify-self: start; margin-top: 2px; min-height: 26px; padding: 0 2px; border: 0; background: none; color: var(--teal); font: inherit; font-size: .84rem;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* the picture takes the colour of the state; text stays in the panel's own inks */
+.st-topic.l2 .st-ico { background: var(--l2); border-color: var(--l2); color: #2a2100; }
+.st-topic.l3 .st-ico { background: var(--l3); border-color: var(--l3); color: #2e1700; }
+.st-topic.l4 .st-ico { background: var(--l4); border-color: var(--l4); color: #fff; }
+.st-topic.av2 .st-ico { background: var(--l2); border-color: var(--l2); color: #2a2100; }
+.st-topic.av3 .st-ico { background: var(--l3); border-color: var(--l3); color: #2e1700; }
+.st-topic.av4 .st-ico { background: var(--l4); border-color: var(--l4); color: #fff; }
+.st-topic.av5 .st-ico { background: #111; border-color: var(--l4); color: #fff; }
+.st-topic.in .st-ico { background: #2a6fb0; border-color: #6fb1ea; color: #fff; }
+.st-topic.unk .st-ico, .st-topic.off .st-ico { border-style: dashed; border-color: #5d6b86; color: #93a4c4; background: transparent; }
+.st-topic.unk .st-short, .st-topic.off .st-short { color: #d3dcea; }
+.st-topic.river.over .st-ico { border-color: #dfe8f5; color: #fff; }
+/* headings in the panel: sentence case with the topic's picture, instead of small capitals */
+.st-panel h3, .st-mine h3, .st-news h3, .st-met h3, .st-river h3, .st-snow h3, .st-aval h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: .98rem;
+  line-height: 1.3; letter-spacing: 0; text-transform: none; font-weight: 700; color: #fff; }
+.st-panel h3 .st-icon { color: var(--teal); }
+.st-news h3 { color: var(--teal); }
+.st-found { animation: stfound 1.6s ease-out; border-radius: 12px; }
+@keyframes stfound { from { box-shadow: 0 0 0 2px var(--teal); } to { box-shadow: 0 0 0 2px transparent; } }
+@media (prefers-reduced-motion: reduce) { .st-found { animation: none; } }
+/* the list of saved places: a small picture says what each line is about */
+.st-mine-line { display: flex; gap: 8px; align-items: flex-start; }
+.st-mine-line .st-icon { margin-top: 2px; color: #93a4c4; }
+.st-mine-row.l2 .st-mine-line:not(.met):not(.snow) .st-icon { color: var(--l2); } .st-mine-row.l3 .st-mine-line:not(.met):not(.snow) .st-icon { color: var(--l3); }
+.st-mine-row.l4 .st-mine-line:not(.met):not(.snow) .st-icon { color: var(--l4); }
+.st-mine-line.met.l2 .st-icon { color: var(--l2); } .st-mine-line.met.l3 .st-icon { color: var(--l3); } .st-mine-line.met.l4 .st-icon { color: var(--l4); }
+.st-mine-row .st-mine-line.met, .st-mine-row .st-mine-line.snow { align-items: flex-start; }
+.st-fine summary, .st-guide summary { cursor: pointer; min-height: 30px; font-size: .86rem; color: #b6c2d4; }
+.st-guide summary { color: var(--teal); font-weight: 700; font-size: .92rem; }
+.st-guide ul { display: grid; gap: 10px; margin: 8px 0 0; }
+.st-guide li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; align-items: start; font-size: .86rem; line-height: 1.4; color: #c9d3e3; }
+.st-guide li b { display: block; color: #fff; font-size: .9rem; }
+.st-guide .st-ico { grid-area: auto; }
+/* ---- the list of situations in three plain groups, and the phone alert with its caption ----------------------------- */
+.drawer-intro { margin: 0 0 var(--s3); font-size: .95rem; line-height: 1.45; }
+.scenarios .scen-group { margin-top: var(--s3); font-weight: 700; font-size: .95rem; }
+.scenarios .scen-group:first-child { margin-top: 0; }
+.drawer h3 { text-transform: none; letter-spacing: 0; font-size: .95rem; color: inherit; }
+.drawer-research { margin-top: var(--s4); } .drawer-research summary { cursor: pointer; color: var(--muted); font-size: .875rem; }
+.demo-cap { margin: 0 auto 10px; max-width: min(300px, 70vw); text-align: center; color: #fff; font-size: 1rem; line-height: 1.3; text-shadow: 0 1px 6px #000a; }
+.demo-cap:empty { display: none; }
+.notif .mark { justify-self: start; padding: 1px 7px; border-radius: 4px; border: 1px solid #8a6d00; color: #4d3b00; background: #fff4cc; font-size: .68rem; letter-spacing: .04em; }
+.notif.l2 { border-left: 6px solid var(--l2); } .notif.l3 { border-left: 6px solid var(--l3); } .notif.l4 { border-left: 6px solid var(--l4); }

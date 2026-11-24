@@ -72,19 +72,22 @@
 
 <dialog id="drawer" class="drawer" aria-labelledby="drawer-h">
   <div class="drawer-head"><h2 id="drawer-h">Scenarier og forskning</h2><button id="drawer-close" class="tool" type="button">Lukk</button></div>
-  <p id="drawer-disclaimer" class="small muted"></p>
+  <p id="drawer-intro" class="drawer-intro"></p>
   <ol id="scenarios" class="scenarios"></ol>
-  <h3>Presenter</h3>
+  <h3 id="drawer-phone-h">Presenter</h3>
   <div class="row"><button id="btn-demo" class="tool" type="button">Telefonvarsel (demo)</button>
     <button id="btn-device" class="tool ghost" type="button">Varsle denne enheten</button></div>
   <p id="device-note" class="small muted" hidden></p>
-  <h3>Research</h3>
+  <p id="drawer-disclaimer" class="small muted"></p>
+  <details class="drawer-research"><summary>Research notes (in English)</summary>
   <p class="small">Only digests a person has approved (<code>python -m hazard approve</code>) carry text here; runs at the
     human gate show as "pending" with no text. Evaluation results, stress tests and the failure log are in the
     repository: <code>eval/</code>, <code>logs/stress/</code>, <code>logs/failures.md</code>.</p>
+  </details>
 </dialog>
 
 <dialog id="demo" class="demo" aria-label="Phone lock screen (demo)">
+  <p id="demo-cap" class="demo-cap"></p>
   <div class="phone"><div id="demo-screen" class="lock"></div></div>
   <button id="demo-close" class="tool light" type="button" aria-label="Close">×</button>
 </dialog>

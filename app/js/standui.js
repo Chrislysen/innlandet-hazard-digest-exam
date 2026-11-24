@@ -28,6 +28,23 @@ const DIRS = { nb: ["nord", "nordøst", "øst", "sørøst", "sør", "sørvest", 
 const CARD = { nb: ["N", "Ø", "S", "V"], en: ["N", "E", "S", "W"] };
 const RINGS = { 25: [10, 25], 50: [25, 50], 100: [25, 50, 100] };
 const cap = s => s[0].toUpperCase() + s.slice(1);
+// One small picture per topic, drawn as strokes so each takes the colour of its state. [tag, attributes] per part.
+const ICONS = {
+  warn: [["path", { d: "M12 3.6 21.4 20H2.6L12 3.6Z" }], ["path", { d: "M12 10v4.6M12 17.3v.2" }]],
+  flood: [["path", { d: "M3 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 13c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0" }]],
+  slide: [["path", { d: "M3 20h18M4 7.5 20 18" }], ["circle", { cx: "10.5", cy: "7.6", r: "2.2" }], ["circle", { cx: "17", cy: "12.6", r: "1.5" }]],
+  met: [["path", { d: "M7 15.5a4 4 0 0 1 .6-7.95 5.5 5.5 0 0 1 10.6 1.55A3.3 3.3 0 0 1 17.5 15.5H7Z" }], ["path", { d: "M9 18.5v1.6M13 18.5v1.6M17 18.5v1.6" }]],
+  river: [["path", { d: "M4.5 4v16M4.5 8h3M4.5 12h4M4.5 16h3" }], ["path", { d: "M11 13.5c1.7-1.8 3.3-1.8 5 0s3.3 1.8 5 0M11 18c1.7-1.8 3.3-1.8 5 0s3.3 1.8 5 0" }]],
+  snow: [["path", { d: "M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.6 4.6 12 7l2.4-2.4M9.6 19.4 12 17l2.4 2.4" }]],
+  aval: [["path", { d: "M2.8 20 10 7l3.6 5.6L15.8 9l5.4 11H2.8Z" }], ["path", { d: "M7.6 14.6l3 1.4 2.2-1.5" }]],
+};
+const icon = (name, size = 20) => {
+  const g = svg("svg", { viewBox: "0 0 24 24", width: String(size), height: String(size), fill: "none", stroke: "currentColor", "stroke-width": "1.8",
+    "stroke-linecap": "round", "stroke-linejoin": "round", class: "st-icon", "aria-hidden": "true", focusable: "false" });
+  for (const [tag, attrs] of ICONS[name] || []) g.append(svg(tag, attrs));
+  return g;
+};
+const TOPICS = ["warn", "flood", "slide", "met", "river", "snow", "aval"];
 
 export function createStand(ctx) {
   const $ = id => document.getElementById(id);
@@ -39,6 +56,7 @@ export function createStand(ctx) {
     msg: null, orbiting: false, seq: 0, busy: false, query: "", places: undefined, flomakt: false, flomaktChosen: false, zoom: "street",
     explain: null, areaOf: null,  // the warning whose explanation is open; the warning whose whole area the map shows
     climate: false, climateChosen: false, wantClimate: false,
+    what: null,  // the topic whose explanation is open
     mine: null, news: [], naming: null, weather: null, snowOn: false, snow: new Map(), aval: new Map(),
     river: { index: undefined, flows: new Map(), pick: null } };  // snow: NVE's answers per square  // mine: the saved places; news: what is new for them; naming: the open name or remove form; weather: MET's warnings  // climate: draw NVE's areas calculated with a climate surcharge
   let sm = null;
@@ -316,6 +334,9 @@ export function createStand(ctx) {
     if (!st.pin) {
       kids.push(mineBlock());
       kids.push(h("p", { class: "st-purpose" }, t("stPurpose")));
+      kids.push(h("details", { class: "st-guide" }, h("summary", null, t("stGuide")),
+        h("ul", { class: "plain" }, ...TOPICS.map(k => h("li", null, h("span", { class: "st-ico" }, icon(k)),
+          h("span", null, h("b", null, t({ warn: "stAnsW", flood: "stAnsF", slide: "stAnsS", met: "stAnsM", river: "stAnsR", snow: "stAnsSnow", aval: "stAnsAval" }[k])), t("stWhat")[k]))))));
       kids.push(h("p", { class: "st-hint" }, ctx.view.ok ? t("stTap") : t("stNoMapHint")));
       kids.push(feedStatus());  // a feed that says nothing is said so on the first screen, before any place is chosen
       kids.push(showing(null));
@@ -332,39 +353,79 @@ export function createStand(ctx) {
     if (o.kind === "now" || o.kind === "later") {
       const said = t("stAnsWarn")(cap(lvWord(o.first.level)), t("stHazWarn")(o.first.hazards), dayPhrase(o.first.date));
       const higher = o.top.level > o.first.level ? ` ${t("stAnsTop")(lvWord(o.top.level), dayPhrase(o.top.date))}` : "";
-      return { cls: `l${o.top.level}`, text: `${o.kind === "later" ? `${t("stAnsNotYet")(dayPhrase(o.days[0].date))} ` : ""}${said}${higher}` };
+      const day = d => ctx.fmtDay(d.date, L()).replace(/[.]$/, "");
+      const short = `${t("stShortWarn")(cap(lvWord(o.first.level)), day(o.first))}${o.top.level > o.first.level ? t("stMineThen")(lvWord(o.top.level), day(o.top)) : ""}`;
+      return { cls: `l${o.top.level}`, short, text: `${o.kind === "later" ? `${t("stAnsNotYet")(dayPhrase(o.days[0].date))} ` : ""}${said}${higher}` };
     }
     if (o.kind === "clear") {
       const d0 = o.days[0], d1 = o.days[o.days.length - 1];
-      return { cls: "clear", text: d0 ? t("stAnsClear")(d0.date === d1.date ? ctx.fmtDay(d0.date, L()) : `${ctx.fmtDay(d0.date, L())}–${ctx.fmtDay(d1.date, L())}`, isLive()) : t("stAnsNoFeed") };
+      return { cls: "clear", short: t("stShortNone"), text: d0 ? t("stAnsClear")(d0.date === d1.date ? ctx.fmtDay(d0.date, L()) : `${ctx.fmtDay(d0.date, L())}–${ctx.fmtDay(d1.date, L())}`, isLive()) : t("stAnsNoFeed") };
     }
-    return { cls: "unk", text: t({ unable: "stAnsUnable", pending: "stAnsPending", failed: "stAnsFailed", outside: "stAnsOutside" }[o.kind] || "stAnsNoFeed") };
+    return { cls: "unk", short: t(o.kind === "outside" ? "stShortOutside" : "stShortUnknown"), text: t({ unable: "stAnsUnable", pending: "stAnsPending", failed: "stAnsFailed", outside: "stAnsOutside" }[o.kind] || "stAnsNoFeed") };
   }
 
   function floodAnswer(f) {
     if (!f.muni) return null;
     const v = floodVerdict(Z(f), st.step);
-    if (v && v.kind === "inside") return { cls: "in", text: insideText(v) };
-    if (v && v.kind === "outside") return { cls: "out", text: outsideText(v) };
-    if (!zonesNear(f.zones) && !zonesNear(f.climate)) return { cls: "unk", text: t("stAnsNoZone") };
-    return { cls: "unk", text: t("stVPick") };
+    if (v && v.kind === "inside") return { cls: "in", short: t("stShortIn")(v.y), text: insideText(v) };
+    if (v && v.kind === "outside") return { cls: "out", short: t("stShortOut")(st.step), text: outsideText(v) };
+    if (!zonesNear(f.zones) && !zonesNear(f.climate)) return { cls: "unk", short: t("stShortNoZone"), text: t("stAnsNoZone") };
+    return { cls: "unk", short: null, text: t("stVPick") };
   }
 
   function slideAnswer() {
     if (!st.slides || !st.pin) return null;
     const near = slidesNear(st.slides, st.pin.lat, st.pin.lon);
-    return { cls: "slide", text: t("stSlidesNear")(1, near[1000].n, near[1000].latest) };
+    return { cls: "slide", short: near[1000].n ? t("stShortSlides")(near[1000].n) : t("stShortNoSlides"), text: t("stSlidesNear")(1, near[1000].n, near[1000].latest) };
+  }
+
+  // the river as one line: the flow at the nearest station and the largest of NVE's sizes it has reached
+  function riverAnswer(f) {
+    if (!f.muni || !ctx.riverStations || !ctx.riverFlow || !can("river")) return null;
+    askRiver();
+    const ix = st.river.index;
+    if (ix === null || ix === undefined) return { cls: "unk", short: "…", text: t("stRiverLoading"), more: true };
+    if (ix === false) return { cls: "unk", short: t("stShortUnknown"), text: t("stRiverUnable"), more: true };
+    const near = stationsNear(ix, st.pin.lat, st.pin.lon, 30000, 3), s = near.find(x => x.id === st.river.pick) || near[0];
+    if (!s) return { cls: "unk", short: t("stShortNoStation"), text: t("stRiverNone") };
+    const got = flowFor(s.id), where = `${s.name}${s.river ? `, ${s.river}` : ""}, ${t("stRiverAway")(fmtDist(s.d))}.`;
+    if (got.kind === "loading") return { cls: "unk", short: "…", text: where, more: true };
+    if (got.kind !== "ok" || got.flow.flow === null || got.flow.stale) return { cls: "unk", short: t("stShortUnknown"), text: `${t("stRiverUnable")} ${where}`, more: true };
+    const b = flowBand(got.flow.flow, s);
+    return { cls: b && b.band !== "below" ? "river over" : "river", short: `${flowNum(got.flow.flow)} m³/s`, text: `${b ? `${stop(bandText(b, s))} ` : ""}${where}`, more: true };
+  }
+
+  // Where a topic's details are in the panel: its heading. A press on "more" goes there.
+  const DETAILS = { warn: "st-w-h", flood: "st-z-h", slide: "st-l-h", met: "st-met-h", river: "st-river-h", snow: "st-snow-h", aval: "st-aval-h" };
+  function jumpTo(key) {
+    const el = $(DETAILS[key]);
+    if (!el) return;
+    if (el.scrollIntoView) el.scrollIntoView({ block: "start", behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    const sec = el.parentNode;
+    if (sec && sec.classList) { sec.classList.add("st-found"); setTimeout(() => sec.classList.remove("st-found"), 1600); }
+  }
+  // One row per topic: its picture in the colour of its state, its plain name, the short answer, the whole sentence, a "?"
+  // that says what the topic is, and (where there is more to read) the way to it.
+  function topicRow(key, label, r) {
+    const open = st.what === key, more = r.more !== false && (r.more || ["warn", "flood", "slide"].includes(key));
+    return h("li", { class: `st-topic ${r.cls}${open ? " open" : ""}` },
+      h("span", { class: "st-ico" }, icon(key)),
+      h("div", { class: `st-ans ${r.cls}` }, h("small", null, label), h("span", { class: "st-ans-text" }, r.text)),
+      r.short ? h("b", { class: "st-short" }, r.short) : null,
+      h("button", { type: "button", class: "st-q", "data-key": `what:${key}`, "aria-expanded": String(open), "aria-label": t("stWhatLabel")(label),
+        onclick: () => { st.what = open ? null : key; syncAnswer(); focusKey(`what:${key}`); } }, "?"),
+      open ? h("p", { class: "st-what" }, t("stWhat")[key]) : null,
+      more ? h("button", { type: "button", class: "st-more", "data-key": `more:${key}`, onclick: () => jumpTo(key) }, t("stMore")) : null);
   }
 
   function answerCard(f) {
-    const p = st.pin, rows = [[t("stAnsW"), warningAnswer(f)], [t("stAnsF"), floodAnswer(f)], [t("stAnsS"), slideAnswer()],   // flood and landslide first: what the app is for
-      [t("stAnsM"), metAnswer(f)], [t("stAnsSnow"), snowAnswer(f)], [t("stAnsAval"), avalAnswer(f)]].filter(r => r[1]);
+    const p = st.pin, rows = [["warn", t("stAnsW"), warningAnswer(f)], ["flood", t("stAnsF"), floodAnswer(f)], ["slide", t("stAnsS"), slideAnswer()],   // flood and landslide first: what the app is for
+      ["met", t("stAnsM"), metAnswer(f)], ["river", t("stAnsR"), riverAnswer(f)], ["snow", t("stAnsSnow"), snowAnswer(f)], ["aval", t("stAnsAval"), avalAnswer(f)]].filter(r => r[2]);
     return h("section", { class: "st-answer", "aria-labelledby": "st-ans-h" },
       h("div", { class: "st-ans-place", id: "st-ans-h" }, h("b", { class: "st-name" }, (savedHere() || {}).name || p.label || t("stPinned")),
         h("span", { class: "st-muni" }, f.muni ? t("stMuni")(f.muni.name) : t("stOutside")),
         h("span", { class: "st-coords" }, `${p.lat.toFixed(4)}° N, ${p.lon.toFixed(4)}° E`)),
-      h("ul", { class: "st-ans-rows plain" }, ...rows.map(([label, r]) => h("li", { class: `st-ans ${r.cls}` },
-        h("span", { class: "st-ans-dot", "aria-hidden": "true" }), h("span", null, h("small", null, label), r.text)))),
+      h("ul", { class: "st-ans-rows plain" }, ...rows.map(([key, label, r]) => topicRow(key, label, r))),
       saveRow(f));
   }
   // replaces only the card, so a search being typed in the same panel is left alone
@@ -406,7 +467,7 @@ export function createStand(ctx) {
 
   function warningSection(f) {
     const feed = ctx.feed(), kind = feedKind(feed), days = feedDays(feed);
-    const sec = h("section", { class: "st-sec", "aria-labelledby": "st-w-h" }, h("h3", { id: "st-w-h" }, t("stWarnings")));
+    const sec = h("section", { class: "st-sec", "aria-labelledby": "st-w-h" }, h("h3", { id: "st-w-h" }, icon("warn", 18), t("stWarnings")));
     if (kind !== "approved") sec.append(feedStatus());
     else {
       const mine = f.muni ? warningsOf(feed, f.muni.id) : [];
@@ -514,7 +575,7 @@ export function createStand(ctx) {
   function riverSection(f) {
     if (!f.muni || !ctx.riverStations || !ctx.riverFlow || !can("river")) return null;
     askRiver();
-    const ix = st.river.index, head = h("h3", { id: "st-river-h" }, t("stRiverTitle"));
+    const ix = st.river.index, head = h("h3", { id: "st-river-h" }, icon("river", 18), t("stRiverTitle"));
     const wrap = (...kids) => h("section", { class: "st-river", "aria-labelledby": "st-river-h" }, head, ...kids);
     if (ix === null || ix === undefined) return wrap(h("p", { class: "st-note" }, t("stRiverLoading")));
     if (ix === false) return wrap(h("p", { class: "st-note", role: "status" }, t("stRiverUnable")));
@@ -558,13 +619,14 @@ export function createStand(ctx) {
     return today && assessed(today) ? stop(t("stAvalToday")(avalLevel(today), s.a.region.name)) : t("stAvalNotAssessed")(s.a.region.name);
   }
   const avalAnswer = f => { if (!f.muni) return null; const s = avalFor(st.pin.lat, st.pin.lon); if (s.kind === "off") return null;
-    const today = s.kind === "ok" && s.a.region ? avalancheToday(s.a) : null;
-    return { cls: today && assessed(today) ? `av${today.level}` : "unk", text: avalText(s) }; };
+    const today = s.kind === "ok" && s.a.region ? avalancheToday(s.a) : null, known = !!today && assessed(today);
+    const short = known ? cap(avalLevel(today)) : s.kind === "loading" ? "…" : s.kind !== "ok" ? t("stShortUnknown") : s.a.region ? t("stShortAvalNone") : t("stShortNoRegion");
+    return { cls: known ? `av${today.level}` : "unk", short, text: avalText(s), more: s.kind === "ok" && !!s.a.region }; };
   function avalSection(f) {
     if (!f.muni) return null;
     const s = avalFor(st.pin.lat, st.pin.lon);
     if (s.kind !== "ok" || !s.a.region) return null;                       // the answer row already says what is known
-    return h("section", { class: "st-aval", "aria-labelledby": "st-aval-h" }, h("h3", { id: "st-aval-h" }, t("stAvalTitle")(s.a.region.name)),
+    return h("section", { class: "st-aval", "aria-labelledby": "st-aval-h" }, h("h3", { id: "st-aval-h" }, icon("aval", 18), t("stAvalTitle")(s.a.region.name)),
       h("ul", { class: "plain" }, ...s.a.days.map(d => h("li", { class: `st-aval-day ${assessed(d) ? `av${d.level}` : "unk"}` },
         h("span", { class: "st-ans-dot", "aria-hidden": "true" }),
         h("span", null, h("b", null, `${ctx.fmtDay(d.date, L())} `), assessed(d) ? avalLevel(d) : t("stAvalDayNone"),
@@ -655,7 +717,7 @@ export function createStand(ctx) {
   }
   function snowSection(f) {
     if (!f.muni || !ctx.snow || !can("snow")) return null;
-    const s = snowFor(st.pin.lat, st.pin.lon), head = h("h3", { id: "st-snow-h" }, t("stSnowTitle")), here = savedHere();
+    const s = snowFor(st.pin.lat, st.pin.lon), head = h("h3", { id: "st-snow-h" }, icon("snow", 18), t("stSnowTitle")), here = savedHere();
     if (s.kind === "off") return h("section", { class: "st-snow", "aria-labelledby": "st-snow-h" }, head, snowSwitch());
     if (s.kind !== "ok") return h("section", { class: "st-snow", "aria-labelledby": "st-snow-h" }, head, h("p", { class: "st-note", role: "status" }, snowText(s)), snowSwitch());
     const days = s.snow.days.filter(d => d.depth !== null);
@@ -668,8 +730,13 @@ export function createStand(ctx) {
       here ? limitForm(here) : h("p", { class: "st-note" }, t("stLimitSaveFirst")),
       h("p", { class: "st-note" }, `${stop(t("stSnowNote")(s.snow.masl === null ? null : fmtNum(Math.round(s.snow.masl))))} ${t("stSnowCredit")}`), snowSwitch());
   }
-  const snowAnswer = f => { if (!f.muni || !st.snowOn || !ctx.snow || !can("snow")) return null; const s = snowFor(st.pin.lat, st.pin.lon);
-    return { cls: s.kind === "ok" ? "snow" : "unk", text: snowText(s) }; };
+  function snowAnswer(f) {
+    if (!f.muni || !ctx.snow || !can("snow")) return null;
+    if (!st.snowOn) return { cls: "off", short: t("stShortOff"), text: t("stSnowOffText"), more: true };   // the switch is in the section below
+    const s = snowFor(st.pin.lat, st.pin.lon), u = s.kind === "ok" ? s.sum : null;
+    const short = u ? `${cm(u.now.depth)} cm${u.peak && u.peak.depth > u.now.depth + 0.5 ? t("stShortSnowUp")(cm(u.peak.depth), ctx.fmtDay(u.peak.date, L()).replace(/[.]$/, "")) : ""}` : s.kind === "loading" ? "…" : t("stShortUnknown");
+    return { cls: u ? "snow" : "unk", short, text: snowText(s), more: true };
+  }
 
   // ---- the Meteorological Institute's danger warnings (snow, wind, rain, ice) ---------------------------------------
   // Read for the whole county straight from MET (main.js) and matched here to the pinned spot and to the saved places.
@@ -723,10 +790,11 @@ export function createStand(ctx) {
 
   function metAnswer(f) {
     if (!f.muni || !st.weather) return null;                              // the county's warnings are all that is read
-    if (!metKnown()) return { cls: "unk", text: t("stMetHereUnable") };
+    if (!metKnown()) return { cls: "unk", short: t("stShortUnknown"), text: t("stMetHereUnable") };
     const as = alertsFor(st.pin.lat, st.pin.lon);
-    if (!as.length) return { cls: "clear", text: t("stMetHereNone") };
-    return { cls: `l${as[0].level}`, text: `${metText(as[0])}${as.length > 1 ? ` ${t("stMetMore")(as.length - 1)}` : ""}` };
+    if (!as.length) return { cls: "clear", short: t("stShortMetNone"), text: t("stMetHereNone") };
+    return { cls: `l${as[0].level}`, short: `${cap(lvWord(as[0].level))}: ${metName(as[0]).toLowerCase()}`, more: true,
+      text: `${metText(as[0])}${as.length > 1 ? ` ${t("stMetMore")(as.length - 1)}` : ""}` };
   }
 
   // MET's own text for each warning that covers the spot, under the same plain headings as NVE's
@@ -735,7 +803,7 @@ export function createStand(ctx) {
     const as = alertsFor(st.pin.lat, st.pin.lon);
     if (!as.length) return null;
     const part = (label, text) => (text ? [h("h4", null, label), h("p", null, text)] : []);
-    return h("section", { class: "st-met", "aria-labelledby": "st-met-h" }, h("h3", { id: "st-met-h" }, t("stMetTitle")),
+    return h("section", { class: "st-met", "aria-labelledby": "st-met-h" }, h("h3", { id: "st-met-h" }, icon("met", 18), t("stMetTitle")),
       metExample() ? h("p", { class: "st-note" }, t("stMetExample")) : ctx.scenario().kind === "archived" ? h("p", { class: "st-note" }, t("stMetNowNote")) : null,
       ...as.map(a => h("details", { class: `st-met-item l${a.level}` },
         h("summary", null, h("i", { class: "st-met-dot", "aria-hidden": "true" }), h("b", null, metName(a)), ` · ${lvWord(a.level)} · ${metWhen(a)}`),
@@ -844,12 +912,14 @@ export function createStand(ctx) {
         return h("li", null, h("button", { type: "button", class: `st-mine-row l${s.level}${known(s) ? "" : " unk"}${isNew(p.id) ? " new" : ""}`, "data-key": `mine:${p.id}`, onclick: () => goMine(p) },
           scaleBar(s), h("span", { class: "st-mine-top" }, h("b", null, p.name), p.muniName ? h("span", { class: "st-mine-muni" }, p.muniName) : null,
             isNew(p.id) ? h("span", { class: "st-new" }, t("stNewTag")) : null),
-          h("span", { class: "st-mine-line" }, ...(n ? (exampleTag() ? [exampleTag(), " ", newsText(n)] : [newsText(n)]) : [mineLine(s)])),
-          as.length ? h("span", { class: `st-mine-line met l${as[0].level}` }, h("i", { class: "st-met-dot", "aria-hidden": "true" }),
+          h("span", { class: "st-mine-line" }, icon("warn", 15), h("span", null, ...(n ? (exampleTag() ? [exampleTag(), " ", newsText(n)] : [newsText(n)]) : [mineLine(s)]))),
+          as.length ? h("span", { class: `st-mine-line met l${as[0].level}` }, icon("met", 15),
             h("span", null, `${metText(as[0])}${as.length > 1 ? ` ${t("stMetMore")(as.length - 1)}` : ""}`)) : null,
-          st.snowOn && ctx.snow && can("snow") ? h("span", { class: "st-mine-line snow" }, h("i", { class: "st-snow-dot", "aria-hidden": "true" }), h("span", null, snowText(snowFor(p.lat, p.lon)))) : null)); })),
-      metStatus(), st.snowOn && ctx.snow && can("snow") ? h("p", { class: "st-note" }, t("stSnowListNote")) : null, snowSwitch(), alertsLine(),
-      h("p", { class: "st-note" }, t(st.snowOn && ctx.snow && can("snow") ? "stMinePrivacySnow" : "stMinePrivacy")));
+          st.snowOn && ctx.snow && can("snow") ? h("span", { class: "st-mine-line snow" }, icon("snow", 15), h("span", null, snowText(snowFor(p.lat, p.lon)))) : null)); })),
+      metStatus(), snowSwitch(), alertsLine(),
+      h("details", { class: "st-fine" }, h("summary", null, t("stFine")),
+        st.snowOn && ctx.snow && can("snow") ? h("p", { class: "st-note" }, t("stSnowListNote")) : null,
+        h("p", { class: "st-note" }, t(st.snowOn && ctx.snow && can("snow") ? "stMinePrivacySnow" : "stMinePrivacy"))));
   }
 
   function finishNaming(f) {
@@ -979,7 +1049,7 @@ export function createStand(ctx) {
   function floodSection(f) {
     if (!f.muni) return h("section", { class: "st-sec" }, h("h3", null, t("stZones")), h("p", { class: "st-hint" }, t("stZonesOutside")));
     const avail = availablePeriods(Z(f));
-    return h("section", { class: "st-sec st-flood", "aria-labelledby": "st-z-h" }, h("h3", { id: "st-z-h" }, t("stZones")),
+    return h("section", { class: "st-sec st-flood", "aria-labelledby": "st-z-h" }, h("h3", { id: "st-z-h" }, icon("flood", 18), t("stZones")),
       verdict(f, avail),
       avail.length ? chooser(avail, f) : null,
       h("label", { class: "st-tog" }, h("input", { type: "checkbox", "data-key": "flomakt", checked: st.flomakt,
@@ -1070,7 +1140,7 @@ export function createStand(ctx) {
     const sl = st.slides, on = ctx.slide();
     const tog = (k, sw, label) => h("label", { class: "st-tog" }, h("input", { type: "checkbox", "data-key": `sl:${k}`, checked: on[k],
       onchange: e => ctx.setSlide(k, e.target.checked) }), sw, h("span", null, label));
-    const kids = [h("h3", { id: "st-l-h" }, t("stSlides"))];
+    const kids = [h("h3", { id: "st-l-h" }, icon("slide", 18), t("stSlides"))];
     if (sl === null) kids.push(h("p", { class: "st-msg" }, t("slidesUnreadable")));
     else if (sl) {
       const near = slidesNear(sl, st.pin.lat, st.pin.lon);

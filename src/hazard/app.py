@@ -264,8 +264,11 @@ def export() -> Path:
             feed = {"run": runs[src].name, "source": src, "status": "failed", "reason": f"integrity check failed: {e}"}
         (tmp / f"{slug}.json").write_text(json.dumps(feed, ensure_ascii=False, indent=1), encoding="utf-8")
         title_nb, note_nb = SCENARIOS_NB.get(slug, (title, note))
+        # what kind of situation this is, for grouping in the app: made test data, real warnings from before, or a current run
+        label = str(feed.get("label") or "").upper()
+        kind = "synthetic" if "SYNTHETIC" in label else "archived" if label or feed.get("replay") else "current"
         index.append({"slug": slug, "title": title, "note": note, "title_nb": title_nb, "note_nb": note_nb,
-                      "status": feed["status"]})
+                      "status": feed["status"], "kind": kind})
     exported = now.isoformat(timespec="seconds")
     (tmp / "index.json").write_text(json.dumps(
         {"generation": gen_id, "exported": exported, "scenarios": index, "unreadable_runs": unreadable},

@@ -370,8 +370,8 @@ function renderTop() {
   $("scenario-title").textContent = sc ? stitle(sc) : "";
   $("state-badge").replaceChildren(...[stateBadge(S.feed)].filter(Boolean));
   $("lang-slot").replaceChildren(langToggle());
-  $("btn-drawer").textContent = isPhone() ? t("scenario") : t("scenarios");
-  $("btn-drawer").setAttribute("aria-label", t("scenarios"));
+  $("btn-drawer").textContent = isPhone() ? t("scenShort") : t("scenButton");
+  $("btn-drawer").setAttribute("aria-label", t("scenButton"));
   $("q").placeholder = t("search");
   $("q").setAttribute("aria-label", t("search"));
   $("list-h").textContent = t("list");
@@ -922,12 +922,20 @@ function renderDrawer() {
   $("drawer-h").textContent = t("scenarios");
   $("drawer-close").textContent = t("close");
   $("drawer-disclaimer").textContent = t("disclaimer");
+  $("drawer-intro").textContent = t("scenIntro");
+  $("drawer-phone-h").textContent = t("scenPhone");
   const ol = $("scenarios");
   const scen = fi ? fi.index.scenarios : [];
-  ol.replaceChildren(...scen.map(s => h("li", null, h("button", { type: "button", "aria-current": s.slug === S.slug ? "true" : null,
+  // three kinds, each under a line that says what it is: what NVE has out now, real warnings from before, and made test data
+  const groupOf = s => (s.slug === LIVE || s.kind === "current" ? "now" : s.kind === "synthetic" ? "test" : s.kind === "archived" ? "past" : "other");
+  const item = s => h("li", null, h("button", { type: "button", "aria-current": s.slug === S.slug ? "true" : null,
     onclick: () => { $("drawer").close(); choose(s.slug); } },
   h("span", { class: "st" }, h("b", null, stitle(s)), " ", h("span", { class: `pill ${s.status}` }, t("st_" + s.status) || s.status),
-    S.loading === stitle(s) ? h("span", { class: "small muted" }, " …") : null), h("small", null, snote(s))))));
+    S.loading === stitle(s) ? h("span", { class: "small muted" }, " …") : null), h("small", null, snote(s))));
+  ol.replaceChildren(...["now", "past", "test", "other"].flatMap(g => {
+    const of = scen.filter(s => groupOf(s) === g);
+    return of.length ? [g === "other" ? null : h("li", { class: "scen-group" }, t("scenGroup")[g]), ...of.map(item)] : [];
+  }).filter(Boolean));
   if (!scen.length) ol.append(h("li", { class: "note" },
     "No exported runs. Run: python -m hazard app run, approve, then python -m hazard app export."));
   $("btn-demo").textContent = t("demo");
@@ -959,10 +967,13 @@ function notificationFor(id, name) {
   const ws = f.warnings.filter(w => w.municipality_id === id);
   if (!ws.length) return null;
   const top = Math.max(...ws.map(w => w.max_level)), w = ws.find(x => x.max_level === top), d = w.days.find(x => x.level === top);
-  const hzs = [...new Set(ws.map(x => hz(x.hazard).toLowerCase()))].join(S.lang === "nb" ? " og " : " and ");
-  const kind = feedKind(f), mark = kind === "synthetic" ? `${t("synthetic")} · ` : kind === "archived" ? `${t("archived")} · ` : "";
-  const body = `${t("highest")} ${colour(d)} (${top}), ${fmtDay(d.date, S.lang).replace(/\.$/, "")}. ${t("tap")}.`;  // "fre. 30. okt." already ends in a full stop
-  return { cls: "", title: `${mark}${name ? `${name} · ` : ""}${w.municipality}: ${hzs}`, body: body[0].toUpperCase() + body.slice(1) };
+  const kind = feedKind(f), mark = kind === "synthetic" ? t("synthetic") : kind === "archived" ? t("archived") : "";
+  const what = t("stHazWarn")([...new Set(ws.filter(x => x.max_level === top).map(x => x.hazard))]);
+  const first = ws.flatMap(x => x.days).filter(x => x.level >= 2).map(x => x.date).sort()[0];
+  const day = iso => fmtDay(iso, S.lang).replace(/\.$/, "");  // "fre. 30. okt." already ends in a full stop
+  const body = `${name ? `${t("stMuni")(w.municipality)}. ` : ""}${t("notifFrom")(day(first))}${first !== d.date ? ` ${t("notifTop")(colour(d), day(d.date))}` : ""} ${t("notifTap")}`;
+  const title = `${name || w.municipality}: ${colour(d)} ${what}`;
+  return { cls: `l${top}`, mark, title: title[0].toUpperCase() + title.slice(1), body };
 }
 
 function openDemo(notified, muniId, name) {
@@ -977,10 +988,12 @@ function openDemo(notified, muniId, name) {
     h("div", { class: "clock" }, now.toLocaleTimeString("nb-NO", { hour: "2-digit", minute: "2-digit" })),
     h("div", { class: "date" }, now.toLocaleDateString(S.lang === "nb" ? "nb-NO" : "en-GB", { weekday: "long", day: "numeric", month: "long" })),
     n ? h("button", { class: `notif ${n.cls}`, type: "button", onclick: goApp },
-      h("span", { class: "app" }, h("span", null, t("appName")), h("span", null, t("now"))), h("b", null, n.title), h("span", null, n.body))
+      h("span", { class: "app" }, h("span", null, t("appName")), h("span", null, t("now"))),
+      n.mark ? h("span", { class: "mark" }, n.mark) : null, h("b", null, n.title), h("span", null, n.body))
       : h("p", { class: "quiet" }, S.feed && S.feed.status === "pending" ? t("pendingTitle") : t("noNew")),
     h("button", { type: "button", class: "ghost light", onclick: goApp }, t("openApp")),
     h("p", { class: "hint" }, n ? t("demoHint") : ""));
+  $("demo-cap").textContent = n ? t("demoCap") : "";
   dlg.classList.toggle("full", S.frame || window.matchMedia("(max-width: 519px)").matches);
   if (!dlg.open) dlg.showModal();
   updateHash();

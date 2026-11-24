@@ -89,9 +89,9 @@ test("Hamar by the lake: the warning, with the higher level that comes the day a
   await stand.open({ preset: "hamar" });
   const r = rows();
   assert.equal(r.length, 3);
-  assert.match(r[0], /^VarselOransje flomvarsel torsdag 10\. august 2023\. Høyeste nivå er rødt, fredag 11\. august 2023\.$/);
-  assert.match(r[1], /^FlomHer du står er innenfor området NVE har beregnet står under vann ved en 20-årsflom\.$/);
-  assert.match(r[2], /^SkredInnen 1 km: (1 registrert skred, i \d{4}|\d+ registrerte skred, det siste i \d{4}|ingen registrerte skred)\.$/);
+  assert.match(r[0], /^Flom- og skredvarselOransje flomvarsel torsdag 10\. august 2023\. Høyeste nivå er rødt, fredag 11\. august 2023\.$/);
+  assert.match(r[1], /^FlomsoneHer du står er innenfor området NVE har beregnet står under vann ved en 20-årsflom\.$/);
+  assert.match(r[2], /^Tidligere skredInnen 1 km: (1 registrert skred, i \d{4}|\d+ registrerte skred, det siste i \d{4}|ingen registrerte skred)\.$/);
   assert.match(answer().textContent, /Hamar, ved Mjøsa.*Hamar kommune/);
   assert.match(A().textContent, /Hamar: NVE varsler fare\./);            // the approved summary is shown under the facts
   A().querySelector('[data-key="phone"]').click();
@@ -119,8 +119,8 @@ test("searching for Otta: found in the bundled list, a warning that comes a day 
   hit.click();
   await until(() => answer(), "the answer for Otta");
   const r = rows();
-  assert.match(r[0], /^VarselIngen varsel torsdag 10\. august 2023\. Gult flom- og jordskredvarsel fredag 11\. august 2023\.$/);
-  assert.match(r[1], /^FlomHer du står er utenfor området NVE har beregnet for en 20-årsflom med klimapåslag\. Nærmeste kant av området er \d+ m mot /);
+  assert.match(r[0], /^Flom- og skredvarselIngen varsel torsdag 10\. august 2023\. Gult flom- og jordskredvarsel fredag 11\. august 2023\.$/);
+  assert.match(r[1], /^FlomsoneHer du står er utenfor området NVE har beregnet for en 20-årsflom med klimapåslag\. Nærmeste kant av området er \d+ m mot /);
   assert.equal(stand.climate(), "1");
   assert.match(answer().textContent, /Otta.*Sel kommune/);
   B().querySelector('[data-key="step:1000"]').click();
@@ -157,7 +157,7 @@ test("a feed that says nothing is never shown as no warning, and a place outside
   fine.stand.close();
   const { stand, seen } = make(FEED, "en");
   await stand.open({ lat: 59.91, lon: 10.75, raw: "59.91,10.75" });          // Oslo
-  assert.deepEqual(rows().map(x => x.replace(/^(Warning|Flood|Landslides)/, "")).slice(0, 1), ["This place is outside Innlandet. The app covers Innlandet only."]);
+  assert.deepEqual(rows().map(x => x.replace(/^(Flood and landslide warning|Flood zone|Earlier landslides)/, "")).slice(0, 1), ["This place is outside Innlandet. The app covers Innlandet only."]);
   assert.match(answer().textContent, /Outside Innlandet/);
   stand.close();
   assert.deepEqual(seen.notices, []);
@@ -166,7 +166,7 @@ test("a feed that says nothing is never shown as no warning, and a place outside
 test("a place where NVE has calculated nothing nearby says so, and never says safe", async () => {
   const { stand, seen } = make(FEED, "en");
   await stand.open({ lat: 62.05, lon: 9.1, raw: "62.05,9.1" });               // high ground in Lesja, far from any zone
-  const flood = rows().find(x => x.startsWith("Flood"));
+  const flood = rows().find(x => x.startsWith("Flood zone"));
   assert.match(flood, /No calculated flood zone from NVE at this place\. That does not mean the place is safe\./);
   assert.doesNotMatch(ids.get("stand").textContent, /is safe\b(?!\.)|you are safe/i);
   stand.close();
@@ -211,7 +211,7 @@ test("one press shows a synthetic test warning: the situation, a place it applie
   await until(() => seen.demo.length === 1, "the phone alert");
   assert.deepEqual(seen.demo, ["3403"]);
   assert.match(answer().textContent, /Hamar, ved Mjøsa.*Hamar kommune/);    // the pin went to where the warning applies
-  assert.match(rows()[0], /^VarselIngen varsel onsdag 28\. oktober 2026\. Gult flomvarsel torsdag 29\. oktober 2026\. Høyeste nivå er oransje, fredag 30\. oktober 2026\.$/);
+  assert.match(rows()[0], /^Flom- og skredvarselIngen varsel onsdag 28\. oktober 2026\. Gult flomvarsel torsdag 29\. oktober 2026\. Høyeste nivå er oransje, fredag 30\. oktober 2026\.$/);
   assert.match(A().textContent, /Viser: Syntetisk nivåendring \(syntetiske testdata, ikke et ekte varsel\)\./);
   assert.equal(A().querySelector('[data-key="synth"]'), null);              // already in the synthetic situation: no button
   stand.close();
@@ -235,9 +235,9 @@ test("outside the chosen flood's area but inside a bigger flood's: the sentence 
   assert.match(sizes()[0], /20-årsflom5 % sjanse hvert årdu står utenfor, \d+ m fra kanten/);
   assert.match(sizes()[1], /200-årsflom0,5 % sjanse hvert årdu står innenfor/);
   assert.match(sizes()[2], /1000-årsflom0,1 % sjanse hvert årdu står innenfor/);
-  assert.match(rows()[1], /^FlomHer du står er utenfor området NVE har beregnet for en 20-årsflom\. Nærmeste kant av området er \d+ m mot \S+\. Området for en 200-årsflom dekker stedet\.$/);
+  assert.match(rows()[1], /^FlomsoneHer du står er utenfor området NVE har beregnet for en 20-årsflom\. Nærmeste kant av området er \d+ m mot \S+\. Området for en 200-årsflom dekker stedet\.$/);
   B().querySelector('[data-key="step:200"]').click();
-  assert.match(rows()[1], /^FlomHer du står er innenfor området NVE har beregnet står under vann ved en 200-årsflom\.$/);
+  assert.match(rows()[1], /^FlomsoneHer du står er innenfor området NVE har beregnet står under vann ved en 200-årsflom\.$/);
   stand.close();
   // a spot that only the 1000-year area covers
   await stand.open({ lat: 60.7930, lon: 11.0737, raw: "60.7930,11.0737" });
@@ -454,7 +454,7 @@ test("MET's snow warning for a saved place is told once, stands on the place's l
   key("mine:a").click();
   await until(() => answer() && /Hytta/.test(answer().textContent), "the place");
   const r = answer().querySelectorAll(".st-ans").map(x => x.textContent);
-  assert.match(r.find(x => /^Vær/.test(x)), /^VærOransje farevarsel for snø fra Meteorologisk institutt, gjelder nå, til /);
+  assert.match(r.find(x => /^Farevarsel for vær/.test(x)), /^Farevarsel for værOransje farevarsel for snø fra Meteorologisk institutt, gjelder nå, til /);
   const met = A().querySelector(".st-met").textContent;
   assert.match(met, /^Farevarsel fra Meteorologisk institutt/);
   assert.match(met, /Snø · oransje · gjelder nå, til /);
@@ -462,7 +462,7 @@ test("MET's snow warning for a saved place is told once, stands on the place's l
   assert.match(met, /Teksten er Meteorologisk institutts egen\. Kilde: Meteorologisk institutt \(CC BY 4\.0\)\.$/);
   key("mine:b").click();                                                  // a place MET's warning does not cover says so
   await until(() => answer() && /Setra/.test(answer().textContent), "the other place");
-  assert.match(answer().querySelectorAll(".st-ans").map(x => x.textContent).find(x => /^Vær/.test(x)), /^VærIngen farevarsel fra Meteorologisk institutt for dette stedet nå\.$/);
+  assert.match(answer().querySelectorAll(".st-ans").map(x => x.textContent).find(x => /^Farevarsel for vær/.test(x)), /^Farevarsel for værIngen farevarsel fra Meteorologisk institutt for dette stedet nå\.$/);
   assert.equal(A().querySelector(".st-met"), null);
 });
 
@@ -475,8 +475,8 @@ test("when MET cannot be reached the app says so, on the list and for the spot, 
   assert.equal(seen.alerts.filter(a => /Meteorologisk/.test(a.body)).length, 0);
   key("mine:a").click();
   await until(() => answer() && /Hytta/.test(answer().textContent), "the place");
-  assert.match(answer().querySelectorAll(".st-ans").map(x => x.textContent).find(x => /^Vær/.test(x)),
-    /^VærKan ikke avgjøre om Meteorologisk institutt har farevarsel her nå\. Det er ikke det samme som at det ikke er noe\.$/);
+  assert.match(answer().querySelectorAll(".st-ans").map(x => x.textContent).find(x => /^Farevarsel for vær/.test(x)),
+    /^Farevarsel for værKan ikke avgjøre om Meteorologisk institutt har farevarsel her nå\. Det er ikke det samme som at det ikke er noe\.$/);
 });
 
 test("no warning from MET for the places is said as that, with the time it was fetched; an ended warning and a test from MET count as none", async () => {
@@ -542,7 +542,7 @@ test("for a spot: the sentence, the days as columns with today and the highest d
   seen.snowOn = true;
   await stand.open({ preset: "hamar" });
   await until(() => snowSec() && /Snødybde 6 cm nå/.test(snowSec().textContent), "the snow depth");
-  assert.match(answer().querySelectorAll(".st-ans").map(x => x.textContent).find(x => /^Snø/.test(x)), /^SnøSnødybde 6 cm nå, ventet opptil 14 cm \S+ 3\. des\.$/);
+  assert.match(answer().querySelectorAll(".st-ans").map(x => x.textContent).find(x => /^Snø/.test(x)), /^Snø på bakkenSnødybde 6 cm nå, ventet opptil 14 cm \S+ 3\. des\.$/);
   const cols = snowSec().querySelectorAll(".st-snow-col");
   assert.equal(cols.length, 11);
   assert.equal(cols.filter(c => c.classList.contains("ahead")).length, 9);             // the nine days after today are the forecast
@@ -639,7 +639,7 @@ test("today's warnings straight from NVE: the facts and NVE's own text are shown
   await calm.stand.open({ blank: true });
   key("mine:a").click();
   await until(() => answer() && /Hytta/.test(answer().textContent), "the place");
-  assert.match(rows0(), /^VarselIngen varsel på gult nivå eller høyere .* \(hentet direkte fra NVE\)\.$/);
+  assert.match(rows0(), /^Flom- og skredvarselIngen varsel på gult nivå eller høyere .* \(hentet direkte fra NVE\)\.$/);
   assert.match(A().textContent, /i dette datagrunnlaget \(hentet direkte fra NVE\)\./);
   assert.doesNotMatch(A().textContent, /godkjent oppsummering/);
   calm.stand.close();
@@ -834,4 +834,58 @@ test("with a pin down, 'all my places' leads back to the first screen with the w
   await until(() => stand.active && !answer() && mine() && mine().querySelectorAll(".st-mine-row").length === 2, "the first screen");
   assert.match(A().textContent, /Hvor er du\?/);
   assert.equal(seen.exits, 1);                                            // through the ordinary way out and in again
+});
+
+// ---- reading a place: one row per topic ------------------------------------------------------------------------------------
+const topics = () => answer().querySelectorAll(".st-topic");
+const short = i => (topics()[i].querySelector(".st-short") || { textContent: null }).textContent;
+
+test("each topic has a plain name and a short answer, and '?' says what the topic is, once asked", async () => {
+  const { stand } = make(FEED);
+  await stand.open({ preset: "hamar" });
+  assert.deepEqual(topics().map(r => r.querySelector("small").textContent), ["Flom- og skredvarsel", "Flomsone", "Tidligere skred"]);
+  assert.match(short(0), /^Oransje fra \S+ 10\. aug, rødt \S+ 11\. aug$/);   // what starts when, then the highest level with its day
+  assert.equal(short(1), "Innenfor (20-årsflom)");
+  assert.match(short(2), /^(Ingen registrert|\d+ registrert) innen 1 km$/);
+  assert.equal(answer().querySelector(".st-what"), null);                 // no explanation until it is asked for
+  key("what:flood").click();
+  assert.match(answer().querySelector(".st-what").textContent, /^Områder NVE har beregnet blir stående under vann ved en flom av en viss størrelse\. En 20-årsflom har 5 % sjanse hvert år\./);
+  assert.equal(key("what:flood").getAttribute("aria-expanded"), "true");
+  assert.equal(key("what:flood").getAttribute("aria-label"), "Hva er «Flomsone»?");
+  key("what:slide").click();                                              // one explanation at a time
+  assert.equal(answer().querySelectorAll(".st-what").length, 1);
+  assert.match(answer().querySelector(".st-what").textContent, /^Jord- og flomskred som er registrert hos NVE i nærheten\./);
+  key("what:slide").click();
+  assert.equal(answer().querySelector(".st-what"), null);
+  for (const k of ["warn", "flood", "slide"]) assert.ok(key(`more:${k}`), `${k} leads to its details`);
+  assert.equal(short(0) === null, false);
+});
+
+test("short answers never say more than the sentence: unknown, not mapped, outside and switched off are each said as that", async () => {
+  const a = make({ status: "unable", text_nb: "Kan ikke avgjøre.", text_en: "Unable to determine." });
+  await a.stand.open({ preset: "hamar" });
+  assert.equal(short(0), "Kan ikke avgjøre");                             // never "no warning" when the feed cannot say
+  a.stand.close();
+  const b = make(CALM);
+  await b.stand.open({ lat: 62.05, lon: 9.1, raw: "62.05,9.1" });         // high ground in Lesja, far from any calculated zone
+  assert.equal(short(0), "Ingen varsel");
+  assert.equal(short(1), "Ikke kartlagt her");
+  b.stand.close();
+  const c = make(CALM, "nb", null, undefined, async (x, y) => snowDoc(x, y));   // snow can be had, but the person has not turned it on
+  await c.stand.open({ preset: "hamar" });
+  const snow = topics().find(r => r.querySelector("small").textContent === "Snø på bakken");
+  assert.equal(snow.querySelector(".st-short").textContent, "Ikke slått på");
+  assert.match(snow.textContent, /Slå på for å se snødybde og snøskredvarsel for stedet\./);
+  assert.deepEqual(c.seen.squares, []);                                   // and nothing was asked for
+});
+
+test("the first screen says what the app shows, topic by topic, in the same words as the '?'", async () => {
+  const { stand } = make(CALM);
+  await stand.open({ blank: true });
+  const guide = A().querySelector(".st-guide");
+  assert.match(guide.textContent, /^Hva viser appen\?/);
+  assert.deepEqual(guide.querySelectorAll("b").map(x => x.textContent),
+    ["Flom- og skredvarsel", "Flomsone", "Tidligere skred", "Farevarsel for vær", "Elva nå", "Snø på bakken", "Snøskred"]);
+  assert.match(guide.textContent, /Hvor mye snø som ligger på bakken, beregnet av NVE for kvadratkilometeren stedet ligger i\./);
+  assert.doesNotMatch(guide.textContent, /trygg|ufarlig/i);
 });
