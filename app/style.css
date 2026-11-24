@@ -621,3 +621,8 @@ body.standing .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1) h
 .st-where { display: block; }
 .st-where.inside { color: #9fd0ff; font-weight: 700; }
 .st-step[aria-pressed="true"] .st-where.inside { color: #fff; }
+/* the ordinary map: the switch between NVE's two flood-zone calculations */
+.zone-set { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+.zone-set p { flex-basis: 100%; margin: 0; }
+.zone-set .small-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.zone-set .small-btn:disabled { opacity: .5; }

@@ -237,7 +237,11 @@ on NVE's stored zones (`tests/js/wet.test.mjs`); the panel itself is run without
 every feed state (`tests/js/standui.test.mjs`). Three faults found while making it general are in the failure log:
 missing NVE layers at Otta (F27), landslides missing in the west (F28), a 3D view that broke on high ground (F29) and a
 verdict that ignored the smaller floods' areas (F30). The panel's own work is timed with `scripts/time_panel.mjs`.
-Not yet done: a test on a real phone, and an automated browser test of the 3D view.
+The map side has a scripted check in a real browser, `python scripts/check_map.py`: headless Chrome at desktop and phone
+size, with every outside service made unreachable, 27 and 32 checks (`logs/map_check.md`); it also runs on GitHub.
+The ordinary map uses the same two sets of NVE zones as "Stand here" and opens on the one NVE has for the municipality.
+Not yet done: a test on a real phone ([`docs/PHONE_CHECK.md`](docs/PHONE_CHECK.md) is the list, with
+`python scripts/kiosk.py --lan` to open the app from a phone), and nothing automated judges how the map looks.
 
 What the map may show, and what it may not:
 - **Warning colours come only from the warning itself.** Tap a day and the municipality takes that day's colour.
@@ -293,7 +297,7 @@ python -m hazard demo                                              # every stage
 python -m hazard eval                           # development set, template, free
 python -m hazard eval --backend claude --max-total-usd 2
 python -m hazard eval --split heldout           # held-out set: final evaluation only
-python -m unittest discover -s tests -v         # 331 tests (1 live test skipped)
+python -m unittest discover -s tests -v         # 335 tests (2 skipped: the live test and the browser check)
 node --test tests/js/*.test.mjs                 # 68 tests of the app's logic (geometry, panel, layers)
 ```
 Each run writes `out/run_*/` with `items.json`, `draft.json`, `digest.md`, `digest.html` and `log.json` (attempts,
@@ -312,7 +316,7 @@ checker problems, measured and assumed cost, fallback). Optional settings in the
 - **Kill switch:** a `KILL` file stops all runs; it is set automatically after 3 failed runs in a row
   (`python -m hazard status`).
 - **Automation:** `tests.yml` runs the tests and the free development evaluation on Linux and Windows for every push.
-  `live.yml` runs the pipeline once a day (05:17 UTC) against live NVE data with the template backend, up to the human
+  `live.yml` is scheduled to run the pipeline twice a day (05:17 and 14:23 UTC) against live NVE data with the template backend, up to the human
   gate; nothing is approved or published by it. It keeps the KILL file and the failure streak between days in the
   Actions cache, and uploads the run folder and a record (`scripts/live_run.py`) for 90 days. A person resets the kill
   switch by dispatching `live.yml` with `reset_kill`; evidence is collected with `scripts/collect_live_runs.py`

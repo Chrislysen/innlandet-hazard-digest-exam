@@ -1,11 +1,13 @@
 name: live
 
-# One unattended live run per day against the real NVE API, template backend, up to the human gate.
+# Unattended live runs against the real NVE API, template backend, up to the human gate: one in the morning and one in
+# the afternoon (NVE can issue or change a warning during the day).
 # The workflow never approves, publishes or exports anything. It keeps the kill-switch state (the KILL file and
 # out/.failure_streak) between days in the Actions cache and uploads the run folder and a record of the run.
 on:
   schedule:
     - cron: "17 5 * * *"      # 05:17 UTC every day (off the busy full hours)
+    - cron: "23 14 * * *"     # 14:23 UTC every day
   workflow_dispatch:
     inputs:
       reset_kill:

@@ -18,7 +18,7 @@ import { loadPlaces } from "./places.js";
 const S = {
   lang: "nb", feedInfo: null, bootError: null, slug: null, feed: null, loading: null, loadError: null,
   warningId: null, day: null, filter: "all", listDay: "all", query: "", expanded: false, listOpen: false,
-  sources: null, mjosa: null, zonesIndex: undefined, zoneCache: {}, zoneOff: new Set(), mapIssues: new Set(),
+  sources: null, mjosa: null, zonesIndex: undefined, zoneCache: {}, zoneOff: new Set(), zoneClimate: false, zoneSetFor: null, mapIssues: new Set(),
   ev: null, offOpen: false, frame: false,
   slide: { akt: false, events: false }, slides: undefined, slideFor: null,  // landslide layers; slides: undefined = not loaded, null = unreadable
 };
@@ -92,8 +92,10 @@ async function boot() {
   openStandFromHash(q);
   // The front door is the question "where are you?". A link to one warning, the stage's phone frame, the notification demo,
   // home=list and a browser without the map open on the list of warnings, as before.
-  if (!q.get("stand") && !q.get("w") && !S.frame && q.get("notify") !== "1" && S.home !== "list" && view.ok) stand.open({ blank: true });
+  if (!q.get("stand") && !q.get("w") && !S.frame && q.get("notify") !== "1" && q.get("selftest") !== "1" && S.home !== "list" && view.ok) stand.open({ blank: true });
   if (q.get("notify") === "1") openDemo(true);
+  // the scripted check of the map (scripts/check_map.py); the module is not loaded otherwise
+  if (q.get("selftest") === "1") import("./selftest.js").then(m => m.run({ view, stand, state: S })).catch(e => { document.body.setAttribute("data-selftest", "fail"); console.error(e); });
 }
 
 // the synthetic test situation with a warning in it ("mixed": a level that changes from day to day), if the feed has one
@@ -598,43 +600,71 @@ function provenance(f, w) {
 }
 
 // ---- flood zones: what the stored data can and cannot say -----------------------------------------------------
-function zoneState(w) {
+// NVE's flood zones come in two sets, as in "Stand here": calculated for today's climate, and with a climate surcharge.
+// S.zoneClimate says which set the map shows for the selected warning. It starts on today's climate where NVE has that
+// calculation for the municipality and on the other set where only that one exists (Otta, finding F27).
+const zoneIndexFor = climate => {
+  const idx = S.zonesIndex;
+  if (!idx || idx.error || !climate) return idx;
+  return idx.climate || { municipalities: {} };
+};
+const zoneKey = (id, climate = S.zoneClimate) => (climate ? `c:${id}` : id);
+function zoneState(w, climate = S.zoneClimate) {
   if (w.hazard !== "flood") return null;
-  const id = w.municipality_id;
-  if (S.zonesIndex && !S.zonesIndex.error) {
-    const e = (S.zonesIndex.municipalities || {})[id];
-    if (!e) return { status: "unavailable" };
+  const id = w.municipality_id, idx = zoneIndexFor(climate);
+  if (idx && !idx.error) {
+    const e = (idx.municipalities || {})[id];
+    if (!e) return { status: climate ? "not-stored" : "unavailable" };
     return { ...e, verified: true };
   }
-  if (S.zonesIndex && S.zonesIndex.error) return { status: "unavailable" };
+  if (idx && idx.error) return { status: "unavailable" };
+  if (climate) return { status: "not-stored" };
   const n = ((S.sources && S.sources.flood_zones.municipalities) || {})[id];
   return n ? { status: "available", verified: false, features: n } : { status: "not-stored" };
 }
 
 const HAS_ZONES = new Set(["available", "partial"]);
+const hasZoneSet = (w, climate) => { const st = zoneState(w, climate); return !!st && HAS_ZONES.has(st.status); };
+// which set to open a warning with; a choice the person made for this warning is kept
+function chooseZoneSet(w) {
+  if (w.hazard !== "flood") return;
+  if (S.zoneSetFor === w.id && hasZoneSet(w, S.zoneClimate)) return;
+  S.zoneSetFor = w.id;
+  S.zoneClimate = !hasZoneSet(w, false) && hasZoneSet(w, true);
+}
 
 function zonePeriods(w) {
-  const z = S.zoneCache[w.municipality_id];
+  const z = S.zoneCache[zoneKey(w.municipality_id)];
   if (!z || z.error) return [];
   const present = ZONE_PERIODS.filter(y => z.geo.features.some(f => f.properties.return_period === y));
   const st = zoneState(w);
   return st && st.periods ? present.filter(y => st.periods[String(y)] === "available") : present;
 }
 
+// the switch between the two sets, shown where NVE has zones with a climate surcharge for the municipality
+function zoneSetSwitch(w) {
+  if (!hasZoneSet(w, true)) return null;
+  const pick = climate => { S.zoneClimate = climate; S.zoneSetFor = w.id; syncMap(false); renderMapOverlay(); };
+  return h("div", { class: "zone-set", role: "group", "aria-label": t("zoneSet") },
+    h("button", { type: "button", class: "small-btn ghost", "data-key": "zset:0", "aria-pressed": String(!S.zoneClimate), disabled: !hasZoneSet(w, false), onclick: () => pick(false) }, t("stClimateToday")),
+    h("button", { type: "button", class: "small-btn ghost", "data-key": "zset:1", "aria-pressed": String(S.zoneClimate), onclick: () => pick(true) }, t("stClimateFuture")),
+    h("p", { class: "small muted" }, t("stClimateNote"), !hasZoneSet(w, false) ? ` ${t("stClimateOnly")}` : ""));
+}
+
 function zoneInfo(w, zs) {
-  const z = S.zoneCache[w.municipality_id];
+  const z = S.zoneCache[zoneKey(w.municipality_id)], sw = zoneSetSwitch(w);
   const retrieved = zs && zs.retrieved ? fmtTime(zs.retrieved, S.lang) : "—";
-  if (!zs || zs.status === "unavailable" || (z && z.error)) return h("p", { class: "small zone-info" }, t("zonesUnavailable"));
-  if (zs.status === "verified-empty") return h("p", { class: "small zone-info" }, t("zonesEmpty")(retrieved));
-  if (zs.status === "not-stored") return h("p", { class: "small zone-info" }, t("zonesNotStored"));
+  if (!zs || zs.status === "unavailable" || (z && z.error)) return h("div", { class: "zone-info" }, sw, h("p", { class: "small" }, t("zonesUnavailable")));
+  if (zs.status === "verified-empty") return h("div", { class: "zone-info" }, sw, h("p", { class: "small" }, t("zonesEmpty")(retrieved)));
+  if (zs.status === "not-stored") return h("div", { class: "zone-info" }, sw, h("p", { class: "small" }, t("zonesNotStored")));
   const periods = zonePeriods(w);
   const others = zs.periods ? ZONE_PERIODS.filter(y => !periods.includes(y)).map(y => {
     const st = zs.periods[String(y)];
     return h("li", null, `${t("zone")(y)}: `, st === "verified-empty" ? t("zEmptyShort") : t("zUnavailShort"));
   }) : [];
-  return h("div", { class: "zone-info" },
+  return h("div", { class: "zone-info" }, sw,
     !z ? h("p", { class: "small muted" }, "…") : h("div", { class: "zone-toggles", role: "group", "aria-label": t("zones") },
-      h("b", { class: "small" }, t("zones")),
+      h("b", { class: "small" }, `${t("zones")}${S.zoneClimate ? ` · ${t("stWithClimate")}` : ""}`),
       ...periods.map(y => h("label", null, h("input", { type: "checkbox", "data-key": `z:${y}`, checked: !S.zoneOff.has(y),
         onchange: e => { e.target.checked ? S.zoneOff.delete(y) : S.zoneOff.add(y); applyZones(w); renderMapOverlay(); } }),
       h("span", { class: "sw", style: `background:${ZONE_HEX[y]}` }), t("zoneLong")(y)))),
@@ -679,14 +709,14 @@ function renderDetailsSlides(w) {
 }
 
 async function ensureZones(w) {
-  const id = w.municipality_id, zs = zoneState(w);
-  if (!zs || !HAS_ZONES.has(zs.status) || S.zoneCache[id]) return;  // only files the index says exist are fetched
-  try { S.zoneCache[id] = { geo: await getJSON(`data/floodzones/${id}.geojson`) }; }
-  catch (e) { S.zoneCache[id] = { error: String(e) }; }
+  const id = w.municipality_id, zs = zoneState(w), key = zoneKey(id);
+  if (!zs || !HAS_ZONES.has(zs.status) || S.zoneCache[key]) return;  // only files the index says exist are fetched
+  try { S.zoneCache[key] = { geo: await getJSON(`data/floodzones/${S.zoneClimate ? "climate/" : ""}${id}.geojson`) }; }
+  catch (e) { S.zoneCache[key] = { error: String(e) }; }
 }
 
 function applyZones(w) {
-  const z = w && S.zoneCache[w.municipality_id];
+  const z = w && S.zoneCache[zoneKey(w.municipality_id)];
   if (!w || !z || z.error) return view.setZones(null, []);
   return view.setZones(z.geo, zonePeriods(w).filter(y => !S.zoneOff.has(y)));
 }
@@ -708,6 +738,7 @@ async function syncMapNow(animate) {
     } else { S.slideFor = null; S.slide = { akt: false, events: false }; }
     applyLandslide();
     if (animate || !view.framedId || view.framedId !== w.municipality_id) { view.frame(w.municipality_id, animate); view.framedId = w.municipality_id; }
+    chooseZoneSet(w);
     await Promise.all([ensureZones(w), w.hazard === "landslide" ? ensureSlides() : null]);
     if (req !== zoneReq || selected() !== w) return;  // the selection changed while zones were loading
     applyZones(w);
@@ -756,7 +787,7 @@ function renderMapOverlay() {
     const d = w.days.find(x => x.date === S.day) || w.days[0];
     items.push(h("span", null, h("span", { class: "sw", style: `background:${LEVEL_HEX[d.level]};border-color:${LEVEL_LINE[d.level]}` }),
       `${w.municipality}: ${colour(d)} (${d.level})`));
-    const z = S.zoneCache[w.municipality_id];
+    const z = S.zoneCache[zoneKey(w.municipality_id)];
     if (w.hazard === "flood" && z && !z.error) {
       for (const y of zonePeriods(w).filter(y => !S.zoneOff.has(y))) {
         items.push(h("span", null, h("span", { class: "sw", style: `background:${ZONE_HEX[y]}` }), t("zone")(y)));

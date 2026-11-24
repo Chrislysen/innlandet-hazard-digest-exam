@@ -618,7 +618,7 @@ def build_t7(p: Pack):
                      if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name) and n.targets[0].id == "RUN_FILES")
     live = text_of(".github/workflows/live.yml")
     tests_yml = text_of(".github/workflows/tests.yml")
-    cron = re.search(r'cron:\s*"([^"]+)"', live).group(1)
+    cron = ", ".join(re.findall(r'cron:\s*"([^"]+)"', live))
     perms = re.search(r"^permissions:\s*\n\s+(\w[\w-]*):\s*(\w+)", live, re.M).groups()
     live_timeout = re.search(r"timeout-minutes:\s*(\d+)", live).group(1)
     gitignore = text_of(".gitignore").splitlines()

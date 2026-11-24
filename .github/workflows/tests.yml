@@ -61,3 +61,19 @@ jobs:
           name: eval-summary-${{ matrix.os }}-py${{ matrix.python }}
           path: ci_eval_summary.md
           retention-days: 30
+
+  # The map side of "Stand here" in a real browser (headless Chrome, no network needed): scripts/check_map.py.
+  # A job of its own, so a problem with the browser on the runner is told apart from a failing test.
+  map-check:
+    name: map check (headless Chrome)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Scripted check of the map, desktop and phone size
+        run: python scripts/check_map.py --keep

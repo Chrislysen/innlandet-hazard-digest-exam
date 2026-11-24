@@ -7,6 +7,7 @@ the code that got it wrong and through today's code, then shows what each one wr
   http://127.0.0.1:8765/glass          # "Behind the glass": one stored window stepping through the pipeline
   http://127.0.0.1:8765/stage          # one 16:9 screen for recording: the phone app plus a pipeline rail
   python scripts/kiosk.py --real-feed  # /app/feed/ serves the exported app/feed (read-only) instead of the sandbox feed
+  python scripts/kiosk.py --lan        # also reachable from a phone on the same network, read-only (docs/PHONE_CHECK.md)
 
 Start it with the Python you run the tests with: "Prove the repair holds" runs the unit tests with the same
 interpreter, and without shapely the map-data tests show as skipped.
@@ -713,6 +714,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self._json({"error": "not found"}, 404)
 
     def do_POST(self):
+        # Running a fault, resetting the sandbox and the proof run are for the person at this computer. With --lan the site is
+        # reachable from other devices on the network; they can read every page, and nothing else.
+        if self.client_address[0] not in ("127.0.0.1", "::1"):
+            return self._json({"error": "read-only from other devices"}, 403)
         body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
         if self.path == "/api/run":
             if body.get("id") not in CASES:
@@ -737,11 +742,26 @@ class Handler(http.server.BaseHTTPRequestHandler):
         pass
 
 
+def lan_address() -> str:
+    """This computer's address on the local network (no packet is sent: a UDP socket is only pointed outwards)."""
+    import socket
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        s.connect(("192.0.2.1", 9))  # an address reserved for documentation; nothing is transmitted
+        return s.getsockname()[0]
+    except OSError:
+        return "this-computer"
+    finally:
+        s.close()
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--real-feed", action="store_true",
                     help="serve the exported app/feed/ on /app/feed/ (read-only) instead of the sandbox demo feed")
+    ap.add_argument("--lan", action="store_true",
+                    help="also answer other devices on this network (to open the app on a phone); they get read-only access")
     args = ap.parse_args()
     global REAL_FEED
     REAL_FEED = args.real_feed
@@ -756,8 +776,11 @@ def main():
     else:
         threading.Thread(target=stage_feed, daemon=True).start()  # the demo feed for the phone app on /stage
     try:
-        with http.server.ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as httpd:
+        with http.server.ThreadingHTTPServer(("0.0.0.0" if args.lan else "127.0.0.1", args.port), Handler) as httpd:
             print(f"kiosk on http://127.0.0.1:{args.port}  (sandbox {SANDBOX}; Ctrl+C to stop)")
+            if args.lan:
+                print(f"on a phone on the same network: http://{lan_address()}:{args.port}/app/  (read-only from there; "
+                      "docs/PHONE_CHECK.md has the list of things to try)")
             print(f"storm Hans replay on http://127.0.0.1:{args.port}/replay")
             print(f"behind the glass on http://127.0.0.1:{args.port}/glass, stage on http://127.0.0.1:{args.port}/stage")
             httpd.serve_forever()

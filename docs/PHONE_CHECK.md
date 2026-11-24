@@ -1,0 +1,37 @@
+# Check on a real phone
+
+The app has been checked at phone size in a desktop browser and by `scripts/check_map.py` (a phone-sized headless window).
+Neither is a phone: touch, a small real screen, mobile graphics and a mobile browser's own bars are not covered. This
+page is the list for doing it by hand. It takes about ten minutes. Fill in the table and commit it; an empty row is
+"not checked", never "fine".
+
+## Open the app on the phone
+1. Phone and computer on the same network (the same Wi-Fi).
+2. On the computer, in the repository folder: `python scripts/kiosk.py --lan`
+   (Windows may ask whether Python may be reached on the network: allow it for private networks.)
+3. The command prints an address like `http://192.168.x.x:8765/app/`. Open it in the phone's browser.
+
+From the phone the site is read-only. "Use my position" is not offered there, because browsers only give a position to
+pages served over https; search and tapping the map work.
+
+## What to try
+| # | Do this | Expected | Result (ok / what happened) |
+|---|---|---|---|
+| 1 | Open the address | "Hvor er du?" with a search field; the county map with coloured municipalities behind it | |
+| 2 | Type `otta`, tap the hit | The map flies to Otta at street level; the pin is visible between the buttons and the sheet | |
+| 3 | Read the top of the sheet | Three lines: Varsel, Flom, Skred. The flood line says "med klimapåslag" | |
+| 4 | Tap 20 år, 200 år, 1000 år | Bands of blue appear and grow; buildings in them turn dark; the flood line changes | |
+| 5 | Drag with one finger; pinch; turn with two fingers | The map follows without long stops; note anything that stutters | |
+| 6 | Tap somewhere else on the map | The pin moves there and the three lines change | |
+| 7 | Pull the sheet up (the grip) and scroll it | The whole panel can be read; nothing is cut off at the sides | |
+| 8 | Tap "Hva betyr dette?" on a warning | NVE's text under four headings, readable without zooming | |
+| 9 | Tap "Vis et syntetisk testvarsel" | The phone-alert picture, marked SYNTETISK TESTDATA; tap it to return | |
+| 10 | Tap "Avslutt", then a warning in the list | The ordinary map and the warning's details; back with the arrow | |
+| 11 | Turn the phone sideways and back | Nothing is lost; the pin is still visible | |
+
+## Record
+| Phone and browser | Date | Checked by | Rows that failed |
+|---|---|---|---|
+| | | | |
+
+Anything that failed goes into `logs/failures.md` with what was done and what was seen.

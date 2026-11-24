@@ -52,7 +52,7 @@ landslides) comes from NVE's map data, bundled or loaded as NVE's own map images
 |---|---|---|---|
 | Facts about a place (pure) | `geo.js`, `standpoint.js`, `wet.js`, `places.js`, `landslide.js` | numbers and data only: no page, no map, no network | node unit tests; `scripts/check_standpoint.py` against shapely (85 points, 595 checks) |
 | Panel | `standui.js` | the page, through one small helper | `tests/js/standui.test.mjs`: the panel run under node with a stand-in for the page and the real bundled data, through every feed state |
-| Map | `mapview.js`, `standmap.js` | the map library (MapLibre GL JS, vendored) | by eye; counts of what is loaded and drawn; no automated test |
+| Map | `mapview.js`, `standmap.js` | the map library (MapLibre GL JS, vendored) | `scripts/check_map.py`: a scripted run in headless Chrome at desktop and phone size with every outside service unreachable (`logs/map_check.md`); how it looks, by eye |
 
 `main.js` wires them: it owns the feed, the hash parameters and the list view, and hands the panel a fixed set of
 functions. A test (`tests/js/layers.test.mjs`) fails if a module of the first layer starts to use the page, the map or
@@ -61,7 +61,10 @@ the network, or if the panel starts to use the map library directly.
 Why it is cut this way: every sentence the app says about a place ("inside the area NVE has calculated for a 200-year
 flood", "a warning starts on Friday") is decided in the first layer, where it can be tested without a browser and
 checked against an independent calculation. Four faults were found exactly there or in the data it reads (F27 to F30).
-The map layer only draws what the first layer decided, and it is the part with the weakest evidence.
+The map layer only draws what the first layer decided. Its check reads back what the map holds (layers, paint values,
+the camera, the pin, what is left after leaving) and at the same time shows that the mode survives without base map,
+terrain and building tiles. It is still the part with the weakest evidence: nothing automated judges how the map looks,
+animated camera moves are not exercised, and a real phone has not been used (`docs/PHONE_CHECK.md` is the list for that).
 
 Bundled data (`app/data/`): municipality outlines (Kartverket), NVE's flood zones for 20-, 200- and 1000-year floods in
 two sets (today's climate, and with a climate surcharge), registered landslides (NVE), place names (Kartverket), the

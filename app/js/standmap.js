@@ -370,7 +370,11 @@ export function createStandMap(view, host) {
     if (wet.queue.length) wet.timer = setTimeout(workWet, 0);
     if (wet.shells.length !== wet.drawn && (!wet.queue.length || wet.shells.length - wet.drawn >= 150)) drawWet();
   }
-  sm.wetState = () => ({ tested: wet.seen.size, waiting: wet.queue.length, marked: wet.shells.length, drawn: wet.drawn });
+  sm.wetState = () => {
+    const bands = {};
+    for (const s of wet.shells) bands[s.properties.y] = (bands[s.properties.y] || 0) + 1;
+    return { tested: wet.seen.size, waiting: wet.queue.length, marked: wet.shells.length, drawn: wet.drawn, bands };
+  };
 
   // A marker over terrain asks the graphics card, several times a second while the map moves, whether the ground hides it
   // (a read-back that stalls drawing). Our markers are meant to stay visible anyway, so they skip that question.

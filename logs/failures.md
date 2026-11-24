@@ -361,3 +361,16 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
   caught a first version of the repair that used the wrong sentence at Hamar before it was shown to anyone.
 - **Open:** the per-layer facts are cross-checked against shapely (595 of 595); the combined rule is tested on
   constructed cases, not against an independent calculation.
+
+## F31 — on a phone the pin ended up 150 px off the middle once the sheet had filled — 2026-11-24
+- **Found:** by the first run of `scripts/check_map.py`, a scripted check of the map in headless Chrome at desktop and
+  phone size: "the pin is in the middle of the free part of the map: 155 px off" in the phone-sized window.
+- **Cause:** the camera move was aimed with the height the bottom sheet had when the move started. The facts for the
+  place arrive a moment later and the sheet grows to its limit, so the free part of the map was smaller than assumed.
+- **Repair:** on a phone the sheet's limit (46 % of the height) is used from the start.
+- **After:** 27 of 27 checks at desktop size and 32 of 32 at phone size, three runs in a row (`logs/map_check.md`).
+- **Also closed the same day:** the ordinary map now uses both sets of NVE zones and opens on the one NVE has for the
+  municipality (left open under F27); the map side has a scripted check (left open under F29).
+- **Open:** the check runs without animation and in a 512 px wide window, the narrowest a headless desktop browser gives;
+  a real phone has still not been used (`docs/PHONE_CHECK.md`). The scheduled workflow has still not started a run by
+  itself; a second daily slot was added (14:23 UTC), which also shows sooner whether the schedule fires at all.

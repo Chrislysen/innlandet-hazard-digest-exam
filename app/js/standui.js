@@ -104,14 +104,18 @@ export function createStand(ctx) {
   api.flood = () => (st.active && st.step ? st.step : null);
   api.climate = () => (st.active && st.climate ? "1" : null);
   api.setClimate = v => { st.wantClimate = v === "1"; };
-  api.diagnostics = () => ({ step: st.step, climate: st.climate, pin: st.pin, zones: st.facts && st.facts.zones.periods,
+  api.diagnostics = () => ({ step: st.step, climate: st.climate, pin: st.pin, zoom: st.zoom, padding: padding(), zones: st.facts && st.facts.zones.periods,
     climateZones: st.facts && st.facts.climate.periods, wet: sm ? sm.wetState() : null });
   api.setFlood = v => { const y = Number(v); if (ZONE_PERIODS.includes(y)) st.wantStep = y; };
 
   const padding = () => {
     const w = $("map-host").clientWidth;
     if (w >= 1000) return { left: 396, right: 376, top: 40, bottom: 0 };
-    return { left: 0, right: 0, top: 118, bottom: Math.min($("st-hud").offsetHeight, window.innerHeight * 0.5) };  // two rows of buttons on top
+    // Phone: two rows of buttons on top and the sheet below. The sheet is still short when a move starts (the facts arrive a
+    // moment later) and then grows to its limit, 46 % of the height, so that limit is used; with the sheet's height at the
+    // time of the call the pin ended up 150 px off the middle once the sheet had filled (found by scripts/check_map.py).
+    const stand = $("stand").clientHeight;
+    return { left: 0, right: 0, top: 118, bottom: st.expanded ? Math.min($("st-hud").offsetHeight, window.innerHeight * 0.5) : Math.round(stand * 0.46) };
   };
 
   const place = guard(async (lat, lon, o = {}) => {

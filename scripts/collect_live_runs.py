@@ -85,7 +85,7 @@ def readme(entries: list[dict], workflow: str, branch: str | None) -> str:
     return "\n".join([
         "# Live runs",
         "",
-        f"One unattended run per day of the pipeline against the live NVE API (template backend, up to the human gate).",
+        f"Unattended runs of the pipeline against the live NVE API (template backend, up to the human gate), scheduled for the morning and the afternoon.",
         f"Written by `scripts/collect_live_runs.py` from the GitHub Actions runs of `.github/workflows/{workflow}` "
         f"({scope}); the full records are in `runs.json`. Nothing in these runs was approved or published.",
         "",
