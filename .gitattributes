@@ -1,0 +1,3 @@
+# Text files are checked out with LF line endings on every platform. Reports that tests regenerate and compare
+# byte for byte (logs/stress/*.md) and recorded hashes then agree on Windows, Linux and macOS.
+* text=auto eol=lf
