@@ -31,7 +31,7 @@ SUSCEPTIBILITY = "https://kart.nve.no/enterprise/rest/services/JordFlomskredAkts
 KINDS = (133, 140, 142, 144, 145)  # sørpeskred, løsmasseskred uspes., flomskred, jordskred, jordskred uspes.
 FIELDS = "objectid,skredtype,skredtidspunkt,noyposisjon,noyskredtidspunkt,regstatus"
 EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
-BBOX = "8.0,59.8,12.9,62.7"  # Innlandet with margin; membership is decided against the municipality polygons
+MARGIN = 0.1  # degrees added around the municipality outlines in the query box
 
 
 def kind_names() -> dict[int, str]:
@@ -45,11 +45,18 @@ def kind_names() -> dict[int, str]:
     return {k: names[k] for k in KINDS}
 
 
-def fetch_all() -> list[dict]:
+def query_box(geometries) -> str:
+    """Envelope of all municipality outlines plus MARGIN, as "xmin,ymin,xmax,ymax". Membership is decided afterwards
+    against the polygons, so the box only has to cover them."""
+    xs0, ys0, xs1, ys1 = zip(*(shape(g).bounds for g in geometries))
+    return ",".join(f"{v:.3f}" for v in (min(xs0) - MARGIN, min(ys0) - MARGIN, max(xs1) + MARGIN, max(ys1) + MARGIN))
+
+
+def fetch_all(box: str) -> list[dict]:
     feats, offset = [], 0
     while True:
         q = urllib.parse.urlencode({
-            "where": f"skredtype IN ({','.join(map(str, KINDS))})", "geometry": BBOX,
+            "where": f"skredtype IN ({','.join(map(str, KINDS))})", "geometry": box,
             "geometryType": "esriGeometryEnvelope", "inSR": 4326, "spatialRel": "esriSpatialRelIntersects",
             "outFields": FIELDS, "outSR": 4326, "orderByFields": "objectid", "resultOffset": offset,
             "resultRecordCount": PAGE, "f": "json"})
@@ -64,9 +71,9 @@ def fetch_all() -> list[dict]:
 
 def main():
     names = kind_names()
-    munis = [(f["properties"]["id"], make_valid(shape(f["geometry"])))
-             for f in json.loads((ROOT / "app" / "data" / "municipalities.geojson").read_text(encoding="utf-8"))["features"]]
-    raw = fetch_all()
+    outlines = json.loads((ROOT / "app" / "data" / "municipalities.geojson").read_text(encoding="utf-8"))["features"]
+    munis = [(f["properties"]["id"], make_valid(shape(f["geometry"]))) for f in outlines]
+    raw = fetch_all(query_box(f["geometry"] for f in outlines))
     events, outside, no_geom, seen = [], 0, 0, set()
     for f in raw:
         a, g = f["attributes"], f.get("geometry")

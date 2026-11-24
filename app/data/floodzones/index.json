@@ -611,5 +611,568 @@
    "retrieved": "2026-10-28T19:50:37+00:00",
    "error": null
   }
+ },
+ "climate": {
+  "generated": "2026-11-24T09:25:48+00:00",
+  "source": {
+   "20": "https://kart.nve.no/enterprise/rest/services/Flomsoner2/MapServer/20",
+   "200": "https://kart.nve.no/enterprise/rest/services/Flomsoner2/MapServer/21",
+   "1000": "https://kart.nve.no/enterprise/rest/services/Flomsoner2/MapServer/22"
+  },
+  "note": "NVE's flood zones with climate surcharge (klimapåslag) for the 20-, 200- and 1000-year floods, from the klima layers of Flomsoner2; stored separately from the zones without surcharge.",
+  "municipalities": {
+   "3401": {
+    "name": "Kongsvinger",
+    "status": "available",
+    "periods": {
+     "20": "verified-empty",
+     "200": "available",
+     "1000": "verified-empty"
+    },
+    "features": 616,
+    "retrieved": "2026-11-24T09:25:50+00:00",
+    "error": null
+   },
+   "3403": {
+    "name": "Hamar",
+    "status": "available",
+    "periods": {
+     "20": "available",
+     "200": "available",
+     "1000": "available"
+    },
+    "features": 104,
+    "retrieved": "2026-11-24T09:25:52+00:00",
+    "error": null
+   },
+   "3405": {
+    "name": "Lillehammer",
+    "status": "available",
+    "periods": {
+     "20": "available",
+     "200": "available",
+     "1000": "available"
+    },
+    "features": 49,
+    "retrieved": "2026-11-24T09:25:54+00:00",
+    "error": null
+   },
+   "3407": {
+    "name": "Gjøvik",
+    "status": "available",
+    "periods": {
+     "20": "available",
+     "200": "available",
+     "1000": "available"
+    },
+    "features": 124,
+    "retrieved": "2026-11-24T09:25:56+00:00",
+    "error": null
+   },
+   "3411": {
+    "name": "Ringsaker",
+    "status": "available",
+    "periods": {
+     "20": "available",
+     "200": "available",
+     "1000": "available"
+    },
+    "features": 148,
+    "retrieved": "2026-11-24T09:25:58+00:00",
+    "error": null
+   },
+   "3412": {
+    "name": "Løten",
+    "status": "verified-empty",
+    "periods": {
+     "20": "verified-empty",
+     "200": "verified-empty",
+     "1000": "verified-empty"
+    },
+    "features": 0,
+    "retrieved": "2026-11-24T09:26:00+00:00",
+    "error": null
+   },
+   "3413": {
+    "name": "Stange",
+    "status": "available",
+    "periods": {
+     "20": "available",
+     "200": "available",
+     "1000": "available"
+    },
+    "features": 85,
+    "retrieved": "2026-11-24T09:26:01+00:00",
+    "error": null
+   },
+   "3414": {
+    "name": "Nord-Odal",
+    "status": "verified-empty",
+    "periods": {
+     "20": "verified-empty",
+     "200": "verified-empty",
+     "1000": "verified-empty"
+    },
+    "features": 0,
+    "retrieved": "2026-11-24T09:26:03+00:00",
+    "error": null
+   },
+   "3415": {
+    "name": "Sør-Odal",
+    "status": "available",
+    "periods": {
+     "20": "verified-empty",
+     "200": "available",
+     "1000": "verified-empty"
+    },
+    "features": 336,
+    "retrieved": "2026-11-24T09:26:05+00:00",
+    "error": null
+   },
+   "3416": {
+    "name": "Eidskog",
+    "status": "available",
+    "periods": {
+     "20": "verified-empty",
+     "200": "available",
+     "1000": "verified-empty"
+    },
+    "features": 1,
+    "retrieved": "2026-11-24T09:26:06+00:00",
+    "error": null
+   },
+   "3417": {
+    "name": "Grue",
+    "status": "available",
+    "periods": {
+     "20": "verified-empty",
+     "200": "available",
+     "1000": "verified-empty"
+    },
+    "features": 115,
+    "retrieved": "2026-11-24T09:26:08+00:00",
+    "error": null
+   },
+   "3418": {
+    "name": "Åsnes",
+    "status": "available",
+    "periods": {
+     "20": "verified-empty",
+     "200": "available",
+     "1000": "verified-empty"
+    },
+    "features": 95,
+    "retrieved": "2026-11-24T09:26:10+00:00",
+    "error": null
+   },
+   "3419": {
+    "name": "Våler",
+    "status": "available",
+    "periods": {
+     "20": "verified-empty",
+     "200": "available",
+     "1000": "verified-empty"
+    },
+    "features": 18,
+    "retrieved": "2026-11-24T09:26:12+00:00",
+    "error": null
+   },
+   "3420": {
+    "name": "Elverum",
+    "status": "available",
+    "periods": {
+     "20": "verified-empty",
+     "200": "available",
+     "1000": "verified-empty"
+    },
+    "features": 149,
+    "retrieved": "2026-11-24T09:26:13+00:00",
+    "error": null
+   },
+   "3421": {
+    "name": "Trysil",
+    "status": "available",
+    "periods": {
+     "20": "verified-empty",
+     "200": "available",
+     "1000": "verified-empty"
+    },
+    "features": 51,
+    "retrieved": "2026-11-24T09:26:14+00:00",
+    "error": null
+   },
+   "3422": {
+    "name": "Åmot",
+    "status": "verified-empty",
+    "periods": {
+     "20": "verified-empty",
+     "200": "verified-empty",
+     "1000": "verified-empty"
+    },
+    "features": 0,
+    "retrieved": "2026-11-24T09:26:15+00:00",
+    "error": null
+   },
+   "3423": {
+    "name": "Stor-Elvdal",
+    "status": "available",
+    "periods": {
+     "20": "verified-empty",
+     "200": "available",
+     "1000": "verified-empty"
+    },
+    "features": 57,
+    "retrieved": "2026-11-24T09:26:17+00:00",
+    "error": null
+   },
+   "3424": {
+    "name": "Rendalen",
+    "status": "available",
+    "periods": {
+     "20": "available",
+     "200": "available",
+     "1000": "verified-empty"
+    },
+    "features": 49,
+    "retrieved": "2026-11-24T09:26:19+00:00",
+    "error": null
+   },
+   "3425": {
+    "name": "Engerdal",
+    "status": "verified-empty",
+    "periods": {
+     "20": "verified-empty",
+     "200": "verified-empty",
+     "1000": "verified-empty"
+    },
+    "features": 0,
+    "retrieved": "2026-11-24T09:26:20+00:00",
+    "error": null
+   },
+   "3426": {
+    "name": "Tolga",
+    "status": "available",
+    "periods": {
+     "20": "verified-empty",
+     "200": "available",
+     "1000": "verified-empty"
+    },
+    "features": 5,
+    "retrieved": "2026-11-24T09:26:22+00:00",
+    "error": null
+   },
+   "3427": {
+    "name": "Tynset",
+    "status": "available",
+    "periods": {
+     "20": "available",
+     "200": "available",
+     "1000": "verified-empty"
+    },
+    "features": 565,
+    "retrieved": "2026-11-24T09:26:24+00:00",
+    "error": null
+   },
+   "3428": {
+    "name": "Alvdal",
+    "status": "available",
+    "periods": {
+     "20": "verified-empty",
+     "200": "available",
+     "1000": "verified-empty"
+    },
+    "features": 41,
+    "retrieved": "2026-11-24T09:26:26+00:00",
+    "error": null
+   },
+   "3429": {
+    "name": "Folldal",
+    "status": "available",
+    "periods": {
+     "20": "verified-empty",
+     "200": "available",
+     "1000": "verified-empty"
+    },
+    "features": 3,
+    "retrieved": "2026-11-24T09:26:27+00:00",
+    "error": null
+   },
+   "3430": {
+    "name": "Os",
+    "status": "verified-empty",
+    "periods": {
+     "20": "verified-empty",
+     "200": "verified-empty",
+     "1000": "verified-empty"
+    },
+    "features": 0,
+    "retrieved": "2026-11-24T09:26:30+00:00",
+    "error": null
+   },
+   "3431": {
+    "name": "Dovre",
+    "status": "verified-empty",
+    "periods": {
+     "20": "verified-empty",
+     "200": "verified-empty",
+     "1000": "verified-empty"
+    },
+    "features": 0,
+    "retrieved": "2026-11-24T09:26:31+00:00",
+    "error": null
+   },
+   "3432": {
+    "name": "Lesja",
+    "status": "verified-empty",
+    "periods": {
+     "20": "verified-empty",
+     "200": "verified-empty",
+     "1000": "verified-empty"
+    },
+    "features": 0,
+    "retrieved": "2026-11-24T09:26:32+00:00",
+    "error": null
+   },
+   "3433": {
+    "name": "Skjåk",
+    "status": "available",
+    "periods": {
+     "20": "available",
+     "200": "available",
+     "1000": "available"
+    },
+    "features": 17,
+    "retrieved": "2026-11-24T09:26:34+00:00",
+    "error": null
+   },
+   "3434": {
+    "name": "Lom",
+    "status": "available",
+    "periods": {
+     "20": "verified-empty",
+     "200": "available",
+     "1000": "verified-empty"
+    },
+    "features": 1,
+    "retrieved": "2026-11-24T09:26:35+00:00",
+    "error": null
+   },
+   "3435": {
+    "name": "Vågå",
+    "status": "available",
+    "periods": {
+     "20": "available",
+     "200": "available",
+     "1000": "available"
+    },
+    "features": 3,
+    "retrieved": "2026-11-24T09:26:36+00:00",
+    "error": null
+   },
+   "3436": {
+    "name": "Nord-Fron",
+    "status": "verified-empty",
+    "periods": {
+     "20": "verified-empty",
+     "200": "verified-empty",
+     "1000": "verified-empty"
+    },
+    "features": 0,
+    "retrieved": "2026-11-24T09:26:38+00:00",
+    "error": null
+   },
+   "3437": {
+    "name": "Sel",
+    "status": "available",
+    "periods": {
+     "20": "available",
+     "200": "available",
+     "1000": "available"
+    },
+    "features": 19,
+    "retrieved": "2026-11-24T09:26:39+00:00",
+    "error": null
+   },
+   "3438": {
+    "name": "Sør-Fron",
+    "status": "available",
+    "periods": {
+     "20": "verified-empty",
+     "200": "available",
+     "1000": "verified-empty"
+    },
+    "features": 20,
+    "retrieved": "2026-11-24T09:26:41+00:00",
+    "error": null
+   },
+   "3439": {
+    "name": "Ringebu",
+    "status": "available",
+    "periods": {
+     "20": "verified-empty",
+     "200": "available",
+     "1000": "verified-empty"
+    },
+    "features": 73,
+    "retrieved": "2026-11-24T09:26:43+00:00",
+    "error": null
+   },
+   "3440": {
+    "name": "Øyer",
+    "status": "available",
+    "periods": {
+     "20": "available",
+     "200": "available",
+     "1000": "verified-empty"
+    },
+    "features": 14,
+    "retrieved": "2026-11-24T09:26:44+00:00",
+    "error": null
+   },
+   "3441": {
+    "name": "Gausdal",
+    "status": "available",
+    "periods": {
+     "20": "verified-empty",
+     "200": "available",
+     "1000": "verified-empty"
+    },
+    "features": 3,
+    "retrieved": "2026-11-24T09:26:45+00:00",
+    "error": null
+   },
+   "3442": {
+    "name": "Østre Toten",
+    "status": "available",
+    "periods": {
+     "20": "available",
+     "200": "available",
+     "1000": "available"
+    },
+    "features": 39,
+    "retrieved": "2026-11-24T09:26:48+00:00",
+    "error": null
+   },
+   "3443": {
+    "name": "Vestre Toten",
+    "status": "verified-empty",
+    "periods": {
+     "20": "verified-empty",
+     "200": "verified-empty",
+     "1000": "verified-empty"
+    },
+    "features": 0,
+    "retrieved": "2026-11-24T09:26:50+00:00",
+    "error": null
+   },
+   "3446": {
+    "name": "Gran",
+    "status": "available",
+    "periods": {
+     "20": "verified-empty",
+     "200": "available",
+     "1000": "verified-empty"
+    },
+    "features": 10,
+    "retrieved": "2026-11-24T09:26:52+00:00",
+    "error": null
+   },
+   "3447": {
+    "name": "Søndre Land",
+    "status": "available",
+    "periods": {
+     "20": "available",
+     "200": "available",
+     "1000": "available"
+    },
+    "features": 4,
+    "retrieved": "2026-11-24T09:26:54+00:00",
+    "error": null
+   },
+   "3448": {
+    "name": "Nordre Land",
+    "status": "available",
+    "periods": {
+     "20": "available",
+     "200": "available",
+     "1000": "available"
+    },
+    "features": 106,
+    "retrieved": "2026-11-24T09:26:55+00:00",
+    "error": null
+   },
+   "3449": {
+    "name": "Sør-Aurdal",
+    "status": "available",
+    "periods": {
+     "20": "available",
+     "200": "available",
+     "1000": "available"
+    },
+    "features": 8,
+    "retrieved": "2026-11-24T09:26:57+00:00",
+    "error": null
+   },
+   "3450": {
+    "name": "Etnedal",
+    "status": "verified-empty",
+    "periods": {
+     "20": "verified-empty",
+     "200": "verified-empty",
+     "1000": "verified-empty"
+    },
+    "features": 0,
+    "retrieved": "2026-11-24T09:26:59+00:00",
+    "error": null
+   },
+   "3451": {
+    "name": "Nord-Aurdal",
+    "status": "available",
+    "periods": {
+     "20": "available",
+     "200": "available",
+     "1000": "available"
+    },
+    "features": 55,
+    "retrieved": "2026-11-24T09:27:00+00:00",
+    "error": null
+   },
+   "3452": {
+    "name": "Vestre Slidre",
+    "status": "available",
+    "periods": {
+     "20": "verified-empty",
+     "200": "available",
+     "1000": "verified-empty"
+    },
+    "features": 12,
+    "retrieved": "2026-11-24T09:27:01+00:00",
+    "error": null
+   },
+   "3453": {
+    "name": "Øystre Slidre",
+    "status": "verified-empty",
+    "periods": {
+     "20": "verified-empty",
+     "200": "verified-empty",
+     "1000": "verified-empty"
+    },
+    "features": 0,
+    "retrieved": "2026-11-24T09:27:02+00:00",
+    "error": null
+   },
+   "3454": {
+    "name": "Vang",
+    "status": "available",
+    "periods": {
+     "20": "verified-empty",
+     "200": "available",
+     "1000": "verified-empty"
+    },
+    "features": 1,
+    "retrieved": "2026-11-24T09:27:04+00:00",
+    "error": null
+   }
+  }
  }
 }

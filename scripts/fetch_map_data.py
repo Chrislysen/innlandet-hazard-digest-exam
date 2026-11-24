@@ -3,11 +3,16 @@
   municipalities.geojson   46 Innlandet municipality outlines (Kartverket kommuneinfo), coordinates rounded to ~10 m
   floodzones/<id>.geojson  NVE flood zones (20-, 200-, 1000-year) that intersect the municipality (Flomsoner2)
   floodzones/index.json    per municipality and return period: available, verified-empty, partial or unavailable
+  floodzones/climate/<id>.geojson  the same for NVE's klima layers (zones with climate surcharge), each zone with
+                           "climate": true; their index is the "climate" key of floodzones/index.json
   mjosa.json               Mjøsa level at Hamar (HydAPI 2.101.0, NN1954 -> NN2000) and NVE's statistical flood levels
   sources.json             what came from where, when (per source), with status and the required credits
 
   python scripts/fetch_map_data.py                 # everything
   python scripts/fetch_map_data.py --only-mjosa    # refresh the gauge only (updates its entry in sources.json)
+  python scripts/fetch_map_data.py --only-climate  # add/refresh the climate-surcharge zones; plain zone files and
+                                                   # municipalities.geojson are not touched. Writes nothing if any
+                                                   # municipality could not be fetched in full (exit status 1)
 
 Build-time dependency: shapely (requirements-build.txt), for the municipality-polygon intersection test. The pipeline
 and the app do not need it.
@@ -30,10 +35,14 @@ sys.path.insert(0, str(ROOT / "src"))
 from hazard import config  # noqa: E402
 
 OUT = ROOT / "app" / "data"
-UA = {"User-Agent": config.USER_AGENT, "Accept": "application/json"}
+UA = {"User-Agent": "hazard-digest-student-project/1.0", "Accept": "application/json"}
 KOMMUNE = "https://ws.geonorge.no/kommuneinfo/v1/kommuner/{id}"
 ZONES = "https://kart.nve.no/enterprise/rest/services/Flomsoner2/MapServer/{layer}/query"
 ZONE_LAYERS = {20: 14, 200: 17, 1000: 19}  # layer ids of Flomsone_<n>arsflom (without climate allowance)
+CLIMATE_LAYERS = {20: 20, 200: 21, 1000: 22}  # layer ids of Flomsone_<n>arsflom_klima (with NVE's climate allowance)
+CLIMATE_NOTE = ("NVE's flood zones with climate surcharge (klimapåslag) for the 20-, 200- and 1000-year floods, from "
+                "the klima layers of Flomsoner2; stored separately from the zones without surcharge.")
+CLIMATE_PAUSE = 0.3  # seconds between layer queries in the climate run
 ZONE_FIELDS = "objectid,flomsoneid,gjentaksinterval,statuskartlegging,statusdato,opphav,globalid"
 PAGE = 1000  # below the layers' maxRecordCount (2000)
 HYDAPI = "https://hydapi.nve.no/api/v1/Observations"
@@ -72,8 +81,9 @@ def rnd(coords, nd):
     return out
 
 
-def municipalities():
-    """Writes the rounded outlines; returns them with the full-resolution polygon used for the intersection test."""
+def municipalities(write=True):
+    """Writes the rounded outlines (unless write is False); returns them with the full-resolution polygon used for
+    the intersection test."""
     feats, polys = [], {}
     for mid, name in config.expected_municipalities().items():
         info = get(KOMMUNE.format(id=mid))
@@ -85,8 +95,9 @@ def municipalities():
                       "properties": {"id": mid, "name": name, "center": info["punktIOmrade"]["coordinates"],
                                      "bbox": [min(xs), min(ys), max(xs), max(ys)]}})
         print("  municipality", mid, name)
-    (OUT / "municipalities.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": feats},
-                                                           ensure_ascii=False), encoding="utf-8")
+    if write:
+        (OUT / "municipalities.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": feats},
+                                                               ensure_ascii=False), encoding="utf-8")
     return feats, polys
 
 
@@ -115,10 +126,43 @@ def query_layer(layer: int, bbox: list[float]) -> list[dict]:
         offset += len(g["features"])
 
 
+def municipality_zones(p, poly, layers, extra=None, pause=0.0):
+    """One municipality, the given layers: (zones kept, state per return period, errors, bbox candidates). A failed
+    layer is 'unavailable', never an empty result. extra is added to each kept zone's properties."""
+    zones, periods, errors, bbox_hits = [], {}, [], 0
+    for years, layer in layers.items():
+        if pause:
+            time.sleep(pause)
+        try:
+            got = query_layer(layer, p["bbox"])
+        except (SourceError, urllib.error.URLError, TimeoutError, ValueError) as e:
+            periods[str(years)] = "unavailable"
+            errors.append(f"{years}-year: {str(e)[:200]}")
+            continue
+        bbox_hits += len(got)
+        keep = [z for z in got if z.get("geometry") and poly.intersects(make_valid(shape(z["geometry"])))]
+        periods[str(years)] = "available" if keep else "verified-empty"
+        for z in keep:
+            props = z.get("properties") or {}
+            z["properties"] = {"return_period": years, "layer": layer,
+                               **{k: props.get(k) for k in ZONE_FIELDS.split(",")}, **(extra or {})}
+            z["geometry"]["coordinates"] = rnd(z["geometry"]["coordinates"], 5)
+            zones.append(z)
+    return zones, periods, errors, bbox_hits
+
+
+def municipality_status(periods, zones):
+    states = set(periods.values())
+    if "unavailable" in states:
+        return "partial" if "available" in states else "unavailable"
+    return "available" if zones else "verified-empty"
+
+
 def floodzones(feats, polys):
     """Keep only zones whose geometry intersects the municipality polygon (not just its bounding box). Geometry is
     not clipped: a zone crossing the boundary is stored whole, as NVE published it. Everything is written to a new
-    directory that replaces the old one only when complete, so a run never leaves a mix of old and new files."""
+    directory that replaces the old one only when complete, so a run never leaves a mix of old and new files. The
+    climate files and their index entry (see climate_floodzones) are carried over unchanged."""
     tmp = OUT / "floodzones.new"
     shutil.rmtree(tmp, ignore_errors=True)
     tmp.mkdir()
@@ -133,42 +177,99 @@ def floodzones(feats, polys):
     for f in feats:
         p = f["properties"]
         poly = polys[p["id"]]
-        zones, periods, errors, bbox_hits = [], {}, [], 0
-        for years, layer in ZONE_LAYERS.items():
-            try:
-                got = query_layer(layer, p["bbox"])
-            except (SourceError, urllib.error.URLError, TimeoutError, ValueError) as e:
-                periods[str(years)] = "unavailable"
-                errors.append(f"{years}-year: {str(e)[:200]}")
-                continue
-            bbox_hits += len(got)
-            keep = [z for z in got if z.get("geometry") and poly.intersects(make_valid(shape(z["geometry"])))]
-            periods[str(years)] = "available" if keep else "verified-empty"
-            for z in keep:
-                props = z.get("properties") or {}
-                z["properties"] = {"return_period": years, "layer": layer,
-                                   **{k: props.get(k) for k in ZONE_FIELDS.split(",")}}
-                z["geometry"]["coordinates"] = rnd(z["geometry"]["coordinates"], 5)
-                zones.append(z)
-        states = set(periods.values())
-        if "unavailable" in states:
-            status = "partial" if "available" in states else "unavailable"
-        else:
-            status = "available" if zones else "verified-empty"
+        zones, periods, errors, bbox_hits = municipality_zones(p, poly, ZONE_LAYERS)
+        status = municipality_status(periods, zones)
         if zones:
             (tmp / f"{p['id']}.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": zones}), "utf-8")
         index["municipalities"][p["id"]] = {"name": p["name"], "status": status, "periods": periods,
                                             "features": len(zones), "bbox_candidates": bbox_hits,
                                             "retrieved": now(), "error": "; ".join(errors) or None}
         print(f"  flood zones {p['id']} {p['name']:16} {status:15} kept {len(zones):4} of {bbox_hits:4} in bbox  {periods}")
-    (tmp / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
     old = OUT / "floodzones"
+    if (old / "climate").is_dir():
+        shutil.copytree(old / "climate", tmp / "climate")
+    if (old / "index.json").exists():
+        carried = json.loads((old / "index.json").read_text(encoding="utf-8")).get("climate")
+        if carried:
+            index["climate"] = carried
+    (tmp / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
     if old.exists():
         shutil.rmtree(OUT / "floodzones.old", ignore_errors=True)
         old.rename(OUT / "floodzones.old")
     tmp.rename(old)
     shutil.rmtree(OUT / "floodzones.old", ignore_errors=True)
     return index
+
+
+def climate_floodzones(feats, polys):
+    """The same selection as floodzones() for NVE's klima layers (20, 21, 22): bounding-box query, then intersects with
+    the full-resolution municipality polygon, zones stored whole. Files go to floodzones/climate.new/<id>.geojson with
+    "climate": true on every zone; nothing existing is touched until install_climate(). Returns (index block, dir)."""
+    tmp = OUT / "floodzones" / "climate.new"
+    shutil.rmtree(tmp, ignore_errors=True)
+    tmp.mkdir(parents=True)
+    block = {"generated": now(),
+             "source": {str(y): ZONES.format(layer=l).rsplit("/", 1)[0] for y, l in CLIMATE_LAYERS.items()},
+             "note": CLIMATE_NOTE, "municipalities": {}}
+    for f in feats:
+        p = f["properties"]
+        zones, periods, errors, _ = municipality_zones(p, polys[p["id"]], CLIMATE_LAYERS, {"climate": True}, CLIMATE_PAUSE)
+        status = municipality_status(periods, zones)
+        if zones:
+            (tmp / f"{p['id']}.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": zones}), "utf-8")
+        block["municipalities"][p["id"]] = {"name": p["name"], "status": status, "periods": periods,
+                                            "features": len(zones), "retrieved": now(), "error": "; ".join(errors) or None}
+        print(f"  climate zones {p['id']} {p['name']:16} {status:15} kept {len(zones):4}  {periods}")
+    return block, tmp
+
+
+def _text_roundtrip(path: Path):
+    """(document, newline) of a JSON file this script writes with indent=1; refuses a file whose bytes it could not
+    reproduce, so adding a key never alters what is already there."""
+    raw = path.read_bytes().decode("utf-8")
+    nl = "\r\n" if "\r\n" in raw else "\n"
+    doc = json.loads(raw)
+    if json.dumps(doc, ensure_ascii=False, indent=1).replace("\n", nl) != raw:
+        raise SourceError(f"{path.name} is not in the format this script writes; not rewriting it")
+    return doc, nl
+
+
+def _write_json(path: Path, doc, nl: str):
+    tmp = path.with_name(path.name + ".new")
+    tmp.write_bytes(json.dumps(doc, ensure_ascii=False, indent=1).replace("\n", nl).encode("utf-8"))
+    tmp.replace(path)
+
+
+def climate_source(block) -> dict:
+    ms = block["municipalities"]
+    return {"source": "NVE Flomsoner2, klima layers (flood zones with climate surcharge)",
+            "url": ZONES.format(layer="{20,21,22}"), "credit": "Kilde: NVE", "licence": "NLOD",
+            "retrieved": block["generated"], "dir": "floodzones/climate",
+            "status": "ok" if all(v["status"] in ("available", "verified-empty") for v in ms.values()) else "incomplete",
+            "municipalities": {k: v["features"] for k, v in ms.items()
+                               if v["status"] in ("available", "partial") and v["features"]}}
+
+
+def install_climate(block, tmp: Path):
+    """Replace floodzones/climate with the new files and add (or replace) the "climate" key of index.json and the
+    climate entry of sources.json. Refuses, touching nothing, if any municipality could not be fetched in full."""
+    failed = {k: v["error"] for k, v in block["municipalities"].items() if v["status"] in ("partial", "unavailable")}
+    index_file, sources_file = OUT / "floodzones" / "index.json", OUT / "sources.json"
+    index, index_nl = _text_roundtrip(index_file)
+    sources, sources_nl = _text_roundtrip(sources_file)
+    if failed:
+        shutil.rmtree(tmp, ignore_errors=True)
+        raise SourceError(f"{len(failed)} municipalities not fetched in full, nothing written: {failed}")
+    index["climate"] = block
+    sources["flood_zones"]["climate"] = climate_source(block)
+    dest = OUT / "floodzones" / "climate"
+    shutil.rmtree(OUT / "floodzones" / "climate.old", ignore_errors=True)
+    if dest.exists():
+        dest.rename(OUT / "floodzones" / "climate.old")
+    tmp.rename(dest)
+    shutil.rmtree(OUT / "floodzones" / "climate.old", ignore_errors=True)
+    _write_json(index_file, index, index_nl)
+    _write_json(sources_file, sources, sources_nl)
 
 
 def _series_meta(series: dict, resolution: str) -> dict:
@@ -239,6 +340,13 @@ if __name__ == "__main__":
         s["water_level"] = water_level_source(m)
         sp.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
         sys.exit(0)
+    if "--only-climate" in sys.argv:  # add the climate-surcharge zones without refetching outlines or the plain zones
+        feats, polys = municipalities(write=False)
+        try:
+            install_climate(*climate_floodzones(feats, polys))
+        except SourceError as e:
+            sys.exit(f"climate zones not written: {e}")
+        sys.exit(0)
     t_outlines = now()
     feats, polys = municipalities()
     zi = floodzones(feats, polys)
@@ -252,7 +360,8 @@ if __name__ == "__main__":
                         "status": "ok" if all(v["status"] in ("available", "verified-empty")
                                               for v in zi["municipalities"].values()) else "incomplete",
                         "municipalities": {k: v["features"] for k, v in zi["municipalities"].items()
-                                           if v["status"] in ("available", "partial") and v["features"]}},
+                                           if v["status"] in ("available", "partial") and v["features"]},
+                        **({"climate": climate_source(zi["climate"])} if "climate" in zi else {})},
         "water_level": water_level_source(m),
         "flood_levels": {"source": "NVE report 3/2025, Flomsonekart for Mjøsa, Table 1-1"},
         "basemap": {"source": "Kartverket topo (online tiles, not bundled)", "credit": "© Kartverket"},
