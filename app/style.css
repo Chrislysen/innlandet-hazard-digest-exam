@@ -597,3 +597,10 @@ body.standing .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1) h
   .st-a > .st-answer { order: 0; } .st-a > .st-showing { order: 3; }
   .st-answer { padding: 10px; }
 }
+/* stand-here: "What does this mean?", NVE's own text under plain headings */
+.st-explain { display: grid; gap: 6px; border-top: 1px solid #3a4a6b; padding-top: 8px; }
+.st-explain dl { margin: 0; display: grid; gap: 2px; }
+.st-explain dt { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); margin-top: 6px; }
+.st-explain dd { margin: 0; font-size: .92rem; line-height: 1.45; color: #fff; }
+.st-explain a { color: var(--teal); }
+.st-warn .st-row2 .st-chip { min-height: 38px; }

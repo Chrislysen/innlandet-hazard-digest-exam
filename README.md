@@ -193,6 +193,10 @@ Innlandet: what is known about this exact spot? Search a place (1,306 place name
 map, or use your position. A short answer comes first, one line each: the warning (also one that starts on a later day),
 the flood sentence, and landslides nearby. Then:
 - **The warning** for the municipality, per day, with the approved summary and a button to the full warning.
+- **"What does this mean?"** on each warning opens NVE's own text for that day under four plain headings: what the level
+  means, what can happen, what you should do, and the situation. It is NVE's text, unchanged; the app and the model write
+  none of it. **"Show the area the warning covers"** pulls the map back to the whole municipality in the warning colour,
+  with NVE's landslide layers for a landslide warning.
 - **Flood:** choose a flood size (20-, 200- or 1000-year; each with its chance per year). NVE's calculated area for that
   flood is drawn as water between the buildings, the buildings that touch it turn dark, and one sentence says whether
   the spot is inside it or how far the nearest edge is. Where NVE has two calculations, today's climate and one with a

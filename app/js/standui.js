@@ -32,6 +32,7 @@ export function createStand(ctx) {
   // the list loads, null when it could not be read
   const st = { active: false, pin: null, day: null, radius: 50, step: 0, wantStep: 0, hidden: false, facts: null, munis: null, expanded: false,
     msg: null, orbiting: false, seq: 0, busy: false, query: "", places: undefined, flomakt: false, flomaktChosen: false, zoom: "street",
+    explain: null, areaOf: null,  // the warning whose explanation is open; the warning whose whole area the map shows
     climate: false, climateChosen: false, wantClimate: false };  // climate: draw NVE's areas calculated with a climate surcharge
   let sm = null;
   const api = { get active() { return st.active; } };
@@ -110,7 +111,8 @@ export function createStand(ctx) {
   const place = guard(async (lat, lon, o = {}) => {
     const seq = ++st.seq;
     st.pin = { lat, lon, key: o.key || null, given: o.given || null, label: o.key ? PRESETS[o.key][L() === "nb" ? "nb" : "en"] : o.label || null };
-    st.msg = null; st.busy = true; st.orbitOff();
+    st.msg = null; st.busy = true; st.orbitOff(); st.areaOf = null; st.explain = null;
+    if (st.zoom === "area" && o.fly) st.zoom = "street";
     if (sm) { sm.setPin(lat, lon, t("stPinTag")); if (o.fly) sm.flyTo(lat, lon, o.bearing ?? 0, padding(), st.zoom); else sm.recenter(lat, lon, padding()); }
     renderAll();
     const facts = await standFacts(lat, lon, st.munis, { zonesIndex: ctx.zonesIndex(), loadZones: ctx.loadZones, loadClimateZones: ctx.loadClimateZones });
@@ -228,7 +230,7 @@ export function createStand(ctx) {
       st.pin ? h("button", { type: "button", class: "tool st-dark", "data-key": "zoom", onclick: () => setZoom(st.zoom === "street" ? "area" : "street") },
         st.zoom === "street" ? t("stViewArea") : t("stViewStreet")) : null,
       st.pin ? h("button", { type: "button", class: "tool st-dark", "data-key": "topin", "aria-label": t("stBackToPin"), title: t("stBackToPin"),
-        onclick: () => sm && sm.setView(st.zoom, st.pin.lat, st.pin.lon, padding()) }, "◎") : null);
+        onclick: () => { if (!sm) return; if (st.areaOf) { st.areaOf = null; st.zoom = "street"; renderAll(); } sm.setView(st.zoom, st.pin.lat, st.pin.lon, padding()); } }, "◎") : null);
     bar.replaceChildren(...[floodBar ? caption : null, floodBar, viewBar].filter(Boolean));
   }
 
@@ -242,7 +244,7 @@ export function createStand(ctx) {
   }
 
   function setZoom(kind) {
-    st.zoom = kind;
+    st.zoom = kind; st.areaOf = null;
     if (sm && st.pin) sm.setView(kind, st.pin.lat, st.pin.lon, padding());
     renderControls();
   }
@@ -346,17 +348,50 @@ export function createStand(ctx) {
         const lines = mine.filter(w => w.days.some(x => x.date === st.day && x.level >= 2));
         // the facts line is written by code; the text under it is the approved summary of NVE's warning
         for (const w of lines) {
-          const text = w.withheld ? null : (L() === "nb" ? w.text_nb : w.text_en);
+          const text = w.withheld ? null : (L() === "nb" ? w.text_nb : w.text_en), open = st.explain === w.id;
           sec.append(h("article", { class: `st-warn l${(w.days.find(x => x.date === st.day) || {}).level || 0}` },
             h("p", { class: "fact-line" }, ctx.dayFactText(w, st.day)),
             text ? h("p", { class: "st-sum", lang: L() }, text) : null,
             text && L() === "en" && w.unofficial_en ? h("p", { class: "st-note", lang: "en" }, w.unofficial_en) : null,
-            h("button", { type: "button", class: "st-chip", "data-key": `open:${w.id}`, onclick: () => ctx.openWarning(w.id) }, t("stRead"))));
+            h("div", { class: "st-row2" },
+              h("button", { type: "button", class: "st-chip accent", "data-key": `why:${w.id}`, "aria-expanded": String(open),
+                onclick: () => { st.explain = open ? null : w.id; renderAll(); } }, t("stExplain")),
+              sm ? h("button", { type: "button", class: "st-chip", "data-key": `area:${w.id}`, onclick: () => showArea(w) }, t("stArea")) : null,
+              h("button", { type: "button", class: "st-chip", "data-key": `open:${w.id}`, onclick: () => ctx.openWarning(w.id) }, t("stRead"))),
+            st.areaOf === w.id ? h("p", { class: "st-note", role: "status" }, t("stAreaNow")(f.muni.name)) : null,
+            open ? explain(w, f) : null));
         }
         if (!lines.length) sec.append(h("p", { class: "st-none" }, t("stNoWarning")(f.muni.name, ctx.fmtDayLong(st.day, L()))));
       } else sec.append(h("p", { class: "st-hint" }, t("stOutsideWarn")));
     }
     return sec;
+  }
+
+  // "What does this mean?": NVE's own text for the warning on the chosen day, under plain headings: what the level means,
+  // what can happen, what to do, and the situation. Nothing here is written or shortened by the app or by a model. Official
+  // text that the pipeline withheld (it carried a link or instruction-like text) is not shown; the note says so instead.
+  function explain(w, f) {
+    const feed = ctx.feed() || {}, groups = w.official || [];
+    const o = groups.find(x => (x.dates || []).includes(st.day)) || groups[0];
+    if (w.withheld || !o) return h("div", { class: "st-explain" }, h("p", null, feed.withheld_text || t("evOff")));
+    const part = (label, text) => (text ? [h("dt", null, label), h("dd", { lang: "nb" }, text)] : []);
+    return h("div", { class: "st-explain", role: "region", "aria-label": t("stExplain") },
+      h("dl", null, ...part(t("stExLevel"), o.level_meaning), ...part(t("stExCons"), o.consequence), ...part(t("stExAdvice"), o.advice), ...part(t("stExSit"), o.warning)),
+      h("p", { class: "st-note" }, t("stExWhole")(f.muni.name)),
+      h("p", { class: "st-note" }, t("stExSource")((o.dates || []).map(d => ctx.fmtDay(d, L())).join(", "))),
+      feed.source_url ? h("p", { class: "st-note" }, h("a", { href: feed.source_url, target: "_blank", rel: "noopener" }, t("officialLink"), " ↗")) : null);
+  }
+
+  // The area a warning covers is the whole municipality: the map pulls back to it, in the warning colour. For a landslide
+  // warning NVE's two landslide layers are switched on as well. The pin stays where it is.
+  function showArea(w) {
+    const p = muniProps(w.municipality_id);
+    if (!sm || !p) return;
+    if (w.hazard === "landslide") { ctx.setSlide("akt", true); ctx.setSlide("events", true); }
+    st.zoom = "area"; st.areaOf = w.id; st.orbitOff();
+    sm.showArea(p.bbox, padding());
+    renderAll();
+    ctx.announce(t("stAreaNow")(p.name));
   }
 
   // unable to determine, awaiting approval, failed or not loaded: stated as such, never as "no warning"; null for a usable feed

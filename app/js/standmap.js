@@ -233,6 +233,15 @@ export function createStandMap(view, host) {
     sm.view = kind in VIEWS ? kind : "street";
     return moveTo(lat, lon, { ...VIEWS[sm.view], padding }, 1100);
   };
+  // pull back to a whole municipality (the area a warning covers); bbox is [west, south, east, north]
+  sm.showArea = (bbox, padding) => {
+    let cam = null;
+    try { cam = map.cameraForBounds([[bbox[0], bbox[1]], [bbox[2], bbox[3]]], { padding }); } catch (e) { cam = null; }
+    const ok = cam && cam.center && Number.isFinite(cam.zoom);
+    const lon = ok ? cam.center.lng : (bbox[0] + bbox[2]) / 2, lat = ok ? cam.center.lat : (bbox[1] + bbox[3]) / 2;
+    sm.view = "area";
+    return moveTo(lat, lon, { zoom: ok ? cam.zoom - 0.3 : 9.5, pitch: 40, bearing: 0, padding }, 1600, true);
+  };
   // look at another point (the nearest edge of a flood area) without moving the pin
   sm.lookAt = (lat, lon, padding) => moveTo(lat, lon, { zoom: Math.max(Number.isFinite(map.getZoom()) ? map.getZoom() : 0, 15.2), padding }, 1400);
   sm.rotate = deg => { map.stop(); aim++; go({ bearing: map.getBearing() + deg, easing: t => t * (2 - t) }, 320); };

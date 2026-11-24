@@ -121,6 +121,9 @@ window at 16:9. Base `http://127.0.0.1:8765`; add `&lang=nb` for Norwegian.
 3. Type `otta` in the search field, Enter. The app picks NVE's calculation with a climate surcharge because only that one
    covers the town. Say: until 24 November the app answered "3 km away" here, because it held three of NVE's ten layers (F27).
 4. Press a municipality in "Around you" to move the pin there and read its warning.
+5. On a warning card press **What does this mean?**: NVE's own words on what the level means, what can happen and what
+   to do. Say: none of this is written by the model. Then **Show the area the warning covers**: the whole municipality,
+   because that is what an NVE warning covers.
 Link parameters: `stand=` a preset, `lat,lon` or `1`; `flood=20|200|1000`; `climate=1`; `day=`; `lang=`.
 
 The app now opens on the question "Where are you?" (`/app/` or `/app/#s=<scenario>`): search or tap, then the short

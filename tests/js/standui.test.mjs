@@ -71,7 +71,11 @@ const { createStand } = await import("../../app/js/standui.js");
 
 const day = (date, level) => ({ date, level });
 const warning = (id, name, hazard, days) => ({ id: `${id}-${hazard}`, municipality_id: id, municipality: name, hazard, days, max_level: Math.max(...days.map(d => d.level)),
-  text_nb: `${name}: NVE varsler fare.`, text_en: `${name}: NVE has issued a warning.`, unofficial_en: "(Unofficial English summary.)" });
+  text_nb: `${name}: NVE varsler fare.`, text_en: `${name}: NVE has issued a warning.`, unofficial_en: "(Unofficial English summary.)",
+  // NVE's own text, here in two groups: one for the first day and one for the rest
+  official: [{ dates: [days[0].date], main: "Varsel", warning: "NVE-SITUASJON dag 1.", advice: "NVE-RÅD dag 1: hold deg unna elver.",
+    consequence: "NVE-KONSEKVENS dag 1.", level_meaning: "NVE-NIVÅ dag 1." },
+  { dates: days.slice(1).map(d => d.date), main: "Varsel", warning: "NVE-SITUASJON senere.", advice: "NVE-RÅD senere.", consequence: "NVE-KONSEKVENS senere.", level_meaning: "NVE-NIVÅ senere." }] });
 const FEED = { status: "approved", covered_days: ["2023-08-10", "2023-08-11", "2023-08-12"], warnings: [
   warning("3403", "Hamar", "flood", [day("2023-08-10", 3), day("2023-08-11", 4), day("2023-08-12", 3)]),
   warning("3437", "Sel", "flood", [day("2023-08-10", 1), day("2023-08-11", 2), day("2023-08-12", 2)]),
@@ -204,4 +208,35 @@ test("a place where NVE has calculated nothing nearby says so, and never says sa
   assert.doesNotMatch(ids.get("stand").textContent, /is safe\b(?!\.)|you are safe/i);
   stand.close();
   assert.deepEqual(seen.notices, []);
+});
+
+test("'What does this mean?' shows NVE's own text for the chosen day under plain headings, and nothing of the app's own", async () => {
+  const { stand, seen } = make({ ...FEED, source_url: "https://www.varsom.no/flom-og-jordskred/", withheld_text: "Official text withheld." });
+  await stand.open({ preset: "hamar" });
+  assert.equal(A().querySelector(".st-explain"), null);                    // closed until asked for
+  assert.equal(A().querySelector('[data-key="area:3403-flood"]'), null);    // no map in this test, so no map button
+  A().querySelector('[data-key="why:3403-flood"]').click();
+  const ex = () => A().querySelector(".st-explain");
+  assert.deepEqual(ex().querySelectorAll("dt").map(e => e.textContent), ["Hva nivået betyr", "Hva kan skje", "Hva bør du gjøre", "Situasjonen"]);
+  assert.deepEqual(ex().querySelectorAll("dd").map(e => e.textContent), ["NVE-NIVÅ dag 1.", "NVE-KONSEKVENS dag 1.", "NVE-RÅD dag 1: hold deg unna elver.", "NVE-SITUASJON dag 1."]);
+  assert.ok(ex().querySelectorAll("dd").every(e => e.attrs.lang === "nb"));
+  assert.match(ex().textContent, /Varselet gjelder hele Hamar kommune, ikke bare stedet du har valgt\./);
+  assert.match(ex().textContent, /Dette er NVEs egen tekst for varselet \(.*10\. aug\..*\), uendret\./);
+  assert.equal(ex().querySelector("a").attrs.href, "https://www.varsom.no/flom-og-jordskred/");
+  // another day: the text NVE wrote for that day
+  A().querySelector('[data-key="sd:2023-08-11"]').click();
+  assert.deepEqual(ex().querySelectorAll("dd").map(e => e.textContent), ["NVE-NIVÅ senere.", "NVE-KONSEKVENS senere.", "NVE-RÅD senere.", "NVE-SITUASJON senere."]);
+  A().querySelector('[data-key="why:3403-flood"]').click();
+  assert.equal(ex(), null);                                                 // pressed again: closed
+  stand.close();
+
+  // official text that the pipeline withheld is not shown; the explanation says so instead
+  const held = { ...FEED, withheld_text: "Official text withheld.", warnings: FEED.warnings.map(w => ({ ...w, withheld: true, official: [] })) };
+  const second = make(held);
+  await second.stand.open({ preset: "hamar" });
+  A().querySelector('[data-key="why:3403-flood"]').click();
+  assert.equal(A().querySelector(".st-explain").textContent, "Official text withheld.");
+  assert.doesNotMatch(A().textContent, /NVE-RÅD|NVE varsler fare/);        // neither NVE's withheld text nor a summary of it
+  second.stand.close();
+  assert.deepEqual([...seen.notices, ...second.seen.notices], []);
 });
