@@ -229,5 +229,42 @@
     "landslide.json": "ae4e728301fddf5f5c66e509b0bcdd03b48f877ef863b58572f18a02612ff293"
    }
   }
+ },
+ {
+  "run_id": 45356058396,
+  "run_url": "https://github.com/Chrislysen/innlandet-hazard-digest-exam/actions/runs/45356058396",
+  "event": "workflow_dispatch",
+  "branch": "main",
+  "created_at": "2026-11-24T08:26:00Z",
+  "conclusion": "success",
+  "record": {
+   "schema": 1,
+   "time_utc": "2026-11-24T08:26:10Z",
+   "git_commit": "526a878936c595da5ab09215bffbc6cc9174cfbf",
+   "workflow_run_url": "https://github.com/Chrislysen/innlandet-hazard-digest-exam/actions/runs/45356058396",
+   "backend": "template",
+   "simulate_outage": false,
+   "reset_kill": false,
+   "outcome": "all_clear",
+   "items": 0,
+   "covered_days": [
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26"
+   ],
+   "run_status": "pending_approval",
+   "approved": false,
+   "error": null,
+   "run_folder": "run_20261124_082610_587417",
+   "duration_s": 2.82,
+   "failure_streak_before": 0,
+   "failure_streak_after": 0,
+   "kill_file_exists_before": false,
+   "kill_file_exists": false,
+   "input_sha256": {
+    "flood.json": "6d476d6a092dc90be7db6dd96fdfc06bbeefa7901423d110e688398a6d6881d6",
+    "landslide.json": "a43593a9cb369fd35043e84224d4023a05c55095c5971851052d4135a0eb3130"
+   }
+  }
  }
 ]
