@@ -28,9 +28,9 @@ const FEED = { status: "approved", covered_days: ["2023-08-10", "2023-08-11", "2
 const SYNTH = { status: "approved", label: "SYNTHETIC TEST DATA", covered_days: ["2026-10-28", "2026-10-29", "2026-10-30"],
   warnings: [warning("3403", "Hamar", "flood", [day("2026-10-29", 2), day("2026-10-30", 3)])] };
 
-function make(feed, lang = "nb", stored = null, weather = undefined) {
+function make(feed, lang = "nb", stored = null, weather = undefined, snow = undefined) {
   // stored: what the browser holds of saved places; alerts: the system notifications the panel asked for
-  const seen = { notices: [], opened: [], demo: [], scenarios: 0, exits: 0, stored, refuseStore: false, alerts: [], alertState: "default", said: [], asked: 0 };
+  const seen = { notices: [], opened: [], demo: [], scenarios: 0, exits: 0, stored, refuseStore: false, alerts: [], alertState: "default", said: [], asked: 0, squares: [], snowOn: false };
   const state = { feed, lang, weather };
   const stand = createStand({
     view: { ok: false }, t: k => T[state.lang][k], lang: () => state.lang, feed: () => state.feed, hz: k => T[state.lang][k],
@@ -40,6 +40,9 @@ function make(feed, lang = "nb", stored = null, weather = undefined) {
     dayFactText: (w, d) => `${d}: ${w.hazard}`, fmtDay, fmtDayLong,
     announce: m => seen.said.push(m), changed: () => {}, notify: m => seen.notices.push(m),
     ...(weather === undefined ? {} : { weather: async () => { seen.asked++; return state.weather; } }),  // MET's warnings, as main.js hands them over
+    // NVE's snow model behind the app's own server: `snow` answers for a square, or throws; every square asked for is noted
+    ...(snow === undefined ? {} : { snow: async (x, y) => { seen.squares.push(`${x},${y}`); return snow(x, y); },
+      snowChoice: { read: () => seen.snowOn, write: on => { seen.snowOn = on; } } }),
     placeStore: { read: () => seen.stored, write: text => { if (seen.refuseStore) return false; seen.stored = text; return true; } },
     alertState: () => seen.alertState, askAlerts: async () => { seen.alertState = "granted"; return "granted"; },
     sendAlert: n => { seen.alerts.push(n); return seen.alertState === "granted"; },
@@ -494,4 +497,84 @@ test("in the synthetic situation the weather warnings are the labelled example, 
   const sent = seen.alerts.filter(a => /farevarsel for snø/.test(a.body));
   assert.equal(sent.length, 1);
   assert.match(sent[0].body, /^SYNTETISK TESTDATA: Gult farevarsel for snø, gjelder nå, til /);
+});
+
+// ---- NVE's modelled snow depth ---------------------------------------------------------------------------------------
+const ymd = (base, add) => { const d = new Date(`${base}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + add); return d.toISOString().slice(0, 10); };
+// the server's answer for a square: 6 cm today, a snowfall on the sixth day ahead, 14 cm on the ninth
+const snowDoc = (x, y) => { const today = "2026-11-24", depth = [5.8, 5.7, 5.6, 5.5, 5.4, 5.3, 5.5, 12.1, 12.3, 14.2, 14.3], fresh = [0, 0, 0, 0, 0, 0, 0.3, 7.3, 0.9, 2.9, 0.8];
+  return { ok: true, retrieved: "2026-11-24T17:00:00+00:00", source: "NVE seNorge", credit: "Kilde: NVE (seNorge)", cell: { x, y, masl: 810 }, today,
+    days: depth.map((v, i) => ({ date: ymd(today, i - 1), depth_cm: v, new_cm: fresh[i] })) }; };
+const snowSec = () => A().querySelector(".st-snow");
+
+test("snow depth is off until the person turns it on, and nothing about a place is asked for before that", async () => {
+  const { stand, seen } = make(CALM, "nb", HYTTA, undefined, async (x, y) => snowDoc(x, y));
+  await stand.open({ blank: true });
+  assert.deepEqual(seen.squares, []);
+  assert.match(mine().textContent, /Vis snødybde \(NVEs snømodell\)/);
+  assert.match(mine().textContent, /Da sendes kilometerruta stedet ligger i til NVE, gjennom appens tjener\. Navn og nøyaktig posisjon sendes ikke\./);
+  assert.match(mine().textContent, /Stedene lagres bare i denne nettleseren på denne enheten, og sendes ikke til noen\./);
+  assert.doesNotMatch(mine().textContent, /Snødybde \d/);
+  key("snow-on").click();
+  await until(() => /Snødybde 6 cm nå/.test(mine().textContent), "the snow depth");
+  assert.equal(seen.snowOn, true);                                        // the choice is kept for the next visit
+  assert.equal(seen.squares.length, 2);                                   // one square per saved place, and no more
+  assert.ok(seen.squares.every(q => /^\d+500,\d+500$/.test(q)), `only the centre of a square is sent: ${seen.squares}`);
+  const row = mine().querySelectorAll(".st-mine-row").map(r => r.textContent).find(x => /^Hytta/.test(x));
+  assert.match(row, /Snødybde 6 cm nå, ventet opptil 14 cm \S+ 3\. des\.$/);
+  assert.match(mine().textContent, /Snødybden er NVEs beregning for kilometerruta hvert sted ligger i, ikke en måling på stedet\./);
+  assert.match(mine().textContent, /Med snødybde slått på sendes kilometerruta hvert sted ligger i til NVE, ikke navn eller nøyaktig posisjon\./);
+  assert.doesNotMatch(mine().textContent, /sendes ikke til noen/);        // the earlier promise is no longer made once it is on
+  key("snow-off").click();
+  assert.equal(seen.snowOn, false);
+  assert.doesNotMatch(mine().textContent, /Snødybde \d/);
+});
+
+test("for a spot: the sentence, the days as columns with today and the highest day written, the numbers as a table, and what the numbers are", async () => {
+  const { stand, seen } = make(CALM, "nb", HYTTA, undefined, async (x, y) => snowDoc(x, y));
+  seen.snowOn = true;
+  await stand.open({ preset: "hamar" });
+  await until(() => snowSec() && /Snødybde 6 cm nå/.test(snowSec().textContent), "the snow depth");
+  assert.match(answer().querySelectorAll(".st-ans").map(x => x.textContent).find(x => /^Snø/.test(x)), /^SnøSnødybde 6 cm nå, ventet opptil 14 cm \S+ 3\. des\.$/);
+  const cols = snowSec().querySelectorAll(".st-snow-col");
+  assert.equal(cols.length, 11);
+  assert.equal(cols.filter(c => c.classList.contains("ahead")).length, 9);             // the nine days after today are the forecast
+  assert.equal(cols.filter(c => c.classList.contains("today")).length, 1);
+  assert.deepEqual(cols.map(c => c.querySelector("b").textContent).filter(Boolean), ["6", "14"]);   // today, and the highest day ahead
+  assert.equal(cols[1].querySelector("i").getAttribute("style"), "height:40%");        // 5.7 of 14.3 cm, on one scale from zero
+  assert.equal(cols[10].querySelector("i").getAttribute("style"), "height:100%");
+  assert.match(cols[10].getAttribute("title"), /3\. des\.: 14 cm$/);
+  assert.match(snowSec().textContent, /beregnet til og med i dagNVEs prognose/);
+  const rows = snowSec().querySelectorAll("tr").map(r => r.textContent);
+  assert.equal(rows.length, 12);
+  assert.match(rows[0], /^DagSnødybdeNysnø siste døgn$/);
+  assert.match(rows[8], /30\. nov\. \(prognose\)12 cm7 cm$/);
+  assert.match(snowSec().textContent, /NVEs snømodell \(seNorge\) for ruta på 1 × 1 km som stedet ligger i, 810 moh\. Beregnet, ikke målt på stedet: terreng og vind gir store lokale forskjeller\. Kilde: NVE \(seNorge\)\./);
+});
+
+test("when NVE's snow model cannot be had the app says so and shows no number; an empty answer counts the same", async () => {
+  for (const answer of [async () => { throw new Error("502"); }, async () => ({ ok: false, error: "source_unavailable" }),
+    async (x, y) => ({ ...snowDoc(x, y), days: snowDoc(x, y).days.map(d => ({ ...d, depth_cm: null })) })]) {
+    const { stand, seen } = make(CALM, "nb", HYTTA, undefined, answer);
+    seen.snowOn = true;
+    await stand.open({ preset: "hamar" });
+    await until(() => snowSec() && /Kan ikke hente/.test(snowSec().textContent), "the failure");
+    assert.match(snowSec().textContent, /Kan ikke hente snødybde for stedet nå\./);
+    assert.doesNotMatch(snowSec().textContent, /\d cm/);
+    assert.equal(snowSec().querySelectorAll(".st-snow-col").length, 0);
+    stand.close();
+  }
+});
+
+test("a spot outside the county gets no snow lookup, and with snow depth off a spot only offers the switch", async () => {
+  const a = make(CALM, "nb", null, undefined, async (x, y) => snowDoc(x, y));
+  a.seen.snowOn = true;
+  await a.stand.open({ lat: 59.9139, lon: 10.7522, raw: "59.9139,10.7522" });
+  assert.equal(snowSec(), null);
+  assert.deepEqual(a.seen.squares, []);
+  a.stand.close();
+  const b = make(CALM, "nb", null, undefined, async (x, y) => snowDoc(x, y));
+  await b.stand.open({ preset: "hamar" });
+  assert.match(snowSec().textContent, /^Snødybde herVis snødybde \(NVEs snømodell\)Da sendes kilometerruta/);
+  assert.deepEqual(b.seen.squares, []);
 });

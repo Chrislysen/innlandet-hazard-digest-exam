@@ -9,7 +9,7 @@ const src = name => readFileSync(new URL(`../../app/js/${name}`, import.meta.url
 const code = text => text.replace(/(^|\s)\/\/.*$/gm, "$1").replace(/\/\*[\s\S]*?\*\//g, "");
 const imports = text => [...text.matchAll(/^import\s[^;]*?from\s+"([^"]+)"/gm)].map(m => m[1]);
 
-const PURE = ["geo.js", "standpoint.js", "wet.js", "places.js", "landslide.js", "myplaces.js", "weather.js"];
+const PURE = ["geo.js", "standpoint.js", "wet.js", "places.js", "landslide.js", "myplaces.js", "weather.js", "snow.js"];
 
 test("the modules that decide what is said about a place use no page, map or network", () => {
   for (const name of PURE) {

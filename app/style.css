@@ -688,3 +688,26 @@ body.standing .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1) h
 .st-met-item h4 { margin: 10px 0 2px; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: #93a4c4; font-weight: 400; }
 .st-met-item p { margin: 0; font-size: .9rem; line-height: 1.4; }
 .st-met-area { color: #b6c2d4; margin-top: 6px !important; }
+/* ---- NVE's modelled snow depth: one tone for snow (lighter from the forecast on), text in the panel's own inks ------ */
+.st-mine-row .st-mine-line.snow { display: flex; gap: 8px; align-items: baseline; color: #e6edf7; font-weight: 400; }
+.st-snow-dot { flex: none; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #dfe8f5; }
+.st-ans.snow .st-ans-dot { background: #dfe8f5; border-color: #dfe8f5; }
+.st-snow { display: grid; gap: 8px; }
+.st-snow h3 { margin: 0; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: #93a4c4; font-weight: 400; }
+.st-snow-say { margin: 0; font-size: .95rem; line-height: 1.35; color: #fff; font-weight: 700; }
+.st-snow-ask { display: grid; gap: 6px; }
+.st-snow-bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 24px); gap: 2px; height: 104px; align-items: stretch; justify-content: start; }
+.st-snow-col { display: grid; grid-template-rows: 16px minmax(0, 1fr) 16px; justify-items: center; }
+.st-snow-col i { display: block; align-self: end; width: 100%; border-radius: 4px 4px 0 0; background: #dfe8f5; }
+.st-snow-col.ahead i { background: #8fa3c4; }
+.st-snow-col b { font-size: .68rem; line-height: 16px; color: #fff; white-space: nowrap; }
+.st-snow-col small { font-size: .62rem; line-height: 16px; color: #93a4c4; }
+.st-snow-col.today small { color: #fff; font-weight: 700; }
+.st-snow-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0; font-size: .75rem; color: #b6c2d4; }
+.st-snow-key i { width: 10px; height: 10px; border-radius: 2px; background: #dfe8f5; }
+.st-snow-key i.ahead { background: #8fa3c4; margin-left: 10px; }
+.st-snow-table summary { cursor: pointer; font-size: .8rem; color: #b6c2d4; min-height: 28px; }
+.st-snow-table table { width: 100%; border-collapse: collapse; font-size: .82rem; color: #e6edf7; }
+.st-snow-table th { text-align: left; font-weight: 400; color: #93a4c4; font-size: .7rem; padding: 4px 6px 4px 0; }
+.st-snow-table td { padding: 3px 6px 3px 0; border-top: 1px solid #26344f; }
+.st-snow-table tr.ahead td { color: #b6c2d4; }

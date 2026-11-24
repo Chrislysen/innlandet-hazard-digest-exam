@@ -1,6 +1,6 @@
 # Scripted check of the map in "Stand here"
 
-Written by `scripts/check_map.py` on 2026-11-24 16:41 UTC. Browser: Google Chrome 158.0.8127.37, headless, software rendering.
+Written by `scripts/check_map.py` on 2026-11-24 17:12 UTC. Browser: Google Chrome 158.0.8127.37, headless, software rendering.
 The page was served from this computer with a synthetic feed, and every address outside it was unreachable: no base map,
 no terrain, no building tiles, nothing asked of NVE. The checks are in `app/js/selftest.js`. They read what the map holds
 (layers, paint values, the camera, the pin, what is left after leaving); they do not judge how it looks.

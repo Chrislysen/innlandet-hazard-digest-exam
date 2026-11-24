@@ -18,8 +18,9 @@ import re
 import shutil
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import urlsplit
 
-from . import config, pipeline
+from . import config, pipeline, snow
 
 APP_DIR = config.ROOT / "app"
 FEED_DIR = APP_DIR / "feed"
@@ -269,9 +270,27 @@ def export() -> Path:
     return gen
 
 
+class AppHandler(http.server.SimpleHTTPRequestHandler):
+    """The static files of app/, plus GET /api/snow?x=..&y=.. (snow depth for a 1 km square, asked from NVE here because the
+    page cannot read NVE's answer). Every other request is handled exactly as the static handler does."""
+
+    def do_GET(self):
+        parts = urlsplit(self.path)
+        if parts.path != "/api/snow":
+            return super().do_GET()
+        code, obj = snow.lookup_query(parts.query)
+        body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+
 def serve(port: int = 8000, lan: bool = False):
     host = "0.0.0.0" if lan else "127.0.0.1"
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(APP_DIR))
+    handler = functools.partial(AppHandler, directory=str(APP_DIR))
     with http.server.ThreadingHTTPServer((host, port), handler) as httpd:
         print(f"serving {APP_DIR} on http://{'<this-pc-ip>' if lan else '127.0.0.1'}:{port}  (Ctrl+C to stop)")
         httpd.serve_forever()

@@ -11,6 +11,7 @@ import { slidesNear } from "./landslide.js";
 import { search, typeLabel } from "./places.js";
 import { MAX_PLACES, NAME_MAX, parseStore, serialise, addPlace, renamePlace, removePlace, findNear, statusOf, changesSince, markSeen, seenOf, withSeen, byConcern } from "./myplaces.js";
 import { alertsAt } from "./weather.js";
+import { cellOf, readSnow, snowSummary } from "./snow.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const svg = (tag, attrs, txt) => {
@@ -36,7 +37,7 @@ export function createStand(ctx) {
     msg: null, orbiting: false, seq: 0, busy: false, query: "", places: undefined, flomakt: false, flomaktChosen: false, zoom: "street",
     explain: null, areaOf: null,  // the warning whose explanation is open; the warning whose whole area the map shows
     climate: false, climateChosen: false, wantClimate: false,
-    mine: null, news: [], naming: null, weather: null };  // mine: the saved places; news: what is new for them; naming: the open name or remove form; weather: MET's warnings  // climate: draw NVE's areas calculated with a climate surcharge
+    mine: null, news: [], naming: null, weather: null, snowOn: false, snow: new Map() };  // snow: NVE's answers per square  // mine: the saved places; news: what is new for them; naming: the open name or remove form; weather: MET's warnings  // climate: draw NVE's areas calculated with a climate surcharge
   let sm = null;
   const api = { get active() { return st.active; } };
 
@@ -76,6 +77,7 @@ export function createStand(ctx) {
     if (!st.active) return;
     if (!st.munis) { st.msg = t("stNoOutlines"); renderAll(); return; }
     st.mine = parseStore(ctx.placeStore.read()); st.news = []; st.naming = null; st.weather = null;
+    st.snowOn = !!ctx.snow && ctx.snowChoice.read();
     syncMine();
     askWeather();
     renderAll();
@@ -309,7 +311,7 @@ export function createStand(ctx) {
       kids.push(h("p", { class: "st-hint" }, ctx.view.ok ? t("stTap") : t("stNoMapHint")));
       kids.push(feedStatus());  // a feed that says nothing is said so on the first screen, before any place is chosen
       kids.push(showing(null));
-    } else if (ready) kids.push(mineBlock(), showing(f), warningSection(f), metSection(f));
+    } else if (ready) kids.push(mineBlock(), showing(f), warningSection(f), metSection(f), snowSection(f));
     a.replaceChildren(...kids.filter(Boolean));
   }
 
@@ -347,7 +349,7 @@ export function createStand(ctx) {
   }
 
   function answerCard(f) {
-    const p = st.pin, rows = [[t("stAnsW"), warningAnswer(f)], [t("stAnsM"), metAnswer(f)], [t("stAnsF"), floodAnswer(f)], [t("stAnsS"), slideAnswer()]].filter(r => r[1]);
+    const p = st.pin, rows = [[t("stAnsW"), warningAnswer(f)], [t("stAnsM"), metAnswer(f)], [t("stAnsSnow"), snowAnswer(f)], [t("stAnsF"), floodAnswer(f)], [t("stAnsS"), slideAnswer()]].filter(r => r[1]);
     return h("section", { class: "st-answer", "aria-labelledby": "st-ans-h" },
       h("div", { class: "st-ans-place", id: "st-ans-h" }, h("b", { class: "st-name" }, (savedHere() || {}).name || p.label || t("stPinned")),
         h("span", { class: "st-muni" }, f.muni ? t("stMuni")(f.muni.name) : t("stOutside")),
@@ -470,6 +472,67 @@ export function createStand(ctx) {
 
   const setDay = d => { st.day = d; applyMap(); renderAll(); ctx.changed(); ctx.announce(ctx.fmtDayLong(d, L())); };
 
+  // ---- NVE's modelled snow depth for the square kilometre a place lies in (seNorge), today and the days ahead ----------
+  // Off until the person turns it on, because looking a place up tells NVE which square it lies in (through the app's own
+  // server; the name and the exact position are not sent). The numbers are NVE's, past days and forecast alike: the app
+  // adds nothing and judges nothing, and says so when they cannot be had.
+  const cm = v => (v > 0 && v < 0.5 ? t("stSnowTrace") : fmtNum(Math.round(v)));
+  function snowFor(lat, lon) {  // -> { kind: "off" | "loading" | "unable" | "ok", snow, sum }
+    if (!st.snowOn || !ctx.snow) return { kind: "off" };
+    const c = cellOf(lat, lon);
+    if (!c) return { kind: "unable" };
+    const k = `${c.x},${c.y}`, have = st.snow.get(k);
+    if (have && !(have.kind === "unable" && Date.now() - have.at > 60000)) return have;  // a failure is asked again after a minute
+    const waiting = { kind: "loading" };
+    st.snow.set(k, waiting);
+    const read = doc => { const r = readSnow(doc), sum = r.ok ? snowSummary(r) : null; return sum && sum.now ? { kind: "ok", snow: r, sum } : { kind: "unable", at: Date.now() }; };
+    ctx.snow(c.x, c.y).then(read, () => ({ kind: "unable", at: Date.now() })).then(v => { st.snow.set(k, v); if (st.active) renderAll(); });
+    return waiting;
+  }
+  function snowText(s) {
+    if (s.kind === "loading") return t("stSnowLoading");
+    if (s.kind !== "ok") return t("stSnowUnable");
+    const u = s.sum, last = s.snow.days.filter(d => d.ahead && d.depth !== null).pop();
+    const then = u.peak && u.peak.depth > u.now.depth + 0.5 ? `, ${t("stSnowUpTo")(cm(u.peak.depth), ctx.fmtDay(u.peak.date, L()))}`
+      : last ? `, ${t("stSnowThen")(cm(last.depth), ctx.fmtDay(last.date, L()))}` : "";
+    return stop(`${t("stSnowNow")(cm(u.now.depth))}${then}`);
+  }
+  function setSnow(on) {
+    st.snowOn = on; ctx.snowChoice.write(on);
+    ctx.announce(t(on ? "stSnowIsOn" : "stSnowIsOff"));
+    renderAll();
+  }
+  const snowSwitch = () => (!ctx.snow ? null : st.snowOn
+    ? h("div", { class: "st-row2" }, h("button", { type: "button", class: "st-chip", "data-key": "snow-off", onclick: () => setSnow(false) }, t("stSnowOff")))
+    : h("div", { class: "st-snow-ask" }, h("div", { class: "st-row2" }, h("button", { type: "button", class: "st-chip accent", "data-key": "snow-on", onclick: () => setSnow(true) }, t("stSnowOn"))),
+      h("p", { class: "st-note" }, t("stSnowConsent"))));
+
+  // the days as columns on one scale: lighter from today's forecast on, the value written on today and on the highest day ahead
+  function snowStrip(s) {
+    const days = s.snow.days.filter(d => d.depth !== null), top = Math.max(10, ...days.map(d => d.depth)), u = s.sum;
+    const said = d => d.date === u.now.date || (u.peak && d.date === u.peak.date && u.peak.depth > u.now.depth + 0.5);
+    return h("div", { class: "st-snow-bars", role: "img", "aria-label": snowText(s) }, ...days.map(d =>
+      h("span", { class: `st-snow-col${d.ahead ? " ahead" : ""}${d.date === s.snow.today ? " today" : ""}`, title: `${ctx.fmtDay(d.date, L())}: ${cm(d.depth)} cm` },
+        h("b", null, said(d) ? cm(d.depth) : ""), h("i", { style: `height:${Math.max(2, Math.round((d.depth / top) * 100))}%` }),
+        h("small", null, String(Number(d.date.slice(8)))))));
+  }
+  function snowSection(f) {
+    if (!f.muni || !ctx.snow) return null;
+    const s = snowFor(st.pin.lat, st.pin.lon), head = h("h3", { id: "st-snow-h" }, t("stSnowTitle"));
+    if (s.kind === "off") return h("section", { class: "st-snow", "aria-labelledby": "st-snow-h" }, head, snowSwitch());
+    if (s.kind !== "ok") return h("section", { class: "st-snow", "aria-labelledby": "st-snow-h" }, head, h("p", { class: "st-note", role: "status" }, snowText(s)), snowSwitch());
+    const days = s.snow.days.filter(d => d.depth !== null);
+    return h("section", { class: "st-snow", "aria-labelledby": "st-snow-h" }, head, h("p", { class: "st-snow-say" }, snowText(s)), snowStrip(s),
+      h("p", { class: "st-snow-key" }, h("i", { class: "now" }), t("stSnowKeyNow"), h("i", { class: "ahead" }), t("stSnowKeyAhead")),
+      h("details", { class: "st-snow-table" }, h("summary", null, t("stSnowTable")),
+        h("table", null, h("thead", null, h("tr", null, h("th", null, t("stSnowDay")), h("th", null, t("stSnowDepth")), h("th", null, t("stSnowFresh")))),
+          h("tbody", null, ...days.map(d => h("tr", { class: d.ahead ? "ahead" : "" }, h("td", null, `${ctx.fmtDay(d.date, L())}${d.ahead ? ` (${t("stSnowAhead")})` : ""}`),
+            h("td", null, `${cm(d.depth)} cm`), h("td", null, d.fresh === null ? "–" : `${cm(d.fresh)} cm`)))))),
+      h("p", { class: "st-note" }, `${stop(t("stSnowNote")(s.snow.masl === null ? null : fmtNum(Math.round(s.snow.masl))))} ${t("stSnowCredit")}`), snowSwitch());
+  }
+  const snowAnswer = f => { if (!f.muni || !st.snowOn || !ctx.snow) return null; const s = snowFor(st.pin.lat, st.pin.lon);
+    return { cls: s.kind === "ok" ? "snow" : "unk", text: snowText(s) }; };
+
   // ---- the Meteorological Institute's danger warnings (snow, wind, rain, ice) ---------------------------------------
   // Read for the whole county straight from MET (main.js) and matched here to the pinned spot and to the saved places.
   // MET's own name, level, period and texts are shown; the app adds nothing to them. In the synthetic situation the
@@ -538,7 +601,7 @@ export function createStand(ctx) {
         h("summary", null, h("i", { class: "st-met-dot", "aria-hidden": "true" }), h("b", null, a.name || a.event), ` · ${lvWord(a.level)} · ${metWhen(a)}`),
         a.area ? h("p", { class: "st-met-area" }, a.area) : null,
         ...part(t("stExSit"), a.description), ...part(t("stExCons"), a.consequences), ...part(t("stExAdvice"), a.instruction))),
-      h("p", { class: "st-note" }, t(metExample() ? "stMetExample" : "stMetCredit")));
+      metExample() ? null : h("p", { class: "st-note" }, t("stMetCredit")));
   }
 
   // ---- my places: a few spots the person has saved under a name, kept in this browser only ---------------------------
@@ -634,8 +697,10 @@ export function createStand(ctx) {
             isNew(p.id) ? h("span", { class: "st-new" }, t("stNewTag")) : null),
           h("span", { class: "st-mine-line" }, ...(n ? [exampleTag(), " ", newsText(n)] : [mineLine(s)])),
           as.length ? h("span", { class: `st-mine-line met l${as[0].level}` }, h("i", { class: "st-met-dot", "aria-hidden": "true" }),
-            h("span", null, `${metText(as[0])}${as.length > 1 ? ` ${t("stMetMore")(as.length - 1)}` : ""}`)) : null)); })),
-      metStatus(), alertsLine(), h("p", { class: "st-note" }, t("stMinePrivacy")));
+            h("span", null, `${metText(as[0])}${as.length > 1 ? ` ${t("stMetMore")(as.length - 1)}` : ""}`)) : null,
+          st.snowOn && ctx.snow ? h("span", { class: "st-mine-line snow" }, h("i", { class: "st-snow-dot", "aria-hidden": "true" }), h("span", null, snowText(snowFor(p.lat, p.lon)))) : null)); })),
+      metStatus(), st.snowOn && ctx.snow ? h("p", { class: "st-note" }, t("stSnowListNote")) : null, snowSwitch(), alertsLine(),
+      h("p", { class: "st-note" }, t(st.snowOn && ctx.snow ? "stMinePrivacySnow" : "stMinePrivacy")));
   }
 
   function finishNaming(f) {

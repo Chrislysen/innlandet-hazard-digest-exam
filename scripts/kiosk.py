@@ -41,6 +41,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 from hazard import app as hazard_app, config, evaluate, fetch, normalize, pipeline, validate  # noqa: E402
+from hazard import snow as hazard_snow  # noqa: E402
 import recheck_attempts  # noqa: E402
 import stress_replay  # noqa: E402
 
@@ -700,6 +701,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 self._json(glass_case((q.get("run") or [""])[0], (q.get("id") or [""])[0]))
             except GlassError as e:
                 self._json({"error": str(e)}, e.code)
+        elif path == "/app/api/snow":  # read-only, so it may be reached from the local network like the rest of /app/
+            code, obj = hazard_snow.lookup_query(urlsplit(self.path).query)
+            self._json(obj, code)
         elif path == "/app":
             self.send_response(302)
             self.send_header("Location", "/app/")

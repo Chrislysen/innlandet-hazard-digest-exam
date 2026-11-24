@@ -61,7 +61,8 @@ Rules this mode keeps:
 - **Privacy:** the position and the search stay in the browser. Places a person saves are kept in the browser's own
   store on that device and are sent nowhere. The map services (Kartverket, NVE, OpenFreeMap) see which part of the map is
   loaded, as with any web map; the Meteorological Institute sees a request for the county's warnings, which says nothing
-  about the places.
+  about the places. Snow depth is the one thing that says where a place is, to the nearest kilometre square, and only
+  when the person has turned it on.
 
 ### My places
 A person can save a spot under a name of their own (up to 12: the cabin, their parents' home) and follow it.
@@ -85,10 +86,27 @@ A person can save a spot under a name of their own (up to 12: the cabin, their p
   places then last until the page is closed.
 - **How it was checked:** 66 tests of the saved-places rules and 22 of the reader for MET's answer (with three real
   alerts for Innlandet from November 2026 as a fixture), 10 tests of the panel run under node, and the map check.
+- **Snow depth, if the person turns it on:** NVE's snow model (seNorge) has a value for every square kilometre of the
+  country, for past days and about nine days ahead. A place then shows the depth today and the highest depth ahead, and
+  the pinned spot shows the days as columns on one scale (today's and the highest written out, the forecast in a lighter
+  tone), the same numbers as a table, the height above sea level of the square, and the reminder that this is calculated
+  for a 1 km square, not measured at the place. The numbers are NVE's; the app adds none and sets no limit for "a lot".
+  - **Off by default,** because a lookup tells NVE which square a place lies in. The page sends only the centre of the
+    square (never the name or the exact position), and says so before it is turned on. The choice is kept in the browser.
+  - **Through the app's own server.** NVE's service (`gts.nve.no`) cannot be read by a web page, so the page asks
+    `api/snow` on the server it came from (`src/hazard/snow.py`, served by `python -m hazard app serve` and by the
+    demonstration site). The server accepts only the centre of a square inside a box around Innlandet, asks NVE for two
+    series (depth and new snow), keeps an answer for an hour, fetches at most 30 squares a minute, and answers
+    "unavailable" for anything from NVE that does not add up. It cannot be used to fetch anything else.
+  - **What is not known:** NVE's documentation does not say which 24 hours a daily value covers, and its answer does not
+    mark where the forecast begins. The app treats the days after today as forecast and says "NVE's forecast" for them.
+  - **How it was checked:** the coordinate conversion agrees with NVE's own station positions within 0.92 m over 60
+    points; 26 tests of the reader, 40 of the server (with a stand-in for NVE), 4 of the panel; and one run in a real
+    browser against NVE on 24 November 2026 (four squares, each answered).
 - **Not shown: measured snow depth.** NVE's measurement service has six active snow-depth stations in Innlandet, in four
   municipalities. Of the app's 1,306 named places, 75 lie within 30 km of one, and one station reported the same value
   (106.2 cm) on every day from 14 to 24 November 2026. A number for 6 % of the places is not an answer for the county,
-  so it was left out; "a lot of snow" is told through MET's snow warning, which covers the whole county.
+  so the model for every square is used instead; "a lot of snow" as a warning is MET's snow warning.
 
 How it was checked: municipality, inside or outside an area, and distance agree with an independent shapely
 calculation for 85 points and 595 checks, covering both sets of zones
@@ -156,6 +174,7 @@ touched. Details and take URLs for recording: [`docs/DEMO.md`](DEMO.md).
 | Registered landslide events | NVE Skredhendelser map service (`scripts/fetch_landslide_data.py`) | Kilde: NVE |
 | Flood levels for Mjøsa | NVE report 3/2025, Table 1-1 | NVE |
 | Weather danger warnings | MET Norway, MetAlerts 2.0 (read live by the app, not stored) | Meteorologisk institutt; CC BY 4.0 |
+| Snow depth, modelled | NVE seNorge, GridTimeSeries (asked by the app's server per square, kept one hour) | Kilde: NVE (seNorge); NLOD |
 | Municipality outlines, base map | Kartverket | © Kartverket (base map tiles loaded online, not bundled) |
 | Terrain | Terrarium elevation tiles (AWS Open Data) | Tilezen Joerd; includes data from Kartverket |
 | Map library | MapLibre GL JS 4.7.1 (`app/vendor/`) | BSD-3-Clause |

@@ -50,7 +50,7 @@ landslides) comes from NVE's map data, bundled or loaded as NVE's own map images
 
 | Layer | Modules (`app/js/`) | May touch | Tested by |
 |---|---|---|---|
-| Facts about a place (pure) | `geo.js`, `standpoint.js`, `wet.js`, `places.js`, `landslide.js`, `myplaces.js` (saved places and what is new for them), `weather.js` (MET's danger warnings) | numbers and data only: no page, no map, no network | node unit tests; `scripts/check_standpoint.py` against shapely (85 points, 595 checks) |
+| Facts about a place (pure) | `geo.js`, `standpoint.js`, `wet.js`, `places.js`, `landslide.js`, `myplaces.js` (saved places and what is new for them), `weather.js` (MET's danger warnings), `snow.js` (the square a place lies in, and NVE's snow series) | numbers and data only: no page, no map, no network | node unit tests; `scripts/check_standpoint.py` against shapely (85 points, 595 checks) |
 | Panel | `standui.js` | the page, through one small helper | `tests/js/standui.test.mjs`: the panel run under node with a stand-in for the page and the real bundled data, through every feed state |
 | Map | `mapview.js`, `standmap.js` | the map library (MapLibre GL JS, vendored) | `scripts/check_map.py`: a scripted run in headless Chrome at desktop and phone size with every outside service unreachable (`logs/map_check.md`); how it looks, by eye |
 

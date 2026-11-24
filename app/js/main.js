@@ -71,6 +71,14 @@ async function boot() {
     announce, changed: () => updateHash(), notify: showStandNotice,
     // saved places stay in this browser; a browser that refuses storage gets a list that lasts until the page is closed
     weather: loadWeather,
+    // NVE's modelled snow depth for one square kilometre, asked through this site's own server (NVE's service cannot be read
+    // by a page directly). Only asked when the person has turned snow depth on; the choice is kept in this browser.
+    snow: async (x, y) => {
+      const stopper = new AbortController(), timer = setTimeout(() => stopper.abort(), 25000);
+      try { return await getJSON(`api/snow?x=${x}&y=${y}`, stopper.signal); } finally { clearTimeout(timer); }
+    },
+    snowChoice: { read: () => { try { return localStorage.getItem("farevarsel.snow.v1") === "1"; } catch (e) { return false; } },
+      write: on => { try { if (on) localStorage.setItem("farevarsel.snow.v1", "1"); else localStorage.removeItem("farevarsel.snow.v1"); } catch (e) { /* kept for this visit only */ } } },
     placeStore: { read: () => { try { return localStorage.getItem(STORE_KEY); } catch (e) { return null; } },
       write: text => { try { localStorage.setItem(STORE_KEY, text); return true; } catch (e) { return false; } } },
     alertState: () => (!("Notification" in window) || !window.isSecureContext ? "none" : Notification.permission),
