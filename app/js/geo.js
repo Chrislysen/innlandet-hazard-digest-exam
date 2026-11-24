@@ -136,3 +136,14 @@ export function roundDistance(m) {
   if (m < 10000) return { unit: "km", value: Math.round(m / 100) / 10 };
   return { unit: "km", value: Math.round(m / 1000) };
 }
+
+// ---- terrain tiles (Terrarium encoding) ---------------------------------------------------------------------------------
+// the web-mercator tile that holds a point at zoom z, and the pixel inside it: { z, x, y, px, py }
+export function tileOf(lat, lon, z, size = 256) {
+  const n = 2 ** z, la = Math.max(-85.0511, Math.min(85.0511, lat)) * Math.PI / 180;
+  const fx = ((lon + 180) / 360) * n, fy = (1 - Math.asinh(Math.tan(la)) / Math.PI) / 2 * n;
+  const x = Math.max(0, Math.min(n - 1, Math.floor(fx))), y = Math.max(0, Math.min(n - 1, Math.floor(fy)));
+  return { z, x, y, px: Math.max(0, Math.min(size - 1, Math.floor((fx - x) * size))), py: Math.max(0, Math.min(size - 1, Math.floor((fy - y) * size))) };
+}
+// metres above sea level from one Terrarium pixel
+export const terrariumHeight = (r, g, b) => r * 256 + g + b / 256 - 32768;

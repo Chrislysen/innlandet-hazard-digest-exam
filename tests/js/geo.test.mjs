@@ -132,3 +132,17 @@ test("compass8 and roundDistance", () => {
   assert.deepEqual(G.roundDistance(3449), { unit: "km", value: 3.4 });
   assert.deepEqual(G.roundDistance(34400), { unit: "km", value: 34 });
 });
+
+test("the terrain tile and pixel of a point follow the web-mercator tile scheme", () => {
+  assert.deepEqual(G.tileOf(0, 0, 0), { z: 0, x: 0, y: 0, px: 128, py: 128 });
+  assert.deepEqual(G.tileOf(61.8372, 8.5667, 12), { z: 12, x: 2145, y: 1146, px: 120, py: 116 });     // Lom
+  assert.deepEqual(G.tileOf(60.79353, 11.06359, 12), { z: 12, x: 2173, y: 1171, px: 225, py: 50 });   // Hamar, by the lake
+  const edge = G.tileOf(89.9, 179.9999, 3);
+  assert.ok(edge.x === 7 && edge.y === 0 && edge.px <= 255 && edge.py >= 0);
+});
+
+test("Terrarium pixels decode to metres above sea level", () => {
+  assert.equal(G.terrariumHeight(128, 0, 0), 0);
+  assert.equal(G.terrariumHeight(129, 120, 179), 376 + 179 / 256);       // the pixel of the Lom tile above: 376.7 m
+  assert.equal(G.terrariumHeight(127, 255, 0), -1);
+});

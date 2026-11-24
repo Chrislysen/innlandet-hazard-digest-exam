@@ -103,3 +103,37 @@ test("zoneFacts respects zone states: verified-empty is not 'outside', unavailab
   const broken = await S.zoneFacts(60.3, 10.3, "A", munis, { zonesIndex: { error: "x" }, loadZones });
   assert.deepEqual(Object.values(broken.periods).map(p => p.kind), ["unavailable", "unavailable", "unavailable"]);
 });
+
+test("zones calculated with a climate surcharge are a separate set with their own index and files", async () => {
+  const munis = { type: "FeatureCollection", features: [{ type: "Feature", properties: { id: "A", name: "A", bbox: [10, 60, 11, 61], center: [10.5, 60.5] },
+    geometry: { type: "Polygon", coordinates: [[[10, 60], [11, 60], [11, 61], [10, 61], [10, 60]]] } }] };
+  const box = (x, y, d) => ({ type: "Polygon", coordinates: [[[x, y], [x + d, y], [x + d, y + d], [x, y + d], [x, y]]] });
+  const fc = (y, g, extra = {}) => ({ type: "FeatureCollection", features: [{ type: "Feature", properties: { return_period: y, objectid: 1, ...extra }, geometry: g }] });
+  // today's climate: a 200-year area far from the point; with the surcharge: a 200-year area around the point
+  const zonesIndex = { municipalities: { A: { status: "available", periods: { 20: "verified-empty", 200: "available", 1000: "verified-empty" } } },
+    climate: { municipalities: { A: { status: "available", periods: { 20: "verified-empty", 200: "available", 1000: "verified-empty" } } } } };
+  const ctx = { zonesIndex, loadZones: async () => fc(200, box(10.8, 60.8, 0.05)), loadClimateZones: async () => fc(200, box(10.4, 60.4, 0.2), { climate: true }) };
+  const f = await S.standFacts(60.5, 10.5, munis, ctx);
+  assert.equal(f.zones.periods[200].kind, "outside");
+  assert.ok(f.zones.periods[200].d > 20000 && f.zones.periods[200].at.length === 2);
+  assert.equal(f.climate.periods[200].kind, "inside");
+  assert.equal(f.climate.periods[20].kind, "empty");
+  assert.deepEqual(S.availablePeriods(f.zones), [200]);
+  assert.deepEqual(S.availablePeriods(f.climate), [200]);
+  assert.equal(S.zonesNear(f.zones), false);          // nothing of today's set says anything about this spot
+  assert.equal(S.zonesNear(f.climate), true);
+  assert.equal(S.zonesNear(f.zones, 50000), true);
+  assert.equal(S.zonesNear(null), false);
+  assert.deepEqual(S.availablePeriods(null), []);
+
+  // an index without a climate part: nothing is known, which is not the same as a failed fetch
+  const old = await S.standFacts(60.5, 10.5, munis, { zonesIndex: { municipalities: zonesIndex.municipalities }, loadZones: ctx.loadZones });
+  assert.deepEqual(Object.values(old.climate.periods).map(p => p.kind), ["unknown", "unknown", "unknown"]);
+  // climate files that cannot be read
+  const down = await S.standFacts(60.5, 10.5, munis, { zonesIndex, loadZones: ctx.loadZones, loadClimateZones: async () => { throw new Error("offline"); } });
+  assert.equal(down.climate.periods[200].kind, "unavailable");
+  assert.equal(down.zones.periods[200].kind, "outside");
+  // the whole index failed
+  const none = await S.standFacts(60.5, 10.5, munis, { zonesIndex: { error: "x" }, loadZones: ctx.loadZones });
+  assert.deepEqual([none.zones.periods[20].kind, none.climate.periods[20].kind], ["unavailable", "unavailable"]);
+});

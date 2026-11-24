@@ -69,13 +69,20 @@ export function createMapView(host, onIssue) {
   }
   view.ok = true;
   view.map = map;
+  view.demTiles = DEM;
   map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
   map.on("error", e => {
     const src = e && (e.sourceId || (e.source && e.source.id));
     if (src === "topo") issue("basemapDown");
     else if (src === "akt") issue("aktDown");
-    else if (src === "dem" || src === "dem2") { issue("terrainDown"); if (view.mode === "3d") view.setMode("2d"); }
+    else if (src === "stand-bld") issue("buildingsDown");
+    else if (src === "stand-flomakt") issue("flomaktDown");
+    else if (src === "dem" || src === "dem2") {
+      // "Stand here" keeps its view when a terrain tile fails: the ground is drawn flat there, everything else still works
+      if (view.standing) { issue("terrainGaps"); console.warn("terrain tile failed", e && e.error && e.error.message); }
+      else { issue("terrainDown"); if (view.mode === "3d") view.setMode("2d"); }
+    }
   });
   map.on("webglcontextlost", () => issue("mapFailed"));
   map.once("idle", () => {

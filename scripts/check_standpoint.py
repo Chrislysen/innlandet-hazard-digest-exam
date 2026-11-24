@@ -85,19 +85,31 @@ def load(path):
 MUNIS = {f["properties"]["id"]: f for f in load(DATA / "municipalities.geojson")["features"]}
 MGEOM = {i: shape(f["geometry"]) for i, f in MUNIS.items()}
 MUTM = {i: to_utm(g) for i, g in MGEOM.items()}
-INDEX = load(DATA / "floodzones" / "index.json")["municipalities"]
-_zcache: dict[str, list] = {}
+_INDEX = load(DATA / "floodzones" / "index.json")
+INDEX = _INDEX["municipalities"]
+CINDEX = (_INDEX.get("climate") or {}).get("municipalities", {})   # NVE's zones calculated with a climate surcharge
+_zcache: dict[tuple, list] = {}
 
 
-def zones(mid):
-    if mid not in _zcache:
-        fc = load(DATA / "floodzones" / f"{mid}.geojson")
+def usable(geometry):
+    """shapely shape of a stored zone; rings that rounding left with fewer than 4 points are dropped, as geo.js ignores them"""
+    polys = [geometry["coordinates"]] if geometry["type"] == "Polygon" else geometry["coordinates"]
+    keep = [[r for r in p if len(r) >= 4] for p in polys]
+    keep = [p for p in keep if p]
+    return shape({"type": "MultiPolygon", "coordinates": keep}) if keep else None
+
+
+def zones(mid, climate=False):
+    key = (mid, climate)
+    if key not in _zcache:
+        fc = load(DATA / "floodzones" / ("climate" if climate else "") / f"{mid}.geojson")
         rows = []
         for f in fc["features"]:
-            g = shape(f["geometry"])
-            rows.append((str(f["properties"]["return_period"]), f["properties"]["objectid"], g, to_utm(g)))
-        _zcache[mid] = rows
-    return _zcache[mid]
+            g = usable(f["geometry"])
+            if g is not None and not g.is_empty:
+                rows.append((str(f["properties"]["return_period"]), f["properties"]["objectid"], g, to_utm(g)))
+        _zcache[key] = rows
+    return _zcache[key]
 
 
 def js_presets():
@@ -110,7 +122,8 @@ def js_presets():
 
 
 # ---- the expected answer ----------------------------------------------------------------------------------------
-def expected(lat, lon):
+def expected(lat, lon, climate=False):
+    index = CINDEX if climate else INDEX
     pt = Point(lon, lat)
     mid = next((i for i, g in MGEOM.items() if g.contains(pt) or g.touches(pt)), None)
     ex = {"muni": mid, "periods": {}}
@@ -119,13 +132,16 @@ def expected(lat, lon):
     if mid is None:
         ex["periods"] = {y: {"kind": "unknown"} for y in PERIODS}
         return ex, p_utm
-    ent = INDEX[mid]
+    ent = index.get(mid)
+    if ent is None:
+        ex["periods"] = {y: {"kind": "unknown"} for y in PERIODS}
+        return ex, p_utm
     has = lambda x: x and x["status"] in ("available", "partial")  # noqa: E731
-    near = [i for i in MUTM if i != mid and has(INDEX.get(i)) and MUTM[i].distance(p_utm) / scale_k(p_utm.x) <= NEAR_M]
+    near = [i for i in MUTM if i != mid and has(index.get(i)) and MUTM[i].distance(p_utm) / scale_k(p_utm.x) <= NEAR_M]
     ids = ([mid] if has(ent) else []) + near
     seen, feats = set(), []
     for i in ids:
-        for y, oid, g, gu in zones(i):
+        for y, oid, g, gu in zones(i, climate):
             if (y, oid) not in seen:
                 seen.add((y, oid)); feats.append((y, g, gu))
     for y in PERIODS:
@@ -198,6 +214,22 @@ def make_points():
         lat = y + d * math.cos(a) / 111195.0
         lon = x + d * math.sin(a) / (111195.0 * math.cos(math.radians(y)))
         pts.append((f"{int(d)} m from a zone vertex, {MUNIS[mid]['properties']['name']}", lat, lon))
+    # NVE's zones with a climate surcharge: a town that only they cover, municipalities that have no other zones, and
+    # points beside the edges of such zones
+    pts.append(("Otta centre (only the klima zones cover it)", 61.7712, 9.5352))
+    for mid in ["3440", "3435", "3449", "3416"]:
+        lat, lon = random_in(rng, mid)
+        pts.append((f"random in {MUNIS[mid]['properties']['name']} (klima zones only)", lat, lon))
+    for mid in ["3437", "3440", "3405", "3434", "3441", "3454"]:
+        rows = zones(mid, True)
+        _, _, g, _ = rng.choice(rows)
+        part = g.geoms[0] if g.geom_type == "MultiPolygon" else g
+        coords = list(part.exterior.coords)
+        x, y = coords[rng.randrange(len(coords))]
+        d, a = rng.uniform(5, 800), rng.uniform(0, 2 * math.pi)
+        lat = y + d * math.cos(a) / 111195.0
+        lon = x + d * math.sin(a) / (111195.0 * math.cos(math.radians(y)))
+        pts.append((f"{int(d)} m from a klima zone vertex, {MUNIS[mid]['properties']['name']}", lat, lon))
     # beside municipality borders
     for a_, b_ in [("3403", "3411"), ("3405", "3441"), ("3446", "3447"), ("3407", "3443")]:
         line = MGEOM[a_].boundary.intersection(MGEOM[b_].buffer(1e-4))
@@ -223,12 +255,13 @@ const munis = JSON.parse(fs.readFileSync(root + "/app/data/municipalities.geojso
 const zonesIndex = JSON.parse(fs.readFileSync(root + "/app/data/floodzones/index.json", "utf8"));
 const cache = new Map();
 const loadZones = async id => { if (!cache.has(id)) cache.set(id, JSON.parse(fs.readFileSync(`${root}/app/data/floodzones/${id}.geojson`, "utf8"))); return cache.get(id); };
+const loadClimateZones = async id => { const k = "c" + id; if (!cache.has(k)) cache.set(k, JSON.parse(fs.readFileSync(`${root}/app/data/floodzones/climate/${id}.geojson`, "utf8"))); return cache.get(k); };
 const levels = new Map(input.levels.map(([id, lv]) => [id, { level: lv, hazards: ["flood"] }]));
 const out = [];
 for (const p of input.points) {
-  const f = await sp.standFacts(p.lat, p.lon, munis, { zonesIndex, loadZones });
+  const f = await sp.standFacts(p.lat, p.lon, munis, { zonesIndex, loadZones, loadClimateZones });
   const ar = sp.around(p.lat, p.lon, munis, levels, 50000).map(i => ({ id: i.id, level: i.level, d: i.d, inside: i.inside }));
-  out.push({ muni: f.muni && f.muni.id, periods: f.zones.periods, around: ar });
+  out.push({ muni: f.muni && f.muni.id, periods: f.zones.periods, climate: f.climate.periods, around: ar });
 }
 console.log(JSON.stringify(out));
 """
@@ -255,29 +288,31 @@ def main():
         cells, problems = [], []
         if ex["muni"] != g["muni"]:
             problems.append(f"municipality {ex['muni']} vs {g['muni']}")
-        for y in PERIODS:
-            e, j = ex["periods"][y], g["periods"][y]
-            checks += 1
-            good = e["kind"] == j["kind"]
-            note = ""
-            if good and e["kind"] == "outside":
-                good = bool(e["far"]) == bool(j.get("far")) and ok_distance(e["d"], j["d"])
-                db = abs((e["bearing"] - j["bearing"] + 540) % 360 - 180)
-                good = good and db <= 1.5
-                max_rel = max(max_rel, abs(e["d"] - j["d"]) / max(e["d"], 1))
-                note = f"{e['d']:.0f} m / {j['d']:.0f} m, bearing {e['bearing']:.0f}/{j['bearing']:.0f}"
-            elif good and e["kind"] == "empty" and ("near" in e) != ("near" in j):
-                eb = e.get("near", {}).get("d") or j.get("near", {}).get("d")
-                good = abs(eb - NEAR_M) < 0.01 * NEAR_M  # only a threshold effect counts as agreement
-                note = f"near {eb:.0f} m"
-            elif good and e["kind"] == "empty" and "near" in e:
-                good = ok_distance(e["near"]["d"], j["near"]["d"])
-                note = f"near {e['near']['d']:.0f} m / {j['near']['d']:.0f} m"
-            kinds[e["kind"]] += 1
-            agree += good
-            if not good:
-                problems.append(f"{y}-year: expected {e} got {j}")
-            cells.append(f"{e['kind']}{' (' + note + ')' if note else ''}" if good else f"**{e['kind']} vs {j['kind']}**")
+        exc, _ = expected(lat, lon, climate=True)
+        for tag, exx, got_periods in (("", ex, g["periods"]), ("klima ", exc, g["climate"])):
+            for y in PERIODS:
+                e, j = exx["periods"][y], got_periods[y]
+                checks += 1
+                good = e["kind"] == j["kind"]
+                note = ""
+                if good and e["kind"] == "outside":
+                    good = bool(e["far"]) == bool(j.get("far")) and ok_distance(e["d"], j["d"])
+                    db = abs((e["bearing"] - j["bearing"] + 540) % 360 - 180)
+                    good = good and db <= 1.5
+                    max_rel = max(max_rel, abs(e["d"] - j["d"]) / max(e["d"], 1))
+                    note = f"{e['d']:.0f} m / {j['d']:.0f} m, bearing {e['bearing']:.0f}/{j['bearing']:.0f}"
+                elif good and e["kind"] == "empty" and ("near" in e) != ("near" in j):
+                    eb = e.get("near", {}).get("d") or j.get("near", {}).get("d")
+                    good = abs(eb - NEAR_M) < 0.01 * NEAR_M  # only a threshold effect counts as agreement
+                    note = f"near {eb:.0f} m"
+                elif good and e["kind"] == "empty" and "near" in e:
+                    good = ok_distance(e["near"]["d"], j["near"]["d"])
+                    note = f"near {e['near']['d']:.0f} m / {j['near']['d']:.0f} m"
+                kinds[e["kind"]] += 1
+                agree += good
+                if not good:
+                    problems.append(f"{tag}{y}-year: expected {e} got {j}")
+                cells.append(f"{e['kind']}{' (' + note + ')' if note else ''}" if good else f"**{e['kind']} vs {j['kind']}**")
         # around you
         ea = expected_around(p_utm, lon, lat, levels, 50000)
         ga = {a["id"]: a for a in g["around"]}
@@ -305,7 +340,7 @@ def main():
              "local scale factor, bearings corrected for meridian convergence. Subject: `app/js/geo.js` and `app/js/standpoint.js` run under node "
              "(sphere, azimuthal equidistant plane around the point). Tolerance: 5 m + 0.5 % of the distance, 1.5 degrees for the bearing.", "",
              f"- Points: {len(rows)}; points with every check agreeing: **{ok_points} / {len(rows)}**.",
-             f"- Individual checks (municipality is checked per point, then 3 return periods and the 'around you' list per point): "
+             f"- Individual checks (municipality is checked per point, then 3 return periods in each of the two zone sets, today's climate and with NVE's climate surcharge, and the 'around you' list per point): "
              f"**{agree} / {checks}** agree.",
              f"- Largest relative distance difference seen: {max_rel * 100:.3f} %.",
              f"- Expected kinds over the zone checks: {dict(kinds)}.",
@@ -320,7 +355,7 @@ def main():
         lines.append("")
     else:
         lines += ["## Disagreements", "", "None.", ""]
-    lines += ["## Table", "", "| point | lat, lon | municipality (shapely / js) | 20-year | 200-year | 1000-year | around you | ok |", "|---|---|---|---|---|---|---|---|"]
+    lines += ["## Table", "", "| point | lat, lon | municipality (shapely / js) | 20-year | 200-year | 1000-year | klima 20 | klima 200 | klima 1000 | around you | ok |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for label, lat, lon, em, gm, cells, good in rows:
         lines.append(f"| {label} | {lat:.5f}, {lon:.5f} | {em} / {gm} | " + " | ".join(cells) + f" | {'yes' if good else '**NO**'} |")
     LOG.parent.mkdir(exist_ok=True)

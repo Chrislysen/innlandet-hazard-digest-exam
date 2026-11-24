@@ -71,8 +71,9 @@ Draft running order. Rehearse with a timer; cut step 5 first if time is short.
   the template backend and are approved there only. The real `out/`, `KILL` and `app/feed` are never written. The stage
   says so: "Demo feed: template text, approved in a sandbox for this demonstration".
 - `python scripts/kiosk.py --port 8800` picks another port. `/theme.css` serves `kiosk/theme.css` (empty if missing).
-- A fifth scenario, "Stand here: Hamar in 3D" (key 5), opens `hamar-2023` with `w=3403-flood&stand=hamar`: the warning
-  for the municipality you stand in, the mapped flood zones at that point and the municipalities around with warnings.
+- A fifth scenario, "Stand here: Hamar in 3D" (key 5), opens `hamar-2023` with `w=3403-flood&stand=hamar&flood=200`:
+  street level with buildings in 3D, NVE's calculated 200-year flood area as water, the sentence about the spot, the
+  warning for the municipality and the municipalities around with warnings.
 - The pipeline rail is filled from each scenario's own feed file in both modes: the draft row shows the feed's `backend`
   ("AI agent (claude)" or "template"; the feed does not record a fallback, so none is claimed), human approval says
   APPROVED (with `approved_at`) only for status `approved`, WAITING FOR A PERSON for `pending` (the phone shows no
@@ -93,7 +94,7 @@ Default `/stage` shows the sandbox feed (template text). To record the real dige
 
 Take URLs (one scenario each, `lang=nb|en`):
 - `http://127.0.0.1:8765/stage?s=gran&lang=en`, `?s=hans`, `?s=broken`, `?s=injection`, `?s=hamar`
-- the phone app alone: `http://127.0.0.1:8765/app/#s=hamar-2023&w=3403-flood&stand=hamar&lang=en&frame=1`
+- the phone app alone: `http://127.0.0.1:8765/app/#s=hamar-2023&w=3403-flood&stand=hamar&flood=200&lang=en&frame=1`
 - `/glass`, `/replay` and `/` work as before.
 
 ## Take list for the recording
@@ -106,6 +107,18 @@ window at 16:9. Base `http://127.0.0.1:8765`; add `&lang=nb` for Norwegian.
 | Behind the glass | `/glass` (also `/glass?beat=4`, `/glass?story=f22`) | Stored AI run replayed, no model call |
 | Break it | `/` | Kiosk: pick a fault, run it through the old and the current code; kill switch |
 | Replay | `/replay` (also `/replay?beat=2023-08-13&still=1`) | Storm Hans, about 90 s loop |
-| Stand here | `/app/#s=hamar-2023&w=3403-flood&stand=hamar&lang=en&frame=1` (also `/stage?s=hamar`) | Position in Hamar, mapped flood zones |
+| Stand here | `/app/#s=hans-2023-08-10&stand=hamar&flood=200&lang=en` (also `/stage?s=hamar`) | Street level in 3D; press 20, 200, 1000: the water and the sentence change |
+| Stand here, anywhere | the same page: type `otta` in the search field and press Enter | NVE's calculation with a climate surcharge is chosen by itself; most of the town centre is inside (finding F27) |
+| Stand here, no zones | the same page: type `lom`, or tap the map in a valley | "NVE has no zone here", NVE's coarse nationwide map instead; never "safe" |
 | Landslide warning | `/app/#s=gran-2025-10-03&w=3449-landslide&lang=en&frame=1` | NVE landslide layers and registered events |
 | Broken feed | `/stage?s=broken&lang=en` (phone alone: `/app/#s=truncated&lang=en&frame=1`) | "Unable to determine", never "all clear" |
+
+## Stand here in the recording (about 40 seconds)
+1. Open `/app/#s=hans-2023-08-10&stand=hamar&flood=20&lang=en`. Say: nothing here is simulated; the blue is the area NVE
+   has calculated for a flood of the chosen size, and the warning colour still covers the whole municipality.
+2. Press **200 yr**, then **1000 yr**: the water grows, the buildings that touch it turn dark, and the sentence on the
+   bar says whether the pin is inside.
+3. Type `otta` in the search field, Enter. The app picks NVE's calculation with a climate surcharge because only that one
+   covers the town. Say: until 24 November the app answered "3 km away" here, because it held three of NVE's ten layers (F27).
+4. Press a municipality in "Around you" to move the pin there and read its warning.
+Link parameters: `stand=` a preset, `lat,lon` or `1`; `flood=20|200|1000`; `climate=1`; `day=`; `lang=`.

@@ -91,6 +91,7 @@ export function defaultDay(feed, muniId) {
 // Per return period: { kind: "inside" | "outside" | "empty" | "unavailable" | "unknown", d, bearing, far }
 //   empty = the checked dataset has no zone for this municipality and period ("verified-empty"), never "safe"; `near` when a
 //   neighbouring municipality's zone lies within NEAR_ZONE_M
+//   outside carries `at`, the nearest point of the area as [lon, lat]
 //   unavailable = the data could not be fetched; unknown = no information in the index for this municipality
 export async function zoneFacts(lat, lon, muniId, munis, ctx) {
   const res = { periods: {}, ids: [], geo: { type: "FeatureCollection", features: [] }, ownPeriods: [] };
@@ -133,7 +134,7 @@ export async function zoneFacts(lat, lon, muniId, munis, ctx) {
       res.periods[y] = best.d <= NEAR_ZONE_M ? { kind: "empty", near: { d: best.d, bearing: bearing(lat, lon, best.lat, best.lon) } } : { kind: "empty" };
       continue;
     } else if (best.inside) res.periods[y] = { kind: "inside" };
-    else res.periods[y] = { kind: "outside", d: best.d, far: best.d > NEAR_ZONE_M, bearing: bearing(lat, lon, best.lat, best.lon) };
+    else res.periods[y] = { kind: "outside", d: best.d, far: best.d > NEAR_ZONE_M, bearing: bearing(lat, lon, best.lat, best.lon), at: [best.lon, best.lat] };
     if (feats.length && ownFailed) res.periods[y].partial = true;
   }
   const own = idx.municipalities[muniId];
@@ -142,10 +143,25 @@ export async function zoneFacts(lat, lon, muniId, munis, ctx) {
   return res;
 }
 
+// true when the point is inside an area of this set or within `m` metres of one: the set says something about this spot
+export const NEAR_SPOT_M = 2000;
+export const zonesNear = (zones, m = NEAR_SPOT_M) => ZONE_PERIODS.some(y => {
+  const z = zones && zones.periods ? zones.periods[y] : null;
+  return !!z && (z.kind === "inside" || (z.kind === "outside" && z.d <= m));
+});
+
+// flood sizes with at least one loaded area (the municipality's own or a neighbour's nearby): what can be drawn and chosen
+export const availablePeriods = zones => ZONE_PERIODS.filter(y => ((zones && zones.geo && zones.geo.features) || []).some(f => f.properties.return_period === y));
+
+// zones: NVE's areas for today's climate; climate: NVE's areas calculated with a climate surcharge, a separate set with its
+// own index (index.climate) and files. Some places have only one of the two. Without a climate index nothing is known.
 export async function standFacts(lat, lon, munis, ctx) {
-  const muni = findMunicipality(lon, lat, munis);
-  const zones = await zoneFacts(lat, lon, muni && muni.id, munis, ctx);
-  return { lat, lon, muni, zones };
+  const muni = findMunicipality(lon, lat, munis), id = muni && muni.id, idx = ctx.zonesIndex;
+  const cidx = idx && !idx.error ? idx.climate || { municipalities: {} } : idx;
+  const loadClimate = ctx.loadClimateZones || (async () => { throw new Error("no climate zones"); });
+  const [zones, climate] = await Promise.all([zoneFacts(lat, lon, id, munis, ctx),
+    zoneFacts(lat, lon, id, munis, { zonesIndex: cidx, loadZones: loadClimate })]);
+  return { lat, lon, muni, zones, climate };
 }
 
 // ---- "Around you": municipalities with a warning on a day, by distance and direction --------------------------------

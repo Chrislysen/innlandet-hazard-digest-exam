@@ -1,11 +1,14 @@
-// "Stand here" ("Stå her"): where you stand, what the feed says about that municipality, NVE flood zones, and the "Around you" dial.
-// The position stays in this page: it is not stored, not sent, and not written to the address unless the link already had it.
+// "Stand here" ("Stå her"): pick any place in Innlandet and read what is known about that spot: the warning for the
+// municipality, whether the spot lies inside the area NVE has calculated for a flood of a chosen size, registered landslides
+// nearby, and the warnings around it. The position and the search stay in this page: nothing is stored or passed on, and the
+// position is not written to the address unless the link already had it.
 import { h, prefersReducedMotion, SLIDE_HEX, ZONE_HEX, ZONE_PERIODS, locale } from "./util.js";
 import { loadMunis } from "./mapview.js";
-import { createStandMap } from "./standmap.js";
-import { PRESETS, RADII_KM, around, defaultDay, dialModel, feedDays, feedKind, levelsOnDay, parseStand, standFacts, warningsOf, validLatLon } from "./standpoint.js";
+import { BUILDING_HEX, createStandMap } from "./standmap.js";
+import { PRESETS, RADII_KM, around, availablePeriods, zonesNear, defaultDay, dialModel, feedDays, feedKind, levelsOnDay, parseStand, standFacts, warningsOf, validLatLon } from "./standpoint.js";
 import { compassIndex, project, roundDistance } from "./geo.js";
 import { slidesNear } from "./landslide.js";
+import { search, typeLabel } from "./places.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const svg = (tag, attrs, txt) => {
@@ -25,17 +28,24 @@ export function createStand(ctx) {
   const $ = id => document.getElementById(id);
   const t = k => ctx.t(k);
   const L = () => ctx.lang();
-  const st = { active: false, pin: null, day: null, radius: 50, step: 0, facts: null, munis: null, expanded: false, msg: null,
-    orbiting: false, seq: 0, busy: false };
+  // step: the flood size whose water is drawn (0 = none); hidden: the person switched the water off; places: undefined while
+  // the list loads, null when it could not be read
+  const st = { active: false, pin: null, day: null, radius: 50, step: 0, wantStep: 0, hidden: false, facts: null, munis: null, expanded: false,
+    msg: null, orbiting: false, seq: 0, busy: false, query: "", places: undefined, flomakt: false, flomaktChosen: false, zoom: "street",
+    climate: false, climateChosen: false, wantClimate: false };  // climate: draw NVE's areas calculated with a climate surcharge
   let sm = null;
   const api = { get active() { return st.active; } };
 
   const fmtNum = v => v.toLocaleString(locale(L()));
   const fmtDist = m => { const r = roundDistance(m); return `${fmtNum(r.value)} ${r.unit}`; };
+  const fmtChance = y => (100 / y).toLocaleString(locale(L()), { maximumFractionDigits: 1 });
   const dirWord = deg => DIRS[L()][compassIndex(deg)];
   const lvWord = lv => WORD[L()][lv];
   const geoOk = () => !!(navigator.geolocation && window.isSecureContext);
   const guard = fn => async (...a) => { try { return await fn(...a); } catch (e) { console.error(e); fail(e); } };
+  const Z = f => (st.climate ? f.climate : f.zones);                      // the set of areas that is drawn and judged
+  const tail = () => (st.climate ? ` ${t("stWithClimate")}` : "");        // "... 200-year flood with climate surcharge"
+  const muniProps = id => { const f = st.munis && st.munis.features.find(x => x.properties.id === id); return f ? f.properties : null; };
 
   function fail() {
     ctx.notify(t("stError"));
@@ -45,11 +55,13 @@ export function createStand(ctx) {
   // ---- opening, closing, placing the pin ----------------------------------------------------------------------------
   api.open = guard(async spec => {
     if (st.active) return;
-    st.active = true; st.msg = null;
+    st.active = true; st.msg = null; st.query = ""; st.hidden = false; st.flomaktChosen = false; st.flomakt = false; st.zoom = "street";
+    st.climate = false; st.climateChosen = false;
     $("stand").hidden = false;
     document.body.classList.add("standing");
     $("shell").classList.add("stand-on");
     if (ctx.view.ok) { sm = sm || createStandMap(ctx.view, $("map-host")); sm.onPick((lat, lon) => place(lat, lon, { label: null, tap: true })); sm.enter(); }
+    ctx.places().then(p => { st.places = p; if (st.active && st.query) renderAll(); });
     st.munis = await loadMunis();
     if (!st.active) return;
     if (!st.munis) { st.msg = t("stNoOutlines"); renderAll(); return; }
@@ -57,13 +69,13 @@ export function createStand(ctx) {
     const s = spec || { blank: true };
     if (s.preset) { const p = PRESETS[s.preset]; await place(p.lat, p.lon, { key: s.preset, bearing: p.bearing, fly: true }); }
     else if (validLatLon(s.lat, s.lon)) await place(s.lat, s.lon, { given: s.raw, fly: true });
-    else if (sm) sm.flyTo(61.35, 10.2, 0, padding());  // no pin yet: look at the county
+    else if (sm) sm.overview(padding());  // no pin yet: look at the county
     ctx.changed();
   });
 
   api.close = () => {
     if (!st.active) return;
-    st.active = false; st.pin = null; st.facts = null; st.day = null; st.step = 0; st.seq++;
+    st.active = false; st.pin = null; st.facts = null; st.day = null; st.step = 0; st.wantStep = 0; st.seq++;
     try { if (sm) sm.exit(); } catch (e) { console.error(e); }
     $("stand").hidden = true;
     document.body.classList.remove("standing");
@@ -78,20 +90,26 @@ export function createStand(ctx) {
   };
   api.day = () => st.day;
   api.setDay = d => { if (d) st.day = d; };
+  api.flood = () => (st.active && st.step ? st.step : null);
+  api.climate = () => (st.active && st.climate ? "1" : null);
+  api.setClimate = v => { st.wantClimate = v === "1"; };
+  api.diagnostics = () => ({ step: st.step, climate: st.climate, pin: st.pin, zones: st.facts && st.facts.zones.periods,
+    climateZones: st.facts && st.facts.climate.periods, wet: sm ? sm.wetState() : null });
+  api.setFlood = v => { const y = Number(v); if (ZONE_PERIODS.includes(y)) st.wantStep = y; };
 
   const padding = () => {
     const w = $("map-host").clientWidth;
     if (w >= 1000) return { left: 396, right: 376, top: 40, bottom: 0 };
-    return { left: 0, right: 0, top: 70, bottom: Math.min($("st-hud").offsetHeight, window.innerHeight * 0.5) };
+    return { left: 0, right: 0, top: 118, bottom: Math.min($("st-hud").offsetHeight, window.innerHeight * 0.5) };  // two rows of buttons on top
   };
 
   const place = guard(async (lat, lon, o = {}) => {
     const seq = ++st.seq;
     st.pin = { lat, lon, key: o.key || null, given: o.given || null, label: o.key ? PRESETS[o.key][L() === "nb" ? "nb" : "en"] : o.label || null };
     st.msg = null; st.busy = true; st.orbitOff();
-    if (sm) { sm.setPin(lat, lon); if (o.fly) sm.flyTo(lat, lon, o.bearing ?? 0, padding()); else sm.recenter(lat, lon, padding()); }
+    if (sm) { sm.setPin(lat, lon, t("stPinTag")); if (o.fly) sm.flyTo(lat, lon, o.bearing ?? 0, padding(), st.zoom); else sm.recenter(lat, lon, padding()); }
     renderAll();
-    const facts = await standFacts(lat, lon, st.munis, { zonesIndex: ctx.zonesIndex(), loadZones: ctx.loadZones });
+    const facts = await standFacts(lat, lon, st.munis, { zonesIndex: ctx.zonesIndex(), loadZones: ctx.loadZones, loadClimateZones: ctx.loadClimateZones });
     if (seq !== st.seq || !st.active) return;
     st.facts = facts; st.busy = false;
     st.slides = await ctx.slides();
@@ -104,9 +122,18 @@ export function createStand(ctx) {
     }
     const days = feedDays(ctx.feed());
     if (!st.day || !days.includes(st.day)) st.day = defaultDay(ctx.feed(), facts.muni && facts.muni.id);
-    const own = facts.zones.ownPeriods;
-    if (!own.includes(st.step)) st.step = own[0] || 0;
-    if (sm) sm.setZones(facts.zones.geo);
+    // The calculation that says something about this spot is drawn: today's climate where NVE has an area here, otherwise
+    // the one with a climate surcharge where that one has (in Otta only the newer calculation covers the town).
+    const plain = availablePeriods(facts.zones).length > 0, future = availablePeriods(facts.climate).length > 0;
+    const plainHere = zonesNear(facts.zones), futureHere = zonesNear(facts.climate);
+    if (st.wantClimate) { st.wantClimate = false; if (future) { st.climate = true; st.climateChosen = true; } }
+    if (!st.climateChosen || !(st.climate ? future : plain)) st.climate = plainHere ? false : futureHere ? true : !plain && future;
+    const avail = availablePeriods(Z(facts));
+    if (st.wantStep) { if (avail.includes(st.wantStep)) { st.step = st.wantStep; st.hidden = false; } st.wantStep = 0; }
+    if (st.hidden) st.step = 0; else if (!avail.includes(st.step)) st.step = avail[0] || 0;
+    // where NVE has calculated nothing near the spot, its coarse nationwide map is the only flood information there is
+    if (!st.flomaktChosen) st.flomakt = !!facts.muni && !plainHere && !futureHere;
+    if (sm) sm.setZones(Z(facts).geo);
     applyMap();
     renderAll();
     ctx.announce(summaryText());
@@ -120,6 +147,7 @@ export function createStand(ctx) {
     const days = feedDays(ctx.feed());
     if (!days.includes(st.day)) st.day = defaultDay(ctx.feed(), st.facts && st.facts.muni && st.facts.muni.id);
     if (st.pin && st.pin.key) st.pin.label = PRESETS[st.pin.key][L() === "nb" ? "nb" : "en"];
+    if (sm && st.pin) sm.setPin(st.pin.lat, st.pin.lon, t("stPinTag"));
     applyMap(); renderAll();
   };
 
@@ -133,7 +161,8 @@ export function createStand(ctx) {
     if (!sm || !st.munis) return;
     const f = st.facts, muniId = f && f.muni ? f.muni.id : null;
     sm.setLevels(levelsMap(), muniId);
-    sm.setStep(st.step, f ? ZONE_PERIODS.filter(y => f.zones.geo.features.some(x => x.properties.return_period === y)) : []);
+    sm.setStep(st.step, f ? availablePeriods(Z(f)) : []);
+    sm.setFlomakt(st.flomakt);
     sm.setLabels(labelItems());
   }
 
@@ -151,30 +180,65 @@ export function createStand(ctx) {
     const f = st.facts;
     if (!f) return "";
     const base = f.muni ? t("stMuni")(f.muni.name) : t("stOutsideShort");
-    return `${t("stTitle")}: ${base}.`;
+    const z = st.step && f.muni ? Z(f).periods[st.step] : null;
+    const flood = z && z.kind === "inside" ? ` ${t("stVInside")(st.step, tail())}` : z && z.kind === "outside" ? ` ${t("stVOutside")(st.step, tail())}` : "";
+    return `${t("stTitle")}: ${base}.${flood}`;
   }
 
   // ---- rendering -----------------------------------------------------------------------------------------------------
   function renderAll() {
     const key = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.key;
-    renderHead(); renderDial(); renderZones(); renderControls();
+    renderHead(); renderDial(); renderBody(); renderControls();
     if (key) { const el = $("stand").querySelector(`[data-key="${CSS.escape(key)}"]`); if (el) el.focus({ preventScroll: true }); }
   }
 
+  // on the map: the flood size (pressed while watching the water) and the camera
   function renderControls() {
     const bar = $("st-controls"), ok = ctx.view.ok;
     bar.hidden = !ok;
-    bar.setAttribute("aria-label", t("stView"));
-    const reduced = prefersReducedMotion();
-    bar.replaceChildren(
+    if (!ok) return;
+    const reduced = prefersReducedMotion(), f = st.facts;
+    const avail = f && f.muni ? availablePeriods(Z(f)) : [];
+    const both = f && f.muni ? [availablePeriods(f.zones).length > 0, availablePeriods(f.climate).length > 0] : [false, false];
+    // the verdict for the spot sits on the bar that changes it, so pressing a flood size answers "and where I stand?" at once
+    const caption = verdictLine("st-barverdict");
+    const floodBar = avail.length ? h("div", { class: "st-floodbar", role: "group", "aria-label": t("stFloodBar") },
+      h("span", { class: "st-barlabel", "aria-hidden": "true" }, t("stFloodBar")),
+      ...ZONE_PERIODS.map(y => h("button", { type: "button", class: "tool st-dark st-fl", "data-key": `fl:${y}`, "aria-pressed": String(st.step === y),
+        disabled: !avail.includes(y), "aria-label": t("zone")(y), onclick: () => setStep(y) },
+      h("span", { class: "sw st-sw", style: `background:${ZONE_HEX[y]}` }), t("stYears")(y))),
+      h("button", { type: "button", class: "tool st-dark st-fl", "data-key": "fl:0", "aria-pressed": String(st.step === 0), "aria-label": t("stHide"), title: t("stHide"), onclick: () => setStep(0) }, t("stOff")),
+      both[1] ? h("button", { type: "button", class: "tool st-dark st-fl st-clim", "data-key": "clim", "aria-pressed": String(st.climate), disabled: !both[0],
+        title: t("stClimateNote"), onclick: () => setClimate(!st.climate) }, t("stClimate")) : null) : null;
+    const viewBar = h("div", { class: "st-viewbar", role: "group", "aria-label": t("stView") },
       h("button", { type: "button", class: "tool st-dark", "data-key": "rotl", "aria-label": t("stRotL"), title: t("stRotL"), onclick: () => sm && sm.rotate(-30) }, "⟲"),
       h("button", { type: "button", class: "tool st-dark", "data-key": "rotr", "aria-label": t("stRotR"), title: t("stRotR"), onclick: () => sm && sm.rotate(30) }, "⟳"),
       reduced ? null : h("button", { type: "button", class: "tool st-dark", "data-key": "orbit", "aria-pressed": String(st.orbiting),
-        onclick: () => sm && sm.orbit(!st.orbiting, on => { st.orbiting = on; renderControls(); }) }, st.orbiting ? t("stOrbitStop") : t("stOrbit")));
+        onclick: () => sm && sm.orbit(!st.orbiting, on => { st.orbiting = on; renderControls(); }) }, st.orbiting ? t("stOrbitStop") : t("stOrbit")),
+      st.pin ? h("button", { type: "button", class: "tool st-dark", "data-key": "zoom", onclick: () => setZoom(st.zoom === "street" ? "area" : "street") },
+        st.zoom === "street" ? t("stViewArea") : t("stViewStreet")) : null,
+      st.pin ? h("button", { type: "button", class: "tool st-dark", "data-key": "topin", "aria-label": t("stBackToPin"), title: t("stBackToPin"),
+        onclick: () => sm && sm.setView(st.zoom, st.pin.lat, st.pin.lon, padding()) }, "◎") : null);
+    bar.replaceChildren(...[floodBar ? caption : null, floodBar, viewBar].filter(Boolean));
+  }
+
+  // one line about the spot for the chosen flood size: on the map bar (wide screens) and at the top of the sheet (phones)
+  function verdictLine(cls) {
+    const f = st.facts, z = st.step && f && f.muni ? Z(f).periods[st.step] : null;
+    if (z && z.kind === "inside") return h("p", { class: `${cls} in` }, t("stVInside")(st.step, tail()));
+    if (z && z.kind === "outside") return h("p", { class: cls }, t("stVOutside")(st.step, tail()), " ",
+      z.far ? t("stFar")(fmtDist(15000)) : t("stNearest")(fmtDist(z.d), dirWord(z.bearing)));
+    return null;
+  }
+
+  function setZoom(kind) {
+    st.zoom = kind;
+    if (sm && st.pin) sm.setView(kind, st.pin.lat, st.pin.lon, padding());
+    renderControls();
   }
 
   function renderHead() {
-    const a = $("st-a"), f = st.facts, feed = ctx.feed(), kind = feedKind(feed);
+    const a = $("st-a"), f = st.facts;
     const kids = [];
     kids.push(h("div", { class: "st-title" },
       h("button", { type: "button", class: "st-grip", "data-key": "grip", "aria-expanded": String(st.expanded), "aria-label": t("sheet"),
@@ -182,21 +246,25 @@ export function createStand(ctx) {
       h("span", { class: "bar", "aria-hidden": "true" })),
       h("h2", { id: "st-h" }, t("stTitle")),
       h("button", { type: "button", class: "tool st-dark", "data-key": "exit", "aria-label": t("stExitLabel"), onclick: () => api.close() }, t("stExit"))));
-    kids.push(h("p", { class: "st-privacy" }, t("stPrivacy")));
     if (st.msg) kids.push(h("p", { class: "st-msg", role: "status" }, st.msg));
-    kids.push(picker());
+    if (!st.busy) kids.push(verdictLine("st-sheetverdict"));
+    kids.push(finder());
     if (!st.pin) {
       kids.push(h("p", { class: "st-hint" }, ctx.view.ok ? t("stTap") : t("stNoMapHint")));
-      a.replaceChildren(...kids); return;
+      a.replaceChildren(...kids.filter(Boolean)); return;
     }
     const p = st.pin;
     kids.push(h("div", { class: "st-place" },
       h("b", { class: "st-name" }, p.label || t("stPinned")),
+      st.busy || !f ? null : h("span", { class: "st-muni" }, f.muni ? t("stMuni")(f.muni.name) : t("stOutside")),
       h("span", { class: "st-coords" }, `${p.lat.toFixed(4)}° N, ${p.lon.toFixed(4)}° E`)));
-    if (st.busy || !f) { kids.push(h("p", { class: "st-hint" }, "…")); a.replaceChildren(...kids); return; }
-    kids.push(h("p", { class: "st-muni" }, f.muni ? h("b", null, t("stMuni")(f.muni.name)) : h("b", null, t("stOutside"))));
-    // warnings
-    const days = feedDays(feed);
+    if (st.busy || !f) { kids.push(h("p", { class: "st-hint" }, "…")); a.replaceChildren(...kids.filter(Boolean)); return; }
+    kids.push(warningSection(f));
+    a.replaceChildren(...kids.filter(Boolean));
+  }
+
+  function warningSection(f) {
+    const feed = ctx.feed(), kind = feedKind(feed), days = feedDays(feed);
     const sec = h("section", { class: "st-sec", "aria-labelledby": "st-w-h" }, h("h3", { id: "st-w-h" }, t("stWarnings")));
     if (kind === "unable") {
       sec.append(h("div", { class: "st-unable", role: "status" }, h("b", null, t("unableTitle")),
@@ -215,33 +283,67 @@ export function createStand(ctx) {
       })));
       if (f.muni) {
         const lines = mine.filter(w => w.days.some(x => x.date === st.day && x.level >= 2));
-        if (lines.length) sec.append(h("ul", { class: "st-facts plain" }, ...lines.map(w => h("li", { class: "fact-line" }, ctx.dayFactText(w, st.day)))));
-        else sec.append(h("p", { class: "st-none" }, t("stNoWarning")(f.muni.name, ctx.fmtDayLong(st.day, L()))));
+        // the facts line is written by code; the text under it is the approved summary of NVE's warning
+        for (const w of lines) {
+          const text = w.withheld ? null : (L() === "nb" ? w.text_nb : w.text_en);
+          sec.append(h("article", { class: `st-warn l${(w.days.find(x => x.date === st.day) || {}).level || 0}` },
+            h("p", { class: "fact-line" }, ctx.dayFactText(w, st.day)),
+            text ? h("p", { class: "st-sum", lang: L() }, text) : null,
+            text && L() === "en" && w.unofficial_en ? h("p", { class: "st-note", lang: "en" }, w.unofficial_en) : null,
+            h("button", { type: "button", class: "st-chip", "data-key": `open:${w.id}`, onclick: () => ctx.openWarning(w.id) }, t("stRead"))));
+        }
+        if (!lines.length) sec.append(h("p", { class: "st-none" }, t("stNoWarning")(f.muni.name, ctx.fmtDayLong(st.day, L()))));
       } else sec.append(h("p", { class: "st-hint" }, t("stOutsideWarn")));
     }
-    kids.push(sec);
-    a.replaceChildren(...kids);
+    return sec;
   }
 
   const setDay = d => { st.day = d; applyMap(); renderAll(); ctx.changed(); ctx.announce(ctx.fmtDayLong(d, L())); };
 
-  function picker() {
-    const kids = [h("div", { class: "st-presets", role: "group", "aria-label": t("stPlaces") },
-      ...Object.entries(PRESETS).map(([k, p]) => h("button", { type: "button", class: "st-chip", "data-key": `pre:${k}`,
-        "aria-pressed": String(!!st.pin && st.pin.key === k), onclick: () => place(p.lat, p.lon, { key: k, bearing: p.bearing, fly: true }) }, p[L()])))];
-    const row = h("div", { class: "st-row" });
-    if (geoOk()) row.append(h("button", { type: "button", class: "st-chip accent", "data-key": "geo", onclick: useMine }, t("stUseMine")));
-    const inp = h("input", { type: "text", class: "st-input", "data-key": "coords", inputmode: "decimal", autocomplete: "off", spellcheck: "false",
-      placeholder: "60.79, 11.07", "aria-label": t("stCoords") });
-    const go = () => {
-      const r = parseStand(inp.value);
-      if (!r || r.blank || r.preset) { st.msg = t("stCoordsBad"); renderHead(); return; }
-      place(r.lat, r.lon, { label: null, fly: true });
+  // ---- finding a place: the bundled place list, coordinates, the device position, or a tap on the map ---------------
+  function finder() {
+    const list = h("ul", { class: "st-results plain", id: "st-results", role: "listbox", "aria-label": t("stFindResults"), hidden: true });
+    const inp = h("input", { type: "search", class: "st-input st-find", "data-key": "find", autocomplete: "off", spellcheck: "false", enterkeyhint: "search",
+      placeholder: t("stFind"), "aria-label": t("stFind"), "aria-controls": "st-results" });
+    inp.value = st.query;
+    const pick = (lat, lon, label) => { st.query = ""; place(lat, lon, { label, fly: true }); };
+    const row = (main, sub, go) => h("li", { role: "option" }, h("button", { type: "button", class: "st-result", onclick: go },
+      h("b", null, main), sub ? h("span", null, sub) : null));
+    const fill = () => {
+      const v = inp.value, rows = [], c = parseStand(v);
+      st.query = v;
+      if (c && c.lat !== undefined) rows.push(row(`${c.lat}, ${c.lon}`, t("stCoords"), () => pick(c.lat, c.lon, null)));
+      else if (v.trim().length >= 2) {
+        if (st.places === null) rows.push(h("li", { class: "st-msg" }, t("stFindDown")));
+        else if (st.places) {
+          const hits = search(st.places, v, 6);
+          for (const r of hits) {
+            const m = muniProps(r.municipality_id), kind = typeLabel(st.places, r.type, L());
+            rows.push(row(r.name, r.type === "kommune" || !m ? kind : `${kind} · ${m.name}`, () => pick(r.lat, r.lon, r.name)));
+          }
+          if (!hits.length) rows.push(h("li", { class: "st-hint" }, t("stFindNone")));
+        }
+      }
+      list.replaceChildren(...rows); list.hidden = !rows.length;
     };
-    inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); go(); } });
-    row.append(inp, h("button", { type: "button", class: "st-chip", "data-key": "go", onclick: go }, t("stGo")));
-    kids.push(row);
-    return h("div", { class: "st-picker" }, ...kids);
+    inp.addEventListener("input", fill);
+    inp.addEventListener("keydown", e => {
+      const first = list.querySelector("button");
+      if (e.key === "Enter") { e.preventDefault(); if (first) first.click(); }
+      else if (e.key === "ArrowDown" && first) { e.preventDefault(); first.focus(); }
+    });
+    list.addEventListener("keydown", e => {
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      const bs = [...list.querySelectorAll("button")], i = bs.indexOf(document.activeElement);
+      e.preventDefault();
+      if (e.key === "ArrowUp" && i <= 0) inp.focus(); else (bs[i + (e.key === "ArrowDown" ? 1 : -1)] || bs[i]).focus();
+    });
+    fill();
+    const quick = h("div", { class: "st-presets", role: "group", "aria-label": t("stPlaces") },
+      geoOk() ? h("button", { type: "button", class: "st-chip accent", "data-key": "geo", onclick: useMine }, t("stUseMine")) : null,
+      ...Object.entries(PRESETS).map(([k, p]) => h("button", { type: "button", class: "st-chip", "data-key": `pre:${k}`,
+        "aria-pressed": String(!!st.pin && st.pin.key === k), onclick: () => place(p.lat, p.lon, { key: k, bearing: p.bearing, fly: true }) }, p[L()])));
+    return h("div", { class: "st-finder" }, inp, list, quick);
   }
 
   function useMine() {
@@ -251,34 +353,105 @@ export function createStand(ctx) {
       { enableHighAccuracy: false, timeout: 12000, maximumAge: 60000 });
   }
 
-  // ---- flood zones and the stepper --------------------------------------------------------------------------------
-  function zoneRow(y, z) {
-    const sw = h("span", { class: "sw st-sw", style: `background:${ZONE_HEX[y]}` });
-    let txt;
-    if (z.kind === "inside") txt = h("b", null, t("stInside"));
-    else if (z.kind === "outside") txt = [h("b", null, t("stOutsideZone")), " ", z.far ? t("stFar")(fmtDist(15000)) : t("stNearest")(fmtDist(z.d), dirWord(z.bearing))];
-    else if (z.kind === "empty") txt = [t("stEmpty"), z.near ? ` ${t("stNearElsewhere")(fmtDist(z.near.d), dirWord(z.near.bearing))}` : null];
-    else if (z.kind === "unavailable") txt = t("stUnavailable");
-    else txt = t("stUnknownZones");
-    return h("li", { class: `st-zone z-${z.kind}` }, sw, h("div", null, h("span", { class: "st-zname" }, t("zone")(y)), h("span", { class: "st-ztxt" }, txt)));
-  }
-
-  function renderZones() {
+  // ---- flood: the verdict for this spot and the flood size to draw --------------------------------------------------
+  function renderBody() {
     const b = $("st-b"), f = st.facts;
     if (!st.pin || !f) { b.replaceChildren(); return; }
-    const kids = [];
-    if (!f.muni) {
-      kids.push(h("section", { class: "st-sec" }, h("h3", null, t("stZones")), h("p", { class: "st-hint" }, t("stZonesOutside"))));
-    } else {
-      kids.push(h("section", { class: "st-sec", "aria-labelledby": "st-z-h" }, h("h3", { id: "st-z-h" }, t("stZones")),
-        h("ul", { class: "st-zones plain" }, ...ZONE_PERIODS.map(y => zoneRow(y, f.zones.periods[y]))),
-        h("p", { class: "st-note" }, t("stZoneNote"))));
-      const own = f.zones.ownPeriods;
-      if (own.length) kids.push(stepper(own, f));
+    b.replaceChildren(floodSection(f), slideSection(),
+      h("p", { class: "st-note st-privacy" }, t("stPrivacy")), h("p", { class: "st-note st-terrain" }, t("terrainNote")));
+  }
+
+  function floodSection(f) {
+    if (!f.muni) return h("section", { class: "st-sec" }, h("h3", null, t("stZones")), h("p", { class: "st-hint" }, t("stZonesOutside")));
+    const avail = availablePeriods(Z(f));
+    return h("section", { class: "st-sec st-flood", "aria-labelledby": "st-z-h" }, h("h3", { id: "st-z-h" }, t("stZones")),
+      verdict(f, avail),
+      avail.length ? chooser(avail, f) : null,
+      h("label", { class: "st-tog" }, h("input", { type: "checkbox", "data-key": "flomakt", checked: st.flomakt,
+        onchange: e => { st.flomakt = e.target.checked; st.flomaktChosen = true; if (sm) sm.setFlomakt(st.flomakt); renderBody(); } }),
+      h("span", null, t("stFlomakt"))),
+      st.flomakt ? h("p", { class: "st-note" }, t("stFlomaktNote")) : null,
+      h("p", { class: "st-note" }, t("stZoneNote")));
+  }
+
+  // one plain sentence about this spot for the chosen flood size; never "safe"
+  function verdict(f, avail) {
+    const y = st.step, z = y ? Z(f).periods[y] : null;
+    if (!z) {
+      const kinds = ZONE_PERIODS.map(p => Z(f).periods[p].kind);
+      const txt = avail.length ? t("stVPick") : kinds.every(k => k === "unavailable") ? t("stUnavailable") : kinds.every(k => k === "unknown") ? t("stUnknownZones") : t("stEmpty");
+      return h("div", { class: "st-verdict none" }, h("p", null, txt));
     }
-    kids.push(slideSection());
-    kids.push(h("p", { class: "st-note st-terrain" }, t("terrainNote")));
-    b.replaceChildren(...kids);
+    if (z.kind === "inside") return h("div", { class: "st-verdict in" }, h("p", null, h("b", null, t("stVInside")(y, tail()))));
+    if (z.kind === "outside") return h("div", { class: "st-verdict out" }, h("p", null, h("b", null, t("stVOutside")(y, tail())), " ",
+      z.far ? t("stFar")(fmtDist(15000)) : t("stNearest")(fmtDist(z.d), dirWord(z.bearing))),
+    z.at && sm ? h("button", { type: "button", class: "st-chip", "data-key": "nearest", onclick: () => sm.lookAt(z.at[1], z.at[0], padding()) }, t("stShowNearest")) : null,
+    h("p", { class: "st-caveat" }, t("stNotSafe")));
+    const txt = z.kind === "empty" ? [t("stEmpty"), z.near ? ` ${t("stNearElsewhere")(fmtDist(z.near.d), dirWord(z.near.bearing))}` : null]
+      : z.kind === "unavailable" ? t("stUnavailable") : t("stUnknownZones");
+    return h("div", { class: "st-verdict none" }, h("p", null, txt));
+  }
+
+  function chooser(avail, f) {
+    // the lake levels and the 2023 peak belong to NVE's calculation for today's climate
+    const mj = ctx.mjosa(), lake = !st.climate && mj && (mj.municipalities || []).includes(f.muni.id) ? mj : null;
+    const has2 = [availablePeriods(f.zones).length > 0, availablePeriods(f.climate).length > 0];
+    const variant = has2[1] ? h("div", { class: "st-variant", role: "group", "aria-label": t("stClimate") },
+      h("button", { type: "button", class: "st-chip", "data-key": "var:0", "aria-pressed": String(!st.climate), disabled: !has2[0], onclick: () => setClimate(false) }, t("stClimateToday")),
+      h("button", { type: "button", class: "st-chip", "data-key": "var:1", "aria-pressed": String(st.climate), onclick: () => setClimate(true) }, t("stClimateFuture"))) : null;
+    const lv = lake ? lake.statistical_levels_nn2000 || {} : {}, peak = lake && lake.hans_2023_peak;
+    const fmtM = v => v.toLocaleString(locale(L()), { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+    const rows = [];
+    ZONE_PERIODS.forEach((y, i) => {
+      const has = typeof lv[String(y)] === "number", ok = avail.includes(y);
+      rows.push(h("li", null, h("button", { type: "button", class: "st-step", "data-key": `step:${y}`, "aria-pressed": String(st.step === y), disabled: !ok, onclick: () => setStep(y) },
+        h("span", { class: "sw st-sw", style: `background:${ZONE_HEX[y]}` }),
+        h("span", { class: "st-sname" }, `${t("zone")(y)}${tail()}`, h("small", null, ok ? t("stChance")(fmtChance(y)) : t("stNoMap"))),
+        has && ok ? h("span", { class: "st-slake" }, t("stLake")(fmtM(lv[String(y)]))) : null)));
+      const nextY = ZONE_PERIODS[i + 1];
+      if (peak && typeof peak.nn2000 === "number" && has && nextY && typeof lv[String(nextY)] === "number"
+        && peak.nn2000 > lv[String(y)] && peak.nn2000 < lv[String(nextY)]) {
+        rows.push(h("li", { class: "st-peak" }, h("b", null, t("stPeak")(fmtM(peak.nn2000))), h("span", null, t("stPeakNote"))));
+      }
+    });
+    return h("div", { class: "st-chooser" },
+      h("p", { class: "st-pick", id: "st-s-h" }, t("stPick")),
+      variant, variant ? h("p", { class: "st-note" }, t("stClimateNote"), !has2[0] ? ` ${t("stClimateOnly")}` : "") : null,
+      h("ol", { class: "st-steps plain", "aria-labelledby": "st-s-h" }, ...rows),
+      st.step ? h("p", { class: "st-note" }, t("stChanceNote")(st.step, fmtChance(st.step))) : null,
+      sm ? h("p", { class: "st-key" }, h("span", { class: "sw st-sw", style: `background:${BUILDING_HEX.wet}` }), t("stBldKey")) : null,
+      st.step ? h("button", { type: "button", class: "st-chip", "data-key": "hide", onclick: () => setStep(0) }, t("stHide")) : null,
+      lake ? h("p", { class: "st-note" }, t("stLakeNote")) : null);
+  }
+
+  // replaces only that line, so a search being typed in the same panel is left alone
+  function syncSheetVerdict() {
+    const old = $("st-a").querySelector(".st-sheetverdict"), line = verdictLine("st-sheetverdict");
+    if (old && line) old.replaceWith(line); else if (old) old.remove();
+    else if (line) { const title = $("st-a").querySelector(".st-title"); if (title) title.after(line); }
+  }
+
+  function setStep(y) {
+    st.step = y; st.hidden = !y;
+    if (sm && st.facts) sm.setStep(y, availablePeriods(Z(st.facts)));
+    renderBody(); renderControls(); syncSheetVerdict();
+    const key = `step:${y}`, el = document.activeElement === document.body ? $("stand").querySelector(`[data-key="${key}"]`) : null;
+    if (el) el.focus({ preventScroll: true });
+    ctx.changed();
+    ctx.announce(y ? summaryText() : t("stHide"));
+  }
+
+  // today's climate or NVE's calculation with a climate surcharge: another set of areas, the same flood sizes
+  function setClimate(on) {
+    const f = st.facts;
+    if (!f || on === st.climate || !availablePeriods(on ? f.climate : f.zones).length) return;
+    st.climate = on; st.climateChosen = true;
+    const avail = availablePeriods(Z(f));
+    if (!st.hidden && !avail.includes(st.step)) st.step = avail[0] || 0;
+    if (sm) { sm.setZones(Z(f).geo); sm.setStep(st.step, avail); }
+    renderBody(); renderControls(); syncSheetVerdict();
+    ctx.changed();
+    ctx.announce(summaryText());
   }
 
   function slideSection() {
@@ -299,38 +472,6 @@ export function createStand(ctx) {
       tog("events", h("span", { class: "sw st-sw dot", style: `background:${SLIDE_HEX}` }), t("slideEvents"))),
       h("p", { class: "st-note" }, t("slideNote")));
     return h("section", { class: "st-sec st-slides", "aria-labelledby": "st-l-h" }, ...kids);
-  }
-
-  function stepper(own, f) {
-    const mj = ctx.mjosa(), lake = mj && (mj.municipalities || []).includes(f.muni.id) ? mj : null;
-    const lv = lake ? lake.statistical_levels_nn2000 || {} : {}, peak = lake && lake.hans_2023_peak;
-    const fmtM = v => v.toLocaleString(locale(L()), { minimumFractionDigits: 1, maximumFractionDigits: 2 });
-    const rows = [];
-    own.forEach((y, i) => {
-      const has = typeof lv[String(y)] === "number";
-      rows.push(h("li", null, h("button", { type: "button", class: "st-step", "data-key": `step:${y}`, "aria-pressed": String(st.step === y), onclick: () => setStep(y) },
-        h("span", { class: "sw st-sw", style: `background:${ZONE_HEX[y]}` }),
-        h("span", { class: "st-sname" }, t("zone")(y)),
-        has ? h("span", { class: "st-slake" }, t("stLake")(fmtM(lv[String(y)]))) : null)));
-      const nextY = own[i + 1];
-      if (peak && typeof peak.nn2000 === "number" && has && nextY && typeof lv[String(nextY)] === "number"
-        && peak.nn2000 > lv[String(y)] && peak.nn2000 < lv[String(nextY)]) {
-        rows.push(h("li", { class: "st-peak" }, h("b", null, t("stPeak")(fmtM(peak.nn2000))), h("span", null, t("stPeakNote"))));
-      }
-    });
-    const idx = own.indexOf(st.step), next = own[idx + 1];
-    return h("section", { class: "st-sec st-stepper", "aria-labelledby": "st-s-h" }, h("h3", { id: "st-s-h" }, t("stStepper")),
-      h("ol", { class: "st-steps plain" }, ...rows),
-      next ? h("button", { type: "button", class: "st-chip accent", "data-key": "step-next", onclick: () => setStep(next) }, t("stNext")(next))
-        : h("button", { type: "button", class: "st-chip", "data-key": "step-first", onclick: () => setStep(own[0]) }, t("stAgain")),
-      lake ? h("p", { class: "st-note" }, t("stLakeNote")) : null);
-  }
-
-  function setStep(y) {
-    st.step = y;
-    if (sm && st.facts) sm.setStep(y, ZONE_PERIODS.filter(p => st.facts.zones.geo.features.some(x => x.properties.return_period === p)));
-    renderZones();
-    ctx.announce(t("zone")(y));
   }
 
   // ---- "Around you" ---------------------------------------------------------------------------------------------------
@@ -408,8 +549,12 @@ export function createStand(ctx) {
     if (!items.length) return h("p", { class: "st-none" }, t("stAroundNone")(st.radius, ctx.fmtDayLong(st.day, L())));
     return h("ol", { class: "st-list plain", "aria-label": t("stAround") }, ...items.map(i => h("li", null,
       h("span", { class: `day l${i.level}` }, h("span", { class: "lv" }, `${cap(lvWord(i.level))} (${i.level})`)),
-      " ", h("b", null, i.name), ` · ${i.hazards.map(x => ctx.hz(x).toLowerCase()).join(", ")}, `, i.inside ? t("stHere") : `${fmtDist(i.d)} ${dirWord(i.bearing)}`)));
+      " ", i.inside ? h("b", null, i.name) : h("button", { type: "button", class: "st-go", "data-key": `go:${i.id}`, title: t("stGoThere")(i.name),
+        "aria-label": t("stGoThere")(i.name), onclick: () => goTo(i.id) }, i.name), ` · ${i.hazards.map(x => ctx.hz(x).toLowerCase()).join(", ")}, `, i.inside ? t("stHere") : `${fmtDist(i.d)} ${dirWord(i.bearing)}`)));
   }
+
+  // move the pin to a warned municipality nearby, to read its warning
+  function goTo(id) { const p = muniProps(id); if (p) place(p.center[1], p.center[0], { label: p.name, fly: true }); }
 
   function placePills(g, items, X, Y, DR, C, pin) {
     const max = $("stand").clientWidth < 760 ? 4 : 6, placed = [{ x: C - 26, y: C - 12, w: 52, h: 24 }];

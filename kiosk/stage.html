@@ -135,8 +135,8 @@ const SC = [
     why: "A cut-off download. The system says “unable to determine” and never an all-clear." },
   { id: "injection", slug: "injection", hash: "", open: f => (f.warnings || []).find(x => x.withheld), title: "Injection in the warning text",
     why: "Official text that contains instructions is withheld; the app says so instead of showing it." },
-  { id: "hamar", slug: "hamar-2023", hash: "w=3403-flood&stand=hamar", title: "Stand here: Hamar in 3D",
-    why: "From a chosen position: the warning for the municipality you stand in, NVE's mapped flood zones at that point, and which municipalities around you have warnings. Position is computed in the browser and never stored or sent." },
+  { id: "hamar", slug: "hamar-2023", hash: "w=3403-flood&stand=hamar&flood=200", title: "Stand here: Hamar in 3D",
+    why: "From any chosen spot: the warning for the municipality, NVE's calculated flood area for a flood size you choose drawn as water between the buildings, and one sentence on whether the spot is inside it. Nothing is simulated, and the position stays in the browser." },
 ];
 const S = { i: 0, lang: "nb", feeds: {}, base: null, idx: null, seq: 0, info: null };
 

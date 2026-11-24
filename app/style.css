@@ -488,3 +488,93 @@ body.standing .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1) h
   body.standing .maplibregl-ctrl-bottom-right, body.standing .maplibregl-ctrl-bottom-left { bottom: auto; top: 56px; }
   body.standing .maplibregl-ctrl-attrib.maplibregl-compact-show { max-width: 78vw; }
 }
+
+/* stand-here at street level: search, the verdict for the spot, the flood-size bar on the map, the pin */
+.st-finder { display: grid; gap: 6px; }
+.st-find { width: 100%; }
+.st-find::placeholder { color: #93a4c4; }
+.st-results { margin: 0; gap: 4px; }
+.st-results[hidden] { display: none; }
+.st-result { width: 100%; min-height: var(--tap); display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; text-align: left; padding: 6px 12px;
+  border-radius: 10px; border: 1px solid #3a4a6b; background: #0f1a30; color: #fff; font: inherit; cursor: pointer; }
+.st-result span { color: #b6c2d4; font-size: .82rem; }
+.st-result:focus-visible { border-color: var(--teal); }
+@media (hover: hover) { .st-result:hover { border-color: var(--teal); } }
+.st-presets { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.st-presets::-webkit-scrollbar { display: none; }
+.st-presets .st-chip { flex: none; min-height: 36px; font-size: .8rem; }
+.st-place .st-name { font-size: 1.2rem; line-height: 1.2; }
+.st-place .st-muni { color: #e6edf7; font-size: .9rem; }
+.st-warn { display: grid; gap: 6px; padding: 8px 10px 10px; border-radius: 12px; background: #16223a; border: 1px solid #3a4a6b; border-left: 5px solid #93a4c4; }
+.st-warn.l2 { border-left-color: #f2c94c; } .st-warn.l3 { border-left-color: #f2994a; } .st-warn.l4 { border-left-color: #eb5757; }
+.st-warn .fact-line { margin: 0; color: #fff; font-size: .92rem; font-weight: 700; }
+.st-sum { margin: 0; font-size: .92rem; line-height: 1.45; color: #e6edf7; }
+.st-warn .st-chip { justify-self: start; min-height: 38px; }
+.st-verdict { display: grid; gap: 6px; padding: 10px 12px; border-radius: 12px; border: 1px solid #3a4a6b; background: #16223a; }
+.st-verdict p { margin: 0; font-size: .98rem; line-height: 1.35; color: #fff; }
+.st-verdict.in { border-color: #6fb1ea; background: linear-gradient(180deg, rgba(66, 146, 198, .36), rgba(8, 81, 156, .36)); box-shadow: inset 5px 0 0 #6fb1ea; }
+.st-verdict.out { box-shadow: inset 5px 0 0 #93a4c4; }
+.st-verdict.none p { font-size: .9rem; color: #d3dcea; }
+.st-verdict .st-caveat { font-size: .8rem; color: #b6c2d4; }
+.st-verdict .st-chip { justify-self: start; min-height: 38px; }
+.st-chooser { display: grid; gap: 8px; }
+.st-pick { margin: 0; font-weight: 700; color: #fff; font-size: .95rem; }
+.st-sname { display: grid; }
+.st-sname small { font-weight: 400; font-size: .78rem; color: #b6c2d4; }
+.st-step { cursor: pointer; }
+.st-step:disabled { opacity: .5; cursor: default; }
+.st-step[aria-pressed="true"] .st-sname small { color: #d3f5ef; }
+.st-key { display: flex; gap: 8px; align-items: flex-start; margin: 0; font-size: .8rem; color: #b6c2d4; }
+.st-key .sw { flex: none; }
+.st-chooser > .st-chip { justify-self: start; min-height: 38px; }
+.st-go { background: none; border: 0; padding: 0; min-height: 0; color: #fff; font: inherit; font-weight: 700; cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--teal); text-underline-offset: 3px; }
+.st-controls { flex-direction: column; align-items: center; }
+.st-floodbar, .st-viewbar { display: flex; align-items: center; gap: 6px; }
+.st-floodbar { background: rgba(11, 18, 32, .9); border: 1px solid var(--line-dark); border-radius: 16px; padding: 6px 8px 6px 14px; box-shadow: 0 6px 22px rgba(0, 0, 0, .35); }
+.st-barlabel { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); margin-right: 4px; white-space: nowrap; }
+.st-controls .st-fl { display: inline-flex; align-items: center; gap: 6px; font-size: .95rem; box-shadow: none; white-space: nowrap; }
+.st-fl .sw { width: 14px; height: 14px; margin: 0; border-width: 1.5px; }
+.st-fl:disabled { opacity: .45; }
+.st-viewbar .tool { white-space: nowrap; }
+.st-pin { width: 34px; height: 96px; }
+.st-pin-tag { position: absolute; left: 50%; top: 0; transform: translateX(-50%); white-space: nowrap; padding: 3px 10px; border-radius: 99px;
+  background: var(--teal); color: var(--ink); font-size: .78rem; font-weight: 700; box-shadow: 0 2px 10px rgba(0, 0, 0, .4); }
+.st-pin-tag:empty { display: none; }
+.st-pin-stem { position: absolute; left: 16px; top: 24px; bottom: 17px; width: 2px; background: var(--teal); box-shadow: 0 0 0 1px rgba(11, 18, 32, .55); }
+.st-pin-ring { inset: auto 0 0 0; height: 34px; }
+.st-pin-dot { top: auto; bottom: 11px; }
+@media (max-width: 999px) {
+  .st-a { order: 0; } .st-b { order: 1; } .st-dial { order: 2; }
+  .st-controls { align-items: flex-start; gap: 6px; }
+  .st-barlabel { display: none; }
+  .st-floodbar { padding: 4px; border-radius: 14px; flex-wrap: wrap; max-width: calc(100vw - 16px); }
+  .st-controls .st-clim { margin-left: 0; }
+  .st-viewbar [data-key="orbit"] { display: none; }
+  .st-presets { margin: 0 -12px; padding: 0 12px 2px; }
+  .st-go { padding: 6px 0; }
+}
+.st-barverdict { margin: 0; max-width: min(620px, calc(100vw - 32px)); padding: 8px 14px; border-radius: 12px; background: rgba(11, 18, 32, .92);
+  border: 1px solid var(--line-dark); color: #fff; font-size: .95rem; line-height: 1.35; text-align: center; box-shadow: 0 6px 22px rgba(0, 0, 0, .35); }
+.st-barverdict.in { border-color: #6fb1ea; box-shadow: inset 0 -3px 0 #6fb1ea, 0 6px 22px rgba(0, 0, 0, .35); font-weight: 700; }
+.st-days { display: flex; flex-flow: row wrap; gap: 6px; }
+.st-days .day { flex: 0 1 auto; width: auto; min-height: 36px; padding: 2px 10px; font-size: .8rem; }
+@media (max-width: 999px) {
+  .st-barverdict { text-align: left; font-size: .82rem; padding: 6px 10px; max-width: calc(100vw - 72px); }
+}
+
+.st-variant { display: flex; flex-wrap: wrap; gap: 6px; }
+.st-variant .st-chip { min-height: 38px; }
+.st-variant .st-chip:disabled { opacity: .5; }
+.st-controls .st-clim { margin-left: 6px; }
+/* stand-here on a phone: two rows of buttons on the map, the verdict as the first line of the sheet */
+.st-sheetverdict { display: none; }
+@media (max-width: 999px) {
+  .st-controls { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; right: 56px; }
+  .st-floodbar, .st-viewbar { display: contents; }
+  .st-controls .st-barverdict, .st-viewbar [data-key="rotl"], .st-viewbar [data-key="rotr"] { display: none; }
+  .st-controls .st-fl { box-shadow: 0 4px 16px rgba(0, 0, 0, .3); }
+  .st-sheetverdict { display: block; order: 0; margin: 0 0 4px; padding: 8px 12px; border-radius: 12px; background: #16223a; border: 1px solid #3a4a6b;
+    color: #fff; font-size: .92rem; line-height: 1.35; }
+  .st-sheetverdict.in { border-color: #6fb1ea; box-shadow: inset 5px 0 0 #6fb1ea; font-weight: 700; }
+}

@@ -13,6 +13,7 @@ import { gauge } from "./gauge.js";
 import { createStand } from "./standui.js";
 import { parseStand } from "./standpoint.js";
 import { loadSlides, slidesInMunicipality } from "./landslide.js";
+import { loadPlaces } from "./places.js";
 
 const S = {
   lang: "nb", feedInfo: null, bootError: null, slug: null, feed: null, loading: null, loadError: null,
@@ -63,10 +64,12 @@ async function boot() {
   document.documentElement.classList.toggle("frame", S.frame);
   view =createMapView($("map-host"), kind => { S.mapIssues.add(kind); renderMapOverlay(); if (kind === "mapFailed") document.body.classList.add("no-map"); });
   stand = createStand({ view, t, lang: () => S.lang, feed: () => S.feed, zonesIndex: () => S.zonesIndex, mjosa: () => S.mjosa,
-    loadZones, levelChip, dayFactText, fmtDay: (d, l) => fmtDay(d, l), fmtDayLong: (d, l) => fmtDayLong(d, l), hz,
+    loadZones, loadClimateZones, levelChip, dayFactText, fmtDay: (d, l) => fmtDay(d, l), fmtDayLong: (d, l) => fmtDayLong(d, l), hz,
     announce, changed: () => updateHash(), notify: showStandNotice,
     slide: () => S.slide, setSlide: (k, v) => { S.slide[k] = v; applyLandslide(); }, slides: ensureSlides,
+    places: () => loadPlaces(getJSON), openWarning: id => { stand.close(); selectWarning(id, { focusDetails: true }); },
     onExit: () => { view.framedId = null; syncMap(true); render(); } });
+  if (q.get("debug") === "1") window.__farevarsel = { view, stand, state: S };  // for inspecting the page from the console
   bindStatic();
   const side = [["sources", "data/sources.json"], ["mjosa", "data/mjosa.json"]].map(async ([k, f]) => {
     try { S[k] = await getJSON(f); } catch (e) { S[k] = null; }
@@ -90,6 +93,8 @@ function openStandFromHash(q) {
   const spec = parseStand(q.get("stand"));
   if (!spec) return;
   if (q.get("day")) stand.setDay(q.get("day"));
+  if (q.get("flood")) stand.setFlood(q.get("flood"));
+  if (q.get("climate")) stand.setClimate(q.get("climate"));
   stand.open({ ...spec, raw: q.get("stand") });
 }
 
@@ -98,6 +103,14 @@ function showStandNotice(msg) {
   el.textContent = msg; el.hidden = false;
   clearTimeout(showStandNotice.timer);
   showStandNotice.timer = setTimeout(() => { el.hidden = true; }, 9000);
+}
+
+// NVE's zones calculated with a climate surcharge: a separate file per municipality, read only by "Stand here"
+async function loadClimateZones(id) {
+  const key = `c:${id}`, c = S.zoneCache[key];
+  if (c) { if (c.error) throw new Error(c.error); return c.geo; }
+  try { const geo = await getJSON(`data/floodzones/climate/${id}.geojson`); S.zoneCache[key] = { geo }; return geo; }
+  catch (e) { S.zoneCache[key] = { error: String(e) }; throw e; }
 }
 
 async function loadZones(id) {
@@ -231,7 +244,7 @@ function updateHash() {
   if ($("demo").open) q.set("notify", "1");
   if (S.frame) q.set("frame", "1");
   const sv = stand && stand.hashParam();
-  if (sv) { q.set("stand", sv); if (stand.day()) q.set("day", stand.day()); }
+  if (sv) { q.set("stand", sv); if (stand.day()) q.set("day", stand.day()); if (stand.flood()) q.set("flood", stand.flood()); if (stand.climate()) q.set("climate", "1"); }
   history.replaceState(null, "", "#" + q.toString().replace(/%2C/gi, ","));
 }
 

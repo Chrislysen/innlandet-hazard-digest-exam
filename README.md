@@ -186,19 +186,42 @@ tiles fail, the warning facts, summary and links stay usable. The lock-screen no
 (`#notify=1`). Not yet measured: performance on a real phone, 200 % text zoom and widths below 500 px.
 
 ### Stand here, and landslides
-<img src="docs/img/stand_hamar.png" width="100%" alt="Stand here: a low 3D view from the Hamar waterfront with NVE's flood zones in blue, a card with the municipality's warning level per day and whether the point is inside NVE's 20-, 200- and 1000-year zones, and a compass dial of the municipalities with warnings around the point">
+<img src="docs/img/stand_hamar.png" width="100%" alt="Stand here at street level on the Hamar waterfront: buildings in 3D, NVE's calculated 200-year flood area as water, the buildings that touch it in dark blue, a bar to choose the flood size with the sentence 'Where you stand is inside the area NVE has calculated to be under water in a 200-year flood', the warning for the municipality on the left and a compass of the warnings around on the right">
 
-| | |
-|---|---|
-| <img src="docs/img/landslide_layers.jpg" alt="A landslide warning for Sør-Aurdal with NVE's landslide susceptibility map in brown and registered landslide events as purple dots"> | <img src="docs/img/phone_stand.png" width="260" alt="Stand here on a phone: 3D view and the sheet with the warning days for the municipality"> |
-| **Landslide warnings** open with two NVE layers: where soil and debris slides can occur (NVE's susceptibility map, loaded as NVE's own map image) and the landslides registered in NVE's register (1,668 in Innlandet of the kinds the warning covers; position, kind and year only). | **Stand here** (`#stand=hamar`, a tapped point, or your position on a secure origin): the warning for the municipality you stand in, NVE's zones at that point, registered slides within 1 and 5 km, and a compass of the warnings around you. |
+**Stand here** answers one question for any place in Innlandet: what is known about this exact spot? Search a place
+(1,306 place names, searched in the browser), tap the map, or use your position. Then:
+- **The warning** for the municipality, per day, with the approved summary and a button to the full warning.
+- **Flood:** choose a flood size (20-, 200- or 1000-year; each with its chance per year). NVE's calculated area for that
+  flood is drawn as water between the buildings, the buildings that touch it turn dark, and one sentence says whether
+  the spot is inside it or how far the nearest edge is. Where NVE has two calculations, today's climate and one with a
+  climate surcharge, the one that covers the spot is shown and the other is one press away.
+- **Landslides:** registered slides within 1 and 5 km (1,696 in Innlandet of the kinds the warning covers) and NVE's
+  map of where slides can occur.
+- **Around you:** a compass of the municipalities with a warning; press one to move there and read its warning.
 
-Rules this mode keeps: a warning colour always covers a whole municipality and is never drawn as a smaller zone; flood zones
-and the susceptibility map are labelled as mapped areas, not forecasts; a place without registered slides is not called
-safe; with a broken or unapproved feed the card says "unable to determine", never "no warning". The position is
-computed in the browser and is not stored or sent. The geometry (municipality, inside or outside a zone, distance) was
-checked against an independent shapely calculation for 74 points, all in agreement
-([`logs/standpoint_check.md`](logs/standpoint_check.md)).
+| | | |
+|---|---|---|
+| <img src="docs/img/stand_otta.png" alt="Stand here in Otta: NVE's 200-year flood area with a climate surcharge covers most of the town centre; the sentence says the spot is outside it and that the nearest edge is 10 m to the west"> | <img src="docs/img/phone_stand.png" width="230" alt="Stand here on a phone: two rows of buttons for flood size and view on the map, the pin, and the sentence about the spot as the first line of the sheet"> | <img src="docs/img/landslide_layers.jpg" alt="A landslide warning for Sør-Aurdal with NVE's landslide susceptibility map in brown and registered landslide events as purple dots"> |
+| Otta: only NVE's calculation with a climate surcharge covers the town (finding F27). | On a phone the sentence about the spot is the first line of the sheet. | A landslide warning opens with NVE's two landslide layers. |
+
+Rules this mode keeps:
+- **Nothing is simulated.** The water is NVE's calculated area for the chosen flood size, not a forecast for the
+  warning and not a depth. A warning colour always covers a whole municipality and is never drawn as a smaller zone.
+- **"Outside" is never "safe".** NVE has calculated zones for selected stretches only, and the app holds six of NVE's
+  ten zone layers (F27). Where NVE has calculated nothing near the spot, the app says so and shows NVE's coarse
+  nationwide flood susceptibility map instead. A place without registered slides is not called safe.
+- **A marked building touches the area on the map.** That is two map layers lying on top of each other (NVE's area,
+  building outlines from OpenStreetMap), not a statement about damage.
+- **With a broken or unapproved feed** the card says "unable to determine", never "no warning".
+- **Privacy:** the position and the search stay in the browser. The map services (Kartverket, NVE, OpenFreeMap) see
+  which part of the map is loaded, as with any web map.
+
+How it was checked: municipality, inside or outside an area, and distance agree with an independent shapely
+calculation for 85 points and 595 checks, covering both sets of zones
+([`logs/standpoint_check.md`](logs/standpoint_check.md)); the building test agrees with the plain point-in-polygon test
+on NVE's stored zones (`tests/js/wet.test.mjs`). Three faults found while making it general are in the failure log:
+missing NVE layers at Otta (F27), landslides missing in the west (F28) and a 3D view that broke on high ground (F29).
+Not yet done: a test on a real phone, and an automated browser test of the 3D view.
 
 What the map may show, and what it may not:
 - **Warning colours come only from the warning itself.** Tap a day and the municipality takes that day's colour.

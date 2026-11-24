@@ -290,3 +290,57 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
   reasons are in the report. The second prompt was written after seeing the first one's flags on the same 100 texts,
   so 2 of 100 is not an independent estimate. The pipeline's `python -m hazard judge` still uses the first prompt until
   the team decides. 260 texts, one model, synthetic faults; no human labels for the judge yet.
+
+## F27 — "Stand here" said the nearest calculated flood area was 3 km from Otta; NVE has one in the town — 2026-11-24
+- **Context:** "Stand here" was rebuilt to work at street level for any place in Innlandet: search a place, see NVE's
+  calculated flood area for a chosen flood size as water between the buildings, and read one sentence about the spot
+  ("inside" or "outside, nearest edge so far away"). The areas came from three layers of NVE's `Flomsoner2` service
+  (14, 17, 19: 20-, 200- and 1000-year floods), stored in October.
+- **Found:** trying the place search with Otta (Sel). The sentence read "outside the area NVE has calculated for a
+  200-year flood; the nearest edge is 3 km to the north". A count query to NVE for a box around the town gave 0 features
+  in layers 14, 17 and 19, and 5, 4 and 1 features in layers 20, 21 and 22: the same flood sizes calculated with a
+  climate surcharge. NVE has calculated flood areas in the town; the app did not hold them.
+- **Cause:** the service has ten zone layers and the fetch stored three. The state "verified-empty" in the index was
+  verified against those three only. Nothing in the app said so.
+- **Repair:** `scripts/fetch_map_data.py --only-climate` fetched layers 20 to 22 for all 46 municipalities into
+  `app/data/floodzones/climate/` without touching the stored plain files: 2,996 features (523, 2,233 and 240), 35
+  municipalities, 8.9 MB. Eight municipalities have zones only in these layers (Eidskog, Folldal, Lom, Vågå, Øyer,
+  Gausdal, Sør-Aurdal, Vang); one only in the plain layers (Åmot). "Stand here" keeps the two sets apart, draws the one
+  that covers the spot, lets the person switch, and names the calculation in the sentence ("... 200-year flood with a
+  climate surcharge").
+- **After:** at the same point the sentence reads "outside ... the nearest edge is 10 m to the west", and the point is
+  inside the 1000-year area; a live point query to NVE agrees (only layer 22 returns a zone there). The cross-check
+  against shapely now covers both sets: 85 of 85 points and 595 of 595 checks agree (`logs/standpoint_check.md`).
+- **Open:** NVE's 10-, 50-, 100- and 500-year layers (13, 15, 16, 18) are still not stored; a count over the county shows
+  features in all of them, so a place may have a calculated area for a flood size the app does not offer. The sentence
+  is therefore always about the chosen flood size and is followed by "outside does not mean safe". The ordinary map
+  (outside "Stand here") still shows the plain layers only. NVE's layer description says the surcharge is for the
+  climate change expected in 2100; the data give no percentage, and the app does not state one.
+
+## F28 — registered landslides west of longitude 8 were missing — 2026-11-24
+- **Found:** while the place list was built, the query box of `scripts/fetch_landslide_data.py` was read: it was written
+  by hand as 8.0 to 12.9 degrees east, and the municipality outlines reach 7.34 (Skjåk).
+- **Effect:** 15 registered events in western Skjåk were not in `app/data/landslide/events.json` (36 stored, 51 after).
+  "Registered slides within 1 and 5 km" was too low there.
+- **Repair:** the box is derived from the municipality outlines with a margin; a test fails if it does not cover every
+  municipality. Re-fetched: 1,668 to 1,696 events; 15 from the fix, 13 in Gausdal registered by NVE since 23 November.
+  None of the earlier events disappeared.
+
+## F29 — the 3D view lost the pin, or broke, on high ground — 2026-11-24
+- **Found:** at street level in Otta (290 m above sea level) the pin was 450 pixels above the middle of the view,
+  outside the window. In Lom (380 m) the map reported "failed to invert matrix", its zoom became NaN, and the handler
+  for terrain errors switched the view to a flat map.
+- **Cause:** MapLibre GL JS 4.7.1 frames a camera move against the height the centre of the view had when the move
+  started and keeps that height frozen afterwards (read in the vendored source: `_elevationFreeze` is released only
+  with `freezeElevation` or after a gesture). Coming from the county overview that height is sea level. With
+  `freezeElevation` the library recalculates against the terrain at the end, and where the ground is higher than the
+  camera would be the result is not a number. The earlier view looked down from several kilometres and hid this. The
+  app's own handler made it worse by treating every error of the terrain source as "terrain tiles are down".
+- **Repair:** the height of the ground at the target is read straight from the terrain tile (one small request,
+  decoded in the page) and given to the view before each move; after the move and again when everything has loaded,
+  the view is checked (pin in the middle, zoom as asked, numbers finite) and corrected if not. In "Stand here" a
+  terrain error no longer flattens the view.
+- **After:** Hamar (126 m), Otta (290 m) and Lom (377 m): pin in the middle at the zoom asked for. The height read in
+  the page for Lom, 376.7 m, equals an independent decode of the same tile and MapLibre's own value (377.0 m).
+- **Open:** checked by eye in one desktop browser and a phone-sized frame, not by an automated browser test and not on
+  a real phone. The repair uses two internal members of the vendored library, guarded so that a missing one is skipped.
