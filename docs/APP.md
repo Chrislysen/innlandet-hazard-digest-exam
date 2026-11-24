@@ -40,7 +40,7 @@ the flood sentence, and landslides nearby. Then:
 
 | | | |
 |---|---|---|
-| <img src="img/stand_otta.png" alt="Stand here in Otta: NVE's 200-year flood area with a climate surcharge covers most of the town centre; the sentence says the spot is outside it and that the nearest edge is 10 m to the west"> | <img src="img/phone_stand.png" width="230" alt="Stand here on a phone: two rows of buttons for flood size and view on the map, the pin, and the sentence about the spot as the first line of the sheet"> | <img src="img/landslide_layers.jpg" alt="A landslide warning for Sør-Aurdal with NVE's landslide susceptibility map in brown and registered landslide events as purple dots"> |
+| <img src="img/stand_otta.png" alt="Stand here in Otta: NVE's 200-year flood area with a climate surcharge covers most of the town centre; the sentence says the spot is outside it and that the nearest edge is 10 m to the west"> | <img src="img/phone_stand.png" width="230" alt="Stand here on a phone: two rows of buttons for flood size and view on the map, the pin, and in the sheet one row per topic with its picture, plain name and short answer"> | <img src="img/landslide_layers.jpg" alt="A landslide warning for Sør-Aurdal with NVE's landslide susceptibility map in brown and registered landslide events as purple dots"> |
 | Otta: only NVE's calculation with a climate surcharge covers the town (finding F27). | On a phone the sentence about the spot is the first line of the sheet. | A landslide warning opens with NVE's two landslide layers. |
 
 Rules this mode keeps:
@@ -65,6 +65,8 @@ Rules this mode keeps:
   when the person has turned it on.
 
 ### How a place is read
+<img src="img/place_topics.png" width="100%" alt="A saved place, 'Mum and dad' in Hamar, in an archived situation: rows for the flood and landslide warning (orange), the flood zone (inside the 20-year flood) and earlier landslides, each with a picture, a plain name and a short answer; the '?' on the flood zone is open and explains what a flood zone is">
+
 Each topic the app knows about a place is one row: a small picture that takes the colour of the state, the topic's plain
 name ("Flomsone", "Snø på bakken"), a short answer in bold ("Innenfor (20-årsflom)", "6 cm, opptil 12 cm tir. 1. des"),
 the whole sentence under it, a "?" that says in two sentences what the topic is and where the numbers come from, and
@@ -128,6 +130,13 @@ notifications are shown through the worker while the app is open, which is what 
 
 ### My places
 A person can save a spot under a name of their own (up to 12: the cabin, their parents' home) and follow it.
+
+<img src="img/my_places.png" width="100%" alt="The first screen with three saved places during storm Hans (archived): each row has the level as four steps, the name, the municipality, a tag 'new' and 'archived', the red warning with its first day, and NVE's snow depth now and ahead; the places are named dots on the map of the county">
+
+| | |
+|---|---|
+| <img src="img/phone_alert.png" width="300" alt="The alert as a locked phone shows it: a tag 'archived', the title 'Mum and dad: orange flood warning', and under it the municipality, the day it applies from and 'tap to see what it means where you are'"> | <img src="img/situations.png" alt="The list of situations: 'Today, straight from NVE' under the heading Now, four archived situations under 'Real warnings from before', and the test data under its own heading"> |
+| The alert names the place, the level and the hazard. "Archived" or "test data" is a tag of its own. | One situation is shown at a time; the list says in plain words what each kind is. |
 
 - **On the first screen** every saved place has one row: NVE's level on a four-step scale (yellow 2, orange 3, red 4; the
   lowest step when nothing at yellow or above applies; no step at all when the feed cannot say), the municipality, and one

@@ -83,6 +83,8 @@ four-step scale and what is new since last time. The Meteorological Institute's 
 are read live for the county and matched to the places on the device, with MET's own text. News is told once: in the app,
 and as a notification where the browser allows it. The places never leave the browser.
 
+<img src="docs/img/my_places.png" width="100%" alt="The first screen with three saved places during storm Hans (archived): each row shows the level as four steps, the name, the red warning with its first day and NVE's snow depth; the places are named dots on the map of the county">
+
 **Snow depth:** if the person turns it on, each place shows NVE's modelled snow depth for the square kilometre it lies in:
 today, and day by day about nine days ahead, as NVE's snow model (seNorge) gives it. Calculated by NVE, not measured at
 the place and not estimated by the app. Turning it on means the square (not the name or the exact position) is sent to NVE.

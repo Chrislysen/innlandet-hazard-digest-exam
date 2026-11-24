@@ -955,9 +955,11 @@ function notification() {
   const more = names.length > 2 ? (S.lang === "nb" ? ` og ${names.length - 2} til` : ` and ${names.length - 2} more`) : "";
   const days = f.covered_days || [];
   const span = days.length ? ` (${fmtDay(days[0], S.lang)}–${fmtDay(days[days.length - 1], S.lang)})` : "";
-  const title = `${f.replay ? `${t("archived")} · ` : ""}${t("warnings")(f.warnings.length)}: ${hzs}${span}`;
+  // "archived" or "test data" is a tag of its own on the screen; a real system notification has only text, so there it leads the title
+  const kind = feedKind(f), mark = kind === "synthetic" ? t("synthetic") : kind === "archived" ? t("archived") : "";
+  const title = `${t("warnings")(f.warnings.length)}: ${hzs}${span}`;
   const body = `${t("highest")} ${colour(d)} (${top}): ${names.slice(0, 2).join(", ")}${more}. ${t("tap")}.`;
-  return { cls: "", title, body: body[0].toUpperCase() + body.slice(1) };
+  return { cls: `l${top}`, mark, title: title[0].toUpperCase() + title.slice(1), body: body[0].toUpperCase() + body.slice(1) };
 }
 
 // the alert for one municipality, as "Stand here" shows it for the chosen place; marked when the feed is an example
@@ -1010,7 +1012,7 @@ async function notifyDevice() {
   }
   const p = await Notification.requestPermission();
   if (p !== "granted") { note.textContent = "Notification permission was not given."; return; }
-  new Notification(n.title, { body: n.body });
+  new Notification(n.mark ? `${n.mark} · ${n.title}` : n.title, { body: n.body });
   note.textContent = "Sent.";
 }
 

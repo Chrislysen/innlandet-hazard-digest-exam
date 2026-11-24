@@ -1,6 +1,6 @@
 # Scripted check of the map in "Stand here"
 
-Written by `scripts/check_map.py` on 2026-11-24 19:13 UTC. Browser: Google Chrome 158.0.8127.37, headless, software rendering.
+Written by `scripts/check_map.py` on 2026-11-24 19:22 UTC. Browser: Google Chrome 158.0.8127.37, headless, software rendering.
 The page was served from this computer with a synthetic feed, and every address outside it was unreachable: no base map,
 no terrain, no building tiles, nothing asked of NVE. The checks are in `app/js/selftest.js`. They read what the map holds
 (layers, paint values, the camera, the pin, what is left after leaving); they do not judge how it looks.
@@ -48,7 +48,7 @@ no terrain, no building tiles, nothing asked of NVE. The checks are in `app/js/s
 
 ## phone (512 x 690)
 
-**39 of 39 checks passed.** Map problems the page reported, as expected with every outside address unreachable: basemapDown, terrainDown, buildingsDown, terrainGaps.
+**39 of 39 checks passed.** Map problems the page reported, as expected with every outside address unreachable: basemapDown, terrainDown, buildingsDown, terrainGaps, flomaktDown.
 
 | Check | Result | Read back |
 |---|---|---|
@@ -90,5 +90,5 @@ no terrain, no building tiles, nothing asked of NVE. The checks are in `app/js/s
 | after leaving: the view is sound | ok |  |
 | in and out twice more: nothing is left behind | ok |  |
 | no error was thrown on the page | ok |  |
-| the map did not give up | ok | basemapDown, terrainDown, buildingsDown, terrainGaps |
+| the map did not give up | ok | basemapDown, terrainDown, buildingsDown, terrainGaps, flomaktDown |
 
