@@ -20,7 +20,7 @@ from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from . import config, pipeline, snow
+from . import api, config, pipeline
 
 APP_DIR = config.ROOT / "app"
 FEED_DIR = APP_DIR / "feed"
@@ -147,6 +147,33 @@ def build_evidence(text_nb: str, text_en: str, official: list[dict]) -> dict | N
             "whole": sorted(whole.values(), key=lambda m: (m[0], m[1], m[2]))}
 
 
+def build_warnings(items: list[dict], flags: dict, by_id: dict | None = None) -> list[dict]:
+    """The warnings of a feed, from items as items.json holds them. One place for the fact fields (levels per day, NVE's own
+    text, attribution) so an exported run and a lookup straight from NVE cannot disagree. by_id maps item id -> drafted entry;
+    without it (nothing was drafted) the summary fields are empty."""
+    warnings = []
+    for it in items:
+        e = by_id[it["id"]] if by_id is not None else {"text_nb": "", "text_en": ""}
+        levels = {}
+        for d in it["days"]:
+            levels[d["date"]] = max(levels.get(d["date"], 0), d["level"])
+        official = [] if flags.get(it["id"]) else \
+            [{"dates": o["dates"], **{k: o[k] for _, k in pipeline.OFFICIAL_LABELS if o.get(k)}} for o in it["official"]]
+        warnings.append({
+            "id": it["id"], "municipality_id": it["municipality_id"], "municipality": it["municipality_name"],
+            "hazard": it["hazard"], "max_level": it["max_level"],
+            "days": [{"date": d, "level": lv, "nb": config.LEVEL_COLORS[lv][0], "en": config.LEVEL_COLORS[lv][1]}
+                     for d, lv in sorted(levels.items())],
+            "text_nb": e["text_nb"], "text_en": e["text_en"],
+            "unofficial_en": pipeline.UNOFFICIAL_EN if by_id is not None else "",
+            "withheld": bool(flags.get(it["id"])), "official": official,
+            "evidence": build_evidence(e["text_nb"], e["text_en"], official) if official and by_id is not None else None,
+            "attribution": config.ATTRIBUTION[it["hazard"]],
+        })
+    warnings.sort(key=lambda w: (-w["max_level"], w["municipality"], w["hazard"]))
+    return warnings
+
+
 def export_run(run_dir: Path) -> dict:
     log = _load(run_dir / "log.json")
     out = {"run": run_dir.name, "started": log.get("started"), "source": log.get("source"), "label": log.get("label"),
@@ -163,27 +190,11 @@ def export_run(run_dir: Path) -> dict:
     digest = (run_dir / "digest.md").read_text(encoding="utf-8")
     by_id = {e["id"]: e for e in draft["entries"]}
     flags = log.get("flags") or {}
-    warnings = []
     for it in items:
         e = by_id[it["id"]]
         if e["text_nb"] not in digest or e["text_en"] not in digest:  # the app shows nothing the reviewer did not see
             raise pipeline.Halted(f"{run_dir.name}: text for {it['id']} is not in the approved digest")
-        levels = {}
-        for d in it["days"]:
-            levels[d["date"]] = max(levels.get(d["date"], 0), d["level"])
-        official = [] if flags.get(it["id"]) else \
-            [{"dates": o["dates"], **{k: o[k] for _, k in pipeline.OFFICIAL_LABELS if o.get(k)}} for o in it["official"]]
-        warnings.append({
-            "id": it["id"], "municipality_id": it["municipality_id"], "municipality": it["municipality_name"],
-            "hazard": it["hazard"], "max_level": it["max_level"],
-            "days": [{"date": d, "level": lv, "nb": config.LEVEL_COLORS[lv][0], "en": config.LEVEL_COLORS[lv][1]}
-                     for d, lv in sorted(levels.items())],
-            "text_nb": e["text_nb"], "text_en": e["text_en"], "unofficial_en": pipeline.UNOFFICIAL_EN,
-            "withheld": bool(flags.get(it["id"])), "official": official,
-            "evidence": build_evidence(e["text_nb"], e["text_en"], official) if official else None,
-            "attribution": config.ATTRIBUTION[it["hazard"]],
-        })
-    warnings.sort(key=lambda w: (-w["max_level"], w["municipality"], w["hazard"]))
+    warnings = build_warnings(items, flags, by_id)
     return {**out, "status": "approved", "approved_at": log.get("approved_at"), "backend": draft.get("backend"),
             "replay": log.get("replay"), "covered_days": log.get("covered_days"), "warnings": warnings,
             "official_labels": {k: lbl for lbl, k in pipeline.OFFICIAL_LABELS}, "source_url": config.SOURCE_URL,
@@ -271,14 +282,18 @@ def export() -> Path:
 
 
 class AppHandler(http.server.SimpleHTTPRequestHandler):
-    """The static files of app/, plus GET /api/snow?x=..&y=.. (snow depth for a 1 km square, asked from NVE here because the
-    page cannot read NVE's answer). Every other request is handled exactly as the static handler does."""
+    """The static files of app/, plus the read-only lookups in api.py under GET /api/<name> (for example snow depth for a
+    1 km square, asked from NVE here because the page cannot read NVE's answer). Every other request is handled exactly as
+    the static handler does."""
+
+    extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, ".webmanifest": "application/manifest+json"}
 
     def do_GET(self):
         parts = urlsplit(self.path)
-        if parts.path != "/api/snow":
+        answer = api.handle(parts.path[len("/api/"):], parts.query) if parts.path.startswith("/api/") else None
+        if answer is None:
             return super().do_GET()
-        code, obj = snow.lookup_query(parts.query)
+        code, obj = answer
         body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
         self.send_response(code)
         self.send_header("Content-Type", "application/json; charset=utf-8")

@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { STORE_KEY, MAX_PLACES, NAME_MAX, SAME_SPOT_M, emptyStore, parseStore, serialise, cleanName, findNear, addPlace, renamePlace,
-  removePlace, statusOf, signature, changesSince, markSeen, seenOf, withSeen, byConcern } from "../../app/js/myplaces.js";
+import { STORE_KEY, MAX_PLACES, NAME_MAX, SAME_SPOT_M, SNOW_LIMIT_MIN, SNOW_LIMIT_MAX, emptyStore, parseStore, serialise, cleanName,
+  findNear, addPlace, renamePlace, setSnowLimit, removePlace, statusOf, signature, changesSince, markSeen, seenOf, withSeen,
+  byConcern } from "../../app/js/myplaces.js";
 
 const deepFreeze = o => {
   if (o && typeof o === "object" && !Object.isFrozen(o)) { Object.freeze(o); Object.values(o).forEach(deepFreeze); }
@@ -38,6 +39,8 @@ test("constants", () => {
   assert.equal(MAX_PLACES, 12);
   assert.equal(NAME_MAX, 40);
   assert.equal(SAME_SPOT_M, 30);
+  assert.equal(SNOW_LIMIT_MIN, 1);
+  assert.equal(SNOW_LIMIT_MAX, 1000);
 });
 
 test("emptyStore gives a fresh valid store each time", () => {
@@ -120,9 +123,9 @@ test("parseStore: a name is stored cleaned; muniName and added are kept only as 
     { id: "b", name: "x".repeat(300), lat: 61, lon: 10, muni: "3405", muniName: "Lillehammer", added: T0 },
     { id: "c", name: "Hytta", lat: 61, lon: 10, muni: "3405", extra: "dropped" }];
   const [a, b, c] = parseStore(JSON.stringify({ v: 1, places: rows })).places;
-  assert.deepEqual(a, { id: "a", name: "Cabin house", lat: 61, lon: 10, muni: "3405", muniName: null, added: null });
-  assert.deepEqual(b, { id: "b", name: "x".repeat(NAME_MAX), lat: 61, lon: 10, muni: "3405", muniName: "Lillehammer", added: T0 });
-  assert.deepEqual(c, { id: "c", name: "Hytta", lat: 61, lon: 10, muni: "3405", muniName: null, added: null });
+  assert.deepEqual(a, { id: "a", name: "Cabin house", lat: 61, lon: 10, muni: "3405", muniName: null, added: null, snowLimit: null });
+  assert.deepEqual(b, { id: "b", name: "x".repeat(NAME_MAX), lat: 61, lon: 10, muni: "3405", muniName: "Lillehammer", added: T0, snowLimit: null });
+  assert.deepEqual(c, { id: "c", name: "Hytta", lat: 61, lon: 10, muni: "3405", muniName: null, added: null, snowLimit: null });
 });
 
 test("parseStore: a repeated id keeps the first row only", () => {
@@ -214,7 +217,8 @@ test("findNear: the default distance is SAME_SPOT_M, and it never throws", () =>
 test("addPlace: saves the place with a clean name, the municipality and the time", () => {
   const r = addPlace(emptyStore(), { ...CABIN, name: "  My   cabin\u0007 " }, T0);
   assert.equal(r.error, undefined);
-  assert.deepEqual(r.place, { id: T0_ID, name: "My cabin", lat: 61.1153, lon: 10.4662, muni: "3405", muniName: "Lillehammer", added: T0 });
+  assert.deepEqual(r.place, { id: T0_ID, name: "My cabin", lat: 61.1153, lon: 10.4662, muni: "3405", muniName: "Lillehammer", added: T0,
+    snowLimit: null });
   assert.deepEqual(r.store, { v: 1, places: [r.place], seen: {} });
   const two = addPlace(r.store, HOUSE, "2026-11-24T10:00:01.000Z");
   assert.deepEqual(two.store.places.map(p => p.name), ["My cabin", "Parents"]);
@@ -347,6 +351,101 @@ test("renamePlace: errors keep the same store; the name is checked first", () =>
   assert.equal(renamePlace(s, "nope", "").error, "name");
   assert.equal(renamePlace(undefined, "a", "Fine").error, "missing");
   assert.equal(renamePlace({ places: "x" }, "a", "Fine").error, "missing");
+});
+
+// ---- the snow limit ---------------------------------------------------------------------------------------------------------
+test("a new place has no snow limit", () => {
+  assert.equal(addPlace(emptyStore(), CABIN, T0).place.snowLimit, null);
+  assert.equal(many(3).places.every(p => p.snowLimit === null), true);
+});
+
+test("parseStore: a whole-number snow limit from 1 to 1000 is kept; anything else becomes null and the row stays", () => {
+  const row = (id, snowLimit) => ({ ...place(id, "Cabin " + id), snowLimit });
+  const keep = [1, 2, 30, 999, 1000, 50.0];
+  const drop = [0, -1, 1001, 5000, 1e9, 0.5, 30.5, NaN, Infinity, -Infinity, "30", "", " 30", "abc", null, undefined, true, false, [], [30], {}, { v: 30 }];
+  const text = JSON.stringify({ v: 1, places: keep.map((v, i) => row("k" + i, v)), seen: {} });
+  assert.deepEqual(parseStore(text).places.map(p => p.snowLimit), [1, 2, 30, 999, 1000, 50]);
+  for (const [i, v] of drop.entries()) {
+    const one = parseStore(JSON.stringify({ v: 1, places: [row("d", v)], seen: {} }));
+    assert.equal(one.places.length, 1, String(i));
+    assert.equal(one.places[0].snowLimit, null, `${String(v)}`);
+  }
+  assert.equal(parseStore('{"v":1,"places":[{"id":"x","name":"A","lat":61,"lon":10,"muni":"3405","snowLimit":1e999}]}').places[0].snowLimit, null);
+  assert.equal(parseStore('{"v":1,"places":[{"id":"x","name":"A","lat":61,"lon":10,"muni":"3405"}]}').places[0].snowLimit, null);   // an older store
+});
+
+test("setSnowLimit: a number or a string of digits from 1 to 1000 sets the limit, as a whole number", () => {
+  const s = many(2), [a, b] = s.places.map(p => p.id);
+  const r = setSnowLimit(s, a, 40);
+  assert.equal(r.error, undefined);
+  assert.deepEqual(r.store.places.map(p => p.snowLimit), [40, null]);
+  assert.deepEqual(r.store.places.map(p => p.name), s.places.map(p => p.name));
+  assert.equal(r.store.places[1], s.places[1]);                                                    // the other place is the same object
+  assert.deepEqual(r.store.seen, s.seen);
+  assert.notEqual(r.store, s);
+  for (const [input, want] of [[1, 1], [1000, 1000], ["1", 1], ["1000", 1000], ["25", 25], ["007", 7], ["0999", 999], [50.0, 50]]) {
+    const got = setSnowLimit(s, b, input);
+    assert.equal(got.error, undefined, String(input));
+    assert.equal(got.store.places[1].snowLimit, want, String(input));
+    assert.equal(typeof got.store.places[1].snowLimit, "number");
+  }
+  assert.equal(setSnowLimit(r.store, a, 75).store.places[0].snowLimit, 75);                        // a new limit replaces the old one
+});
+
+test("setSnowLimit: null or an empty string clears the limit", () => {
+  const s = many(2), [a, b] = s.places.map(p => p.id);
+  const set = setSnowLimit(setSnowLimit(s, a, 40).store, b, 60).store;
+  for (const clear of [null, ""]) {
+    const r = setSnowLimit(set, a, clear);
+    assert.equal(r.error, undefined);
+    assert.deepEqual(r.store.places.map(p => p.snowLimit), [null, 60]);
+  }
+  assert.deepEqual(setSnowLimit(s, a, null).store, s);                                             // clearing what is not set changes nothing
+});
+
+test("setSnowLimit: anything else is a limit error and gives the very same store", () => {
+  const s = many(1), id = s.places[0].id;
+  const bad = [0, -1, 1001, 99999, 0.5, 30.5, NaN, Infinity, -Infinity, "0", "1001", "10000", "00000", "-5", "+5", "5.5", "5e1", "0x10", " 5", "5 ", " ",
+    "abc", "5cm", "１２", undefined, true, false, [], [5], ["5"], {}, { v: 5 }, 5n, () => 5, Symbol("s")];
+  for (const v of bad) {
+    const r = setSnowLimit(s, id, v);
+    assert.deepEqual([r.error, r.store], ["limit", s], String(typeof v === "symbol" ? "symbol" : v));
+  }
+});
+
+test("setSnowLimit: an unknown place is missing, and the limit is checked first", () => {
+  const s = many(2);
+  for (const id of ["nope", undefined, null, 5, {}, ""]) {
+    const r = setSnowLimit(s, id, 30);
+    assert.deepEqual([r.error, r.store], ["missing", s]);
+    assert.equal(setSnowLimit(s, id, null).error, "missing");
+    assert.equal(setSnowLimit(s, id, "").error, "missing");
+    assert.equal(setSnowLimit(s, id, 0).error, "limit");
+  }
+  for (const store of [undefined, null, 5, "x", [], {}, { places: "x" }]) {
+    const r = setSnowLimit(store, "a", 30);
+    assert.deepEqual([r.error, r.store], ["missing", store]);
+  }
+});
+
+test("the snow limit survives serialise and parseStore, rename, seen marks and removing another place", () => {
+  let s = many(3);
+  const [a, b, c] = s.places.map(p => p.id);
+  s = setSnowLimit(s, a, 30).store;
+  s = setSnowLimit(s, c, 1000).store;
+  assert.deepEqual(parseStore(serialise(s)), s);
+  assert.deepEqual(parseStore(serialise(s)).places.map(p => p.snowLimit), [30, null, 1000]);
+  const renamed = renamePlace(s, a, "New name").store;
+  assert.deepEqual(renamed.places.map(p => p.snowLimit), [30, null, 1000]);
+  const marked = markSeen(withSeen(renamed, "alerts", { [b]: "a:1" }), "live", { [a]: { kind: "clear" } });
+  assert.deepEqual(marked.places.map(p => p.snowLimit), [30, null, 1000]);
+  const without = removePlace(marked, b);
+  assert.deepEqual(without.places.map(p => [p.id, p.snowLimit]), [[a, 30], [c, 1000]]);
+  assert.deepEqual(removePlace(marked, a).places.map(p => p.snowLimit), [null, 1000]);
+  assert.deepEqual(parseStore(serialise(without)), without);
+  // a place saved later next to a place with a limit starts with none
+  const more = addPlace(without, { name: "Third", lat: 50, lon: 10, muni: "3405" }, "2027-01-01T00:00:00Z");
+  assert.deepEqual(more.store.places.map(p => p.snowLimit), [30, 1000, null]);
 });
 
 test("removePlace: the place and what was seen about it, in every scope", () => {
@@ -730,6 +829,10 @@ test("no function changes what it is given", () => {
     addPlace(many(MAX_PLACES), input, T0);                            // a full store
     renamePlace(s, a, "New");
     renamePlace(s, "nope", "New");
+    setSnowLimit(s, a, 40);
+    setSnowLimit(s, a, "");
+    setSnowLimit(s, "nope", 40);
+    setSnowLimit(s, a, 0);
     removePlace(s, a);
     statusOf(s.places[0], f);
     signature(statuses[a]);
@@ -751,7 +854,7 @@ test("no function changes what it is given", () => {
 
 test("nothing throws on bad input", () => {
   const junk = [undefined, null, 0, NaN, Infinity, "", "x", true, [], [null], {}, { places: [null] }, () => 1, Symbol("s"), 10n, { get id() { throw new Error("boom"); } }];
-  const fns = [parseStore, serialise, cleanName, findNear, addPlace, renamePlace, removePlace, statusOf, signature, changesSince, markSeen,
+  const fns = [parseStore, serialise, cleanName, findNear, addPlace, renamePlace, setSnowLimit, removePlace, statusOf, signature, changesSince, markSeen,
     seenOf, withSeen, byConcern];
   for (const fn of fns) {
     for (const x of junk) {

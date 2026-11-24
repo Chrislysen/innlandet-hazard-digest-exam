@@ -125,3 +125,21 @@ export function snowSummary(snow) {
     return null;
   }
 }
+
+// The first day, from today on, whose depth NVE gives as at least the limit the person chose: { date, depth, ahead }, else null
+// (no answer, a limit that is not a number above 0, or no such day). A day with no depth is skipped, never read as 0; a day
+// before today is history and does not count. ahead = the day is after today.
+export function firstOver(snow, limitCm) {
+  try {
+    if (!isObj(snow) || snow.ok !== true || !Array.isArray(snow.days) || typeof snow.today !== "string") return null;
+    if (!isNum(limitCm) || limitCm <= 0) return null;
+    let first = null;
+    for (const d of snow.days) {
+      if (!isObj(d) || typeof d.date !== "string" || d.date < snow.today || !isNum(d.depth) || d.depth < limitCm) continue;
+      if (first === null || d.date < first.date) first = { date: d.date, depth: d.depth, ahead: d.date > snow.today };
+    }
+    return first;
+  } catch (e) {
+    return null;
+  }
+}

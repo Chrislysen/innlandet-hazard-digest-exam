@@ -9,7 +9,7 @@ const src = name => readFileSync(new URL(`../../app/js/${name}`, import.meta.url
 const code = text => text.replace(/(^|\s)\/\/.*$/gm, "$1").replace(/\/\*[\s\S]*?\*\//g, "");
 const imports = text => [...text.matchAll(/^import\s[^;]*?from\s+"([^"]+)"/gm)].map(m => m[1]);
 
-const PURE = ["geo.js", "standpoint.js", "wet.js", "places.js", "landslide.js", "myplaces.js", "weather.js", "snow.js"];
+const PURE = ["geo.js", "standpoint.js", "wet.js", "places.js", "landslide.js", "myplaces.js", "weather.js", "snow.js", "river.js", "avalanche.js"];
 
 test("the modules that decide what is said about a place use no page, map or network", () => {
   for (const name of PURE) {
@@ -31,7 +31,7 @@ test("the panel reaches the map only through standmap.js, and the map code decid
 });
 
 test("the page talks only to its own files, to four map services and to MET's warning service, never to a model or to the pipeline", () => {
-  const allowed = new Set(["cache.kartverket.no", "s3.amazonaws.com", "kart.nve.no", "tiles.openfreemap.org", "api.met.no", "www.w3.org"]);  // w3.org: the SVG namespace, not a request
+  const allowed = new Set(["cache.kartverket.no", "s3.amazonaws.com", "kart.nve.no", "tiles.openfreemap.org", "api.met.no", "www.w3.org", "www.varsom.no"]);  // varsom.no: a link the person may follow, not a request  // w3.org: the SVG namespace, not a request
   const found = new Set();
   for (const name of [...PURE, "standui.js", "standmap.js", "mapview.js", "main.js", "feed.js", "util.js", "gauge.js", "i18n.js"]) {
     for (const m of code(src(name)).matchAll(/https?:\/\/([A-Za-z0-9.-]+)/g)) {

@@ -49,7 +49,8 @@ export function municipalitiesNear(lat, lon, munis, limitM, exceptId = null) {  
 // -> "none" (no feed) | "unable" | "pending" | "failed" | "approved"
 export function feedKind(feed) {
   if (!feed) return "none";
-  if (feed.status === "approved") return Array.isArray(feed.warnings) ? "approved" : "failed";
+  // "approved" here means facts that may be shown: an approved digest, or NVE's warnings read today without a summary ("live")
+  if (feed.status === "approved" || feed.status === "live") return Array.isArray(feed.warnings) ? "approved" : "failed";
   return ["unable", "pending"].includes(feed.status) ? feed.status : "failed";
 }
 

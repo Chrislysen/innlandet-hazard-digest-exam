@@ -28,9 +28,9 @@ const FEED = { status: "approved", covered_days: ["2023-08-10", "2023-08-11", "2
 const SYNTH = { status: "approved", label: "SYNTHETIC TEST DATA", covered_days: ["2026-10-28", "2026-10-29", "2026-10-30"],
   warnings: [warning("3403", "Hamar", "flood", [day("2026-10-29", 2), day("2026-10-30", 3)])] };
 
-function make(feed, lang = "nb", stored = null, weather = undefined, snow = undefined) {
+function make(feed, lang = "nb", stored = null, weather = undefined, snow = undefined, river = undefined, avalanche = undefined) {
   // stored: what the browser holds of saved places; alerts: the system notifications the panel asked for
-  const seen = { notices: [], opened: [], demo: [], scenarios: 0, exits: 0, stored, refuseStore: false, alerts: [], alertState: "default", said: [], asked: 0, squares: [], snowOn: false };
+  const seen = { notices: [], opened: [], demo: [], scenarios: 0, exits: 0, stored, refuseStore: false, alerts: [], alertState: "default", said: [], asked: 0, squares: [], snowOn: false, shared: [], shareResult: "copied", stations: [], lacks: [], regions: [] };
   const state = { feed, lang, weather };
   const stand = createStand({
     view: { ok: false }, t: k => T[state.lang][k], lang: () => state.lang, feed: () => state.feed, hz: k => T[state.lang][k],
@@ -41,14 +41,20 @@ function make(feed, lang = "nb", stored = null, weather = undefined, snow = unde
     announce: m => seen.said.push(m), changed: () => {}, notify: m => seen.notices.push(m),
     ...(weather === undefined ? {} : { weather: async () => { seen.asked++; return state.weather; } }),  // MET's warnings, as main.js hands them over
     // NVE's snow model behind the app's own server: `snow` answers for a square, or throws; every square asked for is noted
-    ...(snow === undefined ? {} : { snow: async (x, y) => { seen.squares.push(`${x},${y}`); return snow(x, y); },
-      snowChoice: { read: () => seen.snowOn, write: on => { seen.snowOn = on; } } }),
+    ...(snow === undefined ? {} : { snow: async (x, y) => { seen.squares.push(`${x},${y}`); return snow(x, y); } }),
+    snowChoice: { read: () => seen.snowOn, write: on => { seen.snowOn = on; } },
+    share: async place => { seen.shared.push(place); return seen.shareResult; },
+    ...(avalanche === undefined ? {} : { avalanche: async (x, y) => { seen.regions.push(`${x},${y}`); return avalanche(x, y); } }),
+    can: name => !seen.lacks.includes(name),                           // what the app's own server can look up
+    // the bundled station list and the server's answer for one station; every station asked for is noted
+    ...(river === undefined ? {} : { riverStations: async () => river.stations, riverFlow: async id => { seen.stations.push(id); return river.flow(id); } }),
     placeStore: { read: () => seen.stored, write: text => { if (seen.refuseStore) return false; seen.stored = text; return true; } },
     alertState: () => seen.alertState, askAlerts: async () => { seen.alertState = "granted"; return "granted"; },
     sendAlert: n => { seen.alerts.push(n); return seen.alertState === "granted"; },
     slide: () => ({ akt: false, events: false }), setSlide: () => {}, slides: async () => prepareSlides(json("data/landslide/events.json")),
     places: async () => preparePlaces(json("data/places.json")), openWarning: id => seen.opened.push(id),
-    scenario: () => (state.feed === SYNTH ? { title: "Syntetisk nivåendring", kind: "synthetic", slug: "synth" } : { title: "Etter Hans, 10.–12. aug. 2023", kind: "archived", slug: "hans" }),
+    scenario: () => (state.feed === SYNTH ? { title: "Syntetisk nivåendring", kind: "synthetic", slug: "synth" }
+      : state.feed && state.feed.status === "live" ? { title: "I dag, direkte fra NVE", kind: null, slug: "live" } : { title: "Etter Hans, 10.–12. aug. 2023", kind: "archived", slug: "hans" }),
     openScenarios: () => { seen.scenarios++; }, hasSynthetic: () => true, synthetic: async () => { state.feed = SYNTH; return true; },
     demo: (id, name) => seen.demo.push(name ? `${id}:${name}` : id), onExit: () => { seen.exits++; } });
   return { stand, seen, state };
@@ -59,6 +65,7 @@ const until = async (ok, what) => {
   assert.fail(`timed out waiting for ${what}`);
 };
 const answer = () => A().querySelector(".st-answer");
+const rows0 = () => answer().querySelectorAll(".st-ans")[0].textContent;
 const rows = () => answer().querySelectorAll(".st-ans").map(r => r.textContent);
 
 test("the first screen asks where you are and says which situation the warnings come from", async () => {
@@ -511,7 +518,7 @@ test("snow depth is off until the person turns it on, and nothing about a place 
   const { stand, seen } = make(CALM, "nb", HYTTA, undefined, async (x, y) => snowDoc(x, y));
   await stand.open({ blank: true });
   assert.deepEqual(seen.squares, []);
-  assert.match(mine().textContent, /Vis snødybde \(NVEs snømodell\)/);
+  assert.match(mine().textContent, /Vis snødybde og snøskredvarsel \(NVE\)/);
   assert.match(mine().textContent, /Da sendes kilometerruta stedet ligger i til NVE, gjennom appens tjener\. Navn og nøyaktig posisjon sendes ikke\./);
   assert.match(mine().textContent, /Stedene lagres bare i denne nettleseren på denne enheten, og sendes ikke til noen\./);
   assert.doesNotMatch(mine().textContent, /Snødybde \d/);
@@ -575,6 +582,244 @@ test("a spot outside the county gets no snow lookup, and with snow depth off a s
   a.stand.close();
   const b = make(CALM, "nb", null, undefined, async (x, y) => snowDoc(x, y));
   await b.stand.open({ preset: "hamar" });
-  assert.match(snowSec().textContent, /^Snødybde herVis snødybde \(NVEs snømodell\)Da sendes kilometerruta/);
+  assert.match(snowSec().textContent, /^Snødybde herVis snødybde og snøskredvarsel \(NVE\)Da sendes kilometerruta/);
   assert.deepEqual(b.seen.squares, []);
+});
+
+// ---- sharing a place, and today's warnings straight from NVE -------------------------------------------------------------
+test("a spot is shared as its position and the name it carries, and the person is told what the link holds", async () => {
+  const { stand, seen } = make(CALM);
+  await stand.open({ preset: "hamar" });
+  key("share").click();
+  await until(() => seen.shared.length === 1 && /Lenken er kopiert/.test(A().textContent), "the share");
+  assert.equal(seen.shared[0].name, "Hamar, ved Mjøsa");
+  assert.ok(Math.abs(seen.shared[0].lat - 60.794) < 0.01 && Math.abs(seen.shared[0].lon - 11.066) < 0.01, JSON.stringify(seen.shared[0]));
+  assert.match(A().textContent, /Lenken er kopiert\. Den inneholder stedets posisjon og navn\./);
+  await saveHere("Hytta");
+  key("share").click();
+  await until(() => seen.shared.length === 2, "the second share");
+  assert.equal(seen.shared[1].name, "Hytta");                             // a saved place is shared under the person's own name
+  seen.shareResult = "https://example.invalid/#stand=60.79450,11.06790";  // neither sharing nor copying worked: the link is shown instead
+  key("share").click();
+  await until(() => /Kopier lenken selv/.test(A().textContent), "the link");
+  assert.match(A().textContent, /Kopier lenken selv: https:\/\/example\.invalid\/#stand=60\.79450,11\.06790/);
+});
+
+test("a link may carry a name: it is shown as plain text, cut to length, and offered when the spot is saved", async () => {
+  const { stand } = make(CALM);
+  await stand.open({ lat: 60.7945, lon: 11.0679, raw: "60.7945,11.0679", label: "  Hytta <b>til</b>\n Kari  " });
+  assert.match(answer().textContent, /^Hytta <b>til<\/b> Kari/);          // text, not markup: the tags are letters on the screen
+  assert.equal(answer().querySelectorAll("b").filter(x => x.textContent === "til").length, 0);
+  key("mine-save").click();
+  assert.equal(key("mine-name").value, "Hytta <b>til</b> Kari");
+  stand.close();
+  await stand.open({ lat: 60.7945, lon: 11.0679, raw: "60.7945,11.0679", label: "x".repeat(500) });
+  assert.match(answer().textContent, /^x{40}Hamar kommune/);
+});
+
+test("today's warnings straight from NVE: the facts and NVE's own text are shown, a summary is not, and nothing is marked as an example", async () => {
+  const LIVEFEED = { status: "live", fetched: "2026-11-24T17:00:00+00:00", covered_days: FEED.covered_days, source_url: "https://www.varsom.no/",
+    warnings: FEED.warnings.map(w => ({ ...w, text_nb: "", text_en: "", unofficial_en: "", evidence: null, withheld: false })) };
+  const { stand, seen } = make(LIVEFEED, "nb", HYTTA);
+  await stand.open({ blank: true });
+  const rows = mine().querySelectorAll(".st-mine-row").map(r => r.textContent);
+  assert.match(rows[0], /^HyttaHamarNyttRødt flomvarsel fra/);            // news for the saved place, with no example mark
+  assert.doesNotMatch(mine().textContent, /ARKIVERT|SYNTETISK/);
+  assert.equal(seen.alerts[0].title, "Hytta · Hamar");
+  key("mine:a").click();
+  await until(() => answer() && /Hytta/.test(answer().textContent), "the place");
+  assert.match(rows[0], /Rødt flomvarsel/);
+  assert.match(A().textContent, /Viser: I dag, direkte fra NVE\./);
+  assert.match(A().textContent, /Ingen oppsummering: varselet er hentet direkte fra NVE, og en oppsummering vises først når en person har lest den\./);
+  assert.doesNotMatch(A().textContent, /Hamar: NVE varsler fare\./);      // the summary text of the other feeds is nowhere
+  assert.equal(A().querySelector(".st-sum"), null);
+  assert.doesNotMatch(A().textContent, /godkjent oppsummering/);            // nothing here was approved by anyone, and nothing says it was
+  stand.close();
+  const calm = make({ ...LIVEFEED, warnings: [] }, "nb", HYTTA);
+  await calm.stand.open({ blank: true });
+  key("mine:a").click();
+  await until(() => answer() && /Hytta/.test(answer().textContent), "the place");
+  assert.match(rows0(), /^VarselIngen varsel på gult nivå eller høyere .* \(hentet direkte fra NVE\)\.$/);
+  assert.match(A().textContent, /i dette datagrunnlaget \(hentet direkte fra NVE\)\./);
+  assert.doesNotMatch(A().textContent, /godkjent oppsummering/);
+  calm.stand.close();
+  await stand.open({ blank: true });
+  key("mine:a").click();
+  await until(() => answer() && /Hytta/.test(answer().textContent), "the place again");
+  key(`why:${FEED.warnings[0].id}`).click();                              // NVE's own text is still one press away
+  assert.match(A().textContent, /Hva bør du gjøreNVE-RÅD senere\./);          // the day shown is the one with most warnings, 11 August
+});
+
+// ---- river now -----------------------------------------------------------------------------------------------------------
+// two stations near Hamar and one far away, in the shape of the bundled file
+const STATIONS = { retrieved: "2026-11-24T12:00:00+00:00", source: "NVE HydAPI", credit: "Kilde: NVE (HydAPI)", unit: "m3/s", sizes: { qm: "Middelflom", q5: "5-årsflom", q50: "50-årsflom" },
+  columns: ["id", "name", "river", "municipality_id", "lat", "lon", "masl", "qm", "q5", "q50"], rows: [
+    ["2.1.0", "Nærbekken", "Flagstadelva", "3403", 60.83, 11.09, 150, 40, 60, 90],
+    ["2.2.0", "Storelva bru", "Svartelva", "3403", 60.76, 11.2, 130, 120, 160, 240],
+    ["2.9.0", "Langt unna", "Otta", "3437", 61.77, 9.53, 300, 500, 700, 900]] };
+const flowAt = (q, hoursAgo = 1) => id => ({ ok: true, retrieved: new Date().toISOString(), station: id, time: new Date(Date.now() - hoursAgo * 3600000).toISOString(), flow: q, unit: "m3/s" });
+const riverSec = () => A().querySelector(".st-river");
+
+test("river now: the nearest station is named with its river and distance, the flow stands beside NVE's sizes, and nothing is called safe", async () => {
+  const { stand, seen } = make(CALM, "nb", null, undefined, undefined, { stations: STATIONS, flow: flowAt(47.5) });
+  await stand.open({ preset: "hamar" });
+  await until(() => riverSec() && /Vannføring 47,5 m³\/s, målt/.test(riverSec().textContent), "the flow");
+  assert.deepEqual(seen.stations, ["2.1.0"]);                             // the station is asked for by its number, and only the nearest
+  assert.match(riverSec().textContent, /^Elva nå: nærmeste målestasjonNærbekken · Flagstadelva · \d[\d,]* km unna/);
+  assert.match(riverSec().textContent, /Over middelflom \(40 m³\/s\), under 5-årsflom \(60 m³\/s\)\./);
+  const fill = riverSec().querySelector(".st-flow-fill"), ticks = riverSec().querySelectorAll(".st-flow-tick");
+  assert.equal(fill.getAttribute("style"), "width:48.0%");                // 47.5 of 99: zero to a little past the 50-year flood
+  assert.deepEqual(ticks.map(x => x.getAttribute("style")), ["left:40.4%", "left:60.6%", "left:90.9%"]);
+  assert.deepEqual(ticks.map(x => x.textContent), ["middel", "5 år", "50 år"]);
+  assert.match(riverSec().textContent, /Stasjonen måler Flagstadelva\. Det er ikke sikkert det er elva nærmest deg, og vannføringen sier ikke hvor vannet står der du er\./);
+  assert.match(riverSec().textContent, /NVEs flomstørrelser for stasjonen: middelflom 40, 5-årsflom 60 og 50-årsflom 90 m³\/s\. Kilde: NVE \(HydAPI\)\./);
+  assert.doesNotMatch(riverSec().textContent, /trygg|ufarlig|ingen fare/i);
+  key("river:2.2.0").click();                                             // the next nearest station can be chosen
+  await until(() => /Storelva bru · Svartelva/.test(riverSec().textContent) && /målt/.test(riverSec().textContent), "the other station");
+  assert.match(riverSec().textContent, /Under middelflom \(120 m³\/s\)\./);
+  assert.deepEqual(seen.stations, ["2.1.0", "2.2.0"]);
+});
+
+test("river now: each of NVE's sizes is named when the flow has reached it, an old measurement is not shown as now, and a failure is said", async () => {
+  for (const [q, want] of [[10, /Under middelflom \(40 m³\/s\)\./], [40, /Over middelflom \(40 m³\/s\), under 5-årsflom/], [75, /Over 5-årsflom \(60 m³\/s\), under 50-årsflom \(90 m³\/s\)\./], [130, /Over 50-årsflom \(90 m³\/s\)\./]]) {
+    const { stand } = make(CALM, "nb", null, undefined, undefined, { stations: STATIONS, flow: flowAt(q) });
+    await stand.open({ preset: "hamar" });
+    await until(() => riverSec() && /målt/.test(riverSec().textContent), `the flow ${q}`);
+    assert.match(riverSec().textContent, want);
+    stand.close();
+  }
+  const old = make(CALM, "nb", null, undefined, undefined, { stations: STATIONS, flow: flowAt(55, 30) });
+  await old.stand.open({ preset: "hamar" });
+  await until(() => riverSec() && /Siste måling/.test(riverSec().textContent), "the old measurement");
+  assert.match(riverSec().textContent, /Siste måling er 55 m³\/s fra .*\. Den er for gammel til å vises som vannføringen nå\./);
+  assert.equal(riverSec().querySelector(".st-flow"), null);               // no bar and no comparison for an old number
+  assert.doesNotMatch(riverSec().textContent, /Over middelflom|Under middelflom/);
+  old.stand.close();
+  for (const flow of [async () => { throw new Error("502"); }, async () => ({ ok: false, error: "no_key" }), id => ({ ...flowAt(1)(id), flow: null, time: null })]) {
+    const bad = make(CALM, "nb", null, undefined, undefined, { stations: STATIONS, flow });
+    await bad.stand.open({ preset: "hamar" });
+    await until(() => riverSec() && /Kan ikke hente/.test(riverSec().textContent), "the failure");
+    assert.match(riverSec().textContent, /Kan ikke hente vannføringen nå\./);
+    assert.doesNotMatch(riverSec().textContent, /\d m³\/s, målt/);
+    bad.stand.close();
+  }
+});
+
+test("river now: no station within 30 km is said as that, a server without the lookup shows no river section, and nothing is asked", async () => {
+  const far = make(CALM, "nb", null, undefined, undefined, { stations: { ...STATIONS, rows: [STATIONS.rows[2]] }, flow: flowAt(5) });
+  await far.stand.open({ preset: "hamar" });
+  await until(() => riverSec() && /innen 30 km/.test(riverSec().textContent), "the answer");
+  assert.match(riverSec().textContent, /NVE har ingen målestasjon med flomstørrelser innen 30 km fra stedet\./);
+  assert.deepEqual(far.seen.stations, []);
+  far.stand.close();
+  const none = make(CALM, "nb", null, undefined, undefined, { stations: STATIONS, flow: flowAt(5) });
+  none.seen.lacks.push("river");
+  await none.stand.open({ preset: "hamar" });
+  assert.equal(riverSec(), null);
+  assert.deepEqual(none.seen.stations, []);
+});
+
+// ---- the person's own snow limit -------------------------------------------------------------------------------------------
+test("a saved place can carry the person's own snow limit, and reaching it in NVE's model is told once", async () => {
+  const { stand, seen } = make(CALM, "nb", HYTTA, undefined, async (x, y) => snowDoc(x, y));
+  seen.snowOn = true;
+  await stand.open({ blank: true });
+  key("mine:a").click();
+  await until(() => snowSec() && /Snødybde 6 cm nå/.test(snowSec().textContent), "the snow depth");
+  assert.match(snowSec().textContent, /Si fra når NVE venter mer enn.*cm snø her/);
+  type("snow-limit", "abc");
+  key("snow-limit-ok").click();
+  assert.match(A().textContent, /Skriv et helt tall fra 1 til 1000, eller la feltet stå tomt\./);
+  assert.equal(saved(seen).places.find(x => x.id === "a").snowLimit, null);
+  const before = seen.alerts.length;
+  type("snow-limit", "12");
+  key("snow-limit-ok").click();
+  assert.equal(saved(seen).places.find(x => x.id === "a").snowLimit, 12);
+  assert.match(snowSec().textContent, /Grensen din er 12 cm\./);
+  const told = seen.alerts.slice(before);
+  assert.equal(told.length, 1);                                           // NVE's model passes 12 cm on 30 November
+  assert.equal(told[0].title, "Hytta · Hamar");
+  assert.match(told[0].body, /^NVE venter 12 cm snø \S+ 30\. nov\., over grensen din på 12 cm\.$/);
+  key("snow-limit-ok").click();                                           // the same limit and the same day again: not told twice
+  assert.equal(seen.alerts.length, before + 1);
+  type("snow-limit", "200");                                              // a limit NVE's model does not reach: nothing to tell
+  key("snow-limit-ok").click();
+  assert.equal(seen.alerts.length, before + 1);
+  type("snow-limit", "");                                                 // an empty field removes the limit
+  key("snow-limit-ok").click();
+  assert.equal(saved(seen).places.find(x => x.id === "a").snowLimit, null);
+  assert.doesNotMatch(snowSec().textContent, /Grensen din er/);
+});
+
+test("a limit already passed today says so, and an unsaved spot is told to save the place first", async () => {
+  const { stand, seen } = make(CALM, "nb", HYTTA, undefined, async (x, y) => snowDoc(x, y));
+  seen.snowOn = true;
+  await stand.open({ blank: true });
+  key("mine:a").click();
+  await until(() => snowSec() && /Snødybde 6 cm nå/.test(snowSec().textContent), "the snow depth");
+  const before = seen.alerts.length;
+  type("snow-limit", "5");
+  key("snow-limit-ok").click();
+  assert.match(seen.alerts[before].body, /^Snødybden er 6 cm nå, over grensen din på 5 cm\.$/);
+  stand.close();
+  const b = make(CALM, "nb", null, undefined, async (x, y) => snowDoc(x, y));
+  b.seen.snowOn = true;
+  await b.stand.open({ preset: "hamar" });
+  await until(() => snowSec() && /Snødybde 6 cm nå/.test(snowSec().textContent), "the snow depth");
+  assert.match(snowSec().textContent, /Lagre stedet for å sette din egen grense for snødybde\./);
+  assert.equal(key("snow-limit"), null);
+});
+
+// ---- NVE's avalanche warning ---------------------------------------------------------------------------------------------
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+// the server's answer: `levels` for today and the two days after it, as NVE gives them (0 = not assessed, with NVE's own words)
+const avalDoc = levels => ({ ok: true, retrieved: new Date().toISOString(), source: "NVE Varsom snøskredvarsel", credit: "Varsler fra Snøskredvarslingen i Norge og www.varsom.no",
+  today: today(), region: { id: 3028, name: "Jotunheimen", type: "A" },
+  days: levels.map((lv, i) => ({ date: ymd(today(), i), level: lv, name: lv ? `${lv} ${["", "Liten", "Moderat", "Betydelig", "Stor", "Meget stor"][lv]}` : null, main: lv ? `NVE-SKREDTEKST nivå ${lv}.` : "Ikke vurdert" })) });
+const avalRow = () => answer().querySelectorAll(".st-ans").map(x => x.textContent).find(x => /^Snøskred/.test(x));
+const avalSec = () => A().querySelector(".st-aval");
+
+test("avalanche: NVE's level and name for the region today, each day with NVE's main text, and what the level does and does not say", async () => {
+  const { stand, seen } = make(CALM, "nb", null, undefined, undefined, undefined, async () => avalDoc([3, 2, 0]));
+  seen.snowOn = true;                                                     // the same switch as snow depth: the lookup names the square
+  await stand.open({ preset: "hamar" });
+  await until(() => avalRow() && /faregrad/.test(avalRow()), "the avalanche warning");
+  assert.match(avalRow(), /^SnøskredSnøskred: faregrad 3 \(betydelig\) i Jotunheimen i dag\.$/);   // the number is written once
+  assert.equal(seen.regions.length, 1);
+  assert.match(seen.regions[0], /^\d+500,\d+500$/);
+  const days = avalSec().querySelectorAll(".st-aval-day").map(d => d.textContent);
+  assert.equal(days.length, 3);
+  assert.match(days[0], /faregrad 3 \(betydelig\)NVE-SKREDTEKST nivå 3\.$/);
+  assert.match(days[1], /faregrad 2 \(moderat\)NVE-SKREDTEKST nivå 2\.$/);
+  assert.match(days[2], /ikke vurdert$/);                                 // a day NVE has not assessed is said to be that, with no text made up
+  assert.match(avalSec().textContent, /^Snøskredvarsel fra NVE: Jotunheimen/);
+  assert.match(avalSec().textContent, /Faregraden gjelder hele regionen, ikke stedet: terrenget avgjør\./);
+  assert.match(avalSec().textContent, /Varsler fra Snøskredvarslingen i Norge og www\.varsom\.no\. Se hele varselet på varsom\.no/);
+});
+
+test("avalanche: a region NVE has not assessed is never shown as no danger; outside every region, a failure, and the switch off each say what is so", async () => {
+  const a = make(CALM, "nb", null, undefined, undefined, undefined, async () => avalDoc([0, 0, 0]));
+  a.seen.snowOn = true;
+  await a.stand.open({ preset: "hamar" });
+  await until(() => avalRow() && /ikke vurdert/.test(avalRow()), "the answer");
+  assert.match(avalRow(), /^SnøskredNVE har ikke vurdert snøskredfaren i Jotunheimen i dag\. Det er ikke det samme som at det ikke er fare\.$/);
+  assert.doesNotMatch(answer().textContent, /faregrad|ingen fare\b/);
+  a.stand.close();
+  const b = make(CALM, "nb", null, undefined, undefined, undefined, async () => ({ ...avalDoc([]), region: null, days: [] }));
+  b.seen.snowOn = true;
+  await b.stand.open({ preset: "hamar" });
+  await until(() => avalRow() && /varslingsregioner/.test(avalRow()), "the answer");
+  assert.match(avalRow(), /Stedet ligger ikke i en av NVEs varslingsregioner for snøskred\./);
+  assert.equal(avalSec(), null);
+  b.stand.close();
+  const c = make(CALM, "nb", null, undefined, undefined, undefined, async () => { throw new Error("502"); });
+  c.seen.snowOn = true;
+  await c.stand.open({ preset: "hamar" });
+  await until(() => avalRow() && /Kan ikke hente/.test(avalRow()), "the failure");
+  assert.match(avalRow(), /Kan ikke hente snøskredvarselet for stedet nå\./);
+  c.stand.close();
+  const d = make(CALM, "nb", null, undefined, undefined, undefined, async () => avalDoc([4, 4, 4]));   // the switch is off: nothing is asked
+  await d.stand.open({ preset: "hamar" });
+  assert.equal(avalRow(), undefined);
+  assert.deepEqual(d.seen.regions, []);
 });

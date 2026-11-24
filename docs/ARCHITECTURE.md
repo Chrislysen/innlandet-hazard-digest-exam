@@ -50,7 +50,7 @@ landslides) comes from NVE's map data, bundled or loaded as NVE's own map images
 
 | Layer | Modules (`app/js/`) | May touch | Tested by |
 |---|---|---|---|
-| Facts about a place (pure) | `geo.js`, `standpoint.js`, `wet.js`, `places.js`, `landslide.js`, `myplaces.js` (saved places and what is new for them), `weather.js` (MET's danger warnings), `snow.js` (the square a place lies in, and NVE's snow series) | numbers and data only: no page, no map, no network | node unit tests; `scripts/check_standpoint.py` against shapely (85 points, 595 checks) |
+| Facts about a place (pure) | `geo.js`, `standpoint.js`, `wet.js`, `places.js`, `landslide.js`, `myplaces.js` (saved places and what is new for them), `weather.js` (MET's danger warnings), `snow.js` (the square a place lies in, and NVE's snow series), `river.js` (stations near a spot, a flow against NVE's sizes), `avalanche.js` (NVE's danger level per day) | numbers and data only: no page, no map, no network | node unit tests; `scripts/check_standpoint.py` against shapely (85 points, 595 checks) |
 | Panel | `standui.js` | the page, through one small helper | `tests/js/standui.test.mjs`: the panel run under node with a stand-in for the page and the real bundled data, through every feed state |
 | Map | `mapview.js`, `standmap.js` | the map library (MapLibre GL JS, vendored) | `scripts/check_map.py`: a scripted run in headless Chrome at desktop and phone size with every outside service unreachable (`logs/map_check.md`); how it looks, by eye |
 
@@ -100,3 +100,20 @@ fetched.
 | `scripts/` | builders for cases and data (`make_*`, `fetch_*`), benchmarks (`mutate_checker`, `judge_*`, `stress_replay`), evidence checks (`recheck_attempts`, `check_standpoint`), operations (`live_run`, `collect_live_runs`, `kiosk`) |
 | `tests/` | unit and integration tests; `tests/js/` for the app's geometry |
 | `report/material/` | tables, figures and numbers generated from the result files |
+
+## What the page may ask its own server
+The page is static, but four things cannot be read by a page directly (NVE's services do not allow it, or need a key),
+so the server the page came from answers a few read-only lookups, all in `src/hazard/api.py` and served by both servers
+under `api/`:
+
+| Lookup | Module | Asks | Refuses |
+|---|---|---|---|
+| `live` | `live.py` | NVE's warnings for today, through the pipeline's fetch, normalise and guard | any parameter |
+| `snow` | `snow.py` | NVE's snow model for one 1 km square | anything but the centre of a square in a box around Innlandet |
+| `avalanche` | `avalanche.py` | NVE's avalanche warning for the region of a square | the same |
+| `river` | `river.py` | the latest flow at one gauging station | any station not in the bundled list |
+
+Each lookup checks its input before it asks, asks one fixed source, keeps its answers for minutes, has a brake on how
+often it asks, and answers "unavailable" for anything that does not add up. None of them writes a file, approves
+anything or calls a model, and `live` does not touch the kill switch. On plain file hosting the page finds no lookups
+(`api/ping`) and shows only what is exported and bundled.

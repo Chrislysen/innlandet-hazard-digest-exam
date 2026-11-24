@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { toUtm33, cellOf, readSnow, snowSummary } from "../../app/js/snow.js";
+import { toUtm33, cellOf, readSnow, snowSummary, firstOver } from "../../app/js/snow.js";
 
 const fixture = JSON.parse(readFileSync(new URL("./fixtures/utm33_points.json", import.meta.url), "utf8"));
 
@@ -310,4 +310,84 @@ test("snowSummary never throws, and skips junk rows in a hand-made answer", () =
     freshMax: { date: "2026-11-27", cm: 2 }, lastDate: "2026-11-27" });
   assert.doesNotThrow(() => snowSummary({ ok: true, today: "2026-11-24", get days() { throw new Error("no"); } }));
   assert.equal(snowSummary({ ok: true, today: "2026-11-24", get days() { throw new Error("no"); } }), null);
+});
+
+// ---- firstOver --------------------------------------------------------------------------------------------------
+
+const over = (days, limit, today = "2026-11-24") => firstOver(readSnow(answer({ today, days })), limit);
+
+test("firstOver: today already at or above the limit gives today, not ahead", () => {
+  assert.deepEqual(over([day("2026-11-24", 30, 0), day("2026-11-25", 40, 0)], 20), { date: "2026-11-24", depth: 30, ahead: false });
+  assert.deepEqual(firstOver(readSnow(answer()), 5), { date: "2026-11-24", depth: 5.7, ahead: false });
+});
+
+test("firstOver: the first later day at or above the limit, with ahead set", () => {
+  const days = [day("2026-11-24", 5, 0), day("2026-11-25", 9.9, 0), day("2026-11-26", 10.1, 0), day("2026-11-27", 50, 0)];
+  assert.deepEqual(over(days, 10), { date: "2026-11-26", depth: 10.1, ahead: true });
+  assert.deepEqual(firstOver(readSnow(answer()), 12), { date: "2026-11-30", depth: 12.1, ahead: true });
+  // a later day that is lower again does not hide the earlier one
+  assert.deepEqual(over([day("2026-11-24", 1, 0), day("2026-11-25", 20, 0), day("2026-11-26", 2, 0)], 15).date, "2026-11-25");
+  // the order of the days given does not matter, and a hand-made answer is read the same way
+  const loose = { ok: true, today: "2026-11-24", days: [{ date: "2026-11-27", depth: 40 }, { date: "2026-11-25", depth: 40 }] };
+  assert.deepEqual(firstOver(loose, 30), { date: "2026-11-25", depth: 40, ahead: true });
+});
+
+test("firstOver: a depth equal to the limit counts, one a hair under does not", () => {
+  assert.deepEqual(over([day("2026-11-24", 1, 0), day("2026-11-25", 25, 0)], 25), { date: "2026-11-25", depth: 25, ahead: true });
+  assert.equal(over([day("2026-11-24", 1, 0), day("2026-11-25", 24.99, 0)], 25), null);
+  assert.deepEqual(over([day("2026-11-24", 0.5, 0)], 0.5), { date: "2026-11-24", depth: 0.5, ahead: false });
+  assert.equal(over([day("2026-11-24", 0.4, 0)], 0.5), null);
+});
+
+test("firstOver is null when no day from today on reaches the limit", () => {
+  assert.equal(over([day("2026-11-24", 5, 0), day("2026-11-25", 6, 0), day("2026-11-26", 7, 0)], 8), null);
+  assert.equal(over([], 5), null);
+  assert.equal(over([day("2026-11-24", 0, 0)], 1), null);
+});
+
+test("firstOver: a day with no depth is skipped, not read as zero or as over", () => {
+  assert.deepEqual(over([day("2026-11-24", null, 3), day("2026-11-25", null, 9), day("2026-11-26", 30, 0)], 20), { date: "2026-11-26", depth: 30, ahead: true });
+  assert.equal(over([day("2026-11-24", null, 3), day("2026-11-25", -5, 3), day("2026-11-26", NaN, 0), day("2026-11-27", 9999, 0)], 1), null);
+});
+
+test("firstOver: days before today are history and are ignored", () => {
+  assert.equal(over([day("2026-11-20", 80, 0), day("2026-11-23", 90, 0), day("2026-11-24", 5, 0)], 50), null);
+  assert.deepEqual(over([day("2026-11-23", 90, 0), day("2026-11-24", 5, 0), day("2026-11-26", 60, 0)], 50), { date: "2026-11-26", depth: 60, ahead: true });
+  // today may be missing from the days: only the later days are looked at
+  assert.deepEqual(over([day("2026-11-23", 90, 0), day("2026-11-25", 55, 0)], 50), { date: "2026-11-25", depth: 55, ahead: true });
+  assert.equal(over([day("2026-12-31", 90, 0), day("2027-01-01", 5, 0)], 50, "2027-01-01"), null);
+});
+
+test("firstOver: a limit that is not a number above 0 gives null", () => {
+  const snow = readSnow(answer({ days: [day("2026-11-24", 30, 0), day("2026-11-25", 40, 0)] }));
+  for (const limit of [0, -1, -0.5, NaN, Infinity, -Infinity, "20", "", null, undefined, true, [], [20], {}, 5n, () => 20, Symbol("s")]) {
+    assert.equal(firstOver(snow, limit), null, String(typeof limit === "symbol" ? "symbol" : limit));
+  }
+  assert.equal(firstOver(snow), null);
+  assert.deepEqual(firstOver(snow, 0.001), { date: "2026-11-24", depth: 30, ahead: false });
+});
+
+test("firstOver is null for an answer that is not one, and never throws", () => {
+  assert.equal(firstOver(NO, 5), null);
+  assert.equal(firstOver(readSnow({ ok: false }), 5), null);
+  for (const bad of [null, undefined, [], "x", 5, {}, { ok: true }, { ok: true, today: "2026-11-24" }, { ok: true, today: "2026-11-24", days: "x" },
+    { ok: true, today: 5, days: [{ date: "2026-11-24", depth: 99 }] }, { ok: "yes", today: "2026-11-24", days: [{ date: "2026-11-24", depth: 99 }] },
+    { ok: true, today: "2026-11-24", days: [null, 5, "x", [], { date: 5, depth: 99 }, { depth: 99 }, { date: "2026-11-24", depth: "99" }] }]) {
+    assert.doesNotThrow(() => firstOver(bad, 5));
+    assert.equal(firstOver(bad, 5), null, JSON.stringify(bad));
+  }
+  const rough = { ok: true, today: "2026-11-24", days: [null, 5, "x", { date: "2026-11-25", depth: "9" }, { date: "2026-11-26", depth: 9 }] };
+  assert.deepEqual(firstOver(rough, 5), { date: "2026-11-26", depth: 9, ahead: true });
+  assert.equal(firstOver({ ok: true, today: "2026-11-24", get days() { throw new Error("no"); } }, 5), null);
+  assert.equal(firstOver({ ok: true, today: "2026-11-24", days: [{ get date() { throw new Error("no"); } }] }, 5), null);
+});
+
+test("firstOver does not change what it is given", () => {
+  const snow = readSnow(answer({ days: [day("2026-11-26", 40, 0), day("2026-11-24", 5, 0)] }));
+  const copy = JSON.stringify(snow);
+  firstOver(snow, 10);
+  assert.equal(JSON.stringify(snow), copy);
+  const r = firstOver(snow, 10);
+  r.date = "x";
+  assert.equal(JSON.stringify(snow), copy);       // the result is a new object, not a row of the answer
 });

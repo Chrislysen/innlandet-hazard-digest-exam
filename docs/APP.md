@@ -64,6 +64,50 @@ Rules this mode keeps:
   about the places. Snow depth is the one thing that says where a place is, to the nearest kilometre square, and only
   when the person has turned it on.
 
+### Today, straight from NVE
+When the app is served by its own server (`python -m hazard app serve`, or the demonstration site), the list of
+situations starts with the warnings NVE has out now, and the app opens on it.
+
+- **What is shown:** the municipalities, the level per day and NVE's own text. The server reads them with the pipeline's
+  own fetch and normalise code and applies the pipeline's data-quality guard, so an incomplete answer from NVE gives the
+  "unable to determine" screen, never an empty list. The warnings are built by the same function as the exported feed
+  (`build_warnings` in `src/hazard/app.py`): for three real archived windows and three fixtures the facts equal those of
+  an approved export, field by field (`tests/test_live.py`).
+- **What is not shown:** any summary. The feed has status "live", not "approved"; where an approved digest has its
+  summary the app says that none is shown because no person has read one, and where it would say "approved digest" it
+  says "read straight from NVE". The banner gives the time the warnings were fetched and points to varsom.no.
+- **What the lookup cannot do:** it never runs the pipeline, writes a file, changes the failure streak or the KILL file,
+  calls a model or approves anything (each is checked by a test). An answer is kept ten minutes; while the situation is on
+  the screen the page reads it again every ten minutes, so a new warning reaches the saved places as news.
+- **Seen for real:** on 24 November 2026 NVE had no warning at yellow or above for Innlandet for 24 to 26 November, and
+  the app showed that. A real warning has been seen through the archived windows only.
+
+### The river now
+For a pinned spot the app shows the nearest of NVE's gauging stations (up to three within 30 km to choose from), by name,
+river and distance, and the latest measured flow there beside NVE's own flood sizes for that station.
+
+- **The stations** are a bundled file (`app/data/river_stations.json`, written by `scripts/fetch_river_stations.py`): 82
+  active stations in 39 of the 46 municipalities that have an open discharge series and NVE's three sizes. NVE describes
+  the sizes as "the mean flooding" and floods "with a return period of 5 years" and "50 years", "based on the timestep
+  for the observed values". NVE's field texts do not state their unit; cubic metres per second is assumed, as for the
+  discharge itself.
+- **The flow** is asked from the app's server by the station's number (`src/hazard/river.py`; the key for NVE's service
+  stays on the server). It is drawn as one bar from zero to a little past the 50-year flood with the three sizes as
+  marks, and the sentence under it names the largest size the flow has reached. A measurement older than six hours is
+  shown as old, without the bar and without the comparison.
+- **What it does not say:** the nearest station may be on another river than the one nearest the spot, and a flow at a
+  station says nothing about where the water stands elsewhere. Both are written under the numbers, and no state of the
+  river is called safe.
+- **Seen for real:** on 24 November 2026 Losna (Gudbrandsdalslågen) answered 112.7 m³/s against a mean flood of 1,361.
+
+### Installed on a phone
+The app has a web app manifest, icons and a service worker, so a phone can put it on the home screen and open it without
+a network. The worker fetches the app's own files from the network first and uses a stored copy only when the network
+fails. It never stores or answers anything under `feed/` or `api/`, or anything from another site: offline, the app has
+no warnings to show and says "unable to determine". It has no push subscription (there is no server to push from);
+notifications are shown through the worker while the app is open, which is what phone browsers require
+(`tests/js/sw.test.mjs`, `tests/js/install.test.mjs`). Not yet tried on a real phone.
+
 ### My places
 A person can save a spot under a name of their own (up to 12: the cabin, their parents' home) and follow it.
 
@@ -103,6 +147,17 @@ A person can save a spot under a name of their own (up to 12: the cabin, their p
   - **How it was checked:** the coordinate conversion agrees with NVE's own station positions within 0.92 m over 60
     points; 26 tests of the reader, 40 of the server (with a stand-in for NVE), 4 of the panel; and one run in a real
     browser against NVE on 24 November 2026 (four squares, each answered).
+- **The person's own snow limit:** a saved place can carry a depth in centimetres (1 to 1000) chosen by the person. When
+  NVE's model reaches it, today or on a day ahead, that is told once as news. The limit is the person's; the app has none.
+- **Avalanche warning** (same switch as snow depth, since it also names the square): NVE's danger level for the region
+  the square lies in, with NVE's name for the level and its main text per day, and a link to the whole warning at
+  varsom.no (NVE asks that a warning is not shown in part without one). Level 0 means NVE has not assessed the region; the
+  app then says "not assessed, which is not the same as no danger" and shows no level. Read through the server
+  (`src/hazard/avalanche.py`, NVE's avalanche API version 6.3.2). On 24 November 2026 no region in the country had been
+  assessed yet this season, so the assessed case rests on tests and on one historical answer (Jotunheimen, 10 March 2026).
+- **Sharing a place:** "Share the place" makes a link that opens the app on the spot with its name. The position and the
+  name are in the part of the address after `#`, which a browser does not send to a server; whoever gets the link sees
+  both, and the app says so. A name that arrives in a link is shown as plain text and cut to 40 characters.
 - **Not shown: measured snow depth.** NVE's measurement service has six active snow-depth stations in Innlandet, in four
   municipalities. Of the app's 1,306 named places, 75 lie within 30 km of one, and one station reported the same value
   (106.2 cm) on every day from 14 to 24 November 2026. A number for 6 % of the places is not an answer for the county,
@@ -175,6 +230,9 @@ touched. Details and take URLs for recording: [`docs/DEMO.md`](DEMO.md).
 | Flood levels for Mjøsa | NVE report 3/2025, Table 1-1 | NVE |
 | Weather danger warnings | MET Norway, MetAlerts 2.0 (read live by the app, not stored) | Meteorologisk institutt; CC BY 4.0 |
 | Snow depth, modelled | NVE seNorge, GridTimeSeries (asked by the app's server per square, kept one hour) | Kilde: NVE (seNorge); NLOD |
+| River flow and flood sizes | NVE HydAPI (stations bundled; latest flow asked by the app's server per station, kept 15 minutes) | Kilde: NVE (HydAPI); NLOD |
+| Avalanche warning | NVE avalanche warning API 6.3.2 (asked by the app's server per square, kept 30 minutes) | Varsler fra Snøskredvarslingen i Norge og www.varsom.no; NLOD |
+| Today's flood and landslide warnings | NVE Varsom API, the same as the pipeline (asked by the app's server, kept ten minutes) | as for Warnings |
 | Municipality outlines, base map | Kartverket | © Kartverket (base map tiles loaded online, not bundled) |
 | Terrain | Terrarium elevation tiles (AWS Open Data) | Tilezen Joerd; includes data from Kartverket |
 | Map library | MapLibre GL JS 4.7.1 (`app/vendor/`) | BSD-3-Clause |

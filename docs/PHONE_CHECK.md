@@ -27,6 +27,10 @@ pages served over https; search and tapping the map work.
 | 7a | Tap "Lagre stedet", type a name, tap "Lagre" | The card says "Lagret som" with the name; the keyboard does not hide the field | |
 | 7b | Tap "Avslutt", open the app again | "Mine steder (1)" with the place, its level steps and one line; a line about Meteorologisk institutt under it | |
 | 7c | Tap "Slå på varsler på denne enheten" if it is offered | Either the browser asks for permission, or the app says that the news is shown in the app | |
+| 7d | Tap "Vis snødybde og snøskredvarsel (NVE)" | A snow line under each place; on a place: the days as columns, and a line about avalanche | |
+| 7e | On a place, scroll to "Elva nå" | A station with its river and distance, a flow and a bar with three marks | |
+| 7f | Tap "Del stedet" | The phone's share sheet, or a message that the link is copied | |
+| 7g | In the browser menu choose "Add to Home Screen", then open the app from the icon | The app opens in its own window with the teal icon | |
 | 8 | Tap "Hva betyr dette?" on a warning | NVE's text under four headings, readable without zooming | |
 | 9 | Tap "Vis et syntetisk testvarsel" | The phone-alert picture, marked SYNTETISK TESTDATA; tap it to return | |
 | 10 | Tap "Avslutt", then a warning in the list | The ordinary map and the warning's details; back with the arrow | |

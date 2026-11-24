@@ -16,6 +16,7 @@ import { loadSlides, slidesInMunicipality } from "./landslide.js";
 import { loadPlaces } from "./places.js";
 import { STORE_KEY } from "./myplaces.js";
 import { parseAlerts } from "./weather.js";
+import { registerWorker, notifyVia } from "./install.js";
 
 const S = {
   lang: "nb", feedInfo: null, bootError: null, slug: null, feed: null, loading: null, loadError: null,
@@ -34,7 +35,11 @@ const isPhone = () => window.matchMedia("(max-width: 759px)").matches;
 let load = null, view = null, zoneReq = 0, stand = null;
 
 // ---- derived state --------------------------------------------------------------------------------------------
-const warnings = () => (S.feed && S.feed.status === "approved" && S.feed.warnings) || [];
+// Facts may be shown from an approved digest and from the situation "today, straight from NVE" (status "live": NVE's levels,
+// days and own text read by code just now, with no summary, because no person has read one).
+const LIVE = "live", LIVE_EVERY_MS = 600000;
+const factsShown = f => !!f && (f.status === "approved" || f.status === LIVE);
+const warnings = () => (factsShown(S.feed) && S.feed.warnings) || [];
 const selected = () => warnings().find(w => w.id === S.warningId) || null;
 const maxDay = w => w.days.find(d => d.level === w.max_level).date;
 const levelOn = (w, day) => (w.days.find(d => d.date === day) || {}).level || 0;
@@ -71,6 +76,26 @@ async function boot() {
     announce, changed: () => updateHash(), notify: showStandNotice,
     // saved places stay in this browser; a browser that refuses storage gets a list that lasts until the page is closed
     weather: loadWeather,
+    can: name => !!S.lookups && S.lookups.has(name),  // what this site's own server can look up (nothing on plain file hosting)
+    riverStations: () => getJSON("data/river_stations.json"),
+    avalanche: async (x, y) => {
+      const stopper = new AbortController(), timer = setTimeout(() => stopper.abort(), 25000);
+      try { return await getJSON(`api/avalanche?x=${x}&y=${y}`, stopper.signal); } finally { clearTimeout(timer); }
+    },
+    riverFlow: async id => {
+      const stopper = new AbortController(), timer = setTimeout(() => stopper.abort(), 25000);
+      try { return await getJSON(`api/river?id=${encodeURIComponent(id)}`, stopper.signal); } finally { clearTimeout(timer); }
+    },
+    // a link that opens the app on this spot. The position and the name are in the part of the address after #, which a
+    // browser never sends to a server; whoever gets the link sees both.
+    share: async p => {
+      const q = new URLSearchParams({ stand: `${p.lat.toFixed(5)},${p.lon.toFixed(5)}` });
+      if (p.name) q.set("name", p.name);
+      const url = `${location.origin}${location.pathname}#${q.toString()}`;
+      try { if (navigator.share) { await navigator.share({ title: p.name || t("appName"), text: t("shareText")(p.name || ""), url }); return "shared"; } }
+      catch (e) { if (e && e.name === "AbortError") return "cancelled"; }
+      try { await navigator.clipboard.writeText(url); return "copied"; } catch (e) { return url; }
+    },
     // NVE's modelled snow depth for one square kilometre, asked through this site's own server (NVE's service cannot be read
     // by a page directly). Only asked when the person has turned snow depth on; the choice is kept in this browser.
     snow: async (x, y) => {
@@ -83,11 +108,9 @@ async function boot() {
       write: text => { try { localStorage.setItem(STORE_KEY, text); return true; } catch (e) { return false; } } },
     alertState: () => (!("Notification" in window) || !window.isSecureContext ? "none" : Notification.permission),
     askAlerts: async () => { try { return await Notification.requestPermission(); } catch (e) { return "denied"; } },
-    sendAlert: n => {  // a system notification where the person has allowed it; the same news is always on the screen as well
-      try { if ("Notification" in window && window.isSecureContext && Notification.permission === "granted") { new Notification(n.title, { body: n.body }); return true; } }
-      catch (e) { /* some phone browsers refuse this without a service worker */ }
-      return false;
-    },
+    // a system notification where the person has allowed it (through the installed worker where there is one, which is what
+    // phone browsers ask for); the same news is always on the screen as well
+    sendAlert: n => { notifyVia({ title: n.title, body: n.body }); },
     slide: () => S.slide, setSlide: (k, v) => { S.slide[k] = v; applyLandslide(); }, slides: ensureSlides,
     places: () => loadPlaces(getJSON), openWarning: id => { stand.close(); selectWarning(id, { focusDetails: true }); },
     scenario: () => { const sc = ((S.feedInfo && S.feedInfo.index.scenarios) || []).find(x => x.slug === S.slug); return { title: sc ? stitle(sc) : "", kind: feedKind(S.feed), slug: S.slug || "" }; },
@@ -95,6 +118,8 @@ async function boot() {
     hasSynthetic: () => !!syntheticScenario(), synthetic: async () => { const sc = syntheticScenario(); if (!sc) return false; await choose(sc.slug); return S.slug === sc.slug; },
     onExit: () => { S.home = "list"; view.framedId = null; syncMap(true); render(); updateHash(); } });
   if (q.get("debug") === "1") window.__farevarsel = { view, stand, state: S };  // for inspecting the page from the console
+  setInterval(refreshLive, LIVE_EVERY_MS);
+  registerWorker();  // makes the app installable and lets it open without a network; warnings are never read from a store
   bindStatic();
   const side = [["sources", "data/sources.json"], ["mjosa", "data/mjosa.json"]].map(async ([k, f]) => {
     try { S[k] = await getJSON(f); } catch (e) { S[k] = null; }
@@ -128,7 +153,7 @@ function openStandFromHash(q) {
   if (q.get("day")) stand.setDay(q.get("day"));
   if (q.get("flood")) stand.setFlood(q.get("flood"));
   if (q.get("climate")) stand.setClimate(q.get("climate"));
-  stand.open({ ...spec, raw: q.get("stand") });
+  stand.open({ ...spec, raw: q.get("stand"), label: q.get("name") || null });
 }
 
 // The Meteorological Institute's danger warnings for the county, read straight from MET. The request names the county and
@@ -180,10 +205,30 @@ async function startFeed() {
   try {
     S.feedInfo = await loadIndex();
     S.bootError = null;
-    load = scenarioLoader(S.feedInfo.base);
   } catch (e) {
     S.feedInfo = null; S.bootError = String(e.message || e);
   }
+  // What this site's own server can look up (none on plain file hosting). Today's warnings then join the situations, first.
+  try { S.lookups = new Set((await getJSON("api/ping")).lookups || []); } catch (e) { S.lookups = new Set(); }
+  if (S.lookups.has(LIVE)) {
+    if (!S.feedInfo) { S.feedInfo = { generation: null, exported: null, base: "feed/", index: { scenarios: [] } }; S.bootError = null; }
+    S.feedInfo.index.scenarios.unshift({ slug: LIVE, status: LIVE, title: "Today, straight from NVE", title_nb: "I dag, direkte fra NVE",
+      note: "The warnings NVE has out now: levels, days and NVE's own text. No summary, because no person has read one.",
+      note_nb: "Varslene NVE har ute nå: nivå, dager og NVEs egen tekst. Ingen oppsummering, fordi ingen person har lest en." });
+  }
+  if (S.feedInfo) load = scenarioLoader(S.feedInfo.base, { [LIVE]: "api/live" });
+}
+
+// While today's warnings are on the screen they are read again every ten minutes, without disturbing what the person has
+// open; a change then reaches the saved places as news.
+function refreshLive() {
+  if (S.slug !== LIVE || document.hidden || S.loading) return;
+  load(LIVE, (s, feed) => {
+    if (S.slug !== LIVE) return;
+    S.feed = feed;
+    if (S.warningId && !warnings().some(w => w.id === S.warningId)) { S.warningId = null; S.day = null; }
+    render(); syncMap(false);
+  }, () => {});
 }
 
 async function choose(slug, want = {}) {
@@ -315,7 +360,7 @@ function stateBadge(f) {
   if (!f) return null;
   const st = f.status === "approved" ? (f.outcome === "all_clear" ? "clear" : "approved") : f.status;
   const label = { approved: t("st_approved"), clear: t("st_approved"), pending: t("st_pending"), unable: t("st_unable"),
-    failed: t("st_failed") }[st] || f.status;
+    failed: t("st_failed"), live: t("st_live") }[st] || f.status;
   return h("span", { class: `badge ${st}` }, label);
 }
 
@@ -353,6 +398,11 @@ function renderNotice() {
 function renderBanner() {
   const f = S.feed, el = $("banner");
   const kind = feedKind(f);
+  if (f && f.status === LIVE) {  // today's warnings: say where they come from, when, and what is not there
+    el.hidden = false; el.className = "banner live";
+    el.replaceChildren(h("b", null, t("liveBanner")), h("span", null, " ", t("liveText")(f.fetched ? fmtTime(f.fetched, S.lang) : "—")));
+    return;
+  }
   if (!f || (!kind && !f.label)) { el.hidden = true; el.replaceChildren(); return; }
   el.hidden = false;
   el.className = `banner ${kind || "info"}`;
@@ -376,7 +426,7 @@ function statusBox(f) {
       h("details", { class: "small" }, h("summary", null, t("reason")), h("p", null, h("code", null, f.reason || "—"))));
   }
   if (f.status === "pending") return h("div", { class: "card status pending" }, h("h3", null, t("pendingTitle")), h("p", null, t("pending")));
-  if (f.status !== "approved" || (!f.warnings.length && f.outcome !== "all_clear")) {
+  if (!factsShown(f) || (!f.warnings.length && f.outcome !== "all_clear")) {
     return h("div", { class: "card status failed" }, h("h3", null, t("failedTitle")), h("p", null, t("failed")));
   }
   if (!f.warnings.length) {
@@ -436,7 +486,7 @@ function renderDetails() {
   const el = $("details"), f = S.feed, w = selected();
   if (!w) {
     el.replaceChildren(...[h("h2", { id: "det-h", tabindex: "-1" }, t("details")),
-      f && f.status === "approved" && f.warnings.length ? overviewCard(f) : null,
+      factsShown(f) && f.warnings.length ? overviewCard(f) : null,
       f ? provenance(f) : null].filter(Boolean));
     return;
   }
@@ -536,6 +586,9 @@ function activeMatches(w) {
 }
 
 function summaryCard(f, w) {
+  // today's warnings have no summary: nothing written by the summariser is shown before a person has read it
+  if (f.status === LIVE) return h("section", { class: "card summary", id: "sum-card", "aria-labelledby": "sum-h" }, h("h3", { id: "sum-h" }, t("summary")),
+    h("p", null, t("liveNoSummary")), h("p", null, h("a", { href: f.source_url, target: "_blank", rel: "noopener" }, t("officialLink"), " ↗")));
   const ev = w.evidence, rows = ev && evRows(w), text = S.lang === "nb" ? w.text_nb : w.text_en;
   const body = rows
     ? h("div", { class: "sents", lang: S.lang, role: "group", "aria-label": t("evHint") }, ...rows.map((r, i) => h("button", {
@@ -632,7 +685,7 @@ function provenance(f, w) {
     [t("source"), f.label || (f.mode === "live" ? "NVE Varsom API (live)" : f.source)],
     [t("run"), f.run],
     f.backend ? [t("backend"), backend] : null,
-    f.status === "approved" ? [t("approved"), fmtTime(f.approved_at, S.lang)] : ["Status", t("st_" + f.status) || f.status],
+    f.status === "approved" ? [t("approved"), fmtTime(f.approved_at, S.lang)] : f.status === LIVE ? [t("liveFetched"), fmtTime(f.fetched, S.lang)] : ["Status", t("st_" + f.status) || f.status],
     fi ? [t("feedGen"), `${fi.generation || (S.lang === "nb" ? "eldre format" : "older layout")} · ${fmtTime(fi.exported, S.lang)}`] : null,
     w ? ["", w.attribution] : null,
     src ? [t("retrieved"), fmtTime(src.retrieved, S.lang)] : null,
@@ -885,7 +938,7 @@ function notification() {
   const f = S.feed;
   if (!f) return null;
   if (f.status === "unable") return { cls: "unable", title: t("unableTitle"), body: t("unableNotif") };
-  if (f.status !== "approved" || !f.warnings.length) return null;  // nothing is pushed for pending, failed or all-clear
+  if (!factsShown(f) || !f.warnings.length) return null;  // nothing is pushed for pending, failed or all-clear
   const top = Math.max(...f.warnings.map(w => w.max_level));
   const topW = f.warnings.filter(w => w.max_level === top);
   const d = topW[0].days.find(x => x.level === top);
@@ -902,7 +955,7 @@ function notification() {
 // the alert for one municipality, as "Stand here" shows it for the chosen place; marked when the feed is an example
 function notificationFor(id, name) {
   const f = S.feed;
-  if (!f || f.status !== "approved") return notification();
+  if (!factsShown(f)) return notification();
   const ws = f.warnings.filter(w => w.municipality_id === id);
   if (!ws.length) return null;
   const top = Math.max(...ws.map(w => w.max_level)), w = ws.find(x => x.max_level === top), d = w.days.find(x => x.level === top);

@@ -41,7 +41,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 from hazard import app as hazard_app, config, evaluate, fetch, normalize, pipeline, validate  # noqa: E402
-from hazard import snow as hazard_snow  # noqa: E402
+from hazard import api as hazard_api  # noqa: E402
 import recheck_attempts  # noqa: E402
 import stress_replay  # noqa: E402
 
@@ -585,7 +585,7 @@ FEED_COMMANDS = ["python -m hazard app run --backend claude   (or: --backend tem
                  "python -m hazard approve out/run_...   (once per run, after reading its digest)",
                  "python -m hazard app export"]
 MIME = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
-        ".json": "application/json; charset=utf-8", ".geojson": "application/geo+json", ".svg": "image/svg+xml",
+        ".json": "application/json; charset=utf-8", ".geojson": "application/geo+json", ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json",
         ".png": "image/png", ".txt": "text/plain; charset=utf-8", ".md": "text/plain; charset=utf-8"}
 
 
@@ -701,9 +701,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 self._json(glass_case((q.get("run") or [""])[0], (q.get("id") or [""])[0]))
             except GlassError as e:
                 self._json({"error": str(e)}, e.code)
-        elif path == "/app/api/snow":  # read-only, so it may be reached from the local network like the rest of /app/
-            code, obj = hazard_snow.lookup_query(urlsplit(self.path).query)
-            self._json(obj, code)
+        elif path.startswith("/app/api/"):  # the read-only lookups in api.py; reachable from the local network like the rest of /app/
+            answer = hazard_api.handle(path[len("/app/api/"):], urlsplit(self.path).query)
+            if answer is None:
+                self._json({"ok": False, "error": "not_found"}, 404)
+            else:
+                self._json(answer[1], answer[0])
         elif path == "/app":
             self.send_response(302)
             self.send_header("Location", "/app/")

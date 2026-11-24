@@ -10,9 +10,12 @@ export const NAME_MAX = 40;
 export const SAME_SPOT_M = 30;       // a second pin this close to a saved place is the same place
 const MAX_TEXT = 200000;             // stored text longer than this is not read
 const SIG_MAX = 80;                  // a stored signature is short; anything longer is not one of ours
+export const SNOW_LIMIT_MIN = 1;     // the snow depth (cm) a person may ask to be told about: whole centimetres from 1 to 1000
+export const SNOW_LIMIT_MAX = 1000;
 
 // store: { v: 1, places: [place], seen: { [scope]: { [placeId]: signature } } }
-// place: { id, name, lat, lon, muni, muniName, added }   muni = municipality id, added = ISO time the place was saved
+// place: { id, name, lat, lon, muni, muniName, added, snowLimit }   muni = municipality id, added = ISO time the place was saved,
+//   snowLimit = the depth in cm the person chose to be told about, or null (never set by us)
 const isObj = v => v !== null && typeof v === "object" && !Array.isArray(v);
 const isText = v => typeof v === "string" && v !== "";
 const getOwn = (o, k) => (isObj(o) && Object.hasOwn(o, k) ? o[k] : undefined);
@@ -20,6 +23,7 @@ const getOwn = (o, k) => (isObj(o) && Object.hasOwn(o, k) ? o[k] : undefined);
 const setOwn = (o, k, v) => Object.defineProperty(o, k, { value: v, enumerable: true, writable: true, configurable: true });
 const placesOf = store => (isObj(store) && Array.isArray(store.places) ? store.places.filter(p => isObj(p) && isText(p.id)) : []);
 const seenMap = store => (isObj(store) && isObj(store.seen) ? store.seen : {});
+const validLimit = v => Number.isInteger(v) && v >= SNOW_LIMIT_MIN && v <= SNOW_LIMIT_MAX;
 
 export const emptyStore = () => ({ v: 1, places: [], seen: {} });
 
@@ -45,7 +49,8 @@ export function parseStore(text) {
     if (!name) continue;
     ids.add(r.id);
     out.places.push({ id: r.id, name, lat: r.lat, lon: r.lon, muni: r.muni,
-      muniName: typeof r.muniName === "string" ? r.muniName : null, added: typeof r.added === "string" ? r.added : null });
+      muniName: typeof r.muniName === "string" ? r.muniName : null, added: typeof r.added === "string" ? r.added : null,
+      snowLimit: validLimit(r.snowLimit) ? r.snowLimit : null });
   }
   if (isObj(doc.seen)) {
     for (const [scope, rows] of Object.entries(doc.seen)) {
@@ -105,7 +110,7 @@ export function addPlace(store, input, nowIso) {
   const places = placesOf(store);
   if (places.length >= MAX_PLACES) return { store, error: "full" };
   const place = { id: newId(store, nowIso), name: clean, lat, lon, muni,
-    muniName: typeof muniName === "string" ? muniName : null, added: typeof nowIso === "string" ? nowIso : null };
+    muniName: typeof muniName === "string" ? muniName : null, added: typeof nowIso === "string" ? nowIso : null, snowLimit: null };
   return { store: { v: 1, places: [...places, place], seen: seenMap(store) }, place };
 }
 
@@ -116,6 +121,21 @@ export function renamePlace(store, id, name) {
   const places = placesOf(store);
   if (!places.some(p => p.id === id)) return { store, error: "missing" };
   return { store: { v: 1, places: places.map(p => (p.id === id ? { ...p, name: clean } : p)), seen: seenMap(store) } };
+}
+
+// The snow depth the person wants to be told about, for one place. cm: null or "" clears it; a whole number from SNOW_LIMIT_MIN to
+// SNOW_LIMIT_MAX, as a number or as a string of digits, sets it; anything else is not a limit.
+// -> { store } or { store (the same object), error: "limit" | "missing" }; the limit is checked first
+export function setSnowLimit(store, id, cm) {
+  let limit;
+  if (cm === null || cm === "") limit = null;
+  else if (typeof cm === "number") limit = cm;
+  else if (typeof cm === "string" && /^\d{1,4}$/.test(cm)) limit = Number(cm);
+  else return { store, error: "limit" };
+  if (limit !== null && !validLimit(limit)) return { store, error: "limit" };
+  const places = placesOf(store);
+  if (!places.some(p => p.id === id)) return { store, error: "missing" };
+  return { store: { v: 1, places: places.map(p => (p.id === id ? { ...p, snowLimit: limit } : p)), seen: seenMap(store) } };
 }
 
 // the place goes, and so does what was seen about it, in every scope

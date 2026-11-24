@@ -86,6 +86,18 @@ and as a notification where the browser allows it. The places never leave the br
 **Snow depth:** if the person turns it on, each place shows NVE's modelled snow depth for the square kilometre it lies in:
 today, and day by day about nine days ahead, as NVE's snow model (seNorge) gives it. Calculated by NVE, not measured at
 the place and not estimated by the app. Turning it on means the square (not the name or the exact position) is sent to NVE.
+The same switch shows NVE's avalanche danger level for the region, and a saved place can carry the person's own snow
+limit ("tell me when NVE expects more than 40 cm").
+
+**Today, straight from NVE:** when the app runs from its own server, the first situation is the warnings NVE has out
+now: levels, days and NVE's own text, read by the same code as the pipeline's first two stages, with the same guard for
+incomplete data. No summary is shown there, because nothing written by the summariser is shown before a person has
+approved it. The archived and synthetic situations are still there to switch to.
+
+**The river now:** the measured flow at the nearest NVE gauging station, set beside NVE's own flood sizes for that
+station (mean flood, 5-year and 50-year flood). The station, its river and the distance are always named.
+
+A place can be shared as a link, and the app can be installed on a phone's home screen.
 
 <img src="docs/img/stand_hamar.png" width="100%" alt="Stand here at street level on the Hamar waterfront: NVE's calculated flood areas as blue bands between 3D buildings, the buildings in them marked, the short answer for the spot on the left and a compass of the warnings around on the right">
 
@@ -105,8 +117,8 @@ python -m hazard demo                                              # every stage
 python -m hazard eval                           # development set, template, free
 python -m hazard eval --backend claude --max-total-usd 2
 python -m hazard eval --split heldout           # held-out set: final evaluation only
-python -m unittest discover -s tests -v         # 375 tests (2 skipped: the live test and the browser check)
-node --test tests/js/*.test.mjs                 # 196 tests of the app's logic (geometry, saved places, weather warnings, snow depth, panel, layers)
+python -m unittest discover -s tests -v         # 501 tests (2 skipped: the live test and the browser check)
+node --test tests/js/*.test.mjs                 # 298 tests of the app's logic (geometry, saved places, weather, snow, river, avalanche, the install worker, panel, layers)
 ```
 Each run writes `out/run_*/` with `items.json`, `draft.json`, `digest.md`, `digest.html` and `log.json` (attempts,
 checker problems, measured and assumed cost, fallback). Optional settings in the git-ignored `.env` (see
@@ -149,6 +161,10 @@ checker problems, measured and assumed cost, fallback). Optional settings in the
   Snow depth is NVE's model for a 1 km square, not a measurement at the place, and it needs the app's own server
   (`python -m hazard app serve` or the demonstration site): NVE's service cannot be read by a web page directly.
   NVE's answer does not mark where its forecast begins; the app treats the days after today as forecast.
+- "Today, straight from NVE", the river, snow depth and the avalanche level need the app's own server; on plain file
+  hosting the app shows the exported situations only. No avalanche danger had been assessed for any region when this was
+  built (24 November), so an assessed warning has been seen in tests and in one historical answer only. Installed on a
+  phone the app opens without a network, but it never shows a warning from a store: offline it says "unable".
 - The scheduled live run has not yet been started by the schedule itself; the runs on record were started by a push or
   by hand ([`logs/live/`](logs/live/README.md)).
 - Meeting reports: 1 of at least 8 so far (`logs/meetings/`). White paper and tag `exam` by 3 Dec.

@@ -25,14 +25,15 @@ export async function loadIndex() {
 }
 
 // Scenario loads can overlap when someone clicks quickly. Only the most recent request may commit its result.
-export function scenarioLoader(base) {
+// `elsewhere`: situations that are not exported files, as slug -> address (today's warnings come from the server's own lookup)
+export function scenarioLoader(base, elsewhere = {}) {
   let seq = 0, ctrl = null;
   return async function load(slug, onCommit, onError) {
     const id = ++seq;
     if (ctrl) ctrl.abort();
     ctrl = new AbortController();
     try {
-      const feed = await getJSON(`${base}${encodeURIComponent(slug)}.json`, ctrl.signal);
+      const feed = await getJSON(elsewhere[slug] || `${base}${encodeURIComponent(slug)}.json`, ctrl.signal);
       if (id !== seq) return false;
       onCommit(slug, feed);
       return true;
