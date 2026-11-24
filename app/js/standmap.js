@@ -406,7 +406,7 @@ export function createStandMap(view, host) {
     mine = !sm.on ? [] : (items || []).map(it => {
       const el = document.createElement("div"), btn = document.createElement("button");
       el.className = "st-mine-at";
-      btn.type = "button"; btn.className = `st-mine-pin l${it.level}`; btn.title = it.name;
+      btn.type = "button"; btn.className = `st-mine-pin l${it.level}${it.unk ? " unk" : ""}`; btn.title = it.name;
       btn.innerHTML = '<i></i><b></b>';
       btn.lastChild.textContent = it.name;
       btn.addEventListener("click", e => { e.stopPropagation(); go(it.id); });

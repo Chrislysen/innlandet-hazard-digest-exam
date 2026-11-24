@@ -118,7 +118,7 @@ async function boot() {
     hasSynthetic: () => !!syntheticScenario(), synthetic: async () => { const sc = syntheticScenario(); if (!sc) return false; await choose(sc.slug); return S.slug === sc.slug; },
     onExit: () => { S.home = "list"; view.framedId = null; syncMap(true); render(); updateHash(); } });
   if (q.get("debug") === "1") window.__farevarsel = { view, stand, state: S };  // for inspecting the page from the console
-  setInterval(refreshLive, LIVE_EVERY_MS);
+  setInterval(() => { refreshLive(); if (!document.hidden && stand) stand.tick(); }, LIVE_EVERY_MS);
   registerWorker();  // makes the app installable and lets it open without a network; warnings are never read from a store
   bindStatic();
   const side = [["sources", "data/sources.json"], ["mjosa", "data/mjosa.json"]].map(async ([k, f]) => {

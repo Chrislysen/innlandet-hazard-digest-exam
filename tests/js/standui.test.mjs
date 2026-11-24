@@ -414,9 +414,13 @@ test("with a pin down the saved places are a row of buttons, the one the pin sta
   await until(() => answer() && /Parents/.test(answer().textContent), "the place");
   assert.match(answer().textContent, /Saved as "Parents"/);
   assert.match(news().textContent, /New for your places.*Cabin ARCHIVED Orange flood warning from Thu 10 Aug, red Fri 11 Aug/);   // the other place's news is still to be read
-  assert.doesNotMatch(news().textContent, /Parents/);                     // going to a place counts as having seen its news
+  assert.match(news().textContent, /Parents ARCHIVED Yellow flood and landslide warning/);   // and this place's news is read here, at the place
   assert.equal(key("mine:b").getAttribute("aria-pressed"), "true");
   assert.equal(key("mine:a").getAttribute("aria-pressed"), "false");
+  key("mine:a").click();                                                  // leaving a place is what clears its news
+  await until(() => answer() && /Cabin/.test(answer().textContent), "the other place");
+  assert.doesNotMatch(news().textContent, /Parents/);
+  assert.match(news().textContent, /Cabin ARCHIVED/);
 });
 
 // ---- the Meteorological Institute's danger warnings -------------------------------------------------------------------
@@ -965,4 +969,92 @@ test("the river limit is checked when the saved places are read, without opening
   await until(() => riverSec() && /målt/.test(riverSec().textContent), "the flow");
   assert.match(riverSec().textContent, /Lagre stedet for å få beskjed når vannføringen når en av NVEs flomstørrelser\./);
   assert.equal(key("river-limit:qm"), null);
+});
+
+// ---- repairs after an independent read of the code (F34) ---------------------------------------------------------------------
+test("while a new spot is being looked up, nothing about the earlier spot is said under it", async () => {
+  const { stand } = make(FEED);
+  await stand.open({ preset: "hamar" });
+  assert.match(B().textContent, /innenfor området NVE har beregnet/);     // Hamar by the lake is inside the 20-year area
+  key("pre:lillehammer").click();                                         // the lookup has started and has not answered yet
+  assert.equal(answer(), null);
+  assert.equal(B().textContent, "");                                      // the earlier spot's flood sentence is gone at once
+  await until(() => answer() && /Lillehammer/.test(answer().textContent), "the new spot");
+});
+
+test("news about a place is told for a new warning, a raised level and an ended one, but not when the days only roll forward", async () => {
+  const seenBefore = JSON.stringify({ v: 1, seen: { hans: { a: "w:4:2023-08-10:flood" } }, places: [
+    { id: "a", name: "Hytta", lat: 60.7945, lon: 11.0679, muni: "3403", muniName: "Hamar", added: null }] });
+  // the same warning a day later: the red day has passed, so the highest level in view is lower and the first day is later
+  const rolled = { status: "approved", covered_days: ["2023-08-12", "2023-08-13"], warnings: [warning("3403", "Hamar", "flood", [day("2023-08-12", 3), day("2023-08-13", 2)])] };
+  const { stand, seen, state } = make(rolled, "nb", seenBefore);
+  await stand.open({ blank: true });
+  assert.deepEqual(seen.alerts, []);                                      // "lowered" and "moved" are not news
+  assert.doesNotMatch(mine().textContent, /Nytt/);
+  assert.equal(saved(seen).seen.hans.a, "w:3:2023-08-12:flood");          // what is seen is still kept up to date
+  state.feed = { ...rolled, warnings: [warning("3403", "Hamar", "flood", [day("2023-08-12", 3), day("2023-08-13", 4)])] }; stand.refresh();
+  assert.equal(seen.alerts.length, 1);                                    // a raised level is
+  assert.match(seen.alerts[0].body, /^Varselet er hevet fra oransje til rødt nivå\.$/);
+});
+
+test("being over the snow limit is one piece of news for as long as it lasts, not one a day", async () => {
+  const told = JSON.stringify({ v: 1, seen: { snow: { a: "over:5" } }, places: [
+    { id: "a", name: "Hytta", lat: 60.7945, lon: 11.0679, muni: "3403", muniName: "Hamar", added: null, snowLimit: 5 }] });
+  const { stand, seen } = make(CALM, "nb", told, undefined, async (x, y) => snowDoc(x, y));
+  seen.snowOn = true;
+  await stand.open({ blank: true });
+  await until(() => /Snødybde 6 cm nå/.test(mine().textContent), "the snow depth");
+  assert.deepEqual(seen.alerts, []);                                      // told on an earlier day already
+  assert.equal(saved(seen).seen.snow.a, "over:5");
+});
+
+test("news about a limit is written on the place's row, is not marked as an example, and survives a change of situation", async () => {
+  const withLimit = JSON.stringify({ v: 1, seen: {}, places: [{ id: "a", name: "Hytta", lat: 60.7945, lon: 11.0679, muni: "3403", muniName: "Hamar", added: null,
+    river: { station: "2.1.0", size: "q5" } }] });
+  const { stand, seen, state } = make(CALM, "nb", withLimit, undefined, undefined, { stations: STATIONS, flow: flowAt(75) });
+  await stand.open({ blank: true });
+  await until(() => seen.alerts.length === 1, "the news");
+  const line = () => mine().querySelectorAll(".st-mine-row")[0].textContent;
+  assert.match(line(), /Vannføringen ved Nærbekken er 75 m³\/s, over 5-årsflom \(60 m³\/s\)\.$/);   // the text, not only a mark
+  state.feed = SYNTH; stand.refresh();                                    // another situation: the river is the same river
+  assert.match(line(), /Vannføringen ved Nærbekken er 75 m³\/s/);
+  key("mine:a").click();
+  await until(() => answer() && /Hytta/.test(answer().textContent) && news(), "the place");
+  assert.match(news().textContent, /Vannføringen ved Nærbekken er 75 m³\/s/);
+  assert.doesNotMatch(news().textContent.split("Vannføringen")[0].split("Hytta").pop(), /SYNTETISK|ARKIVERT/);   // a measurement is not an example
+  key("mine-all").click();                                                // back on the first screen: read at the place, so it is gone
+  await until(() => stand.active && !answer() && mine(), "the first screen");
+  assert.doesNotMatch(line(), /Vannføringen/);
+  assert.equal(seen.alerts.filter(a => /Vannføringen/.test(a.body)).length, 1);   // and it was told once
+});
+
+test("an answer from a lookup is asked for again after a while, and what is typed in the limit field survives the redraw", async () => {
+  const { stand, seen } = make(CALM, "nb", HYTTA, undefined, async (x, y) => snowDoc(x, y), { stations: STATIONS, flow: flowAt(47.5) });
+  seen.snowOn = true;
+  await stand.open({ blank: true });
+  key("mine:a").click();
+  await until(() => snowSec() && /6 cm nå/.test(snowSec().textContent) && riverSec() && /målt/.test(riverSec().textContent), "the answers");
+  const asked = { squares: seen.squares.length, stations: seen.stations.length };
+  type("snow-limit", "33");                                               // typed, not saved yet
+  stand.tick();                                                           // ten minutes on: nothing is due
+  assert.deepEqual({ squares: seen.squares.length, stations: seen.stations.length }, asked);
+  assert.equal(key("snow-limit").value, "33");
+  const clock = Date.now;
+  Date.now = () => clock() + 31 * 60000;                                  // half an hour on: both are asked for again
+  try {
+    stand.tick();
+    assert.ok(seen.squares.length > asked.squares && seen.stations.length > asked.stations, JSON.stringify(seen.squares.length) + " " + seen.stations.length);
+    assert.match(snowSec().textContent, /6 cm nå/);                       // the earlier answer stays on the screen until the new one is in
+    assert.equal(key("snow-limit").value, "33");
+  } finally { Date.now = clock; }
+});
+
+test("a saved place whose warning cannot be determined is marked as unknown on its button, not as having no warning", async () => {
+  const { stand } = make({ status: "unable", text_nb: "Kan ikke avgjøre.", text_en: "Unable to determine." }, "nb", HYTTA);
+  await stand.open({ preset: "hamar" });
+  assert.ok(key("mine:a").classList.contains("unk"));
+  stand.close();
+  const b = make(CALM, "nb", HYTTA);
+  await b.stand.open({ preset: "hamar" });
+  assert.equal(key("mine:a").classList.contains("unk"), false);
 });

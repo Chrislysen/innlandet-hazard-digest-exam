@@ -141,9 +141,11 @@ A person can save a spot under a name of their own (up to 12: the cabin, their p
 - **On the first screen** every saved place has one row: NVE's level on a four-step scale (yellow 2, orange 3, red 4; the
   lowest step when nothing at yellow or above applies; no step at all when the feed cannot say), the municipality, and one
   line about the warning. The places are also on the map as named dots. A press goes to the place.
-- **What is new since last time** is told once per situation: a new warning, a raised or lowered level, a changed start
-  day or hazard, or a warning that has ended. A feed that cannot say is never news, and never makes a warning look as if
-  it had ended: what was last known is kept until the feed says something again.
+- **What is new since last time** is told once per situation: a new warning, a raised level, or a warning that has
+  ended. A lowered level or a moved first day is not told, because in the situation read from NVE the days roll forward
+  every night and that alone would look like both (F34). A feed that cannot say is never news, and never makes a warning
+  look as if it had ended: what was last known is kept until the feed says something again. News about a place stays
+  until the person has been to the place and left it. While the app is open it looks again every ten minutes.
 - **Alerts:** the news is always shown in the app, and as a system notification where the person has allowed it. That
   works while the app is open. A prototype without its own server cannot notify a closed phone, and some phone browsers
   refuse notifications from a plain page; the app then says that the news is shown in the app.

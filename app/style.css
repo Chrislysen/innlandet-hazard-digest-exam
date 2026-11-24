@@ -824,3 +824,6 @@ body.standing .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1) h
 .st-mine-at.flip .st-mine-pin { left: auto; right: 0; transform: translate(13px, -50%); flex-direction: row-reverse; padding: 3px 4px 3px 10px; }
 .st-mine-at.bare .st-mine-pin { padding: 3px 4px; }
 .st-mine-at.bare .st-mine-pin b { display: none; }
+/* a saved place whose warning cannot be determined looks unknown on its button and on the map, not like one without a warning */
+.st-mine-chip.unk .st-ans-dot { border-style: dashed; border-color: #9aa7bd; }
+.st-mine-pin.unk i { border-style: dashed; border-color: #9aa7bd; }

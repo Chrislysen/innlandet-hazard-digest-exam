@@ -57,6 +57,7 @@ export function createStand(ctx) {
     explain: null, areaOf: null,  // the warning whose explanation is open; the warning whose whole area the map shows
     climate: false, climateChosen: false, wantClimate: false,
     what: null,  // the topic whose explanation is open
+    reading: null, limitDraft: null, wseq: 0,  // the saved place being read; a snow limit being typed; the latest weather request
     open: new Set(),  // the topics whose details are unfolded (weather, river, snow, avalanche start folded)
     mine: null, news: [], naming: null, weather: null, snowOn: false, snow: new Map(), aval: new Map(),
     river: { index: undefined, flows: new Map(), pick: null } };  // snow: NVE's answers per square  // mine: the saved places; news: what is new for them; naming: the open name or remove form; weather: MET's warnings  // climate: draw NVE's areas calculated with a climate surcharge
@@ -99,7 +100,7 @@ export function createStand(ctx) {
     st.munis = await loadMunis();
     if (!st.active) return;
     if (!st.munis) { st.msg = t("stNoOutlines"); renderAll(); return; }
-    st.mine = parseStore(ctx.placeStore.read()); st.news = []; st.naming = null; st.weather = null;
+    st.mine = parseStore(ctx.placeStore.read()); st.naming = null; st.weather = null;
     st.snowOn = !!(ctx.snow || ctx.avalanche) && !!ctx.snowChoice && ctx.snowChoice.read();  // one switch for the lookups that name the square
     syncMine();
     askWeather();
@@ -119,6 +120,7 @@ export function createStand(ctx) {
   api.close = () => {
     if (!st.active) return;
     st.active = false; st.pin = null; st.facts = null; st.day = null; st.step = 0; st.wantStep = 0; st.seq++;
+    leaveReading();
     try { if (sm) sm.exit(); } catch (e) { console.error(e); }
     $("stand").hidden = true;
     document.body.classList.remove("standing");
@@ -139,6 +141,9 @@ export function createStand(ctx) {
   api.diagnostics = () => ({ step: st.step, climate: st.climate, pin: st.pin, zoom: st.zoom, padding: padding(), zones: st.facts && st.facts.zones.periods,
     climateZones: st.facts && st.facts.climate.periods, wet: sm ? sm.wetState() : null });
   api.mine = () => st.mine;
+  // called every ten minutes while the page is open and in view: answers that are due are asked for again, so that a
+  // warning, a snowfall or a rising river that arrives while the app is open is told
+  api.tick = () => { if (!st.active) return; watchRivers(); watchSnow(); askWeather(); renderAll(); };
   api.setFlood = v => { const y = Number(v); if (ZONE_PERIODS.includes(y)) st.wantStep = y; };
 
   // the panel keeps the place it was scrolled to; a new spot, or the first screen, is read from the top
@@ -157,6 +162,7 @@ export function createStand(ctx) {
     const seq = ++st.seq;
     st.pin = { lat, lon, key: o.key || null, given: o.given || null, label: o.key ? PRESETS[o.key][L() === "nb" ? "nb" : "en"] : o.label || null };
     st.msg = null; st.busy = true; st.orbitOff(); st.areaOf = null; st.explain = null; st.naming = null; st.river.pick = null; st.open.clear(); st.what = null;
+    st.limitDraft = null; leaveReading(o.mine || null);
     if (st.zoom === "area" && o.fly) st.zoom = "street";
     if (sm) { sm.setPin(lat, lon, t("stPinTag")); if (o.fly) sm.flyTo(lat, lon, o.bearing ?? 0, padding(), st.zoom); else sm.recenter(lat, lon, padding()); }
     renderAll();
@@ -279,7 +285,7 @@ export function createStand(ctx) {
     const bar = $("st-controls"), ok = ctx.view.ok;
     bar.hidden = !ok;
     if (!ok) return;
-    const reduced = prefersReducedMotion(), f = st.facts;
+    const reduced = prefersReducedMotion(), f = st.busy ? null : st.facts;
     const avail = f && f.muni ? availablePeriods(Z(f)) : [];
     const both = f && f.muni ? [availablePeriods(f.zones).length > 0, availablePeriods(f.climate).length > 0] : [false, false];
     // the verdict for the spot sits on the bar that changes it, so pressing a flood size answers "and where I stand?" at once
@@ -316,7 +322,7 @@ export function createStand(ctx) {
 
   // one line about the spot for the chosen flood size, on the bar that changes it
   function verdictLine(cls) {
-    const f = st.facts, v = f && f.muni ? floodVerdict(Z(f), st.step) : null;
+    const f = st.busy ? null : st.facts, v = f && f.muni ? floodVerdict(Z(f), st.step) : null;
     if (v && v.kind === "inside") return h("p", { class: `${cls} in` }, insideText(v));
     if (v && v.kind === "outside") return h("p", { class: cls }, outsideText(v));
     return null;
@@ -330,6 +336,7 @@ export function createStand(ctx) {
 
   function renderHead() {
     const a = $("st-a"), f = st.facts, ready = !!st.pin && !!f && !st.busy;
+    const held = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.key;
     const kids = [];
     kids.push(h("div", { class: "st-title" },
       h("button", { type: "button", class: "st-grip", "data-key": "grip", "aria-expanded": String(st.expanded), "aria-label": t("sheet"),
@@ -356,6 +363,7 @@ export function createStand(ctx) {
       kids.push(mineBlock(), showing(f), warningSection(f), fold("met", metSection(f)), fold("river", riverSection(f)), fold("snow", snowSection(f)), fold("aval", avalSection(f)));
     }
     a.replaceChildren(...kids.filter(Boolean));
+    if (held) { const el = a.querySelector(`[data-key="${CSS.escape(held)}"]`); if (el && document.activeElement !== el) el.focus({ preventScroll: true }); }
   }
 
   // ---- the short answer: the place, then one line each for the warning, the flood area and landslides -----------------
@@ -567,6 +575,11 @@ export function createStand(ctx) {
   // station's number (never by the person's position). The nearest station is not always on the river nearest the spot,
   // so the station, its river and the distance are always named. Nothing is judged here: the flow is set beside NVE's sizes.
   const can = name => !ctx.can || ctx.can(name);
+  // An answer from a lookup is kept for some minutes, not for as long as the page is open: a failure is asked again after
+  // one minute, a good answer after `keepMin`. While a good answer is asked for again it stays on the screen (no flicker
+  // to "fetching"); the new answer, or the failure, then takes its place.
+  const due = (have, keepMin) => !!have.at && Date.now() - have.at > (have.kind === "unable" ? 60000 : keepMin * 60000);
+  const again = have => (have && have.kind === "ok" ? { ...have, at: Date.now() } : { kind: "loading" });
   const flowNum = v => (v >= 100 ? fmtNum(Math.round(v)) : v.toLocaleString(locale(L()), { maximumFractionDigits: 1 }));
   function askRiver() {
     if (!ctx.riverStations || st.river.index !== undefined) return;
@@ -575,10 +588,10 @@ export function createStand(ctx) {
   }
   function flowFor(id) {  // -> { kind: "loading" | "unable" | "ok", flow }
     const have = st.river.flows.get(id);
-    if (have && !(have.kind === "unable" && Date.now() - have.at > 60000)) return have;
-    const waiting = { kind: "loading" };
+    if (have && !due(have, 15)) return have;
+    const waiting = again(have);
     st.river.flows.set(id, waiting);
-    const read = doc => { const r = readFlow(doc, Date.now()); return r.ok ? { kind: "ok", flow: r } : { kind: "unable", at: Date.now() }; };
+    const read = doc => { const r = readFlow(doc, Date.now()); return r.ok ? { kind: "ok", flow: r, at: Date.now() } : { kind: "unable", at: Date.now() }; };
     ctx.riverFlow(id).then(read, () => ({ kind: "unable", at: Date.now() })).then(v => { st.river.flows.set(id, v); checkRiverLimits(); if (st.active) renderHead(); });
     return waiting;
   }
@@ -633,7 +646,7 @@ export function createStand(ctx) {
       const over = reached(got.flow.flow, s, p.river.size), mark = over ? `${p.river.station}:${p.river.size}` : "under";
       marks[p.id] = mark;
       if (!over || seenOf(st.mine, "river", p.id) === mark) continue;
-      const item = { id: p.id, src: "river", kind: "river", level: 0, flow: got.flow.flow, station: s, size: p.river.size, scope: scope() };
+      const item = { id: p.id, src: "river", kind: "river", level: 0, flow: got.flow.flow, station: s, size: p.river.size, scope: "*" };
       st.news = st.news.filter(n => !(n.id === p.id && n.src === "river")).concat(item);
       told.push(`${p.name}. ${newsText(item)}`);
       ctx.sendAlert({ title: p.muniName ? `${p.name} · ${p.muniName}` : p.name, body: newsText(item) });
@@ -668,10 +681,10 @@ export function createStand(ctx) {
     const c = cellOf(lat, lon);
     if (!c) return { kind: "unable" };
     const k = `${c.x},${c.y}`, have = st.aval.get(k);
-    if (have && !(have.kind === "unable" && Date.now() - have.at > 60000)) return have;
-    const waiting = { kind: "loading" };
+    if (have && !due(have, 30)) return have;
+    const waiting = again(have);
     st.aval.set(k, waiting);
-    const read = doc => { const a = readAvalanche(doc); return a.ok ? { kind: "ok", a } : { kind: "unable", at: Date.now() }; };
+    const read = doc => { const a = readAvalanche(doc); return a.ok ? { kind: "ok", a, at: Date.now() } : { kind: "unable", at: Date.now() }; };
     ctx.avalanche(c.x, c.y).then(read, () => ({ kind: "unable", at: Date.now() })).then(v => { st.aval.set(k, v); if (st.active) renderAll(); });
     return waiting;
   }
@@ -701,6 +714,10 @@ export function createStand(ctx) {
   }
 
   // ---- the person's own snow limit for a saved place: told once when NVE's model reaches it ------------------------------
+  function watchSnow() {  // the squares of the places that carry a snow limit, also when their rows are not on the screen
+    if (!st.mine || !st.snowOn) return;
+    for (const p of st.mine.places) if (p.snowLimit) snowFor(p.lat, p.lon);
+  }
   function checkSnowLimits() {
     if (!st.mine || !st.snowOn) return;
     const marks = {}, told = [];
@@ -708,10 +725,10 @@ export function createStand(ctx) {
       if (!p.snowLimit) continue;
       const c = cellOf(p.lat, p.lon), got = c && st.snow.get(`${c.x},${c.y}`);
       if (!got || got.kind !== "ok") continue;
-      const over = firstOver(got.snow, p.snowLimit), mark = over ? `${p.snowLimit}:${over.date}` : "under";
+      const over = firstOver(got.snow, p.snowLimit), mark = over ? `over:${p.snowLimit}` : "under";  // no date in the mark: being over is one piece of news
       marks[p.id] = mark;
       if (!over || seenOf(st.mine, "snow", p.id) === mark) continue;
-      const item = { id: p.id, src: "snow", kind: "snow", level: 0, date: over.date, depth: over.depth, limit: p.snowLimit, ahead: over.ahead, scope: scope() };
+      const item = { id: p.id, src: "snow", kind: "snow", level: 0, date: over.date, depth: over.depth, limit: p.snowLimit, ahead: over.ahead, scope: "*" };
       st.news = st.news.filter(n => !(n.id === p.id && n.src === "snow")).concat(item);
       told.push(`${p.name}. ${newsText(item)}`);
       ctx.sendAlert({ title: p.muniName ? `${p.name} · ${p.muniName}` : p.name, body: newsText(item) });
@@ -723,11 +740,12 @@ export function createStand(ctx) {
   function limitForm(here) {
     const inp = h("input", { type: "number", class: "st-input st-limit", "data-key": "snow-limit", min: String(SNOW_LIMIT_MIN), max: String(SNOW_LIMIT_MAX), step: "1", inputmode: "numeric",
       "aria-label": t("stLimitLabel") });
-    inp.value = here.snowLimit ? String(here.snowLimit) : "";
+    inp.value = st.limitDraft && st.limitDraft.id === here.id ? st.limitDraft.value : here.snowLimit ? String(here.snowLimit) : "";
+    inp.addEventListener("input", () => { st.limitDraft = { id: here.id, value: inp.value }; });
     const save = () => {
       const r = setSnowLimit(st.mine, here.id, inp.value.trim());
-      if (r.error) { st.msg = t("stLimitBad")(SNOW_LIMIT_MIN, SNOW_LIMIT_MAX); renderHead(); return; }
-      keepMine(r.store); st.msg = null;
+      if (r.error) { st.limitDraft = { id: here.id, value: inp.value }; st.msg = t("stLimitBad")(SNOW_LIMIT_MIN, SNOW_LIMIT_MAX); renderHead(); return; }
+      keepMine(r.store); st.msg = null; st.limitDraft = null;
       ctx.announce(inp.value.trim() ? t("stLimitSet")(Number(inp.value.trim())) : t("stLimitOff"));
       checkSnowLimits(); renderAll();
     };
@@ -747,10 +765,10 @@ export function createStand(ctx) {
     const c = cellOf(lat, lon);
     if (!c) return { kind: "unable" };
     const k = `${c.x},${c.y}`, have = st.snow.get(k);
-    if (have && !(have.kind === "unable" && Date.now() - have.at > 60000)) return have;  // a failure is asked again after a minute
-    const waiting = { kind: "loading" };
+    if (have && !due(have, 30)) return have;
+    const waiting = again(have);
     st.snow.set(k, waiting);
-    const read = doc => { const r = readSnow(doc), sum = r.ok ? snowSummary(r) : null; return sum && sum.now ? { kind: "ok", snow: r, sum } : { kind: "unable", at: Date.now() }; };
+    const read = doc => { const r = readSnow(doc), sum = r.ok ? snowSummary(r) : null; return sum && sum.now ? { kind: "ok", snow: r, sum, at: Date.now() } : { kind: "unable", at: Date.now() }; };
     ctx.snow(c.x, c.y).then(read, () => ({ kind: "unable", at: Date.now() })).then(v => { st.snow.set(k, v); checkSnowLimits(); if (st.active) renderAll(); });
     return waiting;
   }
@@ -820,7 +838,8 @@ export function createStand(ctx) {
 
   function askWeather() {
     if (!ctx.weather) return;
-    const settle = w => { if (!st.active) return; st.weather = w; syncWeather(); renderAll(); };
+    const seq = ++st.wseq;  // two requests may be on their way (another language, another situation): only the latest counts
+    const settle = w => { if (!st.active || seq !== st.wseq) return; st.weather = w; syncWeather(); renderAll(); };
     ctx.weather().then(settle, () => settle({ kind: "unable" }));
   }
 
@@ -829,8 +848,8 @@ export function createStand(ctx) {
     if (!st.mine || !metKnown() || !st.mine.places.length) return;
     const sc = `met:${st.weather.kind}`, marks = {}, told = [];
     for (const p of st.mine.places) {
-      const as = alertsFor(p.lat, p.lon), was = (seenOf(st.mine, sc, p.id) || "").split(",");
-      marks[p.id] = as.length ? as.slice(0, 10).map(a => shortMark(a.id)).join(",") : "none";
+      const as = alertsFor(p.lat, p.lon).slice(0, 10), was = (seenOf(st.mine, sc, p.id) || "").split(",");  // ten marks fit in the store
+      marks[p.id] = as.length ? as.map(a => shortMark(a.id)).join(",") : "none";
       const fresh = as.filter(a => !was.includes(shortMark(a.id)));
       if (!fresh.length || quiet.includes(p.id)) continue;
       const item = { id: p.id, src: "met", kind: "met", level: fresh[0].level, alert: fresh[0], scope: scope() };  // the highest level among the new ones
@@ -889,7 +908,12 @@ export function createStand(ctx) {
   const savedHere = () => (st.pin && st.mine ? findNear(st.mine, st.pin.lat, st.pin.lon) : null);
   const statusesNow = () => Object.fromEntries(st.mine.places.map(p => [p.id, statusOf(p, ctx.feed())]));
   const known = s => s.kind === "now" || s.kind === "later" || s.kind === "clear";
-  const goMine = p => { st.news = st.news.filter(n => n.id !== p.id); return place(p.lat, p.lon, { label: p.name, fly: true }); };
+  const goMine = p => place(p.lat, p.lon, { label: p.name, fly: true, mine: p.id });
+  // News about a saved place is read at the place: it stays while the person is there and goes when they leave it.
+  function leaveReading(next = null) {
+    if (st.reading && st.reading !== next) st.news = st.news.filter(n => n.id !== st.reading);
+    st.reading = next;
+  }
   const focusKey = k => { const el = $("stand").querySelector(`[data-key="${k}"]`); if (el) { el.focus({ preventScroll: true }); if (el.select) el.select(); } };
 
   function keepMine(next) {
@@ -903,18 +927,20 @@ export function createStand(ctx) {
     if (c.kind === "river") return t("stNewsRiver")(flowNum(c.flow), c.station.name, t("stRiverSize")[c.size], flowNum(c.station[c.size]));
     if (c.kind === "snow") return t(c.ahead ? "stNewsSnowAhead" : "stNewsSnowNow")(cm(c.depth), c.limit, ctx.fmtDay(c.date, L()).replace(/[.]$/, ""));
     if (c.kind === "ended") return stop(t("stNewsEnded"));
-    if (c.kind === "raised" || c.kind === "lowered") return stop(t(c.kind === "raised" ? "stNewsRaised" : "stNewsLowered")(lvWord(c.level), lvWord(wasLevel(c))));
+    if (c.kind === "raised") return stop(t("stNewsRaised")(lvWord(c.level), lvWord(wasLevel(c))));
     const p = placeById(c.id), now = p ? statusOf(p, ctx.feed()) : null, phrase = now && (now.kind === "now" || now.kind === "later") ? warnPhrase(now)
       : t("stMineWarn")(cap(lvWord(c.level)), t("stHazWarn")(c.hazards), ctx.fmtDay(c.date, L()).replace(/[.]$/, ""));
-    return stop(c.kind === "moved" ? t("stNewsMoved")(phrase) : phrase);
+    return stop(phrase);
   }
 
   function syncMine() {
     if (!st.mine) return;
     const sc = scope();
-    st.news = st.news.filter(n => n.scope === sc && placeById(n.id));
+    st.news = st.news.filter(n => (n.scope === sc || n.scope === "*") && placeById(n.id));
     if (!st.mine.places.length) return;
-    const now = statusesNow(), found = changesSince(st.mine, sc, now);
+    // Told: a warning that is new, one whose level has been raised, and one that has ended. A lowered level or a moved first
+    // day is not told: in the situation read from NVE the days roll forward every night, and that alone would look like both.
+    const now = statusesNow(), found = changesSince(st.mine, sc, now).filter(c => c.kind !== "moved" && c.kind !== "lowered");
     for (const c of found) {
       const p = placeById(c.id);
       st.news = st.news.filter(n => !(n.id === c.id && n.src === "nve")).concat({ ...c, src: "nve", scope: sc });
@@ -923,7 +949,7 @@ export function createStand(ctx) {
     if (found.length) ctx.announce(`${t("stNews")}: ${found.map(c => `${placeById(c.id).name}. ${newsText(c)}`).join(" ")}`);
     const next = markSeen(st.mine, sc, now);
     if (serialise(next) !== serialise(st.mine)) keepMine(next);
-    watchRivers();
+    watchRivers(); watchSnow();
   }
 
   // With a pin down the news is a short block under the answer, one line per place; a press goes to the place. On the first
@@ -936,7 +962,7 @@ export function createStand(ctx) {
       h("ul", { class: "plain" }, ...st.news.map(n => {
         const p = placeById(n.id);
         return h("li", null, h("button", { type: "button", class: `st-news-item l${n.level}`, "data-key": `news-go:${n.id}`, onclick: () => goMine(p) },
-          h("span", { class: "st-ans-dot", "aria-hidden": "true" }), h("span", null, h("b", null, p.name), " ", n.src === "met" ? null : exampleTag(), ` ${newsText(n)}`)));
+          h("span", { class: "st-ans-dot", "aria-hidden": "true" }), h("span", null, h("b", null, p.name), " ", n.src === "nve" ? exampleTag() : null, ` ${newsText(n)}`)));
       })));
   }
 
@@ -972,7 +998,7 @@ export function createStand(ctx) {
     const worst = p => Math.max(now[p.id].level, met[p.id].length ? met[p.id][0].level : 0);
     const sorted = byConcern(ps, now).sort((a, b) => isNew(b.id) - isNew(a.id) || worst(b) - worst(a));  // the sort keeps the order within each group
     if (st.pin) return h("section", { class: "st-mine compact", "aria-labelledby": "st-mine-h" }, head,
-      h("div", { class: "st-row2" }, ...sorted.map(p => h("button", { type: "button", class: `st-chip st-mine-chip l${now[p.id].level}`, "data-key": `mine:${p.id}`,
+      h("div", { class: "st-row2" }, ...sorted.map(p => h("button", { type: "button", class: `st-chip st-mine-chip l${now[p.id].level}${known(now[p.id]) ? "" : " unk"}`, "data-key": `mine:${p.id}`,
         "aria-pressed": String(!!here && here.id === p.id), onclick: () => goMine(p) }, h("span", { class: "st-ans-dot", "aria-hidden": "true" }), p.name)),
         h("button", { type: "button", class: "st-chip accent", "data-key": "mine-all", onclick: async () => { api.close(); await api.open({ blank: true }); } }, t("stMineAll"))));
     return h("section", { class: "st-mine", "aria-labelledby": "st-mine-h" }, head,
@@ -983,7 +1009,9 @@ export function createStand(ctx) {
           h("span", { class: "st-mine-line" }, icon("warn", 15), h("span", null, ...(n ? (exampleTag() ? [exampleTag(), " ", newsText(n)] : [newsText(n)]) : [mineLine(s)]))),
           as.length ? h("span", { class: `st-mine-line met l${as[0].level}` }, icon("met", 15),
             h("span", null, `${metText(as[0])}${as.length > 1 ? ` ${t("stMetMore")(as.length - 1)}` : ""}`)) : null,
-          st.snowOn && ctx.snow && can("snow") ? h("span", { class: "st-mine-line snow" }, icon("snow", 15), h("span", null, snowText(snowFor(p.lat, p.lon)))) : null)); })),
+          st.snowOn && ctx.snow && can("snow") ? h("span", { class: "st-mine-line snow" }, icon("snow", 15), h("span", null, snowText(snowFor(p.lat, p.lon)))) : null,
+          ...st.news.filter(x => x.id === p.id && (x.src === "snow" || x.src === "river")).map(x =>
+            h("span", { class: "st-mine-line limit" }, icon(x.src, 15), h("span", null, newsText(x)))))); })),
       metStatus(), snowSwitch(), alertsLine(),
       h("details", { class: "st-fine" }, h("summary", null, t("stFine")),
         st.snowOn && ctx.snow && can("snow") ? h("p", { class: "st-note" }, t("stSnowListNote")) : null,
@@ -1051,7 +1079,7 @@ export function createStand(ctx) {
 
   // on the map: a named dot for every saved place except the one the pin stands on
   const mineMarkers = () => { if (!st.mine) return []; const here = savedHere();
-    return st.mine.places.filter(p => !here || p.id !== here.id).map(p => ({ id: p.id, lat: p.lat, lon: p.lon, name: p.name, level: statusOf(p, ctx.feed()).level })); };
+    return st.mine.places.filter(p => !here || p.id !== here.id).map(p => { const s = statusOf(p, ctx.feed()); return { id: p.id, lat: p.lat, lon: p.lon, name: p.name, level: s.level, unk: !known(s) }; }); };
 
   // ---- finding a place: the bundled place list, coordinates, the device position, or a tap on the map ---------------
   function finder() {
@@ -1108,7 +1136,7 @@ export function createStand(ctx) {
 
   // ---- flood: the verdict for this spot and the flood size to draw --------------------------------------------------
   function renderBody() {
-    const b = $("st-b"), f = st.facts;
+    const b = $("st-b"), f = st.busy ? null : st.facts;  // while a new spot loads, the earlier spot's facts are not shown under it
     if (!st.pin || !f) { b.replaceChildren(); return; }
     b.replaceChildren(floodSection(f), slideSection(),
       h("p", { class: "st-note st-privacy" }, t("stPrivacy")), h("p", { class: "st-note st-terrain" }, t("terrainNote")));

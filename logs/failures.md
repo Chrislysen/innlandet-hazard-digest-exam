@@ -414,3 +414,34 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
   not appear there. The line about a saved place's warning put the highest level beside every hazard and the first day
   ("red flood and landslide warning from Monday"); it now says what starts when and the highest level with its own day.
 - **Open:** how the app looks is still judged by eye; this check covers one layout rule at two window sizes.
+
+## F34 — news about saved places could be told twice, lost, or rest on an old answer — 2026-11-24
+- **Found:** by reading the evening's changes once more from the outside, with one question per rule: can a wrong
+  statement reach the screen, can news be told twice or lost, can an old answer be shown as current. No browser was used;
+  each finding was traced through the code and then pinned by a test.
+- **What was wrong:**
+  1. While a new spot was being looked up, the flood sentence and the flood sizes of the earlier spot stayed on the screen
+     under the new spot's name.
+  2. An answer from a lookup (snow, avalanche, river flow) was kept for as long as the page was open. A page left open
+     over midnight showed yesterday's avalanche level as today's, and a person's snow or river limit was looked at once
+     per page load, although the app says alerts arrive while it is open.
+  3. Being over the snow limit was told again every day, because the day was part of what was remembered as told.
+  4. In the situation read from NVE the days roll forward every night. A warning NVE had not touched was then told as
+     "lowered" or "changed" when its highest day passed.
+  5. News about a snow or river limit was only a mark on the place's row, without its text; it was dropped when the
+     situation was changed, and cleared the moment the person pressed the place to read it.
+  6. A number being typed into the snow limit field was lost when an answer arrived and the panel was drawn again.
+  7. News about a measurement was tagged "archived" or "test data" in such a situation, although it is today's measurement.
+  Smaller: a late answer about the weather could replace a newer one; a place whose warning cannot be determined looked
+  like a place without a warning on its button and on the map; with more than ten weather warnings on one place the
+  eleventh would have been told again.
+- **Repair:** nothing of an earlier spot is shown while a spot loads; answers are asked for again after 15 minutes (river)
+  or 30 (snow, avalanche), the earlier answer staying on the screen meanwhile, and every ten minutes the limits of the
+  saved places are looked at again; being over a limit is one piece of news for as long as it lasts; only a new warning,
+  a raised level and an ended warning are told; news about a limit is written out on the row, does not depend on the
+  situation, and goes when the person has been to the place and left it; what is typed is kept; the tag is for warnings
+  from the situation only; the latest weather request wins; "unknown" is drawn as unknown.
+- **After:** six new tests in `tests/js/standui.test.mjs` (one per group above; 336 JavaScript tests in all).
+- **Open:** the server takes "today" from its own clock, so one outside Norwegian time would be a day off around midnight;
+  a warning MET re-issues under a new number is told again; "none now" for the weather at a place does not say when it
+  was fetched (the first screen does).
