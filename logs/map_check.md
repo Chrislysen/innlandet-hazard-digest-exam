@@ -1,16 +1,17 @@
 # Scripted check of the map in "Stand here"
 
-Written by `scripts/check_map.py` on 2026-11-24 11:48 UTC. Browser: Google Chrome 158.0.8127.37, headless, software rendering.
+Written by `scripts/check_map.py` on 2026-11-24 14:48 UTC. Browser: Google Chrome 158.0.8127.37, headless, software rendering.
 The page was served from this computer with a synthetic feed, and every address outside it was unreachable: no base map,
 no terrain, no building tiles, nothing asked of NVE. The checks are in `app/js/selftest.js`. They read what the map holds
 (layers, paint values, the camera, the pin, what is left after leaving); they do not judge how it looks.
 
 ## desktop (1258 x 646)
 
-**27 of 27 checks passed.** Map problems the page reported, as expected with every outside address unreachable: basemapDown, terrainDown, buildingsDown, terrainGaps.
+**28 of 28 checks passed.** Map problems the page reported, as expected with every outside address unreachable: basemapDown, terrainDown, buildingsDown, terrainGaps.
 
 | Check | Result | Read back |
 |---|---|---|
+| the map takes the new size of its frame at once when the mode opens | ok | map 1258x512, frame 1258x512 |
 | standing mode is on | ok |  |
 | its layers and sources are there | ok |  |
 | water is drawn under the buildings and over the base map | ok | bg topo shade akt muni-fill z1000 z200 z20 sz1000 sl1000 sz200 sl200 sz20 sl20 muni-line muni-sel slides stand-warn-glow stand-warn stand-bld stand-wet |
@@ -41,16 +42,17 @@ no terrain, no building tiles, nothing asked of NVE. The checks are in `app/js/s
 
 ## phone (512 x 690)
 
-**32 of 32 checks passed.** Map problems the page reported, as expected with every outside address unreachable: basemapDown, terrainDown, buildingsDown, terrainGaps.
+**33 of 33 checks passed.** Map problems the page reported, as expected with every outside address unreachable: basemapDown, terrainDown, buildingsDown, terrainGaps.
 
 | Check | Result | Read back |
 |---|---|---|
+| the map takes the new size of its frame at once when the mode opens | ok | map 512x590, frame 512x590 |
 | standing mode is on | ok |  |
 | its layers and sources are there | ok |  |
 | water is drawn under the buildings and over the base map | ok | bg topo shade akt muni-fill z1000 z200 z20 sz1000 sl1000 sz200 sl200 sz20 sl20 muni-line muni-sel slides stand-warn-glow stand-warn stand-bld stand-wet |
 | 200-year flood: the 20- and 200-year areas are drawn, the 1000-year area is not | ok | 0.74 0.74 0 |
 | the view is sound (no number missing) | ok | zoom 16.3 pitch 56 |
-| the pin is in the middle of the free part of the map | ok | 0 px off; pin at 256,219 in 512x590, free part {"left":0,"right":0,"top":118,"bottom":271} |
+| the pin is in the middle of the free part of the map | ok | 0 px off; pin at 256,218 in 512x590, free part {"left":0,"right":0,"top":118,"bottom":271} |
 | street level: zoom and tilt as asked | ok | zoom 16.30 pitch 56 |
 | no municipality labels close to the ground | ok | 0 |
 | exactly one pin | ok |  |

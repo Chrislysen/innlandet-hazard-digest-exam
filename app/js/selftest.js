@@ -36,7 +36,13 @@ export async function run({ view, stand, state }) {
 
     // ---- into the mode at the Hamar waterfront, 200-year flood
     stand.setFlood("200");
-    await stand.open({ preset: "hamar" });
+    const opening = stand.open({ preset: "hamar" });
+    // Read straight after the call, before the browser has had a turn to tell the map that its frame changed: opening the
+    // mode changes the frame, and a move worked out for the old size put the pin far off the middle (F32).
+    const box = map.getContainer();
+    check("the map takes the new size of its frame at once when the mode opens", map.transform.width === box.clientWidth && map.transform.height === box.clientHeight,
+      `map ${map.transform.width}x${map.transform.height}, frame ${box.clientWidth}x${box.clientHeight}`);
+    await opening;
     await moved();
     check("standing mode is on", stand.active && view.standing === true);
     check("its layers and sources are there", OWN_LAYERS.filter(id => id !== "stand-flomakt").every(id => map.getLayer(id)) && ["stand-zones", "stand-bld", "stand-wet"].every(id => map.getSource(id)));

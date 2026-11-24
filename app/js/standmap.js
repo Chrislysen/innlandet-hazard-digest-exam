@@ -54,6 +54,7 @@ export function createStandMap(view, host) {
     saved = { maxPitch: map.getMaxPitch(), mode: view.mode, pitch: map.getPitch(), bearing: map.getBearing() };
     sm.on = true; sm.view = "street"; view.standing = true;
     map.stop();
+    fit();  // the panel has just changed the page: take the frame's new size now, not when the map is told
     map.setMaxPitch(MAX_PITCH);
     map.setTerrain({ source: "dem", exaggeration: 1.0 });
     view.mode = "3d";
@@ -208,6 +209,14 @@ export function createStandMap(view, host) {
     if (fly && d) map.flyTo({ ...o, speed: 1.5, maxDuration: d, essential: false });  // short hops are quick; long flights are capped
     else map.easeTo({ ...o, duration: d, essential: false });
   };
+  // The map hears about a new size of its frame a moment late (through a ResizeObserver). Opening this mode changes the
+  // frame at once: on a desktop the map grows from the column between the two panels to the whole width. A move made
+  // before the news arrived was worked out for the old size, and the pin lay 340 px off the middle until it came (F32,
+  // found by scripts/check_map.py on a slow machine). So the size is read from the frame itself before every move.
+  const fit = () => safe(() => {
+    const box = map.getContainer();
+    if (box.clientWidth && box.clientHeight && (map.transform.width !== box.clientWidth || map.transform.height !== box.clientHeight)) map.resize();
+  });
   // A move to a target: read the ground height, then move. `aim` numbers the moves, so a newer move, or a gesture by the
   // person, cancels an older one that is still waiting for its height or for its check.
   let aim = 0;
@@ -215,10 +224,12 @@ export function createStandMap(view, host) {
   async function moveTo(lat, lon, o, ms, fly) {
     const id = ++aim;
     map.stop();
+    fit();
     // near the current view the map already has the terrain, so the move starts at once; otherwise the tile is read first
     const known = mapHeight(lat, lon);
     const h = known > 0 ? known : await sm.groundHeight(lat, lon);
     if (id !== aim || !sm.on) return;
+    fit();  // the frame may have changed while the height was read
     setHeight(h ?? known);
     check(id, lat, lon, o, 2);
     go({ ...o, center: [lon, lat] }, ms, fly);
@@ -228,6 +239,7 @@ export function createStandMap(view, host) {
   function check(id, lat, lon, o, tries) {
     const look = () => {
       if (id !== aim || !sm.on) return;
+      fit();
       const pad = o.padding || {}, l = pad.left || 0, r = pad.right || 0, t = pad.top || 0, b = pad.bottom || 0;
       const cx = l + (host.clientWidth - l - r) / 2, cy = t + (host.clientHeight - t - b) / 2;
       const zoom = o.zoom ?? map.getZoom(), sound = Number.isFinite(map.getZoom()) && Number.isFinite(map.getCenter().lng);
@@ -248,7 +260,7 @@ export function createStandMap(view, host) {
     return moveTo(lat, lon, { ...VIEWS[sm.view], bearing, padding, curve: 1.3 }, 2600, true);
   };
   sm.overview = padding => {  // no pin yet: the whole county from above
-    aim++; map.stop(); setHeight(0);
+    aim++; map.stop(); fit(); setHeight(0);
     go({ center: [10.2, 61.35], zoom: 6.9, pitch: 45, bearing: 0, padding }, 1800, true);
   };
   sm.recenter = (lat, lon, padding) => moveTo(lat, lon, { zoom: map.getZoom(), padding }, 500);

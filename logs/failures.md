@@ -374,3 +374,26 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
 - **Open:** the check runs without animation and in a 512 px wide window, the narrowest a headless desktop browser gives;
   a real phone has still not been used (`docs/PHONE_CHECK.md`). The scheduled workflow has still not started a run by
   itself; a second daily slot was added (14:23 UTC), which also shows sooner whether the schedule fires at all.
+- **Corrected later the same day:** the cause written above was wrong. See F32.
+
+## F32 — the map did not know its own size when "Stand here" opened, so the pin could land 340 px off — 2026-11-24
+- **Found:** by `scripts/check_map.py` on GitHub, on a commit that changed only documents: "the pin is in the middle of
+  the free part of the map: 340 px off; pin at 310,282 in 1280x523". The same code had passed on the commit before, so
+  the fault depended on timing.
+- **Cause:** opening the mode changes the frame of the map at once. On a desktop the map grows from the 600 px column
+  between the two panels to the whole width; on a phone the map is hidden until then, and the map library assumes
+  400 x 300 for a hidden frame. The map is told about a new size a moment later, by the browser. A camera move made
+  before that was worked out for the old size: 310 px is the middle of the free part of a 600 px wide map. Reproduced on
+  every run by keeping that message from the map: 340 px off at desktop size, 155 px off at phone size.
+- **Repair:** `app/js/standmap.js` reads the size of the frame itself when the mode opens, before every move and before
+  every check after a move (`fit`).
+- **After:** with the message still kept from the map, all checks pass at both sizes. A new check reads the map's size
+  straight after the mode is opened, before the browser has had its turn; without the repair it fails at both sizes
+  ("map 578x512, frame 1258x512" and "map 400x300, frame 512x590"), with it 28 of 28 and 33 of 33, twice in a row
+  (`logs/map_check.md`).
+- **F31 corrected:** 155 px is the number reported under F31. Two runs settle it: with this repair in and the F31 repair
+  taken out, the phone check passes; with the F31 repair in and the message kept from the map, it fails with 155 px. So
+  F31 was this fault. The cause written there (the sheet growing after the move had started) was wrong, and the check
+  passed after the F31 repair because of timing, not because of the repair. The F31 repair is kept, since the sheet does
+  change height with what it shows, but it is not what removed the failure.
+- **Open:** as under F31.

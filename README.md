@@ -70,7 +70,7 @@ free sentence gave to which day, and it could not do that reliably (finding F15)
 
 Rules are a screen, not a judge: the last rows are the measured reason a person approves every digest. The tables behind
 each number, the advisory AI judge and the two AI runs are in [docs/RESULTS.md](docs/RESULTS.md). Every failure, its cause
-and its repair is in [`logs/failures.md`](logs/failures.md) (F12 to F31).
+and its repair is in [`logs/failures.md`](logs/failures.md) (F12 to F32).
 
 ## The app in short
 The first screen asks "Where are you?" and answers for that spot: the warning for the municipality (also one that starts on
