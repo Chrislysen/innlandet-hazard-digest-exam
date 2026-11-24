@@ -27,7 +27,7 @@ export function createStandMap(view, host) {
   const sm = { on: false, orbiting: false, labels: [], step: 0, view: "street" };
   let saved = null, pin = null, pickCb = null, orbitRaf = 0, orbitCb = null, labelRaf = 0;
   let zidx = [], zstamp = 0;
-  const wet = { key: "", seen: new Set(), queue: [], shells: [], timer: 0, soon: 0, drawn: 0 };
+  const wet = { key: "", seen: new Set(), queue: [], shells: [], timer: 0, soon: 0, drawn: 0, dirty: true };
   const dur = ms => (prefersReducedMotion() ? 0 : ms);
   const safe = fn => { try { fn(); } catch (e) { console.error(e); } };
 
@@ -57,6 +57,7 @@ export function createStandMap(view, host) {
     map.setPaintProperty("topo", "raster-saturation", -0.25);
     map.setPaintProperty("topo", "raster-opacity", 1);
     map.setPaintProperty("shade", "hillshade-exaggeration", 0.45);
+    map.setLayerZoomRange("shade", 0, 13.5);  // close to the ground the hillshade shows next to nothing and costs a pass and tiles
     map.setPaintProperty("muni-fill", "fill-opacity", ["interpolate", ["linear"], ["zoom"], 11, 0.2, 14, 0.05]);
     map.setPaintProperty("muni-line", "line-opacity", 0.35);
     map.addSource("stand-zones", { type: "geojson", data: EMPTY, attribution: "Flomsoner: Kilde: NVE" });
@@ -74,7 +75,7 @@ export function createStandMap(view, host) {
         "fill-extrusion-color": BUILDING_HEX.dry,
         "fill-extrusion-height": ["max", ["coalesce", ["get", "render_height"], 6], 3],
         "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0] } });
-      map.addSource("stand-wet", { type: "geojson", data: EMPTY });
+      map.addSource("stand-wet", { type: "geojson", data: EMPTY, maxzoom: 15, buffer: 16 });
       map.addLayer({ id: "stand-wet", type: "fill-extrusion", source: "stand-wet", minzoom: BUILDING_MINZOOM, paint: {
         "fill-extrusion-color": BUILDING_HEX.wet, "fill-extrusion-height": ["get", "h"], "fill-extrusion-base": ["get", "b"] } });
     });
@@ -108,7 +109,8 @@ export function createStandMap(view, host) {
     safe(() => map.off("movestart", onUserMove));
     clearTimeout(wet.soon); wet.soon = 0;
     aim++;
-    clearTimeout(wet.timer); wet.timer = 0; wet.queue = []; wet.shells = []; wet.seen.clear(); wet.key = ""; wet.drawn = 0; zidx = [];
+    clearTimeout(wet.timer); wet.timer = 0; wet.queue = []; wet.shells = []; wet.seen.clear(); wet.key = ""; wet.drawn = 0; wet.dirty = true; zidx = [];
+    clearTimeout(labelLate); labelLate = 0;
     for (const id of OWN_LAYERS) safe(() => { if (map.getLayer(id)) map.removeLayer(id); });
     for (const id of OWN_SOURCES) safe(() => { if (map.getSource(id)) map.removeSource(id); });
     safe(() => map.setSky(SKY_OFF));
@@ -116,6 +118,7 @@ export function createStandMap(view, host) {
     safe(() => map.setPaintProperty("topo", "raster-saturation", -0.35));
     safe(() => map.setPaintProperty("topo", "raster-opacity", 0.9));
     safe(() => map.setPaintProperty("shade", "hillshade-exaggeration", 0.25));
+    safe(() => map.setLayerZoomRange("shade", 0, 24));
     safe(() => map.setPaintProperty("muni-fill", "fill-opacity", ["case", ["boolean", ["feature-state", "selected"], false], 0.18, 0.24]));
     safe(() => map.setPaintProperty("muni-line", "line-opacity", 0.7));
     safe(() => map.setPadding({ left: 0, right: 0, top: 0, bottom: 0 }));
@@ -183,7 +186,7 @@ export function createStandMap(view, host) {
   });
   const go = (o, ms, fly) => {
     const d = dur(ms);
-    if (fly && d) map.flyTo({ ...o, duration: d, essential: false });
+    if (fly && d) map.flyTo({ ...o, speed: 1.5, maxDuration: d, essential: false });  // short hops are quick; long flights are capped
     else map.easeTo({ ...o, duration: d, essential: false });
   };
   // A move to a target: read the ground height, then move. `aim` numbers the moves, so a newer move, or a gesture by the
@@ -193,9 +196,11 @@ export function createStandMap(view, host) {
   async function moveTo(lat, lon, o, ms, fly) {
     const id = ++aim;
     map.stop();
-    const h = await sm.groundHeight(lat, lon);
+    // near the current view the map already has the terrain, so the move starts at once; otherwise the tile is read first
+    const known = mapHeight(lat, lon);
+    const h = known > 0 ? known : await sm.groundHeight(lat, lon);
     if (id !== aim || !sm.on) return;
-    setHeight(h ?? mapHeight(lat, lon));
+    setHeight(h ?? known);
     check(id, lat, lon, o, 2);
     go({ ...o, center: [lon, lat] }, ms, fly);
   }
@@ -298,8 +303,10 @@ export function createStandMap(view, host) {
   // ---- buildings that touch the water ---------------------------------------------------------------------------------
   // The tiles merge many buildings into one feature, so every outline is tested on its own, once per flood size and in short
   // slices so the page stays responsive. An outline that touches the water is drawn again in its own layer as a slightly larger shell.
-  function soonWet() { if (!wet.soon) wet.soon = setTimeout(() => { wet.soon = 0; refreshWet(); }, 150); }
-  function onBuildingData(e) { if (e.sourceId === "stand-bld" && e.isSourceLoaded) soonWet(); }
+  // Reading the buildings out of the tiles is the costly step, so it runs only when something may have changed (a move has
+  // ended, building tiles have arrived, another flood size or set of areas) and never while the map is moving.
+  function soonWet() { wet.dirty = true; if (!wet.soon) wet.soon = setTimeout(() => { wet.soon = 0; refreshWet(); }, 180); }
+  function onBuildingData(e) { if (e.sourceId === "stand-bld" && (e.tile || e.isSourceLoaded)) soonWet(); }
   function drawWet() {
     const s = map.getSource("stand-wet");
     if (s) s.setData({ type: "FeatureCollection", features: wet.shells });
@@ -308,6 +315,9 @@ export function createStandMap(view, host) {
   function refreshWet() {
     if (!sm.on || !map.getLayer("stand-wet")) return;
     const key = `${zstamp}:${sm.step}`;
+    if (key === wet.key && !wet.dirty) return;
+    if (map.isMoving()) { soonWet(); return; }
+    wet.dirty = false;
     if (key !== wet.key || wet.seen.size > MAX_SEEN) {
       wet.key = key; wet.queue = []; wet.shells = []; wet.seen.clear();
       if (wet.drawn) drawWet();
@@ -354,7 +364,15 @@ export function createStandMap(view, host) {
     });
     scheduleLabels();
   };
-  function scheduleLabels() { if (!labelRaf) labelRaf = requestAnimationFrame(() => { labelRaf = 0; declutter(); }); }
+  // Measuring the labels forces the browser to lay the page out, so during a move it happens at most a few times a second,
+  // and once more when the move has ended.
+  let labelAt = 0, labelLate = 0;
+  function scheduleLabels() {
+    if (!sm.labels.length || labelRaf) return;
+    const wait = 160 - (performance.now() - labelAt);
+    if (wait > 0) { if (!labelLate) labelLate = setTimeout(() => { labelLate = 0; scheduleLabels(); }, wait); return; }
+    labelRaf = requestAnimationFrame(() => { labelRaf = 0; labelAt = performance.now(); declutter(); });
+  }
   function declutter() {
     const box = host.getBoundingClientRect(), taken = [];
     for (const l of sm.labels) {

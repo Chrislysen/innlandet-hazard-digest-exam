@@ -604,3 +604,16 @@ body.standing .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1) h
 .st-explain dd { margin: 0; font-size: .92rem; line-height: 1.45; color: #fff; }
 .st-explain a { color: var(--teal); }
 .st-warn .st-row2 .st-chip { min-height: 38px; }
+/* stand-here: what the app is for, a quiet busy state, and feedback when a button is pressed */
+.st-purpose { margin: 0; font-size: .95rem; line-height: 1.4; color: #e6edf7; }
+.st-busy { position: relative; padding-bottom: 8px; }
+.st-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 2px; overflow: hidden; background: #22304d; }
+.st-bar::after { content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 40%; background: var(--teal); animation: stbar 1s linear infinite; }
+@keyframes stbar { to { left: 100%; } }
+.st-chip, .st-step, .st-result, .tool.st-dark { transition: background-color .15s, border-color .15s, color .15s, transform .08s; }
+.st-chip:active, .st-step:active, .st-result:active, .tool.st-dark:active { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) {
+  .st-bar::after { animation: none; left: 0; width: 100%; opacity: .6; }
+  .st-chip, .st-step, .st-result, .tool.st-dark { transition: none; }
+  .st-chip:active, .st-step:active, .st-result:active, .tool.st-dark:active { transform: none; }
+}

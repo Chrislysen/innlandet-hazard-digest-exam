@@ -186,12 +186,15 @@ export async function standFacts(lat, lon, munis, ctx) {
 
 // ---- "Around you": municipalities with a warning on a day, by distance and direction --------------------------------
 // levels: Map id -> { level, hazards }. -> [{ id, name, level, hazards, d, inside, bearing, point }] by level, then distance
-export function around(lat, lon, munis, levels, radiusM) {
+// `kept`: an optional Map the caller owns for ONE point; distances found are stored in it per radius and reused
+export function around(lat, lon, munis, levels, radiusM, kept = null) {
   const out = [];
   for (const f of munis.features) {
     const lv = levels.get(f.properties.id);
     if (!lv) continue;
-    const r = distanceToGeometry(lat, lon, f.geometry, radiusM, f.properties.bbox);
+    const key = `${radiusM}:${f.properties.id}`;
+    const r = kept && kept.has(key) ? kept.get(key) : distanceToGeometry(lat, lon, f.geometry, radiusM, f.properties.bbox);
+    if (kept) kept.set(key, r);
     if (!r || r.d > radiusM) continue;
     out.push({ id: f.properties.id, name: f.properties.name, level: lv.level, hazards: lv.hazards, d: r.d, inside: !!r.inside,
       bearing: r.inside ? null : bearing(lat, lon, r.lat, r.lon), point: r.inside ? [lon, lat] : [r.lon, r.lat] });
@@ -201,24 +204,31 @@ export function around(lat, lon, munis, levels, radiusM) {
 
 // The dial: every municipality near the pin in an azimuthal equidistant projection centred on the pin (metres east/north),
 // so shapes are not simplified into sectors. Rim arcs give the directions in which a municipality lies.
-export function dialModel(lat, lon, munis, levels, radiusM) {
-  const shapes = [], arcs = [];
+// The geometry depends only on the place and the radius, so it is worked out once and reused when the day changes:
+// -> [{ id, name, inside, rings, arc: { from, to } | null }]
+export function dialGeometry(lat, lon, munis, radiusM) {
+  const out = [], rim = [];
+  for (let a = 0; a < 360; a += 2) rim.push([a, ...destination(lat, lon, a, radiusM)]);
   for (const f of munis.features) {
     const bb = f.properties.bbox;
     if (bboxDistance(lat, lon, bb) > radiusM) continue;
-    const lv = levels.get(f.properties.id);
     const inside = inBBox(lon, lat, bb) && pointInGeometry(lon, lat, f.geometry);
     const rings = polygonsOf(f.geometry).map(p => p.map(ring => ring.map(([x, y]) => project(lat, lon, y, x))));
-    shapes.push({ id: f.properties.id, name: f.properties.name, level: lv ? lv.level : 0, inside, rings });
-    if (lv) {
-      const bs = [];
-      for (let a = 0; a < 360; a += 2) {
-        const [x, y] = destination(lat, lon, a, radiusM);
-        if (inBBox(x, y, bb) && pointInGeometry(x, y, f.geometry)) bs.push(a);
-      }
-      if (!inside) for (const p of rings.flat(2)) if (Math.hypot(p[0], p[1]) <= radiusM) bs.push((Math.atan2(p[0], p[1]) * 180 / Math.PI + 360) % 360);
-      if (bs.length) arcs.push({ id: f.properties.id, level: lv.level, ...coverArc(bs) });
-    }
+    const bs = [];
+    for (const [a, x, y] of rim) if (inBBox(x, y, bb) && pointInGeometry(x, y, f.geometry)) bs.push(a);
+    if (!inside) for (const p of rings.flat(2)) if (Math.hypot(p[0], p[1]) <= radiusM) bs.push((Math.atan2(p[0], p[1]) * 180 / Math.PI + 360) % 360);
+    out.push({ id: f.properties.id, name: f.properties.name, inside, rings, arc: bs.length ? coverArc(bs) : null });
+  }
+  return out;
+}
+
+// levels: Map id -> { level, hazards }. -> { shapes: [{ id, name, level, inside, rings }], arcs: [{ id, level, from, to }] }
+export function dialModel(lat, lon, munis, levels, radiusM, geometry = dialGeometry(lat, lon, munis, radiusM)) {
+  const shapes = [], arcs = [];
+  for (const g of geometry) {
+    const lv = levels.get(g.id);
+    shapes.push({ id: g.id, name: g.name, level: lv ? lv.level : 0, inside: g.inside, rings: g.rings });
+    if (lv && g.arc) arcs.push({ id: g.id, level: lv.level, ...g.arc });
   }
   return { shapes, arcs };
 }

@@ -5,7 +5,7 @@
 import { h, prefersReducedMotion, SLIDE_HEX, ZONE_HEX, ZONE_PERIODS, locale } from "./util.js";
 import { loadMunis } from "./mapview.js";
 import { BUILDING_HEX, createStandMap } from "./standmap.js";
-import { PRESETS, RADII_KM, around, availablePeriods, zonesNear, outlook, defaultDay, dialModel, feedDays, feedKind, levelsOnDay, parseStand, standFacts, warningsOf, validLatLon } from "./standpoint.js";
+import { PRESETS, RADII_KM, around, availablePeriods, zonesNear, outlook, defaultDay, dialGeometry, dialModel, feedDays, feedKind, levelsOnDay, parseStand, standFacts, warningsOf, validLatLon } from "./standpoint.js";
 import { compassIndex, project, roundDistance } from "./geo.js";
 import { slidesNear } from "./landslide.js";
 import { search, typeLabel } from "./places.js";
@@ -172,6 +172,27 @@ export function createStand(ctx) {
     sm.setLabels(labelItems());
   }
 
+  // "Around you" for a radius: worked out once per place, day, radius and feed, and shared by the dial and the map labels
+  // Distances and dial outlines depend only on the place, so they are kept while the pin stays put; a new day then costs
+  // next to nothing.
+  const memo = { feed: null, items: new Map(), dial: "", at: "", dist: new Map(), geom: new Map() };
+  function samePlace() {
+    const at = `${st.pin.lat},${st.pin.lon}`;
+    if (memo.at !== at) { memo.at = at; memo.dist = new Map(); memo.geom = new Map(); memo.items = new Map(); memo.dial = ""; }
+  }
+  function aroundNow(radiusM) {
+    const feed = ctx.feed(), key = `${st.day}|${radiusM}`;
+    samePlace();
+    if (memo.feed !== feed) { memo.feed = feed; memo.items = new Map(); memo.dial = ""; }
+    if (!memo.items.has(key)) memo.items.set(key, around(st.pin.lat, st.pin.lon, st.munis, levelsOnDay(feed, st.day), radiusM, memo.dist));
+    return memo.items.get(key);
+  }
+  function dialNow(levels, radiusM) {
+    samePlace();
+    if (!memo.geom.has(radiusM)) memo.geom.set(radiusM, dialGeometry(st.pin.lat, st.pin.lon, st.munis, radiusM));
+    return dialModel(st.pin.lat, st.pin.lon, st.munis, levels, radiusM, memo.geom.get(radiusM));
+  }
+
   function labelItems() {
     if (!st.munis) return [];
     const lv = levelsOnDay(ctx.feed(), st.day);
@@ -182,7 +203,7 @@ export function createStand(ctx) {
         return p ? { name: p.name, word: `${cap(lvWord(v.level))} (${v.level})`, level: v.level, lon: p.center[0], lat: p.center[1] } : null;
       }).filter(Boolean);
     }
-    return around(st.pin.lat, st.pin.lon, st.munis, lv, 80000).sort((a, b) => a.d - b.d).slice(0, 8).map(it => {
+    return [...aroundNow(80000)].sort((a, b) => a.d - b.d).slice(0, 8).map(it => {
       const p = byId.get(it.id);
       return { name: it.name, word: `${cap(lvWord(it.level))} (${it.level})`, level: it.level, lon: p.center[0], lat: p.center[1] };
     });
@@ -260,9 +281,11 @@ export function createStand(ctx) {
       h("button", { type: "button", class: "tool st-dark", "data-key": "exit", "aria-label": t("stExitLabel"), onclick: () => api.close() }, t("stExit"))));
     if (st.msg) kids.push(h("p", { class: "st-msg", role: "status" }, st.msg));
     if (ready) kids.push(answerCard(f));
-    else if (st.pin) kids.push(h("div", { class: "st-place" }, h("b", { class: "st-name" }, st.pin.label || t("stPinned")), h("span", { class: "st-hint" }, "…")));
+    else if (st.pin) kids.push(h("div", { class: "st-place st-busy", role: "status" }, h("b", { class: "st-name" }, st.pin.label || t("stPinned")),
+      h("span", { class: "st-hint" }, t("stLooking")), h("span", { class: "st-bar", "aria-hidden": "true" })));
     kids.push(finder());
     if (!st.pin) {
+      kids.push(h("p", { class: "st-purpose" }, t("stPurpose")));
       kids.push(h("p", { class: "st-hint" }, ctx.view.ok ? t("stTap") : t("stNoMapHint")));
       kids.push(feedStatus());  // a feed that says nothing is said so on the first screen, before any place is chosen
       kids.push(showing(null));
@@ -576,12 +599,16 @@ export function createStand(ctx) {
   // ---- "Around you" ---------------------------------------------------------------------------------------------------
   function renderDial() {
     const box = $("st-dial"), feed = ctx.feed(), kind = feedKind(feed);
-    if (!st.pin || !st.munis) { box.hidden = true; box.replaceChildren(); return; }
+    if (!st.pin || !st.munis) { box.hidden = true; box.replaceChildren(); memo.dial = ""; return; }
     box.hidden = false;
     const f = st.facts, R = st.radius * 1000;
+    // the dial is the costly part of the panel (every outline nearby is projected); it is rebuilt only when what it shows changes
+    const sig = `${st.pin.lat},${st.pin.lon}|${st.day}|${st.radius}|${L()}|${kind}|${f && f.muni ? f.muni.id : ""}|${$("stand").clientWidth < 760}`;
+    if (memo.feed === feed && memo.dial === sig && box.firstChild) return;
     const levels = levelsOnDay(feed, st.day);
-    const items = around(st.pin.lat, st.pin.lon, st.munis, levels, R);
-    const model = dialModel(st.pin.lat, st.pin.lon, st.munis, levels, R);
+    const items = aroundNow(R);
+    memo.dial = sig;
+    const model = dialNow(levels, R);
     const W = 320, C = W / 2, DR = 116, sc = DR / R;
     const X = x => C + x * sc, Y = y => C - y * sc;
     const g = svg("svg", { viewBox: `0 0 ${W} ${W}`, class: "st-svg", role: "img", "aria-label": dialLabel(items, kind) });

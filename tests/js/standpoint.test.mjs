@@ -164,3 +164,19 @@ test("the outlook for a municipality: a warning now, one coming later, none, and
   assert.equal(S.outlook({ status: "approved" }, "A").kind, "failed");                    // approved but without a warning list
   assert.equal(S.outlook(null, "A").kind, "none");
 });
+
+test("the dial's geometry is worked out once per place and gives the same dial for any day; kept distances change nothing", () => {
+  const lv = new Map([["A", { level: 3, hazards: ["flood"] }], ["B", { level: 2, hazards: ["landslide"] }]]);
+  const none = new Map();
+  for (const r of [25000, 50000, 100000]) {
+    const geom = S.dialGeometry(60.5, 10.5, munis, r);
+    assert.deepEqual(S.dialModel(60.5, 10.5, munis, lv, r, geom), S.dialModel(60.5, 10.5, munis, lv, r));
+    assert.deepEqual(S.dialModel(60.5, 10.5, munis, none, r, geom), S.dialModel(60.5, 10.5, munis, none, r));
+    assert.equal(S.dialModel(60.5, 10.5, munis, none, r, geom).arcs.length, 0);          // no warning, no arc
+    const kept = new Map();
+    const first = S.around(60.5, 10.5, munis, lv, r, kept), again = S.around(60.5, 10.5, munis, lv, r, kept);
+    assert.deepEqual(first, S.around(60.5, 10.5, munis, lv, r));
+    assert.deepEqual(again, first);
+    assert.deepEqual(S.around(60.5, 10.5, munis, none, r, kept), []);                    // another day with no warnings, same store
+  }
+});
