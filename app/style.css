@@ -737,3 +737,13 @@ body.standing .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1) h
 .st-aval-day { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 10px; font-size: .9rem; line-height: 1.35; color: #fff; }
 .st-aval-day.unk { color: #b6c2d4; } .st-aval-day.unk .st-ans-dot { border-style: dashed; border-color: #9aa7bd; }
 .st-aval-main { display: block; margin-top: 2px; color: #d3dcea; font-size: .86rem; }
+/* On a wide window the panel is 380 px on the left and the compass 360 px on the right (the grid of .st-hud, 12 px in from
+   the edges, 10 px apart). The controls on the map take the column between them and wrap inside it; centred on the whole
+   window they slid under both panels at 1280 px, the commonest laptop width. */
+@media (min-width: 1000px) {
+  .st-controls { left: 402px; right: 382px; transform: none; }
+  .st-controls .st-barverdict { max-width: 100%; }
+  .st-floodbar { flex-wrap: wrap; justify-content: center; max-width: 100%; row-gap: 4px; }
+  .st-viewbar { flex-wrap: wrap; justify-content: center; max-width: 100%; }
+}
+@media (min-width: 1000px) and (max-width: 1399px) { .st-floodbar .st-barlabel { display: none; } }

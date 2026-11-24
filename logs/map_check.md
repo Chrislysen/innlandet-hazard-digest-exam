@@ -1,13 +1,13 @@
 # Scripted check of the map in "Stand here"
 
-Written by `scripts/check_map.py` on 2026-11-24 17:42 UTC. Browser: Google Chrome 158.0.8127.37, headless, software rendering.
+Written by `scripts/check_map.py` on 2026-11-24 17:54 UTC. Browser: Google Chrome 158.0.8127.37, headless, software rendering.
 The page was served from this computer with a synthetic feed, and every address outside it was unreachable: no base map,
 no terrain, no building tiles, nothing asked of NVE. The checks are in `app/js/selftest.js`. They read what the map holds
 (layers, paint values, the camera, the pin, what is left after leaving); they do not judge how it looks.
 
 ## desktop (1258 x 646)
 
-**29 of 29 checks passed.** Map problems the page reported, as expected with every outside address unreachable: basemapDown, terrainDown, buildingsDown, terrainGaps.
+**30 of 30 checks passed.** Map problems the page reported, as expected with every outside address unreachable: basemapDown, terrainDown, buildingsDown, terrainGaps.
 
 | Check | Result | Read back |
 |---|---|---|
@@ -19,6 +19,7 @@ no terrain, no building tiles, nothing asked of NVE. The checks are in `app/js/s
 | 200-year flood: the 20- and 200-year areas are drawn, the 1000-year area is not | ok | 0.74 0.74 0 |
 | the view is sound (no number missing) | ok | zoom 16.3 pitch 56 |
 | the pin is in the middle of the free part of the map | ok | 0 px off; pin at 639,276 in 1258x512, free part {"left":396,"right":376,"top":40,"bottom":0} |
+| the controls on the map lie between the panel and the compass | ok | controls 402-876, panel ends 392, compass starts 886 |
 | street level: zoom and tilt as asked | ok | zoom 16.30 pitch 56 |
 | no municipality labels close to the ground | ok | 0 |
 | exactly one pin | ok |  |
@@ -43,7 +44,7 @@ no terrain, no building tiles, nothing asked of NVE. The checks are in `app/js/s
 
 ## phone (512 x 690)
 
-**34 of 34 checks passed.** Map problems the page reported, as expected with every outside address unreachable: basemapDown, terrainDown, buildingsDown, terrainGaps.
+**35 of 35 checks passed.** Map problems the page reported, as expected with every outside address unreachable: basemapDown, terrainDown, buildingsDown, terrainGaps.
 
 | Check | Result | Read back |
 |---|---|---|
@@ -55,6 +56,7 @@ no terrain, no building tiles, nothing asked of NVE. The checks are in `app/js/s
 | 200-year flood: the 20- and 200-year areas are drawn, the 1000-year area is not | ok | 0.74 0.74 0 |
 | the view is sound (no number missing) | ok | zoom 16.3 pitch 56 |
 | the pin is in the middle of the free part of the map | ok | 0 px off; pin at 256,218 in 512x590, free part {"left":0,"right":0,"top":118,"bottom":271} |
+| the controls on the map lie between the panel and the compass | ok | controls 8-456, panel ends 504, compass starts 8 |
 | street level: zoom and tilt as asked | ok | zoom 16.30 pitch 56 |
 | no municipality labels close to the ground | ok | 0 |
 | exactly one pin | ok |  |

@@ -286,7 +286,10 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
     1 km square, asked from NVE here because the page cannot read NVE's answer). Every other request is handled exactly as
     the static handler does."""
 
-    extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, ".webmanifest": "application/manifest+json"}
+    # stated here because the type a computer reports for a file ending differs (Windows gave application/javascript for .js)
+    extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, ".webmanifest": "application/manifest+json",
+                      ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json",
+                      ".geojson": "application/geo+json", ".png": "image/png", ".svg": "image/svg+xml"}
 
     def do_GET(self):
         parts = urlsplit(self.path)

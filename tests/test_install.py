@@ -77,7 +77,10 @@ class ManifestTests(unittest.TestCase):
         self.assertTrue((APP / href).is_file())
 
     def test_maskable_icon_is_opaque_and_the_mark_stays_in_the_safe_circle(self):
-        from PIL import Image
+        try:  # Pillow draws the icons (scripts/make_icons.py) and reads them back here; it is not needed to run the project
+            from PIL import Image
+        except ImportError:
+            self.skipTest("Pillow is not installed")
         img = Image.open(APP / "icons" / "icon-maskable-512.png").convert("RGBA")
         self.assertEqual(img.getchannel("A").getextrema(), (255, 255))
         dark = [(x, y) for y in range(0, 512, 2) for x in range(0, 512, 2) if img.getpixel((x, y))[0] < 0x20]

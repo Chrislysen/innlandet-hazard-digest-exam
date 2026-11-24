@@ -64,6 +64,10 @@ export async function run({ view, stand, state }) {
     const where = () => { const d = stand.diagnostics(), p = map.project([d.pin.lon, d.pin.lat]), host = document.getElementById("map-host");
       return `${pinOff().toFixed(0)} px off; pin at ${p.x.toFixed(0)},${p.y.toFixed(0)} in ${host.clientWidth}x${host.clientHeight}, free part ${JSON.stringify(d.padding)}`; };
     check("the pin is in the middle of the free part of the map", pinOff() < 30, where());
+    // on a wide window the controls on the map belong between the panel and the compass, not under them (F33)
+    const rectOf = id => document.getElementById(id).getBoundingClientRect(), ctl = rectOf("st-controls"), panel = rectOf("st-a"), dial = rectOf("st-dial");
+    check("the controls on the map lie between the panel and the compass", !wide() || (ctl.left >= panel.right - 1 && ctl.right <= dial.left + 1),
+      `controls ${Math.round(ctl.left)}-${Math.round(ctl.right)}, panel ends ${Math.round(panel.right)}, compass starts ${Math.round(dial.left)}`);
     check("street level: zoom and tilt as asked", Math.abs(map.getZoom() - 16.3) < 0.15 && Math.abs(map.getPitch() - 56) < 2, `zoom ${map.getZoom().toFixed(2)} pitch ${map.getPitch().toFixed(0)}`);
     check("no municipality labels close to the ground", document.querySelectorAll(".st-label").length === 0, document.querySelectorAll(".st-label").length);
     check("exactly one pin", document.querySelectorAll(".st-pin").length === 1);

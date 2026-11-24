@@ -284,7 +284,7 @@ test("a spot is saved under a name, is kept in the browser's store, and is liste
   await stand.open({ blank: true });
   assert.match(mine().textContent, /^Mine steder \(1\)/);
   const row = mine().querySelector(".st-mine-row");
-  assert.match(row.textContent, /^Hytta ved vannetHamarRødt flomvarsel fra \S+ 10\. aug/);  // the highest level, from the first warned day
+  assert.match(row.textContent, /^Hytta ved vannetHamarOransje flomvarsel fra \S+ 10\. aug, rødt \S+ 11\. aug$/);  // what starts when, then the highest level with its day
   assert.equal(row.querySelector(".st-scale").getAttribute("aria-label"), "Nivå 4 av 4");
   assert.equal(row.querySelectorAll(".on").length, 4);
   assert.match(mine().textContent, /Stedene lagres bare i denne nettleseren på denne enheten, og sendes ikke til noen\./);
@@ -301,10 +301,10 @@ test("what is new for a saved place is told once, marked as an example, and a kn
   assert.equal(news(), null);
   state.feed = SYNTH; stand.refresh();                                    // another situation: yellow from the second day, orange on the third
   assert.match(news().textContent, /Nytt for stedene dine/);
-  assert.match(news().textContent, /Hytta SYNTETISK TESTDATA Oransje flomvarsel fra \S+ 29\. okt\./);
+  assert.match(news().textContent, /Hytta SYNTETISK TESTDATA Gult flomvarsel fra \S+ 29\. okt, oransje \S+ 30\. okt\./);
   assert.equal(seen.alerts.length, 1);
   assert.match(seen.alerts[0].title, /^SYNTETISK TESTDATA · Hytta · Hamar$/);
-  assert.match(seen.alerts[0].body, /^Oransje flomvarsel fra \S+ 29\. okt\.$/);
+  assert.match(seen.alerts[0].body, /^Gult flomvarsel fra \S+ 29\. okt, oransje \S+ 30\. okt\.$/);
   stand.refresh();                                                        // the same situation again: nothing more is sent
   assert.equal(seen.alerts.length, 1);
   assert.ok(news(), "the news stays on the screen until it is closed");
@@ -316,7 +316,7 @@ test("what is new for a saved place is told once, marked as an example, and a kn
   assert.equal(news(), null);
   assert.equal(seen.alerts.length, 1);
   state.feed = FEED; stand.refresh();                                     // the same situation now has a warning for the place
-  assert.match(news().textContent, /Hytta ARKIVERT Rødt flomvarsel fra \S+ 10\. aug\./);
+  assert.match(news().textContent, /Hytta ARKIVERT Oransje flomvarsel fra \S+ 10\. aug, rødt \S+ 11\. aug\./);
   state.feed = CALM; stand.refresh();
   assert.match(news().textContent, /Hytta ARKIVERT Varselet er over: ingen varsel på gult nivå eller høyere\./);
   assert.equal(seen.alerts.length, 3);
@@ -405,7 +405,7 @@ test("with a pin down the saved places are a row of buttons, the one the pin sta
   assert.equal(news(), null);                                             // on the first screen the news is part of the list
   assert.equal(seen.alerts.length, 2);                                    // first sight of this situation: both places have a warning
   const rows = mine().querySelectorAll(".st-mine-row").map(r => r.textContent);
-  assert.match(rows[0], /^CabinHamarNewARCHIVED Red flood warning from/);  // the highest level first, each marked as new and as an example
+  assert.match(rows[0], /^CabinHamarNewARCHIVED Orange flood warning from Thu 10 Aug, red Fri 11 Aug\.$/);  // the highest level first, each marked as new and as an example
   assert.match(rows[1], /^ParentsSelNewARCHIVED Yellow flood and landslide warning from/);
   assert.match(mine().textContent, /Turn on alerts on this device/);
   key("alerts-on").click();
@@ -413,7 +413,7 @@ test("with a pin down the saved places are a row of buttons, the one the pin sta
   key("mine:b").click();
   await until(() => answer() && /Parents/.test(answer().textContent), "the place");
   assert.match(answer().textContent, /Saved as "Parents"/);
-  assert.match(news().textContent, /New for your places.*Cabin ARCHIVED Red flood warning from/);   // the other place's news is still to be read
+  assert.match(news().textContent, /New for your places.*Cabin ARCHIVED Orange flood warning from Thu 10 Aug, red Fri 11 Aug/);   // the other place's news is still to be read
   assert.doesNotMatch(news().textContent, /Parents/);                     // going to a place counts as having seen its news
   assert.equal(key("mine:b").getAttribute("aria-pressed"), "true");
   assert.equal(key("mine:a").getAttribute("aria-pressed"), "false");
@@ -454,7 +454,7 @@ test("MET's snow warning for a saved place is told once, stands on the place's l
   key("mine:a").click();
   await until(() => answer() && /Hytta/.test(answer().textContent), "the place");
   const r = answer().querySelectorAll(".st-ans").map(x => x.textContent);
-  assert.match(r[1], /^VærOransje farevarsel for snø fra Meteorologisk institutt, gjelder nå, til /);
+  assert.match(r.find(x => /^Vær/.test(x)), /^VærOransje farevarsel for snø fra Meteorologisk institutt, gjelder nå, til /);
   const met = A().querySelector(".st-met").textContent;
   assert.match(met, /^Farevarsel fra Meteorologisk institutt/);
   assert.match(met, /Snø · oransje · gjelder nå, til /);
@@ -462,7 +462,7 @@ test("MET's snow warning for a saved place is told once, stands on the place's l
   assert.match(met, /Teksten er Meteorologisk institutts egen\. Kilde: Meteorologisk institutt \(CC BY 4\.0\)\.$/);
   key("mine:b").click();                                                  // a place MET's warning does not cover says so
   await until(() => answer() && /Setra/.test(answer().textContent), "the other place");
-  assert.match(answer().querySelectorAll(".st-ans").map(x => x.textContent)[1], /^VærIngen farevarsel fra Meteorologisk institutt for dette stedet nå\.$/);
+  assert.match(answer().querySelectorAll(".st-ans").map(x => x.textContent).find(x => /^Vær/.test(x)), /^VærIngen farevarsel fra Meteorologisk institutt for dette stedet nå\.$/);
   assert.equal(A().querySelector(".st-met"), null);
 });
 
@@ -475,7 +475,7 @@ test("when MET cannot be reached the app says so, on the list and for the spot, 
   assert.equal(seen.alerts.filter(a => /Meteorologisk/.test(a.body)).length, 0);
   key("mine:a").click();
   await until(() => answer() && /Hytta/.test(answer().textContent), "the place");
-  assert.match(answer().querySelectorAll(".st-ans").map(x => x.textContent)[1],
+  assert.match(answer().querySelectorAll(".st-ans").map(x => x.textContent).find(x => /^Vær/.test(x)),
     /^VærKan ikke avgjøre om Meteorologisk institutt har farevarsel her nå\. Det er ikke det samme som at det ikke er noe\.$/);
 });
 
@@ -623,12 +623,12 @@ test("today's warnings straight from NVE: the facts and NVE's own text are shown
   const { stand, seen } = make(LIVEFEED, "nb", HYTTA);
   await stand.open({ blank: true });
   const rows = mine().querySelectorAll(".st-mine-row").map(r => r.textContent);
-  assert.match(rows[0], /^HyttaHamarNyttRødt flomvarsel fra/);            // news for the saved place, with no example mark
+  assert.match(rows[0], /^HyttaHamarNyttOransje flomvarsel fra \S+ 10\. aug, rødt \S+ 11\. aug\.$/);            // news for the saved place, with no example mark
   assert.doesNotMatch(mine().textContent, /ARKIVERT|SYNTETISK/);
   assert.equal(seen.alerts[0].title, "Hytta · Hamar");
   key("mine:a").click();
   await until(() => answer() && /Hytta/.test(answer().textContent), "the place");
-  assert.match(rows[0], /Rødt flomvarsel/);
+  assert.match(rows[0], /Oransje flomvarsel/);
   assert.match(A().textContent, /Viser: I dag, direkte fra NVE\./);
   assert.match(A().textContent, /Ingen oppsummering: varselet er hentet direkte fra NVE, og en oppsummering vises først når en person har lest den\./);
   assert.doesNotMatch(A().textContent, /Hamar: NVE varsler fare\./);      // the summary text of the other feeds is nowhere
@@ -726,7 +726,7 @@ test("a saved place can carry the person's own snow limit, and reaching it in NV
   await stand.open({ blank: true });
   key("mine:a").click();
   await until(() => snowSec() && /Snødybde 6 cm nå/.test(snowSec().textContent), "the snow depth");
-  assert.match(snowSec().textContent, /Si fra når NVE venter mer enn.*cm snø her/);
+  assert.match(snowSec().textContent, /Si fra når NVE venter.*cm snø eller mer her/);
   type("snow-limit", "abc");
   key("snow-limit-ok").click();
   assert.match(A().textContent, /Skriv et helt tall fra 1 til 1000, eller la feltet stå tomt\./);
@@ -739,7 +739,7 @@ test("a saved place can carry the person's own snow limit, and reaching it in NV
   const told = seen.alerts.slice(before);
   assert.equal(told.length, 1);                                           // NVE's model passes 12 cm on 30 November
   assert.equal(told[0].title, "Hytta · Hamar");
-  assert.match(told[0].body, /^NVE venter 12 cm snø \S+ 30\. nov\., over grensen din på 12 cm\.$/);
+  assert.match(told[0].body, /^NVE venter 12 cm snø \S+ 30\. nov\. Grensen din er 12 cm\.$/);
   key("snow-limit-ok").click();                                           // the same limit and the same day again: not told twice
   assert.equal(seen.alerts.length, before + 1);
   type("snow-limit", "200");                                              // a limit NVE's model does not reach: nothing to tell
@@ -760,7 +760,7 @@ test("a limit already passed today says so, and an unsaved spot is told to save 
   const before = seen.alerts.length;
   type("snow-limit", "5");
   key("snow-limit-ok").click();
-  assert.match(seen.alerts[before].body, /^Snødybden er 6 cm nå, over grensen din på 5 cm\.$/);
+  assert.match(seen.alerts[before].body, /^Snødybden er 6 cm nå\. Grensen din er 5 cm\.$/);
   stand.close();
   const b = make(CALM, "nb", null, undefined, async (x, y) => snowDoc(x, y));
   b.seen.snowOn = true;
@@ -822,4 +822,16 @@ test("avalanche: a region NVE has not assessed is never shown as no danger; outs
   await d.stand.open({ preset: "hamar" });
   assert.equal(avalRow(), undefined);
   assert.deepEqual(d.seen.regions, []);
+});
+
+test("with a pin down, 'all my places' leads back to the first screen with the whole list", async () => {
+  const { stand, seen } = make(CALM, "nb", HYTTA);
+  await stand.open({ blank: true });
+  key("mine:a").click();
+  await until(() => answer() && /Hytta/.test(answer().textContent), "the place");
+  assert.equal(mine().querySelectorAll(".st-mine-row").length, 0);        // a row of buttons here, not the list
+  key("mine-all").click();
+  await until(() => stand.active && !answer() && mine() && mine().querySelectorAll(".st-mine-row").length === 2, "the first screen");
+  assert.match(A().textContent, /Hvor er du\?/);
+  assert.equal(seen.exits, 1);                                            // through the ordinary way out and in again
 });

@@ -171,7 +171,7 @@ every feed state (`tests/js/standui.test.mjs`). Three faults found while making 
 missing NVE layers at Otta (F27), landslides missing in the west (F28), a 3D view that broke on high ground (F29) and a
 verdict that ignored the smaller floods' areas (F30). The panel's own work is timed with `scripts/time_panel.mjs`.
 The map side has a scripted check in a real browser, `python scripts/check_map.py`: headless Chrome at desktop and phone
-size, with every outside service made unreachable, 29 and 34 checks (`logs/map_check.md`); it also runs on GitHub.
+size, with every outside service made unreachable, 30 and 35 checks (`logs/map_check.md`); it also runs on GitHub.
 The ordinary map uses the same two sets of NVE zones as "Stand here" and opens on the one NVE has for the municipality.
 Not yet done: a test on a real phone ([`docs/PHONE_CHECK.md`](PHONE_CHECK.md) is the list, with
 `python scripts/kiosk.py --lan` to open the app from a phone), and nothing automated judges how the map looks.

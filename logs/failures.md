@@ -397,3 +397,20 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
   passed after the F31 repair because of timing, not because of the repair. The F31 repair is kept, since the sheet does
   change height with what it shows, but it is not what removed the failure.
 - **Open:** as under F31.
+
+## F33 — on a 1280 px window the controls on the map lay partly under the two panels — 2026-11-24
+- **Found:** by using the app in an ordinary browser window (1279 px wide) after the evening's additions: the sentence
+  about the spot began "u står er utenfor" and the label of the flood sizes was cut. The same was in the earlier
+  screenshots from the scripted runs and had not been noticed there.
+- **Cause:** the controls were centred on the window and up to 620 px wide. Between the panel on the left (380 px) and
+  the compass on the right (360 px) a 1280 px window has about 495 px, so 60 px was hidden on each side. The scripted
+  map check read what the map holds, not where the controls lay.
+- **Repair:** on a wide window the controls take the column between the panel and the compass and wrap inside it
+  (`app/style.css`); the label of the flood sizes is left out below 1400 px (the group keeps its name for screen readers).
+- **After:** the sentence and all buttons are readable at 1279 px in the browser; the map check now measures it ("the
+  controls on the map lie between the panel and the compass": controls 402 to 897, panel ends 392, compass starts 907).
+- **Also found the same evening, before anything was committed:** in the situation read straight from NVE two sentences
+  still said "(approved digest)"; they now say "(read straight from NVE)", and a test checks that the word approved does
+  not appear there. The line about a saved place's warning put the highest level beside every hazard and the first day
+  ("red flood and landslide warning from Monday"); it now says what starts when and the highest level with its own day.
+- **Open:** how the app looks is still judged by eye; this check covers one layout rule at two window sizes.

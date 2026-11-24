@@ -92,6 +92,7 @@ export function createStand(ctx) {
       st.day = st.day || defaultDay(ctx.feed(), null);
       if (sm) { sm.overview(padding()); applyMap(); }
       renderAll();
+      toTop();
     }
     ctx.changed();
   });
@@ -121,6 +122,8 @@ export function createStand(ctx) {
   api.mine = () => st.mine;
   api.setFlood = v => { const y = Number(v); if (ZONE_PERIODS.includes(y)) st.wantStep = y; };
 
+  // the panel keeps the place it was scrolled to; a new spot, or the first screen, is read from the top
+  const toTop = () => { for (const id of ["st-a", "st-b"]) { const el = $(id); if (el) el.scrollTop = 0; } const left = $("st-a") && $("st-a").parentNode; if (left) left.scrollTop = 0; };
   const padding = () => {
     const w = $("map-host").clientWidth;
     if (w >= 1000) return { left: 396, right: 376, top: 40, bottom: 0 };
@@ -138,6 +141,7 @@ export function createStand(ctx) {
     if (st.zoom === "area" && o.fly) st.zoom = "street";
     if (sm) { sm.setPin(lat, lon, t("stPinTag")); if (o.fly) sm.flyTo(lat, lon, o.bearing ?? 0, padding(), st.zoom); else sm.recenter(lat, lon, padding()); }
     renderAll();
+    toTop();
     const facts = await standFacts(lat, lon, st.munis, { zonesIndex: ctx.zonesIndex(), loadZones: ctx.loadZones, loadClimateZones: ctx.loadClimateZones });
     if (seq !== st.seq || !st.active) return;
     st.facts = facts; st.busy = false;
@@ -353,7 +357,8 @@ export function createStand(ctx) {
   }
 
   function answerCard(f) {
-    const p = st.pin, rows = [[t("stAnsW"), warningAnswer(f)], [t("stAnsM"), metAnswer(f)], [t("stAnsSnow"), snowAnswer(f)], [t("stAnsAval"), avalAnswer(f)], [t("stAnsF"), floodAnswer(f)], [t("stAnsS"), slideAnswer()]].filter(r => r[1]);
+    const p = st.pin, rows = [[t("stAnsW"), warningAnswer(f)], [t("stAnsF"), floodAnswer(f)], [t("stAnsS"), slideAnswer()],   // flood and landslide first: what the app is for
+      [t("stAnsM"), metAnswer(f)], [t("stAnsSnow"), snowAnswer(f)], [t("stAnsAval"), avalAnswer(f)]].filter(r => r[1]);
     return h("section", { class: "st-answer", "aria-labelledby": "st-ans-h" },
       h("div", { class: "st-ans-place", id: "st-ans-h" }, h("b", { class: "st-name" }, (savedHere() || {}).name || p.label || t("stPinned")),
         h("span", { class: "st-muni" }, f.muni ? t("stMuni")(f.muni.name) : t("stOutside")),
@@ -396,7 +401,7 @@ export function createStand(ctx) {
       if (preset) await place(preset[1].lat, preset[1].lon, { key: preset[0], bearing: preset[1].bearing, fly: true });
       else if (m) await place(m.center[1], m.center[0], { label: m.name, fly: true });
     }
-    ctx.demo(w.municipality_id);
+    ctx.demo(w.municipality_id, (savedHere() || {}).name);  // the alert carries the person's own name for the place, where there is one
   });
 
   function warningSection(f) {
@@ -675,7 +680,9 @@ export function createStand(ctx) {
   const metExample = () => !!st.weather && st.weather.kind === "example";
   const alertsFor = (lat, lon) => (metKnown() ? alertsAt(st.weather.alerts, lat, lon, Date.now()) : []);
   const metWhen = a => (a.from > Date.now() ? t("stMetFrom")(ctx.fmtDay(isoDay(a.from), L())) : a.to ? t("stMetNowTo")(ctx.fmtDay(isoDay(a.to), L())) : t("stMetNow"));
-  const metText = a => stop(`${metExample() ? `${t("synthetic")}: ` : ""}${t(metExample() ? "stMetLineEx" : "stMetLine")(cap(lvWord(a.level)), (a.name || a.event).toLowerCase(), metWhen(a))}`);
+  // MET's own word for the event; the example file is in Norwegian only, so in English its event code (an English word) is used
+  const metName = a => (metExample() && L() === "en" ? a.event : a.name || a.event);
+  const metText = a => stop(`${metExample() ? `${t("synthetic")}: ` : ""}${t(metExample() ? "stMetLineEx" : "stMetLine")(cap(lvWord(a.level)), metName(a).toLowerCase(), metWhen(a))}`);
   const shortMark = s => { let x = 5381; for (let i = 0; i < s.length; i++) x = (Math.imul(x, 33) ^ s.charCodeAt(i)) >>> 0; return x.toString(36); };
 
   function askWeather() {
@@ -731,7 +738,7 @@ export function createStand(ctx) {
     return h("section", { class: "st-met", "aria-labelledby": "st-met-h" }, h("h3", { id: "st-met-h" }, t("stMetTitle")),
       metExample() ? h("p", { class: "st-note" }, t("stMetExample")) : ctx.scenario().kind === "archived" ? h("p", { class: "st-note" }, t("stMetNowNote")) : null,
       ...as.map(a => h("details", { class: `st-met-item l${a.level}` },
-        h("summary", null, h("i", { class: "st-met-dot", "aria-hidden": "true" }), h("b", null, a.name || a.event), ` · ${lvWord(a.level)} · ${metWhen(a)}`),
+        h("summary", null, h("i", { class: "st-met-dot", "aria-hidden": "true" }), h("b", null, metName(a)), ` · ${lvWord(a.level)} · ${metWhen(a)}`),
         a.area ? h("p", { class: "st-met-area" }, a.area) : null,
         ...part(t("stExSit"), a.description), ...part(t("stExCons"), a.consequences), ...part(t("stExAdvice"), a.instruction))),
       metExample() ? null : h("p", { class: "st-note" }, t("stMetCredit")));
@@ -759,10 +766,12 @@ export function createStand(ctx) {
   const wasLevel = c => (c.was && c.was.startsWith("w:") ? Number(c.was.split(":")[1]) || 0 : 0);
   function newsText(c) {
     if (c.kind === "met") return metText(c.alert);
-    if (c.kind === "snow") return stop(t(c.ahead ? "stNewsSnowAhead" : "stNewsSnowNow")(cm(c.depth), c.limit, ctx.fmtDay(c.date, L())));
+    if (c.kind === "snow") return t(c.ahead ? "stNewsSnowAhead" : "stNewsSnowNow")(cm(c.depth), c.limit, ctx.fmtDay(c.date, L()).replace(/[.]$/, ""));
     if (c.kind === "ended") return stop(t("stNewsEnded"));
     if (c.kind === "raised" || c.kind === "lowered") return stop(t(c.kind === "raised" ? "stNewsRaised" : "stNewsLowered")(lvWord(c.level), lvWord(wasLevel(c))));
-    return stop(t(c.kind === "moved" ? "stNewsMoved" : "stNewsNew")(cap(lvWord(c.level)), t("stHazWarn")(c.hazards), ctx.fmtDay(c.date, L())));
+    const p = placeById(c.id), now = p ? statusOf(p, ctx.feed()) : null, phrase = now && (now.kind === "now" || now.kind === "later") ? warnPhrase(now)
+      : t("stMineWarn")(cap(lvWord(c.level)), t("stHazWarn")(c.hazards), ctx.fmtDay(c.date, L()).replace(/[.]$/, ""));
+    return stop(c.kind === "moved" ? t("stNewsMoved")(phrase) : phrase);
   }
 
   function syncMine() {
@@ -801,8 +810,13 @@ export function createStand(ctx) {
     return h("span", { class: `st-scale${on ? "" : " unk"}`, role: "img", "aria-label": on ? t("stMineScale")(on) : t("stMineUnknown") },
       ...[1, 2, 3, 4].map(i => h("i", { class: i <= on ? `on l${on}` : "" })));
   }
-  const mineLine = s => (s.kind === "now" || s.kind === "later" ? t("stMineWarn")(cap(lvWord(s.level)), t("stHazWarn")(s.hazards), ctx.fmtDay(s.date, L()))
-    : s.kind === "clear" ? t("stMineClear") : t("stMineUnknown"));
+  // "Yellow flood warning from Thursday, orange Friday": the level and the hazards of the first warned day, then the highest
+  // level with its own day. (Naming the highest level beside every hazard and the first day would say more than NVE does.)
+  function warnPhrase(s) {
+    const first = s.days.find(d => d.level >= 2), top = s.days.reduce((a, d) => (d.level > a.level ? d : a), first), day = d => ctx.fmtDay(d.date, L()).replace(/[.]$/, "");
+    return `${t("stMineWarn")(cap(lvWord(first.level)), t("stHazWarn")(first.hazards), day(first))}${top.level > first.level ? t("stMineThen")(lvWord(top.level), day(top)) : ""}`;
+  }
+  const mineLine = s => (s.kind === "now" || s.kind === "later" ? warnPhrase(s) : s.kind === "clear" ? t("stMineClear") : t("stMineUnknown"));
 
   function alertsLine() {
     const s = ctx.alertState();
@@ -823,7 +837,8 @@ export function createStand(ctx) {
     const sorted = byConcern(ps, now).sort((a, b) => isNew(b.id) - isNew(a.id) || worst(b) - worst(a));  // the sort keeps the order within each group
     if (st.pin) return h("section", { class: "st-mine compact", "aria-labelledby": "st-mine-h" }, head,
       h("div", { class: "st-row2" }, ...sorted.map(p => h("button", { type: "button", class: `st-chip st-mine-chip l${now[p.id].level}`, "data-key": `mine:${p.id}`,
-        "aria-pressed": String(!!here && here.id === p.id), onclick: () => goMine(p) }, h("span", { class: "st-ans-dot", "aria-hidden": "true" }), p.name))));
+        "aria-pressed": String(!!here && here.id === p.id), onclick: () => goMine(p) }, h("span", { class: "st-ans-dot", "aria-hidden": "true" }), p.name)),
+        h("button", { type: "button", class: "st-chip accent", "data-key": "mine-all", onclick: async () => { api.close(); await api.open({ blank: true }); } }, t("stMineAll"))));
     return h("section", { class: "st-mine", "aria-labelledby": "st-mine-h" }, head,
       h("ul", { class: "plain st-mine-list" }, ...sorted.map(p => { const s = now[p.id], n = newsOf(p.id, "nve"), as = met[p.id];
         return h("li", null, h("button", { type: "button", class: `st-mine-row l${s.level}${known(s) ? "" : " unk"}${isNew(p.id) ? " new" : ""}`, "data-key": `mine:${p.id}`, onclick: () => goMine(p) },
