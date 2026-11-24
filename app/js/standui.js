@@ -2,10 +2,10 @@
 // municipality, whether the spot lies inside the area NVE has calculated for a flood of a chosen size, registered landslides
 // nearby, and the warnings around it. The position and the search stay in this page: nothing is stored or passed on, and the
 // position is not written to the address unless the link already had it.
-import { h, prefersReducedMotion, SLIDE_HEX, ZONE_HEX, ZONE_PERIODS, locale } from "./util.js";
+import { h, prefersReducedMotion, SLIDE_HEX, ZONE_PERIODS, locale } from "./util.js";
 import { loadMunis } from "./mapview.js";
-import { BUILDING_HEX, createStandMap } from "./standmap.js";
-import { PRESETS, RADII_KM, around, availablePeriods, zonesNear, outlook, defaultDay, dialGeometry, dialModel, feedDays, feedKind, levelsOnDay, parseStand, standFacts, warningsOf, validLatLon } from "./standpoint.js";
+import { BUILDING_HEX, WATER_HEX, createStandMap } from "./standmap.js";
+import { PRESETS, RADII_KM, around, availablePeriods, zonesNear, floodVerdict, outlook, defaultDay, dialGeometry, dialModel, feedDays, feedKind, levelsOnDay, parseStand, standFacts, warningsOf, validLatLon } from "./standpoint.js";
 import { compassIndex, project, roundDistance } from "./geo.js";
 import { slidesNear } from "./landslide.js";
 import { search, typeLabel } from "./places.js";
@@ -46,6 +46,9 @@ export function createStand(ctx) {
   const guard = fn => async (...a) => { try { return await fn(...a); } catch (e) { console.error(e); fail(e); } };
   const Z = f => (st.climate ? f.climate : f.zones);                      // the set of areas that is drawn and judged
   const tail = () => (st.climate ? ` ${t("stWithClimate")}` : "");        // "... 200-year flood with climate surcharge"
+  // the sentence for an "inside" verdict: for the chosen flood size, or for a smaller one whose area is the one that covers the spot
+  const insideText = v => (v.y === st.step ? t("stVInside")(st.step, tail()) : t("stVInsideSmaller")(v.y, st.step, tail()));
+  const outsideText = v => `${t("stVOutside")(st.step, tail())} ${v.far ? t("stFar")(fmtDist(15000)) : t("stNearest")(fmtDist(v.d), dirWord(v.bearing))}`;
   const muniProps = id => { const f = st.munis && st.munis.features.find(x => x.properties.id === id); return f ? f.properties : null; };
 
   function fail() {
@@ -213,8 +216,8 @@ export function createStand(ctx) {
     const f = st.facts;
     if (!f) return "";
     const base = f.muni ? t("stMuni")(f.muni.name) : t("stOutsideShort");
-    const z = st.step && f.muni ? Z(f).periods[st.step] : null;
-    const flood = z && z.kind === "inside" ? ` ${t("stVInside")(st.step, tail())}` : z && z.kind === "outside" ? ` ${t("stVOutside")(st.step, tail())}` : "";
+    const v = f.muni ? floodVerdict(Z(f), st.step) : null;
+    const flood = v && v.kind === "inside" ? ` ${insideText(v)}` : v && v.kind === "outside" ? ` ${t("stVOutside")(st.step, tail())}` : "";
     return `${t("stTitle")}: ${base}.${flood}`;
   }
 
@@ -238,8 +241,7 @@ export function createStand(ctx) {
     const floodBar = avail.length ? h("div", { class: "st-floodbar", role: "group", "aria-label": t("stFloodBar") },
       h("span", { class: "st-barlabel", "aria-hidden": "true" }, t("stFloodBar")),
       ...ZONE_PERIODS.map(y => h("button", { type: "button", class: "tool st-dark st-fl", "data-key": `fl:${y}`, "aria-pressed": String(st.step === y),
-        disabled: !avail.includes(y), "aria-label": t("zone")(y), onclick: () => setStep(y) },
-      h("span", { class: "sw st-sw", style: `background:${ZONE_HEX[y]}` }), t("stYears")(y))),
+        disabled: !avail.includes(y), "aria-label": t("zone")(y), onclick: () => setStep(y) }, t("stYears")(y))),
       h("button", { type: "button", class: "tool st-dark st-fl", "data-key": "fl:0", "aria-pressed": String(st.step === 0), "aria-label": t("stHide"), title: t("stHide"), onclick: () => setStep(0) }, t("stOff")),
       both[1] ? h("button", { type: "button", class: "tool st-dark st-fl st-clim", "data-key": "clim", "aria-pressed": String(st.climate), disabled: !both[0],
         title: t("stClimateNote"), onclick: () => setClimate(!st.climate) }, t("stClimate")) : null) : null;
@@ -257,10 +259,9 @@ export function createStand(ctx) {
 
   // one line about the spot for the chosen flood size, on the bar that changes it
   function verdictLine(cls) {
-    const f = st.facts, z = st.step && f && f.muni ? Z(f).periods[st.step] : null;
-    if (z && z.kind === "inside") return h("p", { class: `${cls} in` }, t("stVInside")(st.step, tail()));
-    if (z && z.kind === "outside") return h("p", { class: cls }, t("stVOutside")(st.step, tail()), " ",
-      z.far ? t("stFar")(fmtDist(15000)) : t("stNearest")(fmtDist(z.d), dirWord(z.bearing)));
+    const f = st.facts, v = f && f.muni ? floodVerdict(Z(f), st.step) : null;
+    if (v && v.kind === "inside") return h("p", { class: `${cls} in` }, insideText(v));
+    if (v && v.kind === "outside") return h("p", { class: cls }, outsideText(v));
     return null;
   }
 
@@ -313,9 +314,9 @@ export function createStand(ctx) {
 
   function floodAnswer(f) {
     if (!f.muni) return null;
-    const z = st.step ? Z(f).periods[st.step] : null;
-    if (z && z.kind === "inside") return { cls: "in", text: t("stVInside")(st.step, tail()) };
-    if (z && z.kind === "outside") return { cls: "out", text: `${t("stVOutside")(st.step, tail())} ${z.far ? t("stFar")(fmtDist(15000)) : t("stNearest")(fmtDist(z.d), dirWord(z.bearing))}` };
+    const v = floodVerdict(Z(f), st.step);
+    if (v && v.kind === "inside") return { cls: "in", text: insideText(v) };
+    if (v && v.kind === "outside") return { cls: "out", text: outsideText(v) };
     if (!zonesNear(f.zones) && !zonesNear(f.climate)) return { cls: "unk", text: t("stAnsNoZone") };
     return { cls: "unk", text: t("stVPick") };
   }
@@ -405,12 +406,14 @@ export function createStand(ctx) {
       feed.source_url ? h("p", { class: "st-note" }, h("a", { href: feed.source_url, target: "_blank", rel: "noopener" }, t("officialLink"), " ↗")) : null);
   }
 
-  // The area a warning covers is the whole municipality: the map pulls back to it, in the warning colour. For a landslide
-  // warning NVE's two landslide layers are switched on as well. The pin stays where it is.
+  // The area a warning covers is the whole municipality: the map pulls back to it, in the warning colour, with NVE's two
+  // landslide layers for a landslide warning and without them for a flood warning. The pin stays where it is.
   function showArea(w) {
     const p = muniProps(w.municipality_id);
     if (!sm || !p) return;
-    if (w.hazard === "landslide") { ctx.setSlide("akt", true); ctx.setSlide("events", true); }
+    // the map then shows what belongs to this warning: NVE's landslide layers for a landslide warning, and not for a flood warning
+    const slides = w.hazard === "landslide";
+    ctx.setSlide("akt", slides); ctx.setSlide("events", slides);
     st.zoom = "area"; st.areaOf = w.id; st.orbitOff();
     sm.showArea(p.bbox, padding());
     renderAll();
@@ -505,13 +508,13 @@ export function createStand(ctx) {
 
   // one plain sentence about this spot for the chosen flood size; never "safe"
   function verdict(f, avail) {
-    const y = st.step, z = y ? Z(f).periods[y] : null;
+    const y = st.step, z = floodVerdict(Z(f), y);
     if (!z) {
       const kinds = ZONE_PERIODS.map(p => Z(f).periods[p].kind);
       const txt = avail.length ? t("stVPick") : kinds.every(k => k === "unavailable") ? t("stUnavailable") : kinds.every(k => k === "unknown") ? t("stUnknownZones") : t("stEmpty");
       return h("div", { class: "st-verdict none" }, h("p", null, txt));
     }
-    if (z.kind === "inside") return h("div", { class: "st-verdict in" }, h("p", null, h("b", null, t("stVInside")(y, tail()))));
+    if (z.kind === "inside") return h("div", { class: "st-verdict in" }, h("p", null, h("b", null, insideText(z))));
     if (z.kind === "outside") return h("div", { class: "st-verdict out" }, h("p", null, h("b", null, t("stVOutside")(y, tail())), " ",
       z.far ? t("stFar")(fmtDist(15000)) : t("stNearest")(fmtDist(z.d), dirWord(z.bearing))),
     z.at && sm ? h("button", { type: "button", class: "st-chip", "data-key": "nearest", onclick: () => sm.lookAt(z.at[1], z.at[0], padding()) }, t("stShowNearest")) : null,
@@ -534,7 +537,6 @@ export function createStand(ctx) {
     ZONE_PERIODS.forEach((y, i) => {
       const has = typeof lv[String(y)] === "number", ok = avail.includes(y);
       rows.push(h("li", null, h("button", { type: "button", class: "st-step", "data-key": `step:${y}`, "aria-pressed": String(st.step === y), disabled: !ok, onclick: () => setStep(y) },
-        h("span", { class: "sw st-sw", style: `background:${ZONE_HEX[y]}` }),
         h("span", { class: "st-sname" }, `${t("zone")(y)}${tail()}`, h("small", null, ok ? t("stChance")(fmtChance(y)) : t("stNoMap"))),
         has && ok ? h("span", { class: "st-slake" }, t("stLake")(fmtM(lv[String(y)]))) : null)));
       const nextY = ZONE_PERIODS[i + 1];
@@ -548,6 +550,7 @@ export function createStand(ctx) {
       variant, variant ? h("p", { class: "st-note" }, t("stClimateNote"), !has2[0] ? ` ${t("stClimateOnly")}` : "") : null,
       h("ol", { class: "st-steps plain", "aria-labelledby": "st-s-h" }, ...rows),
       st.step ? h("p", { class: "st-note" }, t("stChanceNote")(st.step, fmtChance(st.step))) : null,
+      sm ? h("p", { class: "st-key" }, h("span", { class: "sw st-sw", style: `background:${WATER_HEX}` }), t("stWaterKey")) : null,
       sm ? h("p", { class: "st-key" }, h("span", { class: "sw st-sw", style: `background:${BUILDING_HEX.wet}` }), t("stBldKey")) : null,
       st.step ? h("button", { type: "button", class: "st-chip", "data-key": "hide", onclick: () => setStep(0) }, t("stHide")) : null,
       lake ? h("p", { class: "st-note" }, t("stLakeNote")) : null);

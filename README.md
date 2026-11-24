@@ -211,8 +211,9 @@ the flood sentence, and landslides nearby. Then:
 | Otta: only NVE's calculation with a climate surcharge covers the town (finding F27). | On a phone the sentence about the spot is the first line of the sheet. | A landslide warning opens with NVE's two landslide layers. |
 
 Rules this mode keeps:
-- **Nothing is simulated.** The water is NVE's calculated area for the chosen flood size, not a forecast for the
-  warning and not a depth. A warning colour always covers a whole municipality and is never drawn as a smaller zone.
+- **Nothing is simulated.** The water is NVE's calculated area for the chosen flood size and the smaller sizes (a larger
+  flood covers at least what a smaller one covers, and NVE's layers are not always drawn that way, F30), not a forecast
+  for the warning and not a depth. A warning colour always covers a whole municipality and is never drawn as a smaller zone.
 - **"Outside" is never "safe".** NVE has calculated zones for selected stretches only, and the app holds six of NVE's
   ten zone layers (F27). Where NVE has calculated nothing near the spot, the app says so and shows NVE's coarse
   nationwide flood susceptibility map instead. A place without registered slides is not called safe.
@@ -230,7 +231,8 @@ calculation for 85 points and 595 checks, covering both sets of zones
 ([`logs/standpoint_check.md`](logs/standpoint_check.md)); the building test agrees with the plain point-in-polygon test
 on NVE's stored zones (`tests/js/wet.test.mjs`); the panel itself is run without a browser against the bundled data, through
 every feed state (`tests/js/standui.test.mjs`). Three faults found while making it general are in the failure log:
-missing NVE layers at Otta (F27), landslides missing in the west (F28) and a 3D view that broke on high ground (F29).
+missing NVE layers at Otta (F27), landslides missing in the west (F28), a 3D view that broke on high ground (F29) and a
+verdict that ignored the smaller floods' areas (F30). The panel's own work is timed with `scripts/time_panel.mjs`.
 Not yet done: a test on a real phone, and an automated browser test of the 3D view.
 
 What the map may show, and what it may not:

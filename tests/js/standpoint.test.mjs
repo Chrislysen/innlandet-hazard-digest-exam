@@ -180,3 +180,25 @@ test("the dial's geometry is worked out once per place and gives the same dial f
     assert.deepEqual(S.around(60.5, 10.5, munis, none, r, kept), []);                    // another day with no warnings, same store
   }
 });
+
+test("the verdict for a flood size counts the areas for that size and the smaller ones", () => {
+  const Z = (a, b, c) => ({ periods: { 20: a, 200: b, 1000: c } });
+  const inside = { kind: "inside" }, empty = { kind: "empty" }, out = (d, far = false) => ({ kind: "outside", d, far, bearing: 90, at: [10, 60] });
+  // the usual case: nested areas
+  assert.deepEqual(S.floodVerdict(Z(out(300), inside, inside), 20), { kind: "outside", y: 20, d: 300, far: false, bearing: 90, at: [10, 60] });
+  assert.deepEqual(S.floodVerdict(Z(out(300), inside, inside), 200), { kind: "inside", y: 200 });
+  assert.deepEqual(S.floodVerdict(Z(inside, inside, inside), 1000), { kind: "inside", y: 1000 });          // the chosen size's own area
+  assert.deepEqual(S.floodVerdict(Z(inside, inside, empty), 1000), { kind: "inside", y: 200 });            // no 1000-year area here: the largest smaller one
+  // inside the 20-year area where NVE has drawn no 200-year area over it: a 200-year flood reaches the spot all the same
+  assert.deepEqual(S.floodVerdict(Z(inside, out(40), empty), 200), { kind: "inside", y: 20 });
+  assert.deepEqual(S.floodVerdict(Z(inside, empty, empty), 1000), { kind: "inside", y: 20 });
+  // outside all of them: the nearest edge among the areas that count, and never one of a larger flood than the chosen
+  assert.equal(S.floodVerdict(Z(out(500), out(120), out(15)), 200).d, 120);
+  assert.equal(S.floodVerdict(Z(out(500), out(120), out(15)), 20).d, 500);
+  assert.equal(S.floodVerdict(Z(empty, out(20000, true), empty), 1000).far, true);
+  // nothing to say for this size here
+  assert.deepEqual(S.floodVerdict(Z(empty, { kind: "empty", near: { d: 9000, bearing: 10 } }, empty), 200), { kind: "empty", near: { d: 9000, bearing: 10 } });
+  assert.equal(S.floodVerdict(Z({ kind: "unavailable" }, { kind: "unavailable" }, { kind: "unavailable" }), 200).kind, "unavailable");
+  assert.equal(S.floodVerdict(Z(empty, empty, empty), 0), null);                                             // no size chosen
+  assert.equal(S.floodVerdict(null, 200), null);
+});

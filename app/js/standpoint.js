@@ -170,6 +170,26 @@ export const zonesNear = (zones, m = NEAR_SPOT_M) => ZONE_PERIODS.some(y => {
   return !!z && (z.kind === "inside" || (z.kind === "outside" && z.d <= m));
 });
 
+// The answer for a chosen flood size. A larger flood covers at least what a smaller one covers, but NVE's stored areas are
+// not always drawn that way: about 7 % of the 20-year area has no 200-year area over it, and many places have no 1000-year
+// layer. So the areas for the chosen size AND for the smaller sizes count, as they are drawn on the map.
+//   { kind: "inside", y }    y = the chosen size when its own area covers the spot, else the largest smaller size whose area does
+//   { kind: "outside", y, d, far, bearing, at }    the nearest edge among those areas
+//   { kind: "empty" | "unavailable" | "unknown", near }    nothing to say for this size here; null when no size is chosen
+export function floodVerdict(zones, step) {
+  if (!zones || !zones.periods || !step) return null;
+  const all = ZONE_PERIODS.filter(y => y <= step).map(y => ({ y, z: zones.periods[y] })).filter(o => o.z);
+  const inside = all.filter(o => o.z.kind === "inside").pop();  // the list runs from small to large
+  if (inside) return { kind: "inside", y: inside.y };
+  const outs = all.filter(o => o.z.kind === "outside");
+  if (outs.length) {
+    const b = outs.reduce((a, o) => (o.z.d < a.z.d ? o : a));
+    return { kind: "outside", y: b.y, d: b.z.d, far: !!b.z.far, bearing: b.z.bearing, at: b.z.at };
+  }
+  const own = zones.periods[step] || { kind: "unknown" };
+  return { kind: own.kind, near: own.near };
+}
+
 // flood sizes with at least one loaded area (the municipality's own or a neighbour's nearby): what can be drawn and chosen
 export const availablePeriods = zones => ZONE_PERIODS.filter(y => ((zones && zones.geo && zones.geo.features) || []).some(f => f.properties.return_period === y));
 

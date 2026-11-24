@@ -344,3 +344,20 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
   the page for Lom, 376.7 m, equals an independent decode of the same tile and MapLibre's own value (377.0 m).
 - **Open:** checked by eye in one desktop browser and a phone-sized frame, not by an automated browser test and not on
   a real phone. The repair uses two internal members of the vendored library, guarded so that a missing one is skipped.
+
+## F30 — "outside the 200-year area" could be said about a spot a 20-year flood already reaches — 2026-11-24
+- **Found:** while the water colours in "Stand here" were being cleaned up, the stored NVE areas were checked for nesting
+  with shapely: does the area for a larger flood contain the area for a smaller one? Not always. In the plain layers 6.9 %
+  of the 20-year area lies outside the 200-year area (7.5 % in the layers with a climate surcharge), and 20 municipalities
+  have a 200-year layer but no 1000-year layer. 200-year inside 1000-year holds where both exist (0.04 % outside).
+- **Effect:** the sentence about the spot was taken from the chosen flood size's own layer only. On that 7 % it said
+  "outside the area NVE has calculated for a 200-year flood" about ground inside the 20-year area, although a 200-year
+  flood is larger than a 20-year flood.
+- **Repair:** `standpoint.floodVerdict` counts the areas for the chosen size and for the smaller sizes, the same areas
+  the map draws and the building marking uses. Where only a smaller flood's area covers the spot, the sentence says so:
+  "inside the area NVE has calculated for a 20-year flood. A 200-year flood is larger; NVE has not drawn a separate
+  area for it at this spot." The water now has one colour; ground that a smaller flood also reaches comes out darker.
+- **After:** unit tests for the rule (nested, not nested, nearest edge among the areas that count); the panel test
+  caught a first version of the repair that used the wrong sentence at Hamar before it was shown to anyone.
+- **Open:** the per-layer facts are cross-checked against shapely (595 of 595); the combined rule is tested on
+  constructed cases, not against an independent calculation.

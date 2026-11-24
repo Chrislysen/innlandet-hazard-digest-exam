@@ -4,9 +4,12 @@ import { LEVEL_HEX, LEVEL_LINE, SLIDE_HEX, ZONE_HEX, ZONE_PERIODS, getJSON, pref
 
 const TOPO = "https://cache.kartverket.no/v1/wmts/1.0.0/topo/default/webmercator/{z}/{y}/{x}.png";
 const DEM = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
-// NVE's own map image of "aktsomhetsområder for jord- og flomskred"; requested only while the layer is switched on
+// NVE's own map image of "aktsomhetsområder for jord- og flomskred"; requested only while the layer is switched on.
+// The map is drawn from a 10 m terrain model, so it is asked for in a few large images at about that resolution (512 px
+// tiles, no finer than zoom 12) instead of many small ones: at street level that was 45 requests to NVE at a time, each
+// redrawing the map when it arrived.
 const AKT = "https://kart.nve.no/enterprise/rest/services/JordFlomskredAktsomhet/MapServer/export?bbox={bbox-epsg-3857}"
-  + "&bboxSR=3857&imageSR=3857&size=256,256&format=png32&transparent=true&f=image";
+  + "&bboxSR=3857&imageSR=3857&size=512,512&format=png32&transparent=true&f=image";
 const INNLANDET = [[8.0, 59.8], [12.9, 62.7]];
 const EMPTY = { type: "FeatureCollection", features: [] };
 const levelColour = ["match", ["coalesce", ["feature-state", "level"], 0],
@@ -28,10 +31,14 @@ export function createMapView(host, onIssue) {
   let map;
   try {
     // test switch for the failure path: #nomap=1 behaves as if WebGL could not start
-    if (new URLSearchParams(location.hash.slice(1)).get("nomap") === "1") throw new Error("map disabled by #nomap=1");
+    const hashQ = new URLSearchParams(location.hash.slice(1));
+    if (hashQ.get("nomap") === "1") throw new Error("map disabled by #nomap=1");
+    // smooth edges on 3D buildings; dense phone screens do not need it. #aa=0 or #aa=1 overrides, for measuring the cost
+    const antialias = hashQ.get("aa") === "1" || (hashQ.get("aa") !== "0" && (window.devicePixelRatio || 1) < 2);
     map = new maplibregl.Map({
       container: host, bounds: INNLANDET, fitBoundsOptions: { padding: 24 }, attributionControl: false,
       maxPitch: 60, pixelRatio: Math.min(window.devicePixelRatio || 1, 2), dragRotate: true,
+      antialias,
       style: {
         version: 8,
         sources: {
@@ -41,7 +48,7 @@ export function createMapView(host, onIssue) {
           dem2: { type: "raster-dem", tiles: [DEM], tileSize: 256, maxzoom: 14, encoding: "terrarium" },  // hillshade has its own source
           muni: { type: "geojson", data: EMPTY, promoteId: "id", attribution: "Kommunegrenser: © Kartverket" },
           zones: { type: "geojson", data: EMPTY, attribution: "Flomsoner: Kilde: NVE" },
-          akt: { type: "raster", tiles: [AKT], tileSize: 256, minzoom: 7, attribution: "Aktsomhetskart skred: Kilde: NVE" },
+          akt: { type: "raster", tiles: [AKT], tileSize: 512, minzoom: 7, maxzoom: 12, attribution: "Aktsomhetskart skred: Kilde: NVE" },
           slides: { type: "geojson", data: EMPTY, attribution: "Skredhendelser: Kilde: NVE" },
         },
         layers: [

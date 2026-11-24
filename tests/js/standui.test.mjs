@@ -70,7 +70,7 @@ test("Hamar by the lake: the warning, with the higher level that comes the day a
   assert.equal(r.length, 3);
   assert.match(r[0], /^VarselOransje flomvarsel torsdag 10\. august 2023\. Høyeste nivå er rødt, fredag 11\. august 2023\.$/);
   assert.match(r[1], /^FlomHer du står er innenfor området NVE har beregnet står under vann ved en 20-årsflom\.$/);
-  assert.match(r[2], /^SkredInnen 1 km: \d+ registrerte skred|^SkredInnen 1 km: ingen registrerte skred\./);
+  assert.match(r[2], /^SkredInnen 1 km: (1 registrert skred, i \d{4}|\d+ registrerte skred, det siste i \d{4}|ingen registrerte skred)\.$/);
   assert.match(answer().textContent, /Hamar, ved Mjøsa.*Hamar kommune/);
   assert.match(A().textContent, /Hamar: NVE varsler fare\./);            // the approved summary is shown under the facts
   A().querySelector('[data-key="phone"]').click();

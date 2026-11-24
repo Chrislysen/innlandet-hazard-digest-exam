@@ -1,7 +1,7 @@
 // Map side of the "Stand here" mode: a street-level oblique view with buildings in 3D, NVE's calculated flood areas drawn
 // as water for the chosen flood size, the buildings that touch that water, warning colours for the chosen day, a pin and
 // name labels. Everything added here is removed again on exit.
-import { prefersReducedMotion, LEVEL_HEX, LEVEL_LINE, ZONE_HEX, ZONE_PERIODS } from "./util.js";
+import { prefersReducedMotion, LEVEL_HEX, LEVEL_LINE, ZONE_PERIODS } from "./util.js";
 import { polygonsOf, terrariumHeight, tileOf } from "./geo.js";
 import { growPolygon, touchesZones, zoneIndex } from "./wet.js";
 
@@ -13,10 +13,14 @@ const SKY_ON = { "sky-color": "#3d5f8f", "horizon-color": "#cfdcea", "fog-color"
 const BUILDINGS = "https://tiles.openfreemap.org/planet";
 // NVE's nationwide map of where flooding can occur (coarse). Requested only while the layer is switched on.
 const FLOMAKT = "https://kart.nve.no/enterprise/rest/services/Flomaktsomhet/MapServer/export?bbox={bbox-epsg-3857}"
-  + "&bboxSR=3857&imageSR=3857&size=256,256&layers=show:1&format=png32&transparent=true&f=image";
-export const VIEWS = { street: { zoom: 16.3, pitch: 62 }, area: { zoom: 13.2, pitch: 66 } };
+  + "&bboxSR=3857&imageSR=3857&size=512,512&layers=show:1&format=png32&transparent=true&f=image";  // few large images, as for the landslide map
+// Measured at Hamar: at 62 degrees a frame took several times longer than at 30, because far more of the map is in view.
+export const VIEWS = { street: { zoom: 16.3, pitch: 56 }, area: { zoom: 13.2, pitch: 58 } };
 export const BUILDING_HEX = { dry: "#e4e8ee", wet: "#12355f" };
-const MAX_PITCH = 76, BUILDING_MINZOOM = 14, SHELL_M = 0.5, MAX_SEEN = 80000;
+// One colour for the water whatever the flood size. The areas for the chosen size and the smaller sizes are drawn on top of
+// each other, so ground that a smaller flood also reaches comes out darker.
+export const WATER_HEX = "#2f7fc4";
+const MAX_PITCH = 70, BUILDING_MINZOOM = 14, SHELL_M = 0.5, MAX_SEEN = 80000, LABEL_MAXZOOM = 12.5;
 const levelLine = ["match", ["coalesce", ["feature-state", "level"], 0], 2, LEVEL_LINE[2], 3, LEVEL_LINE[3], 4, LEVEL_LINE[4], "rgba(0,0,0,0)"];
 const levelFill = ["match", ["coalesce", ["feature-state", "level"], 0], 2, LEVEL_HEX[2], 3, LEVEL_HEX[3], 4, LEVEL_HEX[4], "rgba(0,0,0,0)"];
 const OWN_LAYERS = ["stand-warn", "stand-warn-glow", "stand-bld", "stand-wet", "stand-flomakt", ...ZONE_PERIODS.flatMap(y => [`sz${y}`, `sl${y}`])];
@@ -41,6 +45,9 @@ export function createStandMap(view, host) {
     e.preventDefault(); e.stopPropagation();
   };
   const stopOrbit = () => { if (sm.orbiting) sm.orbit(false); };
+  let creditsOpen = false;
+  const onCredits = e => { if (e.target.closest && e.target.closest(".maplibregl-ctrl-attrib-button")) creditsOpen = !creditsOpen; };
+  const fold = () => { if (!creditsOpen) host.querySelectorAll(".maplibregl-ctrl-attrib").forEach(e => e.classList.remove("maplibregl-compact-show")); };
 
   sm.enter = () => {
     if (sm.on) return;
@@ -51,6 +58,7 @@ export function createStandMap(view, host) {
     map.setTerrain({ source: "dem", exaggeration: 1.0 });
     view.mode = "3d";
     map.setSky(SKY_ON);
+    safe(() => map.setLight({ anchor: "viewport", position: [1.3, 215, 38], intensity: 0.42, color: "#ffffff" }));
     map.setPaintProperty("bg", "background-color", "#cdd6de");
     // close up the map itself must stay readable (streets, names), so the municipality colour fades to a faint tint there;
     // the warning colour is carried by the outline of the municipality and by the panel
@@ -58,21 +66,24 @@ export function createStandMap(view, host) {
     map.setPaintProperty("topo", "raster-opacity", 1);
     map.setPaintProperty("shade", "hillshade-exaggeration", 0.45);
     map.setLayerZoomRange("shade", 0, 13.5);  // close to the ground the hillshade shows next to nothing and costs a pass and tiles
-    map.setPaintProperty("muni-fill", "fill-opacity", ["interpolate", ["linear"], ["zoom"], 11, 0.2, 14, 0.05]);
+    map.setPaintProperty("muni-fill", "fill-opacity", ["interpolate", ["linear"], ["zoom"], 8, 0.34, 11, 0.2, 14, 0.05]);
     map.setPaintProperty("muni-line", "line-opacity", 0.35);
     map.addSource("stand-zones", { type: "geojson", data: EMPTY, attribution: "Flomsoner: Kilde: NVE" });
     for (const y of [1000, 200, 20]) {
       map.addLayer({ id: `sz${y}`, type: "fill", source: "stand-zones", filter: ["==", ["get", "return_period"], y],
-        paint: { "fill-color": ZONE_HEX[y], "fill-opacity": 0, "fill-opacity-transition": { duration: dur(700) } } }, "muni-line");
+        paint: { "fill-color": WATER_HEX, "fill-opacity": 0, "fill-opacity-transition": { duration: dur(700) } } }, "muni-line");
       map.addLayer({ id: `sl${y}`, type: "line", source: "stand-zones", filter: ["==", ["get", "return_period"], y],
         paint: { "line-color": "#eaf6ff", "line-width": 1, "line-opacity": 0, "line-opacity-transition": { duration: dur(700) } } }, "muni-line");
     }
-    map.addLayer({ id: "stand-warn", type: "line", source: "muni", paint: { "line-color": levelLine, "line-width": 3.2 } });
-    map.addLayer({ id: "stand-warn-glow", type: "line", source: "muni", paint: { "line-color": levelFill, "line-width": 10, "line-blur": 8, "line-opacity": 0.5 } }, "stand-warn");
+    map.addLayer({ id: "stand-warn", type: "line", source: "muni", paint: { "line-color": levelLine,
+      "line-width": ["interpolate", ["linear"], ["zoom"], 6, 1, 10, 2, 14, 3.2] } });
+    map.addLayer({ id: "stand-warn-glow", type: "line", source: "muni", paint: { "line-color": levelFill,
+      "line-width": ["interpolate", ["linear"], ["zoom"], 6, 2, 10, 6, 14, 10], "line-blur": ["interpolate", ["linear"], ["zoom"], 6, 2, 14, 8],
+      "line-opacity": ["interpolate", ["linear"], ["zoom"], 6, 0.25, 12, 0.5] } }, "stand-warn");
     safe(() => {
       map.addSource("stand-bld", { type: "vector", url: BUILDINGS });
       map.addLayer({ id: "stand-bld", type: "fill-extrusion", source: "stand-bld", "source-layer": "building", minzoom: BUILDING_MINZOOM, paint: {
-        "fill-extrusion-color": BUILDING_HEX.dry,
+        "fill-extrusion-color": ["interpolate", ["linear"], ["coalesce", ["get", "render_height"], 6], 3, BUILDING_HEX.dry, 30, "#cfd6e0", 80, "#b9c2cf"],
         "fill-extrusion-height": ["max", ["coalesce", ["get", "render_height"], 6], 3],
         "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0] } });
       map.addSource("stand-wet", { type: "geojson", data: EMPTY, maxzoom: 15, buffer: 16 });
@@ -83,15 +94,18 @@ export function createStandMap(view, host) {
     host.addEventListener("keydown", onKey, true);
     for (const ev of ["mousedown", "touchstart", "wheel"]) map.on(ev, stopOrbit);
     map.on("move", scheduleLabels);
+    map.on("zoomend", onZoomEnd);
     // "idle" waits for every source, also NVE's slow map images, so the buildings are also looked at as soon as their own
     // tiles arrive and after each move
     map.on("idle", refreshWet);
     map.on("moveend", soonWet);
     map.on("sourcedata", onBuildingData);
     map.on("movestart", onUserMove);
-    // the new sources reopen the credits box; keep it folded behind its (i) button so it never covers the view
-    const fold = () => host.querySelectorAll(".maplibregl-ctrl-attrib").forEach(e => e.classList.remove("maplibregl-compact-show"));
-    fold(); map.once("idle", fold);
+    // every new source reopens the credits box; it stays folded behind its (i) button unless the person opens it
+    creditsOpen = false;
+    host.addEventListener("click", onCredits, true);
+    map.on("idle", fold);
+    fold();
   };
 
   sm.exit = () => {
@@ -103,7 +117,10 @@ export function createStandMap(view, host) {
     safe(() => host.removeEventListener("keydown", onKey, true));
     safe(() => { for (const ev of ["mousedown", "touchstart", "wheel"]) map.off(ev, stopOrbit); });
     safe(() => map.off("move", scheduleLabels));
+    safe(() => map.off("zoomend", onZoomEnd));
     safe(() => map.off("idle", refreshWet));
+    safe(() => map.off("idle", fold));
+    safe(() => host.removeEventListener("click", onCredits, true));
     safe(() => map.off("moveend", soonWet));
     safe(() => map.off("sourcedata", onBuildingData));
     safe(() => map.off("movestart", onUserMove));
@@ -114,6 +131,7 @@ export function createStandMap(view, host) {
     for (const id of OWN_LAYERS) safe(() => { if (map.getLayer(id)) map.removeLayer(id); });
     for (const id of OWN_SOURCES) safe(() => { if (map.getSource(id)) map.removeSource(id); });
     safe(() => map.setSky(SKY_OFF));
+    safe(() => map.setLight({ anchor: "viewport", position: [1.15, 210, 30], intensity: 0.5, color: "#ffffff" }));
     safe(() => map.setPaintProperty("bg", "background-color", "#e9ece6"));
     safe(() => map.setPaintProperty("topo", "raster-saturation", -0.35));
     safe(() => map.setPaintProperty("topo", "raster-opacity", 0.9));
@@ -135,7 +153,7 @@ export function createStandMap(view, host) {
       el.className = "st-pin"; el.setAttribute("aria-hidden", "true");
       el.innerHTML = '<span class="st-pin-tag"></span><span class="st-pin-stem"></span><span class="st-pin-ring"></span><span class="st-pin-dot"></span>';
       // the ring at the foot of the pin sits on the point; the pin stays fully visible when a hill or the shore line is in front
-      pin = new maplibregl.Marker({ element: el, anchor: "bottom", offset: [0, 17], opacityWhenCovered: "1" });
+      pin = always(new maplibregl.Marker({ element: el, anchor: "bottom", offset: [0, 17], opacityWhenCovered: "1" }));
     }
     pin.getElement().firstChild.textContent = label || "";
     pin.setLngLat([lon, lat]).addTo(map);
@@ -282,8 +300,8 @@ export function createStandMap(view, host) {
     for (const y of ZONE_PERIODS) {
       const show = step > 0 && y <= step && periods.includes(y);
       if (!map.getLayer(`sz${y}`)) continue;
-      map.setPaintProperty(`sz${y}`, "fill-opacity", show ? (y === step ? 0.66 : 0.5) : 0);
-      map.setPaintProperty(`sl${y}`, "line-opacity", show && y === step ? 0.95 : 0);
+      map.setPaintProperty(`sz${y}`, "fill-opacity", show ? 0.46 : 0);
+      map.setPaintProperty(`sl${y}`, "line-opacity", show && y === Math.max(...periods.filter(p => p <= step)) ? 0.95 : 0);
       map.setPaintProperty(`sl${y}`, "line-width", 1.6);
     }
     refreshWet();
@@ -293,7 +311,7 @@ export function createStandMap(view, host) {
   sm.setFlomakt = on => {
     safe(() => {
       if (on && !map.getSource("stand-flomakt")) {
-        map.addSource("stand-flomakt", { type: "raster", tiles: [FLOMAKT], tileSize: 256, minzoom: 10, attribution: "Aktsomhetskart flom: Kilde: NVE" });
+        map.addSource("stand-flomakt", { type: "raster", tiles: [FLOMAKT], tileSize: 512, minzoom: 10, maxzoom: 12, attribution: "Aktsomhetskart flom: Kilde: NVE" });
         map.addLayer({ id: "stand-flomakt", type: "raster", source: "stand-flomakt", paint: { "raster-opacity": 0.55 } }, "sz1000");
       }
       if (map.getLayer("stand-flomakt")) map.setLayoutProperty("stand-flomakt", "visibility", on ? "visible" : "none");
@@ -352,18 +370,31 @@ export function createStandMap(view, host) {
   }
   sm.wetState = () => ({ tested: wet.seen.size, waiting: wet.queue.length, marked: wet.shells.length, drawn: wet.drawn });
 
-  // labels for warned municipalities: items [{ lon, lat, name, word, level }] in priority order; overlapping ones are hidden
-  sm.setLabels = items => {
+  // A marker over terrain asks the graphics card, several times a second while the map moves, whether the ground hides it
+  // (a read-back that stalls drawing). Our markers are meant to stay visible anyway, so they skip that question.
+  function always(marker) {
+    if (typeof marker._updateOpacity === "function") marker._updateOpacity = () => {};
+    return marker;
+  }
+  // labels for warned municipalities: items [{ lon, lat, name, word, level }] in priority order; overlapping ones are hidden.
+  // They name whole municipalities, so they are on the map only when it is zoomed out far enough for that to mean anything;
+  // close to the ground they would be nine more things to move on every frame.
+  let labelItems = [];
+  sm.setLabels = items => { labelItems = items || []; syncLabels(true); };
+  function syncLabels(force) {
+    const want = sm.on && map.getZoom() < LABEL_MAXZOOM ? labelItems : [];
+    if (!force && (want.length > 0) === (sm.labels.length > 0)) return;
     for (const l of sm.labels) l.marker.remove();
-    sm.labels = items.map(it => {
+    sm.labels = want.map(it => {
       const el = document.createElement("div");
       el.className = `st-label l${it.level}`;
       el.innerHTML = '<b></b><span></span>';
       el.firstChild.textContent = it.name; el.lastChild.textContent = it.word;
-      return { it, el, marker: new maplibregl.Marker({ element: el, anchor: "bottom", offset: [0, -6] }).setLngLat([it.lon, it.lat]).addTo(map) };
+      return { it, el, marker: always(new maplibregl.Marker({ element: el, anchor: "bottom", offset: [0, -6], opacityWhenCovered: "1" })).setLngLat([it.lon, it.lat]).addTo(map) };
     });
     scheduleLabels();
-  };
+  }
+  const onZoomEnd = () => syncLabels(false);
   // Measuring the labels forces the browser to lay the page out, so during a move it happens at most a few times a second,
   // and once more when the move has ended.
   let labelAt = 0, labelLate = 0;
