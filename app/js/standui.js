@@ -9,6 +9,8 @@ import { PRESETS, RADII_KM, around, availablePeriods, zonesNear, floodVerdict, n
 import { compassIndex, project, roundDistance } from "./geo.js";
 import { slidesNear } from "./landslide.js";
 import { search, typeLabel } from "./places.js";
+import { MAX_PLACES, NAME_MAX, parseStore, serialise, addPlace, renamePlace, removePlace, findNear, statusOf, changesSince, markSeen, seenOf, withSeen, byConcern } from "./myplaces.js";
+import { alertsAt } from "./weather.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const svg = (tag, attrs, txt) => {
@@ -33,7 +35,8 @@ export function createStand(ctx) {
   const st = { active: false, pin: null, day: null, radius: 50, step: 0, wantStep: 0, hidden: false, facts: null, munis: null, expanded: false,
     msg: null, orbiting: false, seq: 0, busy: false, query: "", places: undefined, flomakt: false, flomaktChosen: false, zoom: "street",
     explain: null, areaOf: null,  // the warning whose explanation is open; the warning whose whole area the map shows
-    climate: false, climateChosen: false, wantClimate: false };  // climate: draw NVE's areas calculated with a climate surcharge
+    climate: false, climateChosen: false, wantClimate: false,
+    mine: null, news: [], naming: null, weather: null };  // mine: the saved places; news: what is new for them; naming: the open name or remove form; weather: MET's warnings  // climate: draw NVE's areas calculated with a climate surcharge
   let sm = null;
   const api = { get active() { return st.active; } };
 
@@ -72,6 +75,9 @@ export function createStand(ctx) {
     st.munis = await loadMunis();
     if (!st.active) return;
     if (!st.munis) { st.msg = t("stNoOutlines"); renderAll(); return; }
+    st.mine = parseStore(ctx.placeStore.read()); st.news = []; st.naming = null; st.weather = null;
+    syncMine();
+    askWeather();
     renderAll();
     const s = spec || { blank: true };
     if (s.preset) { const p = PRESETS[s.preset]; await place(p.lat, p.lon, { key: s.preset, bearing: p.bearing, fly: true }); }
@@ -106,6 +112,7 @@ export function createStand(ctx) {
   api.setClimate = v => { st.wantClimate = v === "1"; };
   api.diagnostics = () => ({ step: st.step, climate: st.climate, pin: st.pin, zoom: st.zoom, padding: padding(), zones: st.facts && st.facts.zones.periods,
     climateZones: st.facts && st.facts.climate.periods, wet: sm ? sm.wetState() : null });
+  api.mine = () => st.mine;
   api.setFlood = v => { const y = Number(v); if (ZONE_PERIODS.includes(y)) st.wantStep = y; };
 
   const padding = () => {
@@ -121,7 +128,7 @@ export function createStand(ctx) {
   const place = guard(async (lat, lon, o = {}) => {
     const seq = ++st.seq;
     st.pin = { lat, lon, key: o.key || null, given: o.given || null, label: o.key ? PRESETS[o.key][L() === "nb" ? "nb" : "en"] : o.label || null };
-    st.msg = null; st.busy = true; st.orbitOff(); st.areaOf = null; st.explain = null;
+    st.msg = null; st.busy = true; st.orbitOff(); st.areaOf = null; st.explain = null; st.naming = null;
     if (st.zoom === "area" && o.fly) st.zoom = "street";
     if (sm) { sm.setPin(lat, lon, t("stPinTag")); if (o.fly) sm.flyTo(lat, lon, o.bearing ?? 0, padding(), st.zoom); else sm.recenter(lat, lon, padding()); }
     renderAll();
@@ -164,6 +171,8 @@ export function createStand(ctx) {
     if (!days.includes(st.day)) st.day = defaultDay(ctx.feed(), st.facts && st.facts.muni && st.facts.muni.id);
     if (st.pin && st.pin.key) st.pin.label = PRESETS[st.pin.key][L() === "nb" ? "nb" : "en"];
     if (sm && st.pin) sm.setPin(st.pin.lat, st.pin.lon, t("stPinTag"));
+    syncMine();
+    askWeather();
     applyMap(); renderAll();
   };
 
@@ -180,6 +189,7 @@ export function createStand(ctx) {
     sm.setStep(st.step, f ? availablePeriods(Z(f)) : []);
     sm.setFlomakt(st.flomakt);
     sm.setLabels(labelItems());
+    sm.setMine(mineMarkers(), id => { const p = placeById(id); if (p) goMine(p); });
   }
 
   // "Around you" for a radius: worked out once per place, day, radius and feed, and shared by the dial and the map labels
@@ -289,16 +299,17 @@ export function createStand(ctx) {
       h("h2", { id: "st-h" }, st.pin ? t("stTitle") : t("stWhere")),
       h("button", { type: "button", class: "tool st-dark", "data-key": "exit", "aria-label": t("stExitLabel"), onclick: () => api.close() }, t("stExit"))));
     if (st.msg) kids.push(h("p", { class: "st-msg", role: "status" }, st.msg));
-    if (ready) kids.push(answerCard(f));
+    if (ready) kids.push(answerCard(f), newsBlock());
     else if (st.pin) kids.push(h("div", { class: "st-place st-busy", role: "status" }, h("b", { class: "st-name" }, st.pin.label || t("stPinned")),
       h("span", { class: "st-hint" }, t("stLooking")), h("span", { class: "st-bar", "aria-hidden": "true" })));
     kids.push(finder());
     if (!st.pin) {
+      kids.push(mineBlock());
       kids.push(h("p", { class: "st-purpose" }, t("stPurpose")));
       kids.push(h("p", { class: "st-hint" }, ctx.view.ok ? t("stTap") : t("stNoMapHint")));
       kids.push(feedStatus());  // a feed that says nothing is said so on the first screen, before any place is chosen
       kids.push(showing(null));
-    } else if (ready) kids.push(showing(f), warningSection(f));
+    } else if (ready) kids.push(mineBlock(), showing(f), warningSection(f), metSection(f));
     a.replaceChildren(...kids.filter(Boolean));
   }
 
@@ -336,13 +347,14 @@ export function createStand(ctx) {
   }
 
   function answerCard(f) {
-    const p = st.pin, rows = [[t("stAnsW"), warningAnswer(f)], [t("stAnsF"), floodAnswer(f)], [t("stAnsS"), slideAnswer()]].filter(r => r[1]);
+    const p = st.pin, rows = [[t("stAnsW"), warningAnswer(f)], [t("stAnsM"), metAnswer(f)], [t("stAnsF"), floodAnswer(f)], [t("stAnsS"), slideAnswer()]].filter(r => r[1]);
     return h("section", { class: "st-answer", "aria-labelledby": "st-ans-h" },
-      h("div", { class: "st-ans-place", id: "st-ans-h" }, h("b", { class: "st-name" }, p.label || t("stPinned")),
+      h("div", { class: "st-ans-place", id: "st-ans-h" }, h("b", { class: "st-name" }, (savedHere() || {}).name || p.label || t("stPinned")),
         h("span", { class: "st-muni" }, f.muni ? t("stMuni")(f.muni.name) : t("stOutside")),
         h("span", { class: "st-coords" }, `${p.lat.toFixed(4)}° N, ${p.lon.toFixed(4)}° E`)),
       h("ul", { class: "st-ans-rows plain" }, ...rows.map(([label, r]) => h("li", { class: `st-ans ${r.cls}` },
-        h("span", { class: "st-ans-dot", "aria-hidden": "true" }), h("span", null, h("small", null, label), r.text)))));
+        h("span", { class: "st-ans-dot", "aria-hidden": "true" }), h("span", null, h("small", null, label), r.text)))),
+      saveRow(f));
   }
   // replaces only the card, so a search being typed in the same panel is left alone
   function syncAnswer() {
@@ -360,7 +372,7 @@ export function createStand(ctx) {
       h("div", { class: "st-row2" },
         h("button", { type: "button", class: "st-chip", "data-key": "scen", onclick: () => ctx.openScenarios() }, t("stSwitch")),
         sc.kind !== "synthetic" && ctx.hasSynthetic() ? h("button", { type: "button", class: "st-chip accent", "data-key": "synth", onclick: showSynthetic }, t("stSynthetic")) : null,
-        o && (o.kind === "now" || o.kind === "later") ? h("button", { type: "button", class: "st-chip", "data-key": "phone", onclick: () => ctx.demo(f.muni.id) }, t("stPhone")) : null,
+        o && (o.kind === "now" || o.kind === "later") ? h("button", { type: "button", class: "st-chip", "data-key": "phone", onclick: () => ctx.demo(f.muni.id, (savedHere() || {}).name) }, t("stPhone")) : null,
         !st.pin ? h("button", { type: "button", class: "st-chip", "data-key": "all", onclick: () => api.close() }, t("stAllWarnings")) : null));
   }
 
@@ -457,6 +469,230 @@ export function createStand(ctx) {
   }
 
   const setDay = d => { st.day = d; applyMap(); renderAll(); ctx.changed(); ctx.announce(ctx.fmtDayLong(d, L())); };
+
+  // ---- the Meteorological Institute's danger warnings (snow, wind, rain, ice) ---------------------------------------
+  // Read for the whole county straight from MET (main.js) and matched here to the pinned spot and to the saved places.
+  // MET's own name, level, period and texts are shown; the app adds nothing to them. In the synthetic situation the
+  // warnings are a labelled example, and every sentence about one says so.
+  const isoDay = ms => { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+  const metKnown = () => !!(st.weather && st.weather.alerts);
+  const metExample = () => !!st.weather && st.weather.kind === "example";
+  const alertsFor = (lat, lon) => (metKnown() ? alertsAt(st.weather.alerts, lat, lon, Date.now()) : []);
+  const metWhen = a => (a.from > Date.now() ? t("stMetFrom")(ctx.fmtDay(isoDay(a.from), L())) : a.to ? t("stMetNowTo")(ctx.fmtDay(isoDay(a.to), L())) : t("stMetNow"));
+  const metText = a => stop(`${metExample() ? `${t("synthetic")}: ` : ""}${t(metExample() ? "stMetLineEx" : "stMetLine")(cap(lvWord(a.level)), (a.name || a.event).toLowerCase(), metWhen(a))}`);
+  const shortMark = s => { let x = 5381; for (let i = 0; i < s.length; i++) x = (Math.imul(x, 33) ^ s.charCodeAt(i)) >>> 0; return x.toString(36); };
+
+  function askWeather() {
+    if (!ctx.weather) return;
+    const settle = w => { if (!st.active) return; st.weather = w; syncWeather(); renderAll(); };
+    ctx.weather().then(settle, () => settle({ kind: "unable" }));
+  }
+
+  // A warning that newly covers a saved place is news, told once. `quiet`: places the person is looking at right now.
+  function syncWeather(quiet = []) {
+    if (!st.mine || !metKnown() || !st.mine.places.length) return;
+    const sc = `met:${st.weather.kind}`, marks = {}, told = [];
+    for (const p of st.mine.places) {
+      const as = alertsFor(p.lat, p.lon), was = (seenOf(st.mine, sc, p.id) || "").split(",");
+      marks[p.id] = as.length ? as.slice(0, 10).map(a => shortMark(a.id)).join(",") : "none";
+      const fresh = as.filter(a => !was.includes(shortMark(a.id)));
+      if (!fresh.length || quiet.includes(p.id)) continue;
+      const item = { id: p.id, src: "met", kind: "met", level: fresh[0].level, alert: fresh[0], scope: scope() };  // the highest level among the new ones
+      st.news = st.news.filter(n => !(n.id === p.id && n.src === "met")).concat(item);
+      told.push(`${p.name}. ${metText(item.alert)}`);
+      ctx.sendAlert({ title: p.muniName ? `${p.name} · ${p.muniName}` : p.name, body: metText(item.alert) });
+    }
+    if (told.length) ctx.announce(`${t("stNews")}: ${told.join(" ")}`);
+    const next = withSeen(st.mine, sc, marks);
+    if (serialise(next) !== serialise(st.mine)) keepMine(next);
+  }
+
+  // under the list of places: where the weather warnings come from, and what it means when there are none or they cannot be had
+  function metStatus() {
+    const w = st.weather;
+    if (!ctx.weather) return null;
+    if (!w) return h("p", { class: "st-note" }, t("stMetLoading"));
+    if (w.kind === "unable") return h("p", { class: "st-note st-met-unable", role: "status" }, t("stMetUnable"));
+    if (w.kind === "example") return h("p", { class: "st-note" }, t("stMetExample"));
+    const any = st.mine.places.some(p => alertsFor(p.lat, p.lon).length), at = new Date(w.at).toLocaleTimeString(locale(L()), { hour: "2-digit", minute: "2-digit" });
+    return h("p", { class: "st-note" }, `${t(any ? "stMetSome" : "stMetNone")(at)}${ctx.scenario().kind === "archived" ? ` ${t("stMetNowNote")}` : ""}`);
+  }
+
+  function metAnswer(f) {
+    if (!f.muni || !st.weather) return null;                              // the county's warnings are all that is read
+    if (!metKnown()) return { cls: "unk", text: t("stMetHereUnable") };
+    const as = alertsFor(st.pin.lat, st.pin.lon);
+    if (!as.length) return { cls: "clear", text: t("stMetHereNone") };
+    return { cls: `l${as[0].level}`, text: `${metText(as[0])}${as.length > 1 ? ` ${t("stMetMore")(as.length - 1)}` : ""}` };
+  }
+
+  // MET's own text for each warning that covers the spot, under the same plain headings as NVE's
+  function metSection(f) {
+    if (!f.muni || !metKnown()) return null;
+    const as = alertsFor(st.pin.lat, st.pin.lon);
+    if (!as.length) return null;
+    const part = (label, text) => (text ? [h("h4", null, label), h("p", null, text)] : []);
+    return h("section", { class: "st-met", "aria-labelledby": "st-met-h" }, h("h3", { id: "st-met-h" }, t("stMetTitle")),
+      metExample() ? h("p", { class: "st-note" }, t("stMetExample")) : ctx.scenario().kind === "archived" ? h("p", { class: "st-note" }, t("stMetNowNote")) : null,
+      ...as.map(a => h("details", { class: `st-met-item l${a.level}` },
+        h("summary", null, h("i", { class: "st-met-dot", "aria-hidden": "true" }), h("b", null, a.name || a.event), ` · ${lvWord(a.level)} · ${metWhen(a)}`),
+        a.area ? h("p", { class: "st-met-area" }, a.area) : null,
+        ...part(t("stExSit"), a.description), ...part(t("stExCons"), a.consequences), ...part(t("stExAdvice"), a.instruction))),
+      h("p", { class: "st-note" }, t(metExample() ? "stMetExample" : "stMetCredit")));
+  }
+
+  // ---- my places: a few spots the person has saved under a name, kept in this browser only ---------------------------
+  // The warning shown for a saved place is the one for its municipality in the situation on the screen. What is new since
+  // the place was last shown is told once, here and (where the person has allowed it) as a system notification.
+  const scope = () => ctx.scenario().slug || "none";
+  const exampleMark = () => { const k = ctx.scenario().kind; return k === "synthetic" ? `${t("synthetic")} · ` : k === "archived" ? `${t("archived")} · ` : ""; };
+  const exampleTag = () => { const k = ctx.scenario().kind; return k === "synthetic" || k === "archived" ? h("span", { class: "st-tag" }, t(k)) : null; };
+  const stop = s => (s.endsWith(".") ? s : `${s}.`);
+  const placeById = id => (st.mine ? st.mine.places.find(p => p.id === id) : null) || null;
+  const savedHere = () => (st.pin && st.mine ? findNear(st.mine, st.pin.lat, st.pin.lon) : null);
+  const statusesNow = () => Object.fromEntries(st.mine.places.map(p => [p.id, statusOf(p, ctx.feed())]));
+  const known = s => s.kind === "now" || s.kind === "later" || s.kind === "clear";
+  const goMine = p => { st.news = st.news.filter(n => n.id !== p.id); return place(p.lat, p.lon, { label: p.name, fly: true }); };
+  const focusKey = k => { const el = $("stand").querySelector(`[data-key="${k}"]`); if (el) { el.focus({ preventScroll: true }); if (el.select) el.select(); } };
+
+  function keepMine(next) {
+    st.mine = next;
+    if (!ctx.placeStore.write(serialise(next))) st.msg = t("stMineErr").store;
+  }
+
+  const wasLevel = c => (c.was && c.was.startsWith("w:") ? Number(c.was.split(":")[1]) || 0 : 0);
+  function newsText(c) {
+    if (c.kind === "met") return metText(c.alert);
+    if (c.kind === "ended") return stop(t("stNewsEnded"));
+    if (c.kind === "raised" || c.kind === "lowered") return stop(t(c.kind === "raised" ? "stNewsRaised" : "stNewsLowered")(lvWord(c.level), lvWord(wasLevel(c))));
+    return stop(t(c.kind === "moved" ? "stNewsMoved" : "stNewsNew")(cap(lvWord(c.level)), t("stHazWarn")(c.hazards), ctx.fmtDay(c.date, L())));
+  }
+
+  function syncMine() {
+    if (!st.mine) return;
+    const sc = scope();
+    st.news = st.news.filter(n => n.scope === sc && placeById(n.id));
+    if (!st.mine.places.length) return;
+    const now = statusesNow(), found = changesSince(st.mine, sc, now);
+    for (const c of found) {
+      const p = placeById(c.id);
+      st.news = st.news.filter(n => !(n.id === c.id && n.src === "nve")).concat({ ...c, src: "nve", scope: sc });
+      ctx.sendAlert({ title: `${exampleMark()}${p.muniName ? `${p.name} · ${p.muniName}` : p.name}`, body: newsText(c) });
+    }
+    if (found.length) ctx.announce(`${t("stNews")}: ${found.map(c => `${placeById(c.id).name}. ${newsText(c)}`).join(" ")}`);
+    const next = markSeen(st.mine, sc, now);
+    if (serialise(next) !== serialise(st.mine)) keepMine(next);
+  }
+
+  // With a pin down the news is a short block under the answer, one line per place; a press goes to the place. On the first
+  // screen the same news is part of the list of places instead (mineBlock).
+  function newsBlock() {
+    if (!st.news.length || !st.pin) return null;
+    return h("section", { class: "st-news", "aria-labelledby": "st-news-h" },
+      h("div", { class: "st-news-head" }, h("h3", { id: "st-news-h" }, t("stNews")),
+        h("button", { type: "button", class: "st-chip", "data-key": "news-close", onclick: () => { st.news = []; renderHead(); } }, t("stNewsClose"))),
+      h("ul", { class: "plain" }, ...st.news.map(n => {
+        const p = placeById(n.id);
+        return h("li", null, h("button", { type: "button", class: `st-news-item l${n.level}`, "data-key": `news-go:${n.id}`, onclick: () => goMine(p) },
+          h("span", { class: "st-ans-dot", "aria-hidden": "true" }), h("span", null, h("b", null, p.name), " ", n.src === "met" ? null : exampleTag(), ` ${newsText(n)}`)));
+      })));
+  }
+
+  // NVE's four levels as four steps: the lowest one is filled when nothing at yellow or above applies, none when it is not known
+  function scaleBar(s) {
+    const on = known(s) ? Math.max(1, s.level) : 0;
+    return h("span", { class: `st-scale${on ? "" : " unk"}`, role: "img", "aria-label": on ? t("stMineScale")(on) : t("stMineUnknown") },
+      ...[1, 2, 3, 4].map(i => h("i", { class: i <= on ? `on l${on}` : "" })));
+  }
+  const mineLine = s => (s.kind === "now" || s.kind === "later" ? t("stMineWarn")(cap(lvWord(s.level)), t("stHazWarn")(s.hazards), ctx.fmtDay(s.date, L()))
+    : s.kind === "clear" ? t("stMineClear") : t("stMineUnknown"));
+
+  function alertsLine() {
+    const s = ctx.alertState();
+    if (s === "default") return h("div", { class: "st-row2" }, h("button", { type: "button", class: "st-chip accent", "data-key": "alerts-on",
+      onclick: async () => { await ctx.askAlerts(); renderHead(); } }, t("stAlertsOn")));
+    return h("p", { class: "st-note" }, t(s === "granted" ? "stAlertsGranted" : s === "denied" ? "stAlertsDenied" : "stAlertsNone"));
+  }
+
+  // On the first screen: every saved place with its level and one line. With a pin down: a row of buttons to move between them.
+  function mineBlock() {
+    if (!st.mine) return null;
+    const ps = st.mine.places;
+    const head = h("h3", { id: "st-mine-h" }, ps.length ? `${t("stMine")} (${ps.length})` : t("stMine"));
+    if (!ps.length) return st.pin ? null : h("section", { class: "st-mine", "aria-labelledby": "st-mine-h" }, head, h("p", { class: "st-hint" }, t("stMineHint")));
+    const now = statusesNow(), here = savedHere(), newsOf = (id, src) => st.news.find(n => n.id === id && n.src === src) || null;
+    const isNew = id => st.news.some(n => n.id === id), met = Object.fromEntries(ps.map(p => [p.id, alertsFor(p.lat, p.lon)]));
+    const worst = p => Math.max(now[p.id].level, met[p.id].length ? met[p.id][0].level : 0);
+    const sorted = byConcern(ps, now).sort((a, b) => isNew(b.id) - isNew(a.id) || worst(b) - worst(a));  // the sort keeps the order within each group
+    if (st.pin) return h("section", { class: "st-mine compact", "aria-labelledby": "st-mine-h" }, head,
+      h("div", { class: "st-row2" }, ...sorted.map(p => h("button", { type: "button", class: `st-chip st-mine-chip l${now[p.id].level}`, "data-key": `mine:${p.id}`,
+        "aria-pressed": String(!!here && here.id === p.id), onclick: () => goMine(p) }, h("span", { class: "st-ans-dot", "aria-hidden": "true" }), p.name))));
+    return h("section", { class: "st-mine", "aria-labelledby": "st-mine-h" }, head,
+      h("ul", { class: "plain st-mine-list" }, ...sorted.map(p => { const s = now[p.id], n = newsOf(p.id, "nve"), as = met[p.id];
+        return h("li", null, h("button", { type: "button", class: `st-mine-row l${s.level}${known(s) ? "" : " unk"}${isNew(p.id) ? " new" : ""}`, "data-key": `mine:${p.id}`, onclick: () => goMine(p) },
+          scaleBar(s), h("span", { class: "st-mine-top" }, h("b", null, p.name), p.muniName ? h("span", { class: "st-mine-muni" }, p.muniName) : null,
+            isNew(p.id) ? h("span", { class: "st-new" }, t("stNewTag")) : null),
+          h("span", { class: "st-mine-line" }, ...(n ? [exampleTag(), " ", newsText(n)] : [mineLine(s)])),
+          as.length ? h("span", { class: `st-mine-line met l${as[0].level}` }, h("i", { class: "st-met-dot", "aria-hidden": "true" }),
+            h("span", null, `${metText(as[0])}${as.length > 1 ? ` ${t("stMetMore")(as.length - 1)}` : ""}`)) : null)); })),
+      metStatus(), alertsLine(), h("p", { class: "st-note" }, t("stMinePrivacy")));
+  }
+
+  function finishNaming(f) {
+    const n = st.naming;
+    if (!n) return;
+    const refuse = msg => { n.error = msg; syncAnswer(); focusKey("mine-name"); };
+    const E = t("stMineErr");
+    if (n.mode === "rename") {
+      const r = renamePlace(st.mine, n.id, n.name);
+      if (r.error) return refuse(r.error === "name" ? E.name : E.missing);
+      keepMine(r.store);
+    } else {
+      const r = addPlace(st.mine, { name: n.name, lat: st.pin.lat, lon: st.pin.lon, muni: f.muni && f.muni.id, muniName: f.muni && f.muni.name }, new Date().toISOString());
+      if (r.error) return refuse(r.error === "duplicate" ? E.duplicate(r.place.name) : r.error === "full" ? E.full(MAX_PLACES) : E[r.error] || E.position);
+      // the person is looking at this place now, so what it shows counts as seen
+      keepMine(markSeen(r.store, scope(), { [r.place.id]: statusOf(r.place, ctx.feed()) }));
+      syncWeather([r.place.id]);
+    }
+    const saved = savedHere();
+    st.naming = null;
+    if (saved) { st.pin.label = saved.name; st.pin.key = null; ctx.announce(t("stMineSaved")(saved.name)); }
+    applyMap(); renderAll();
+  }
+
+  // under the short answer: save the spot, or (when it is saved) its name with the ways to change or remove it
+  function saveRow(f) {
+    if (!st.mine || !f.muni) return null;
+    const here = savedHere(), n = st.naming, quit = () => { st.naming = null; syncAnswer(); };
+    if (n && n.mode === "remove" && here) return h("div", { class: "st-save" }, h("span", { class: "st-saved" }, t("stMineRemoveAsk")(here.name)),
+      h("span", { class: "st-row2" },
+        h("button", { type: "button", class: "st-chip accent", "data-key": "mine-remove-yes", onclick: () => {
+          keepMine(removePlace(st.mine, here.id)); st.naming = null; st.news = st.news.filter(x => x.id !== here.id);
+          ctx.announce(t("stMineRemoved")(here.name)); applyMap(); renderAll(); } }, t("stMineRemoveYes")),
+        h("button", { type: "button", class: "st-chip", "data-key": "mine-cancel", onclick: quit }, t("stMineCancel"))));
+    if (n && n.mode !== "remove") {
+      const inp = h("input", { type: "text", class: "st-input", "data-key": "mine-name", maxlength: String(NAME_MAX), autocomplete: "off", enterkeyhint: "done",
+        placeholder: t("stMineName"), "aria-label": t("stMineName") });
+      inp.value = n.name;
+      inp.addEventListener("input", () => { n.name = inp.value; });
+      inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); finishNaming(f); } else if (e.key === "Escape") { e.preventDefault(); quit(); } });
+      return h("div", { class: "st-save" }, h("div", { class: "st-save-form" }, inp,
+        h("button", { type: "button", class: "st-chip accent", "data-key": "mine-ok", onclick: () => finishNaming(f) }, t("stMineSaveGo")),
+        h("button", { type: "button", class: "st-chip", "data-key": "mine-cancel", onclick: quit }, t("stMineCancel"))),
+        n.error ? h("p", { class: "st-msg", role: "alert" }, n.error) : null);
+    }
+    const ask = (mode, name) => () => { st.naming = { mode, id: here ? here.id : null, name, error: null }; syncAnswer(); focusKey(mode === "remove" ? "mine-cancel" : "mine-name"); };
+    if (here) return h("div", { class: "st-save" }, h("span", { class: "st-saved" }, t("stMineSaved")(here.name)),
+      h("span", { class: "st-row2" },
+        h("button", { type: "button", class: "st-chip", "data-key": "mine-rename", onclick: ask("rename", here.name) }, t("stMineRename")),
+        h("button", { type: "button", class: "st-chip", "data-key": "mine-remove", onclick: ask("remove", here.name) }, t("stMineRemove"))));
+    return h("div", { class: "st-save" }, h("button", { type: "button", class: "st-chip accent", "data-key": "mine-save",
+      onclick: ask("save", st.pin.label || f.muni.name) }, t("stMineSave")));
+  }
+
+  // on the map: a named dot for every saved place except the one the pin stands on
+  const mineMarkers = () => { if (!st.mine) return []; const here = savedHere();
+    return st.mine.places.filter(p => !here || p.id !== here.id).map(p => ({ id: p.id, lat: p.lat, lon: p.lon, name: p.name, level: statusOf(p, ctx.feed()).level })); };
 
   // ---- finding a place: the bundled place list, coordinates, the device position, or a tap on the map ---------------
   function finder() {

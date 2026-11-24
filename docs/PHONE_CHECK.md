@@ -24,6 +24,9 @@ pages served over https; search and tapping the map work.
 | 5 | Drag with one finger; pinch; turn with two fingers | The map follows without long stops; note anything that stutters | |
 | 6 | Tap somewhere else on the map | The pin moves there and the three lines change | |
 | 7 | Pull the sheet up (the grip) and scroll it | The whole panel can be read; nothing is cut off at the sides | |
+| 7a | Tap "Lagre stedet", type a name, tap "Lagre" | The card says "Lagret som" with the name; the keyboard does not hide the field | |
+| 7b | Tap "Avslutt", open the app again | "Mine steder (1)" with the place, its level steps and one line; a line about Meteorologisk institutt under it | |
+| 7c | Tap "Slå på varsler på denne enheten" if it is offered | Either the browser asks for permission, or the app says that the news is shown in the app | |
 | 8 | Tap "Hva betyr dette?" on a warning | NVE's text under four headings, readable without zooming | |
 | 9 | Tap "Vis et syntetisk testvarsel" | The phone-alert picture, marked SYNTETISK TESTDATA; tap it to return | |
 | 10 | Tap "Avslutt", then a warning in the list | The ordinary map and the warning's details; back with the arrow | |

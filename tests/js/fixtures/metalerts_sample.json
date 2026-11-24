@@ -1,0 +1,789 @@
+{
+ "_note": "Retrieved 2026-11-24 from https://api.met.no/weatherapi/metalerts/2.0/all.json?county=34&geographicDomain=land (MetAlerts 2.0, GeoJSON beta; all 3 features it returned, coordinates rounded to 3 decimals). CC BY 4.0, MET Norway.",
+ "type": "FeatureCollection",
+ "lang": "no",
+ "lastChange": "2026-11-24T16:23:38+00:00",
+ "features": [
+  {
+   "geometry": {
+    "coordinates": [
+     [
+      [
+       8.927,
+       62.273
+      ],
+      [
+       9.255,
+       62.5
+      ],
+      [
+       9.683,
+       62.7
+      ],
+      [
+       9.417,
+       62.852
+      ],
+      [
+       9.121,
+       62.903
+      ],
+      [
+       8.843,
+       62.877
+      ],
+      [
+       8.784,
+       62.783
+      ],
+      [
+       8.219,
+       62.435
+      ],
+      [
+       7.846,
+       62.305
+      ],
+      [
+       7.527,
+       62.199
+      ],
+      [
+       7.359,
+       62.002
+      ],
+      [
+       7.391,
+       61.74
+      ],
+      [
+       7.721,
+       61.46
+      ],
+      [
+       7.706,
+       61.348
+      ],
+      [
+       7.808,
+       61.2
+      ],
+      [
+       7.641,
+       61.053
+      ],
+      [
+       6.459,
+       61.039
+      ],
+      [
+       6.366,
+       60.717
+      ],
+      [
+       7.201,
+       60.713
+      ],
+      [
+       7.096,
+       60.494
+      ],
+      [
+       6.767,
+       60.316
+      ],
+      [
+       6.669,
+       60.109
+      ],
+      [
+       6.691,
+       59.964
+      ],
+      [
+       7.001,
+       59.82
+      ],
+      [
+       7.045,
+       59.705
+      ],
+      [
+       7.564,
+       59.749
+      ],
+      [
+       7.667,
+       60.063
+      ],
+      [
+       7.947,
+       60.837
+      ],
+      [
+       8.564,
+       61.414
+      ],
+      [
+       8.574,
+       61.689
+      ],
+      [
+       8.501,
+       61.904
+      ],
+      [
+       8.782,
+       62.015
+      ],
+      [
+       8.804,
+       62.192
+      ],
+      [
+       8.927,
+       62.273
+      ],
+      [
+       8.927,
+       62.273
+      ]
+     ]
+    ],
+    "type": "Polygon"
+   },
+   "properties": {
+    "altitude_above_sea_level": 0,
+    "area": "Deler av fjellet i Sør-Norge",
+    "awarenessResponse": "Følg med",
+    "awarenessSeriousness": "Utfordrende situasjon",
+    "awareness_level": "2; yellow; Moderate",
+    "awareness_type": "2; snow-ice",
+    "ceiling_above_sea_level": 2743,
+    "certainty": "Likely",
+    "consequences": "Lokalt vanskelig kjøreforhold: Snøfokk gir stedvis redusert sikt og snø som pakker seg i veibanen. Veier kan bli stengt og kolonnekjøring kan bli innført på kort varsel. Kle deg etter forholdene: Snø og vind kan gjøre det vanskelig å bevege seg utendørs. ",
+    "contact": "https://www.met.no/kontakt-oss",
+    "county": [
+     "33",
+     "34",
+     "40",
+     "46",
+     "15",
+     "50"
+    ],
+    "description": "Det ventes lokal snøfokk på fjellovergangene på grunn av kraftig vind og snøvær. ",
+    "event": "blowingSnow",
+    "eventAwarenessName": "Kraftig snøfokk",
+    "eventEndingTime": "2026-11-15T08:00:00+00:00",
+    "geographicDomain": "land",
+    "id": "2.49.0.1.578.0.20261112114558.026",
+    "instruction": "Lokalt vanskelig kjøreforhold: Bruk riktige dekk og kjør etter forholdene. Beregn ekstra tid til transport og kjøring. Følg råd og sjekk status fra transportaktører. Sjekk veimeldinger på vegvesen.no/trafikk. Kle deg etter forholdene: Unngå unødvendig ferdsel på utsatte steder, og kle deg etter forholdene. ",
+    "municipality": [
+     "1506",
+     "1539",
+     "1563",
+     "1566",
+     "1578",
+     "3328",
+     "3330",
+     "3338",
+     "3432",
+     "3433",
+     "3434",
+     "3454",
+     "4036",
+     "4618",
+     "4619",
+     "4620",
+     "4621",
+     "4639",
+     "4641",
+     "4642",
+     "4643",
+     "4644",
+     "5021",
+     "5061"
+    ],
+    "resources": [
+     {
+      "description": "CAP file",
+      "mimeType": "application/xml",
+      "uri": "https://api.met.no/weatherapi/metalerts/2.0/all?cap=2.49.0.1.578.0.20261112114558.026"
+     },
+     {
+      "description": "Kart over Kraftig snøfokk, gult nivå, Deler av fjellet i Sør-Norge, 2026-11-14T08:00:00+00:00, 2026-11-15T08:00:00+00:00",
+      "mimeType": "image/png",
+      "uri": "https://slaps.met.no/cap-images/7efd91b3-b373-43a2-badd-0d7b41248278.png"
+     }
+    ],
+    "riskMatrixColor": "Yellow",
+    "severity": "Moderate",
+    "status": "Actual",
+    "title": "Kraftig snøfokk, gult nivå, Deler av fjellet i Sør-Norge, 2026-11-14T08:00:00+00:00, 2026-11-15T08:00:00+00:00",
+    "type": "Alert",
+    "web": "https://www.met.no/vaer-og-klima/ekstremvaervarsler-og-andre-farevarsler/vaerfenomener-som-kan-gi-farevarsel-fra-met/snofokk"
+   },
+   "type": "Feature",
+   "when": {
+    "interval": [
+     "2026-11-14T08:00:00+00:00",
+     "2026-11-15T08:00:00+00:00"
+    ]
+   }
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     [
+      [
+       11.84,
+       59.541
+      ],
+      [
+       12.452,
+       59.947
+      ],
+      [
+       12.687,
+       60.18
+      ],
+      [
+       12.721,
+       60.384
+      ],
+      [
+       12.687,
+       60.585
+      ],
+      [
+       12.525,
+       60.72
+      ],
+      [
+       11.76,
+       60.742
+      ],
+      [
+       11.124,
+       60.845
+      ],
+      [
+       10.708,
+       60.83
+      ],
+      [
+       9.871,
+       60.65
+      ],
+      [
+       9.257,
+       60.333
+      ],
+      [
+       9.141,
+       60.021
+      ],
+      [
+       9.301,
+       59.871
+      ],
+      [
+       9.541,
+       59.624
+      ],
+      [
+       9.785,
+       59.444
+      ],
+      [
+       9.952,
+       59.231
+      ],
+      [
+       10.114,
+       59.069
+      ],
+      [
+       10.367,
+       59.211
+      ],
+      [
+       10.476,
+       59.298
+      ],
+      [
+       10.714,
+       59.333
+      ],
+      [
+       11.361,
+       59.395
+      ],
+      [
+       11.84,
+       59.541
+      ],
+      [
+       11.84,
+       59.541
+      ]
+     ]
+    ],
+    "type": "Polygon"
+   },
+   "properties": {
+    "altitude_above_sea_level": 0,
+    "area": "Akershus, Oslo, Østfold, Vestfold,  nedre Buskerud og sørlige Innlandet",
+    "awarenessResponse": "Følg med",
+    "awarenessSeriousness": "Utfordrende situasjon",
+    "awareness_level": "2; yellow; Moderate",
+    "awareness_type": "2; snow-ice",
+    "ceiling_above_sea_level": 2743,
+    "certainty": "Likely",
+    "consequences": "Lokalt vanskelige kjøreforhold: Noen reiser vil kunne få lengre reisetid. Forsinkelser ved reise: Forsinkelser i flytrafikken og offentlig transport kan forekomme. ",
+    "contact": "https://www.met.no/kontakt-oss",
+    "county": [
+     "32",
+     "33",
+     "34",
+     "3",
+     "39",
+     "31"
+    ],
+    "description": "Fra torsdag morgen til torsdag kveld er det ventet omkring 5-15 cm snø. I høyereliggende områder kan det komme noe mer. Nær kysten kan en del av det komme som sludd. ",
+    "event": "snow",
+    "eventAwarenessName": "Snø",
+    "eventEndingTime": "2026-11-12T20:00:00+00:00",
+    "geographicDomain": "land",
+    "id": "2.49.0.1.578.0.20261111072845.042",
+    "instruction": "Lokalt vanskelige kjøreforhold: Beregn ekstra tid til transport og kjøring. Bruk riktige dekk og kjør etter forholdene. Sjekk veimeldinger på vegvesen.no/trafikk. Forsinkelser ved reise: Følg råd og sjekk status fra transportaktører. ",
+    "municipality": [
+     "0301",
+     "3103",
+     "3105",
+     "3112",
+     "3114",
+     "3116",
+     "3118",
+     "3120",
+     "3122",
+     "3201",
+     "3203",
+     "3205",
+     "3207",
+     "3209",
+     "3212",
+     "3214",
+     "3216",
+     "3218",
+     "3220",
+     "3222",
+     "3224",
+     "3226",
+     "3228",
+     "3230",
+     "3232",
+     "3234",
+     "3236",
+     "3238",
+     "3240",
+     "3242",
+     "3301",
+     "3303",
+     "3305",
+     "3310",
+     "3312",
+     "3314",
+     "3316",
+     "3318",
+     "3320",
+     "3332",
+     "3334",
+     "3336",
+     "3401",
+     "3403",
+     "3407",
+     "3411",
+     "3412",
+     "3413",
+     "3414",
+     "3415",
+     "3416",
+     "3417",
+     "3418",
+     "3419",
+     "3442",
+     "3443",
+     "3446",
+     "3447",
+     "3449",
+     "3901",
+     "3903",
+     "3905",
+     "3907",
+     "3909"
+    ],
+    "resources": [
+     {
+      "description": "CAP file",
+      "mimeType": "application/xml",
+      "uri": "https://api.met.no/weatherapi/metalerts/2.0/all?cap=2.49.0.1.578.0.20261111072845.042"
+     },
+     {
+      "description": "Kart over Snø, gult nivå, Akershus, Oslo, Østfold, Vestfold,  nedre Buskerud og sørlige Innlandet, 2026-11-12T04:00:00+00:00, 2026-11-12T20:00:00+00:00",
+      "mimeType": "image/png",
+      "uri": "https://slaps.met.no/cap-images/b0cabbff-43ab-4bca-94a4-d1fe9e099414.png"
+     }
+    ],
+    "riskMatrixColor": "Yellow",
+    "severity": "Moderate",
+    "status": "Actual",
+    "title": "Snø, gult nivå, Akershus, Oslo, Østfold, Vestfold,  nedre Buskerud og sørlige Innlandet, 2026-11-12T04:00:00+00:00, 2026-11-12T20:00:00+00:00",
+    "triggerLevel": "5cm/24h",
+    "type": "Update",
+    "web": "https://www.met.no/vaer-og-klima/ekstremvaervarsler-og-andre-farevarsler/vaerfenomener-som-kan-gi-farevarsel-fra-met/sno"
+   },
+   "type": "Feature",
+   "when": {
+    "interval": [
+     "2026-11-12T04:00:00+00:00",
+     "2026-11-12T20:00:00+00:00"
+    ]
+   }
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     [
+      [
+       10.313,
+       62.445
+      ],
+      [
+       9.637,
+       62.189
+      ],
+      [
+       8.251,
+       62.064
+      ],
+      [
+       8.395,
+       61.459
+      ],
+      [
+       8.352,
+       61.006
+      ],
+      [
+       8.063,
+       60.113
+      ],
+      [
+       7.632,
+       59.467
+      ],
+      [
+       8.073,
+       58.957
+      ],
+      [
+       9.401,
+       58.774
+      ],
+      [
+       9.682,
+       59.014
+      ],
+      [
+       10.048,
+       58.968
+      ],
+      [
+       10.412,
+       59.117
+      ],
+      [
+       10.601,
+       59.32
+      ],
+      [
+       10.767,
+       59.258
+      ],
+      [
+       10.854,
+       59.084
+      ],
+      [
+       11.108,
+       58.976
+      ],
+      [
+       11.207,
+       59.071
+      ],
+      [
+       11.317,
+       59.078
+      ],
+      [
+       11.462,
+       58.902
+      ],
+      [
+       11.557,
+       58.874
+      ],
+      [
+       11.703,
+       58.927
+      ],
+      [
+       11.84,
+       59.309
+      ],
+      [
+       11.719,
+       59.59
+      ],
+      [
+       11.874,
+       59.698
+      ],
+      [
+       11.99,
+       59.866
+      ],
+      [
+       12.208,
+       59.903
+      ],
+      [
+       12.479,
+       60.036
+      ],
+      [
+       12.578,
+       60.299
+      ],
+      [
+       12.658,
+       60.476
+      ],
+      [
+       12.323,
+       60.997
+      ],
+      [
+       12.766,
+       61.042
+      ],
+      [
+       12.943,
+       61.354
+      ],
+      [
+       12.205,
+       61.746
+      ],
+      [
+       11.672,
+       61.953
+      ],
+      [
+       11.261,
+       62.364
+      ],
+      [
+       10.313,
+       62.445
+      ],
+      [
+       10.313,
+       62.445
+      ]
+     ]
+    ],
+    "type": "Polygon"
+   },
+   "properties": {
+    "altitude_above_sea_level": 0,
+    "area": "Lavlandet og dalstrøk på Østlandet",
+    "awarenessResponse": "Følg med",
+    "awarenessSeriousness": "Utfordrende situasjon",
+    "awareness_level": "2; yellow; Moderate",
+    "awareness_type": "2; snow-ice",
+    "ceiling_above_sea_level": 2743,
+    "certainty": "Likely",
+    "consequences": "Lokalt vanskelige kjøreforhold: Det kan være lokalt vanskelige kjøreforhold. Transporttjenester kan også bli påvirket. ",
+    "contact": "https://www.met.no/kontakt-oss",
+    "county": [
+     "32",
+     "33",
+     "34",
+     "3",
+     "39",
+     "40",
+     "42",
+     "31"
+    ],
+    "description": "Det er fare for is på grunn av utbredt frysende tåke, og det kan komme lett underkjølt yr i perioder. Tåke og yr vil fryse til is på vegbanen, på kjøretøy og på andre gjenstander. Midt på dagen lørdag og søndag kan det stedvis bli mindre tåke og temperaturen vil komme over null, og faren dermen bli forbigående mindre.",
+    "event": "ice",
+    "eventAwarenessName": "Is",
+    "eventEndingTime": "2026-11-09T10:00:00+00:00",
+    "geographicDomain": "land",
+    "id": "2.49.0.1.578.0.20261106084108.024",
+    "instruction": "Lokalt vanskelige kjøreforhold: Beregn ekstra tid til transport og kjøring. Bruk riktige dekk og kjør etter forholdene. Følg utviklingen: Følg med på oppdaterte farevarsler. Sjekk veimeldinger på vegvesen.no/trafikk. ",
+    "municipality": [
+     "0301",
+     "3101",
+     "3103",
+     "3105",
+     "3107",
+     "3110",
+     "3112",
+     "3114",
+     "3116",
+     "3118",
+     "3120",
+     "3122",
+     "3124",
+     "3201",
+     "3203",
+     "3205",
+     "3207",
+     "3209",
+     "3212",
+     "3214",
+     "3216",
+     "3218",
+     "3220",
+     "3222",
+     "3224",
+     "3226",
+     "3228",
+     "3230",
+     "3232",
+     "3234",
+     "3236",
+     "3238",
+     "3240",
+     "3242",
+     "3301",
+     "3303",
+     "3305",
+     "3310",
+     "3312",
+     "3314",
+     "3316",
+     "3318",
+     "3320",
+     "3322",
+     "3324",
+     "3326",
+     "3328",
+     "3330",
+     "3332",
+     "3334",
+     "3336",
+     "3338",
+     "3401",
+     "3403",
+     "3405",
+     "3407",
+     "3411",
+     "3412",
+     "3413",
+     "3414",
+     "3415",
+     "3416",
+     "3417",
+     "3418",
+     "3419",
+     "3420",
+     "3421",
+     "3422",
+     "3423",
+     "3424",
+     "3425",
+     "3426",
+     "3427",
+     "3428",
+     "3429",
+     "3431",
+     "3432",
+     "3433",
+     "3434",
+     "3435",
+     "3436",
+     "3437",
+     "3438",
+     "3439",
+     "3440",
+     "3441",
+     "3442",
+     "3443",
+     "3446",
+     "3447",
+     "3448",
+     "3449",
+     "3450",
+     "3451",
+     "3452",
+     "3453",
+     "3454",
+     "3901",
+     "3903",
+     "3905",
+     "3907",
+     "3909",
+     "3911",
+     "4001",
+     "4003",
+     "4005",
+     "4010",
+     "4012",
+     "4014",
+     "4016",
+     "4018",
+     "4020",
+     "4022",
+     "4024",
+     "4026",
+     "4028",
+     "4030",
+     "4032",
+     "4034",
+     "4036",
+     "4211"
+    ],
+    "resources": [
+     {
+      "description": "CAP file",
+      "mimeType": "application/xml",
+      "uri": "https://api.met.no/weatherapi/metalerts/2.0/all?cap=2.49.0.1.578.0.20261106084108.024"
+     },
+     {
+      "description": "Kart over Is, gult nivå, Lavlandet og dalstrøk på Østlandet, 2026-11-06T15:00:00+00:00, 2026-11-09T10:00:00+00:00",
+      "mimeType": "image/png",
+      "uri": "https://slaps.met.no/cap-images/db2c9c4a-77e2-406f-adce-8249419d5943.png"
+     }
+    ],
+    "riskMatrixColor": "Yellow",
+    "severity": "Moderate",
+    "status": "Actual",
+    "title": "Is, gult nivå, Lavlandet og dalstrøk på Østlandet, 2026-11-06T15:00:00+00:00, 2026-11-09T10:00:00+00:00",
+    "type": "Alert",
+    "web": "https://www.met.no/vaer-og-klima/ekstremvaervarsler-og-andre-farevarsler/vaerfenomener-som-kan-gi-farevarsel-fra-met/is"
+   },
+   "type": "Feature",
+   "when": {
+    "interval": [
+     "2026-11-06T15:00:00+00:00",
+     "2026-11-09T10:00:00+00:00"
+    ]
+   }
+  }
+ ]
+}

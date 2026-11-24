@@ -5,7 +5,7 @@ KIUA-2003 (University of Inland Norway, autumn 2026) · Christian Lysenstøen an
 Official NVE flood and landslide warnings for the 46 municipalities of Innlandet, turned into a short
 Norwegian + English digest and shown in a map view for desktop and phone. An AI agent writes the plain-language explanation,
 code checks it against the source data, and a person approves it before anything reaches the phone.
-Public data only, no personal data. **Not an official warning service:** always check [varsom.no](https://www.varsom.no).
+Public data only, and the service stores no personal data (places a person saves stay in their own browser). **Not an official warning service:** always check [varsom.no](https://www.varsom.no).
 
 <img src="docs/img/desktop_gran.png" width="100%" alt="Desktop view: warning list, map of Gran municipality in orange, details panel with yellow, orange, yellow day chips and the summary">
 
@@ -78,6 +78,11 @@ a later day), whether the spot lies inside the area NVE has calculated for a flo
 registered nearby. Flood sizes are drawn as bands at street level in 3D. Nothing is simulated, a warning colour always
 covers a whole municipality, and "outside" is never called safe. Every explanation of a warning is NVE's own text.
 
+**My places:** a person saves spots under their own names (the cabin, their parents' home). Each shows NVE's level on a
+four-step scale and what is new since last time. The Meteorological Institute's danger warnings (snow, wind, rain, ice)
+are read live for the county and matched to the places on the device, with MET's own text. News is told once: in the app,
+and as a notification where the browser allows it. The places never leave the browser.
+
 <img src="docs/img/stand_hamar.png" width="100%" alt="Stand here at street level on the Hamar waterfront: NVE's calculated flood areas as blue bands between 3D buildings, the buildings in them marked, the short answer for the spot on the left and a compass of the warnings around on the right">
 
 What it shows, the rules it keeps, how it was checked and its data sources: [docs/APP.md](docs/APP.md).
@@ -97,7 +102,7 @@ python -m hazard eval                           # development set, template, fre
 python -m hazard eval --backend claude --max-total-usd 2
 python -m hazard eval --split heldout           # held-out set: final evaluation only
 python -m unittest discover -s tests -v         # 335 tests (2 skipped: the live test and the browser check)
-node --test tests/js/*.test.mjs                 # 68 tests of the app's logic (geometry, panel, layers)
+node --test tests/js/*.test.mjs                 # 166 tests of the app's logic (geometry, saved places, weather warnings, panel, layers)
 ```
 Each run writes `out/run_*/` with `items.json`, `draft.json`, `digest.md`, `digest.html` and `log.json` (attempts,
 checker problems, measured and assumed cost, fallback). Optional settings in the git-ignored `.env` (see
@@ -135,6 +140,9 @@ checker problems, measured and assumed cost, fallback). Optional settings in the
 - Not tested on a real phone ([`docs/PHONE_CHECK.md`](docs/PHONE_CHECK.md) is the list for doing it). The map has a
   scripted check in headless Chrome (`python scripts/check_map.py`), which reads what the map holds and does not judge
   how it looks. Licence terms for the map layers still have to be checked against the providers' own pages.
+- Alerts for saved places come while the app is open; a prototype without its own server cannot notify a closed phone,
+  and some phone browsers refuse system notifications from a plain page (the news is then shown in the app only).
+  Measured snow depth is not shown: NVE has six snow-depth stations in the county ([docs/APP.md](docs/APP.md)).
 - The scheduled live run has not yet been started by the schedule itself; the runs on record were started by a push or
   by hand ([`logs/live/`](logs/live/README.md)).
 - Meeting reports: 1 of at least 8 so far (`logs/meetings/`). White paper and tag `exam` by 3 Dec.

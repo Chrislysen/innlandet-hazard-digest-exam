@@ -58,8 +58,37 @@ Rules this mode keeps:
   phone would get, marked as archived or synthetic. "Show a synthetic test warning" does it in one press: it loads the
   synthetic situation (a warning that starts on the second day and rises on the third), puts the pin where it applies and
   shows the phone alert.
-- **Privacy:** the position and the search stay in the browser. The map services (Kartverket, NVE, OpenFreeMap) see
-  which part of the map is loaded, as with any web map.
+- **Privacy:** the position and the search stay in the browser. Places a person saves are kept in the browser's own
+  store on that device and are sent nowhere. The map services (Kartverket, NVE, OpenFreeMap) see which part of the map is
+  loaded, as with any web map; the Meteorological Institute sees a request for the county's warnings, which says nothing
+  about the places.
+
+### My places
+A person can save a spot under a name of their own (up to 12: the cabin, their parents' home) and follow it.
+
+- **On the first screen** every saved place has one row: NVE's level on a four-step scale (yellow 2, orange 3, red 4; the
+  lowest step when nothing at yellow or above applies; no step at all when the feed cannot say), the municipality, and one
+  line about the warning. The places are also on the map as named dots. A press goes to the place.
+- **What is new since last time** is told once per situation: a new warning, a raised or lowered level, a changed start
+  day or hazard, or a warning that has ended. A feed that cannot say is never news, and never makes a warning look as if
+  it had ended: what was last known is kept until the feed says something again.
+- **Alerts:** the news is always shown in the app, and as a system notification where the person has allowed it. That
+  works while the app is open. A prototype without its own server cannot notify a closed phone, and some phone browsers
+  refuse notifications from a plain page; the app then says that the news is shown in the app.
+- **Weather danger warnings** (snow, drifting snow, wind, rain, ice) are the Meteorological Institute's own, read live
+  for the whole county (`api.met.no`, MetAlerts 2.0, kept ten minutes) and matched to the places on the device. The
+  name of the event, the level, the period and the text are MET's. MET's test alerts and cancellations are left out. If
+  MET cannot be reached the app says "unable", never "none". These warnings apply now, whichever archived situation is
+  on the screen; in the synthetic situation a labelled example file takes MET's place, and every sentence about it says so.
+- **Kept on the device:** the places and what was last seen are in the browser's own store (`localStorage`), are never
+  sent anywhere, and are removed with "Remove the place" (asked twice). A browser that refuses to store says so, and the
+  places then last until the page is closed.
+- **How it was checked:** 66 tests of the saved-places rules and 22 of the reader for MET's answer (with three real
+  alerts for Innlandet from November 2026 as a fixture), 10 tests of the panel run under node, and the map check.
+- **Not shown: measured snow depth.** NVE's measurement service has six active snow-depth stations in Innlandet, in four
+  municipalities. Of the app's 1,306 named places, 75 lie within 30 km of one, and one station reported the same value
+  (106.2 cm) on every day from 14 to 24 November 2026. A number for 6 % of the places is not an answer for the county,
+  so it was left out; "a lot of snow" is told through MET's snow warning, which covers the whole county.
 
 How it was checked: municipality, inside or outside an area, and distance agree with an independent shapely
 calculation for 85 points and 595 checks, covering both sets of zones
@@ -69,7 +98,7 @@ every feed state (`tests/js/standui.test.mjs`). Three faults found while making 
 missing NVE layers at Otta (F27), landslides missing in the west (F28), a 3D view that broke on high ground (F29) and a
 verdict that ignored the smaller floods' areas (F30). The panel's own work is timed with `scripts/time_panel.mjs`.
 The map side has a scripted check in a real browser, `python scripts/check_map.py`: headless Chrome at desktop and phone
-size, with every outside service made unreachable, 28 and 33 checks (`logs/map_check.md`); it also runs on GitHub.
+size, with every outside service made unreachable, 29 and 34 checks (`logs/map_check.md`); it also runs on GitHub.
 The ordinary map uses the same two sets of NVE zones as "Stand here" and opens on the one NVE has for the municipality.
 Not yet done: a test on a real phone ([`docs/PHONE_CHECK.md`](PHONE_CHECK.md) is the list, with
 `python scripts/kiosk.py --lan` to open the app from a phone), and nothing automated judges how the map looks.
@@ -126,6 +155,7 @@ touched. Details and take URLs for recording: [`docs/DEMO.md`](DEMO.md).
 | Landslide susceptibility (jord- og flomskred) | NVE JordFlomskredAktsomhet map service, shown as NVE's map image (online, not stored) | Kilde: NVE |
 | Registered landslide events | NVE Skredhendelser map service (`scripts/fetch_landslide_data.py`) | Kilde: NVE |
 | Flood levels for Mjøsa | NVE report 3/2025, Table 1-1 | NVE |
+| Weather danger warnings | MET Norway, MetAlerts 2.0 (read live by the app, not stored) | Meteorologisk institutt; CC BY 4.0 |
 | Municipality outlines, base map | Kartverket | © Kartverket (base map tiles loaded online, not bundled) |
 | Terrain | Terrarium elevation tiles (AWS Open Data) | Tilezen Joerd; includes data from Kartverket |
 | Map library | MapLibre GL JS 4.7.1 (`app/vendor/`) | BSD-3-Clause |

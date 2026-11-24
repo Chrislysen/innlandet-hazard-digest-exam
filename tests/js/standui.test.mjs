@@ -10,6 +10,7 @@ const { h, fmtDay, fmtDayLong } = await import("../../app/js/util.js");
 const { prepare: preparePlaces } = await import("../../app/js/places.js");
 const { prepare: prepareSlides } = await import("../../app/js/landslide.js");
 const { createStand } = await import("../../app/js/standui.js");
+const { parseAlerts } = await import("../../app/js/weather.js");
 
 const day = (date, level) => ({ date, level });
 const warning = (id, name, hazard, days) => ({ id: `${id}-${hazard}`, municipality_id: id, municipality: name, hazard, days, max_level: Math.max(...days.map(d => d.level)),
@@ -27,21 +28,26 @@ const FEED = { status: "approved", covered_days: ["2023-08-10", "2023-08-11", "2
 const SYNTH = { status: "approved", label: "SYNTHETIC TEST DATA", covered_days: ["2026-10-28", "2026-10-29", "2026-10-30"],
   warnings: [warning("3403", "Hamar", "flood", [day("2026-10-29", 2), day("2026-10-30", 3)])] };
 
-function make(feed, lang = "nb") {
-  const seen = { notices: [], opened: [], demo: [], scenarios: 0, exits: 0 };
-  const state = { feed, lang };
+function make(feed, lang = "nb", stored = null, weather = undefined) {
+  // stored: what the browser holds of saved places; alerts: the system notifications the panel asked for
+  const seen = { notices: [], opened: [], demo: [], scenarios: 0, exits: 0, stored, refuseStore: false, alerts: [], alertState: "default", said: [], asked: 0 };
+  const state = { feed, lang, weather };
   const stand = createStand({
     view: { ok: false }, t: k => T[state.lang][k], lang: () => state.lang, feed: () => state.feed, hz: k => T[state.lang][k],
     zonesIndex: () => json("data/floodzones/index.json"), mjosa: () => json("data/mjosa.json"),
     loadZones: async id => json(`data/floodzones/${id}.geojson`), loadClimateZones: async id => json(`data/floodzones/climate/${id}.geojson`),
     levelChip: (d, o) => h("button", { type: "button", class: `day l${d.level}`, "data-key": o.key, onclick: o.onclick }, `${d.date} (${d.level})`),
     dayFactText: (w, d) => `${d}: ${w.hazard}`, fmtDay, fmtDayLong,
-    announce: () => {}, changed: () => {}, notify: m => seen.notices.push(m),
+    announce: m => seen.said.push(m), changed: () => {}, notify: m => seen.notices.push(m),
+    ...(weather === undefined ? {} : { weather: async () => { seen.asked++; return state.weather; } }),  // MET's warnings, as main.js hands them over
+    placeStore: { read: () => seen.stored, write: text => { if (seen.refuseStore) return false; seen.stored = text; return true; } },
+    alertState: () => seen.alertState, askAlerts: async () => { seen.alertState = "granted"; return "granted"; },
+    sendAlert: n => { seen.alerts.push(n); return seen.alertState === "granted"; },
     slide: () => ({ akt: false, events: false }), setSlide: () => {}, slides: async () => prepareSlides(json("data/landslide/events.json")),
     places: async () => preparePlaces(json("data/places.json")), openWarning: id => seen.opened.push(id),
-    scenario: () => (state.feed === SYNTH ? { title: "Syntetisk nivåendring", kind: "synthetic" } : { title: "Etter Hans, 10.–12. aug. 2023", kind: "archived" }),
+    scenario: () => (state.feed === SYNTH ? { title: "Syntetisk nivåendring", kind: "synthetic", slug: "synth" } : { title: "Etter Hans, 10.–12. aug. 2023", kind: "archived", slug: "hans" }),
     openScenarios: () => { seen.scenarios++; }, hasSynthetic: () => true, synthetic: async () => { state.feed = SYNTH; return true; },
-    demo: id => seen.demo.push(id), onExit: () => { seen.exits++; } });
+    demo: (id, name) => seen.demo.push(name ? `${id}:${name}` : id), onExit: () => { seen.exits++; } });
   return { stand, seen, state };
 }
 const A = () => ids.get("st-a"), B = () => ids.get("st-b");
@@ -233,4 +239,259 @@ test("outside the chosen flood's area but inside a bigger flood's: the sentence 
   assert.match(rows()[1], /innenfor området NVE har beregnet står under vann ved en 1000-årsflom\.$/);
   stand.close();
   assert.deepEqual(seen.notices, []);
+});
+
+// ---- my places ---------------------------------------------------------------------------------------------------------
+const key = k => ids.get("stand").querySelector(`[data-key="${k}"]`);
+const type = (k, text) => { const el = key(k); el.value = text; el.fire("input"); };
+const mine = () => A().querySelector(".st-mine");
+const news = () => A().querySelector(".st-news");
+const saved = seen => JSON.parse(seen.stored);
+// the same days as FEED, with nothing at yellow or above for Hamar
+const CALM = { status: "approved", covered_days: FEED.covered_days, warnings: [warning("3437", "Sel", "flood", [day("2023-08-11", 2)])] };
+async function saveHere(name) {
+  key("mine-save").click();
+  type("mine-name", name);
+  key("mine-ok").click();
+}
+
+test("a spot is saved under a name, is kept in the browser's store, and is listed on the first screen with its level", async () => {
+  const { stand, seen } = make(FEED);
+  await stand.open({ preset: "hamar" });
+  assert.equal(seen.stored, null);                                        // nothing is stored before the person asks for it
+  key("mine-save").click();
+  assert.equal(key("mine-name").value, "Hamar, ved Mjøsa");               // the name of the spot is offered, and can be changed
+  type("mine-name", "  Hytta   ved vannet ");
+  key("mine-ok").click();
+  assert.match(answer().textContent, /Lagret som «Hytta ved vannet»/);
+  assert.match(answer().textContent, /^Hytta ved vannet/);                // the card now carries the person's own name for the spot
+  const st = saved(seen);
+  assert.equal(st.places.length, 1);
+  assert.deepEqual([st.places[0].name, st.places[0].muni, st.places[0].muniName], ["Hytta ved vannet", "3403", "Hamar"]);
+  assert.equal(news(), null);                                             // the person is looking at it: nothing new to tell
+  assert.deepEqual(seen.alerts, []);
+  stand.close();
+  await stand.open({ blank: true });
+  assert.match(mine().textContent, /^Mine steder \(1\)/);
+  const row = mine().querySelector(".st-mine-row");
+  assert.match(row.textContent, /^Hytta ved vannetHamarRødt flomvarsel fra \S+ 10\. aug/);  // the highest level, from the first warned day
+  assert.equal(row.querySelector(".st-scale").getAttribute("aria-label"), "Nivå 4 av 4");
+  assert.equal(row.querySelectorAll(".on").length, 4);
+  assert.match(mine().textContent, /Stedene lagres bare i denne nettleseren på denne enheten, og sendes ikke til noen\./);
+  row.click();                                                            // a press goes to the place
+  await until(() => answer() && /Hytta ved vannet/.test(answer().textContent), "the saved place");
+  assert.match(answer().textContent, /Lagret som «Hytta ved vannet»/);
+  assert.equal(key("mine-save"), null);                                   // a saved spot is not offered for saving again
+});
+
+test("what is new for a saved place is told once, marked as an example, and a known situation is not news again", async () => {
+  const { stand, seen, state } = make(CALM);
+  await stand.open({ preset: "hamar" });
+  await saveHere("Hytta");
+  assert.equal(news(), null);
+  state.feed = SYNTH; stand.refresh();                                    // another situation: yellow from the second day, orange on the third
+  assert.match(news().textContent, /Nytt for stedene dine/);
+  assert.match(news().textContent, /Hytta SYNTETISK TESTDATA Oransje flomvarsel fra \S+ 29\. okt\./);
+  assert.equal(seen.alerts.length, 1);
+  assert.match(seen.alerts[0].title, /^SYNTETISK TESTDATA · Hytta · Hamar$/);
+  assert.match(seen.alerts[0].body, /^Oransje flomvarsel fra \S+ 29\. okt\.$/);
+  stand.refresh();                                                        // the same situation again: nothing more is sent
+  assert.equal(seen.alerts.length, 1);
+  assert.ok(news(), "the news stays on the screen until it is closed");
+  key("phone").click();                                                   // the phone alert carries the place's own name
+  assert.deepEqual(seen.demo, ["3403:Hytta"]);
+  key("news-close").click();
+  assert.equal(news(), null);
+  state.feed = CALM; stand.refresh();                                     // back to the first situation, which was already seen
+  assert.equal(news(), null);
+  assert.equal(seen.alerts.length, 1);
+  state.feed = FEED; stand.refresh();                                     // the same situation now has a warning for the place
+  assert.match(news().textContent, /Hytta ARKIVERT Rødt flomvarsel fra \S+ 10\. aug\./);
+  state.feed = CALM; stand.refresh();
+  assert.match(news().textContent, /Hytta ARKIVERT Varselet er over: ingen varsel på gult nivå eller høyere\./);
+  assert.equal(seen.alerts.length, 3);
+});
+
+test("a feed that says nothing is not news about a place, and never makes a warning look as if it had ended", async () => {
+  const { stand, seen, state } = make(FEED);
+  await stand.open({ preset: "hamar" });
+  await saveHere("Mamma og pappa");
+  state.feed = { status: "unable", text_nb: "Kan ikke avgjøre.", text_en: "Unable to determine." }; stand.refresh();
+  assert.equal(news(), null);
+  assert.deepEqual(seen.alerts, []);
+  stand.close();
+  await stand.open({ blank: true });
+  const row = mine().querySelector(".st-mine-row");
+  assert.match(row.textContent, /Mamma og pappaHamarKan ikke avgjøre om det er varsel her$/);
+  assert.equal(row.querySelector(".st-scale").getAttribute("aria-label"), "Kan ikke avgjøre om det er varsel her");
+  assert.equal(row.querySelectorAll(".on").length, 0);                    // no step of the scale is filled: not even the lowest
+  assert.doesNotMatch(mine().textContent, /Ingen varsel/);
+  state.feed = FEED; stand.refresh();                                     // the same warning is back: still nothing new
+  assert.equal(news(), null);
+  assert.deepEqual(seen.alerts, []);
+});
+
+test("saving refuses an empty name and a full list, shows a saved spot as saved, and says so when the browser will not store", async () => {
+  const { stand, seen } = make(CALM);
+  await stand.open({ preset: "hamar" });
+  key("mine-save").click();
+  type("mine-name", "   ");
+  key("mine-ok").click();
+  assert.match(answer().textContent, /Skriv et navn på stedet\./);
+  assert.equal(seen.stored, null);
+  key("mine-cancel").click();
+  assert.ok(key("mine-save"), "the form is closed and the spot can still be saved");
+  seen.refuseStore = true;
+  await saveHere("Hytta");
+  assert.match(A().textContent, /Nettleseren lar ikke appen lagre steder her\. De huskes bare til siden lukkes\./);
+  assert.match(answer().textContent, /Lagret som «Hytta»/);               // kept for as long as the page is open
+  stand.close();
+
+  // a full list: twelve places, then one more
+  const full = { v: 1, seen: {}, places: Array.from({ length: 12 }, (_, i) => ({ id: `p${i}`, name: `Sted ${i + 1}`, lat: 61.1 + i * 0.01, lon: 10.4, muni: "3405", muniName: "Lillehammer", added: null })) };
+  const b = make(CALM, "nb", JSON.stringify(full));
+  await b.stand.open({ preset: "hamar" });
+  await saveHere("Ett til");
+  assert.match(answer().textContent, /Du kan lagre 12 steder\. Fjern ett for å lagre et nytt\./);
+  assert.equal(JSON.parse(b.seen.stored).places.length, 12);
+  b.stand.close();
+
+  // a place outside the county cannot be saved: the button is not there
+  const c = make(CALM);
+  await c.stand.open({ lat: 59.9139, lon: 10.7522, raw: "59.9139,10.7522" });
+  assert.equal(key("mine-save"), null);
+  c.stand.close();
+});
+
+test("a saved place can be renamed, and is removed only after the person has confirmed", async () => {
+  const { stand, seen } = make(FEED);
+  await stand.open({ preset: "hamar" });
+  await saveHere("Hytta");
+  key("mine-rename").click();
+  assert.equal(key("mine-name").value, "Hytta");
+  type("mine-name", "Hytta på Hamar");
+  key("mine-ok").click();
+  assert.match(answer().textContent, /Lagret som «Hytta på Hamar»/);
+  assert.equal(saved(seen).places[0].name, "Hytta på Hamar");
+  key("mine-remove").click();
+  assert.match(answer().textContent, /Fjerne «Hytta på Hamar» fra stedene dine\?/);
+  assert.equal(saved(seen).places.length, 1);                             // asking is not removing
+  key("mine-cancel").click();
+  assert.equal(saved(seen).places.length, 1);
+  key("mine-remove").click();
+  key("mine-remove-yes").click();
+  assert.equal(saved(seen).places.length, 0);
+  assert.deepEqual(saved(seen).seen.hans || {}, {});                      // and what was seen for it is gone as well
+  assert.ok(key("mine-save"), "the spot can be saved again");
+  assert.match(seen.said[seen.said.length - 1], /«Hytta på Hamar» er fjernet\./);
+});
+
+test("with a pin down the saved places are a row of buttons, the one the pin stands on is marked, and English reads right", async () => {
+  const store = { v: 1, seen: {}, places: [
+    { id: "a", name: "Cabin", lat: 60.7945, lon: 11.0679, muni: "3403", muniName: "Hamar", added: null },
+    { id: "b", name: "Parents", lat: 61.7712, lon: 9.5352, muni: "3437", muniName: "Sel", added: null }] };
+  const { stand, seen } = make(FEED, "en", JSON.stringify(store));
+  await stand.open({ blank: true });
+  assert.equal(news(), null);                                             // on the first screen the news is part of the list
+  assert.equal(seen.alerts.length, 2);                                    // first sight of this situation: both places have a warning
+  const rows = mine().querySelectorAll(".st-mine-row").map(r => r.textContent);
+  assert.match(rows[0], /^CabinHamarNewARCHIVED Red flood warning from/);  // the highest level first, each marked as new and as an example
+  assert.match(rows[1], /^ParentsSelNewARCHIVED Yellow flood and landslide warning from/);
+  assert.match(mine().textContent, /Turn on alerts on this device/);
+  key("alerts-on").click();
+  await until(() => /Alerts are on and arrive while the app is open/.test(mine().textContent), "the alerts line");
+  key("mine:b").click();
+  await until(() => answer() && /Parents/.test(answer().textContent), "the place");
+  assert.match(answer().textContent, /Saved as "Parents"/);
+  assert.match(news().textContent, /New for your places.*Cabin ARCHIVED Red flood warning from/);   // the other place's news is still to be read
+  assert.doesNotMatch(news().textContent, /Parents/);                     // going to a place counts as having seen its news
+  assert.equal(key("mine:b").getAttribute("aria-pressed"), "true");
+  assert.equal(key("mine:a").getAttribute("aria-pressed"), "false");
+});
+
+// ---- the Meteorological Institute's danger warnings -------------------------------------------------------------------
+const HOUR = 3600000;
+const iso = ms => new Date(ms).toISOString();
+// a MET answer with one warning over the Hamar area, read by the app's own reader
+const metDoc = (over = {}) => ({ type: "FeatureCollection", lang: "no", lastChange: iso(Date.now()), features: [{ type: "Feature",
+  geometry: { type: "Polygon", coordinates: [[[10.9, 60.7], [11.3, 60.7], [11.3, 60.9], [10.9, 60.9], [10.9, 60.7]]] },
+  when: { interval: [iso(Date.now() - 2 * HOUR), iso(Date.now() + 20 * HOUR)] },
+  properties: { id: "met-1", event: "snow", eventAwarenessName: "Snø", awareness_level: "3; orange; Severe", status: "Actual", type: "Alert",
+    title: "Snø, oransje nivå", area: "Hedmarken", description: "MET-SITUASJON: 30 cm snø ventes.", consequences: "MET-KONSEKVENS: stengte veier.",
+    instruction: "MET-RÅD: la bilen stå.", ...over } }] });
+const live = doc => ({ kind: "live", alerts: parseAlerts(doc).alerts, at: Date.now() });
+const HYTTA = JSON.stringify({ v: 1, seen: {}, places: [
+  { id: "a", name: "Hytta", lat: 60.7945, lon: 11.0679, muni: "3403", muniName: "Hamar", added: null },
+  { id: "b", name: "Setra", lat: 61.7712, lon: 9.5352, muni: "3437", muniName: "Sel", added: null }] });
+
+test("MET's snow warning for a saved place is told once, stands on the place's line, and is shown with MET's own text", async () => {
+  const { stand, seen } = make(CALM, "nb", HYTTA, live(metDoc()));
+  await stand.open({ blank: true });
+  await until(() => /Meteorologisk institutt kl\./.test(mine().textContent), "MET's warnings");
+  const rows = mine().querySelectorAll(".st-mine-row").map(r => r.textContent);
+  assert.match(rows[0], /^HyttaHamarNyttIngen varsel på gult nivå eller høyereOransje farevarsel for snø fra Meteorologisk institutt, gjelder nå, til \S+ \d+\. \S+$/);
+  assert.match(rows[1], /^SetraSelNyttARKIVERT Gult flomvarsel fra/);     // outside MET's area: only NVE's warning, and no line about the weather
+  assert.doesNotMatch(rows[1], /Meteorologisk/);
+  assert.match(mine().textContent, /Farevarsler for vær er hentet direkte fra Meteorologisk institutt kl\. \d\d[.:]\d\d\. Farevarslene for vær gjelder nå, uavhengig av den arkiverte situasjonen som vises\./);
+  const sent = seen.alerts.filter(a => /Meteorologisk/.test(a.body));
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].title, "Hytta · Hamar");                           // a real warning from MET is not marked as an example
+  assert.match(sent[0].body, /^Oransje farevarsel for snø fra Meteorologisk institutt, gjelder nå, til /);
+  stand.refresh();                                                        // the same warning again is not news
+  await until(() => seen.asked === 2, "the second look");
+  await new Promise(r => setTimeout(r, 20));
+  assert.equal(seen.alerts.filter(a => /Meteorologisk/.test(a.body)).length, 1);
+  key("mine:a").click();
+  await until(() => answer() && /Hytta/.test(answer().textContent), "the place");
+  const r = answer().querySelectorAll(".st-ans").map(x => x.textContent);
+  assert.match(r[1], /^VærOransje farevarsel for snø fra Meteorologisk institutt, gjelder nå, til /);
+  const met = A().querySelector(".st-met").textContent;
+  assert.match(met, /^Farevarsel fra Meteorologisk institutt/);
+  assert.match(met, /Snø · oransje · gjelder nå, til /);
+  assert.match(met, /Hedmarken.*SituasjonenMET-SITUASJON: 30 cm snø ventes\..*Hva kan skjeMET-KONSEKVENS: stengte veier\..*Hva bør du gjøreMET-RÅD: la bilen stå\./);
+  assert.match(met, /Teksten er Meteorologisk institutts egen\. Kilde: Meteorologisk institutt \(CC BY 4\.0\)\.$/);
+  key("mine:b").click();                                                  // a place MET's warning does not cover says so
+  await until(() => answer() && /Setra/.test(answer().textContent), "the other place");
+  assert.match(answer().querySelectorAll(".st-ans").map(x => x.textContent)[1], /^VærIngen farevarsel fra Meteorologisk institutt for dette stedet nå\.$/);
+  assert.equal(A().querySelector(".st-met"), null);
+});
+
+test("when MET cannot be reached the app says so, on the list and for the spot, and never says there is no warning", async () => {
+  const { stand, seen } = make(CALM, "nb", HYTTA, { kind: "unable" });
+  await stand.open({ blank: true });
+  await until(() => /Kan ikke hente/.test(mine().textContent), "the failure");
+  assert.match(mine().textContent, /Kan ikke hente Meteorologisk institutts farevarsler nå\. Det er ikke det samme som at det ikke er noen\./);
+  assert.doesNotMatch(mine().textContent, /Ingen farevarsel fra Meteorologisk/);
+  assert.equal(seen.alerts.filter(a => /Meteorologisk/.test(a.body)).length, 0);
+  key("mine:a").click();
+  await until(() => answer() && /Hytta/.test(answer().textContent), "the place");
+  assert.match(answer().querySelectorAll(".st-ans").map(x => x.textContent)[1],
+    /^VærKan ikke avgjøre om Meteorologisk institutt har farevarsel her nå\. Det er ikke det samme som at det ikke er noe\.$/);
+});
+
+test("no warning from MET for the places is said as that, with the time it was fetched; an ended warning and a test from MET count as none", async () => {
+  const ended = metDoc(); ended.features[0].when.interval = [iso(Date.now() - 30 * HOUR), iso(Date.now() - 2 * HOUR)];
+  for (const doc of [{ type: "FeatureCollection", features: [] }, ended, metDoc({ status: "Test" })]) {
+    const { stand, seen } = make(CALM, "nb", HYTTA, live(doc));
+    await stand.open({ blank: true });
+    await until(() => /hentet kl\./.test(mine().textContent), "MET's answer");
+    assert.match(mine().textContent, /Ingen farevarsel fra Meteorologisk institutt for stedene dine nå \(hentet kl\. \d\d[.:]\d\d\)\./);
+    assert.equal(mine().querySelectorAll(".met").length, 0);
+    assert.equal(seen.alerts.filter(a => /Meteorologisk/.test(a.body)).length, 0);
+    stand.close();
+  }
+});
+
+test("in the synthetic situation the weather warnings are the labelled example, and every sentence about one says so", async () => {
+  const example = { kind: "example", alerts: parseAlerts(json("data/weather_example.json"), { baseMs: Date.now() }).alerts, at: Date.now() };
+  const { stand, seen } = make(SYNTH, "nb", HYTTA, example);
+  await stand.open({ blank: true });
+  await until(() => /syntetisk eksempel/.test(mine().textContent), "the example");
+  const row = mine().querySelectorAll(".st-mine-row").map(r => r.textContent).find(x => /^Hytta/.test(x));
+  assert.match(row, /SYNTETISK TESTDATA: Gult farevarsel for snø, gjelder nå, til /);
+  assert.doesNotMatch(row, /fra Meteorologisk institutt/);                // an example is never laid at MET's door
+  assert.match(mine().textContent, /Farevarslene for vær her er et syntetisk eksempel, ikke utstedt av Meteorologisk institutt\./);
+  const sent = seen.alerts.filter(a => /farevarsel for snø/.test(a.body));
+  assert.equal(sent.length, 1);
+  assert.match(sent[0].body, /^SYNTETISK TESTDATA: Gult farevarsel for snø, gjelder nå, til /);
 });

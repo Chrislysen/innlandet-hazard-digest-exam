@@ -14,6 +14,8 @@ import { createStand } from "./standui.js";
 import { parseStand } from "./standpoint.js";
 import { loadSlides, slidesInMunicipality } from "./landslide.js";
 import { loadPlaces } from "./places.js";
+import { STORE_KEY } from "./myplaces.js";
+import { parseAlerts } from "./weather.js";
 
 const S = {
   lang: "nb", feedInfo: null, bootError: null, slug: null, feed: null, loading: null, loadError: null,
@@ -67,10 +69,21 @@ async function boot() {
   stand = createStand({ view, t, lang: () => S.lang, feed: () => S.feed, zonesIndex: () => S.zonesIndex, mjosa: () => S.mjosa,
     loadZones, loadClimateZones, levelChip, dayFactText, fmtDay: (d, l) => fmtDay(d, l), fmtDayLong: (d, l) => fmtDayLong(d, l), hz,
     announce, changed: () => updateHash(), notify: showStandNotice,
+    // saved places stay in this browser; a browser that refuses storage gets a list that lasts until the page is closed
+    weather: loadWeather,
+    placeStore: { read: () => { try { return localStorage.getItem(STORE_KEY); } catch (e) { return null; } },
+      write: text => { try { localStorage.setItem(STORE_KEY, text); return true; } catch (e) { return false; } } },
+    alertState: () => (!("Notification" in window) || !window.isSecureContext ? "none" : Notification.permission),
+    askAlerts: async () => { try { return await Notification.requestPermission(); } catch (e) { return "denied"; } },
+    sendAlert: n => {  // a system notification where the person has allowed it; the same news is always on the screen as well
+      try { if ("Notification" in window && window.isSecureContext && Notification.permission === "granted") { new Notification(n.title, { body: n.body }); return true; } }
+      catch (e) { /* some phone browsers refuse this without a service worker */ }
+      return false;
+    },
     slide: () => S.slide, setSlide: (k, v) => { S.slide[k] = v; applyLandslide(); }, slides: ensureSlides,
     places: () => loadPlaces(getJSON), openWarning: id => { stand.close(); selectWarning(id, { focusDetails: true }); },
-    scenario: () => { const sc = ((S.feedInfo && S.feedInfo.index.scenarios) || []).find(x => x.slug === S.slug); return { title: sc ? stitle(sc) : "", kind: feedKind(S.feed) }; },
-    openScenarios: () => { renderDrawer(); $("drawer").showModal(); }, demo: id => openDemo(true, id),
+    scenario: () => { const sc = ((S.feedInfo && S.feedInfo.index.scenarios) || []).find(x => x.slug === S.slug); return { title: sc ? stitle(sc) : "", kind: feedKind(S.feed), slug: S.slug || "" }; },
+    openScenarios: () => { renderDrawer(); $("drawer").showModal(); }, demo: (id, name) => openDemo(true, id, name),
     hasSynthetic: () => !!syntheticScenario(), synthetic: async () => { const sc = syntheticScenario(); if (!sc) return false; await choose(sc.slug); return S.slug === sc.slug; },
     onExit: () => { S.home = "list"; view.framedId = null; syncMap(true); render(); updateHash(); } });
   if (q.get("debug") === "1") window.__farevarsel = { view, stand, state: S };  // for inspecting the page from the console
@@ -108,6 +121,29 @@ function openStandFromHash(q) {
   if (q.get("flood")) stand.setFlood(q.get("flood"));
   if (q.get("climate")) stand.setClimate(q.get("climate"));
   stand.open({ ...spec, raw: q.get("stand") });
+}
+
+// The Meteorological Institute's danger warnings for the county, read straight from MET. The request names the county and
+// nothing about the person or their places. An answer is kept for ten minutes; a failure is not kept, so the next look asks
+// again. In the synthetic situation the labelled example file takes MET's place.
+const MET_ALERTS = "https://api.met.no/weatherapi/metalerts/2.0/current.json?county=34";
+const metCache = { key: "", at: 0, value: null, pending: null };
+function loadWeather() {
+  const example = feedKind(S.feed) === "synthetic", key = `${example ? "example" : "live"}:${S.lang}`, now = Date.now();
+  if (metCache.key === key && metCache.value && now - metCache.at < 600000) return Promise.resolve(metCache.value);
+  if (metCache.key === key && metCache.pending) return metCache.pending;
+  const ask = (async () => {
+    const stopper = new AbortController(), timer = setTimeout(() => stopper.abort(), 8000);
+    try {
+      const doc = example ? await getJSON("data/weather_example.json", stopper.signal) : await getJSON(`${MET_ALERTS}${S.lang === "en" ? "&lang=en" : ""}`, stopper.signal);
+      const r = parseAlerts(doc, example ? { baseMs: now } : undefined);
+      return r.ok ? { kind: example ? "example" : "live", alerts: r.alerts, at: now } : { kind: "unable" };
+    } catch (e) { return { kind: "unable" }; }
+    finally { clearTimeout(timer); }
+  })();
+  metCache.key = key; metCache.value = null; metCache.pending = ask;
+  ask.then(v => { if (metCache.pending === ask) { metCache.pending = null; metCache.value = v.kind === "unable" ? null : v; metCache.at = now; } });
+  return ask;
 }
 
 function showStandNotice(msg) {
@@ -856,7 +892,7 @@ function notification() {
 }
 
 // the alert for one municipality, as "Stand here" shows it for the chosen place; marked when the feed is an example
-function notificationFor(id) {
+function notificationFor(id, name) {
   const f = S.feed;
   if (!f || f.status !== "approved") return notification();
   const ws = f.warnings.filter(w => w.municipality_id === id);
@@ -865,11 +901,11 @@ function notificationFor(id) {
   const hzs = [...new Set(ws.map(x => hz(x.hazard).toLowerCase()))].join(S.lang === "nb" ? " og " : " and ");
   const kind = feedKind(f), mark = kind === "synthetic" ? `${t("synthetic")} · ` : kind === "archived" ? `${t("archived")} · ` : "";
   const body = `${t("highest")} ${colour(d)} (${top}), ${fmtDay(d.date, S.lang).replace(/\.$/, "")}. ${t("tap")}.`;  // "fre. 30. okt." already ends in a full stop
-  return { cls: "", title: `${mark}${w.municipality}: ${hzs}`, body: body[0].toUpperCase() + body.slice(1) };
+  return { cls: "", title: `${mark}${name ? `${name} · ` : ""}${w.municipality}: ${hzs}`, body: body[0].toUpperCase() + body.slice(1) };
 }
 
-function openDemo(notified, muniId) {
-  const dlg = $("demo"), now = new Date(), n = notified ? (muniId ? notificationFor(muniId) : notification()) : null;
+function openDemo(notified, muniId, name) {
+  const dlg = $("demo"), now = new Date(), n = notified ? (muniId ? notificationFor(muniId, name) : notification()) : null;
   const goApp = () => {  // focus the list, not the search box: that would open the keyboard on a phone
     dlg.close();
     if (stand && stand.active) return;

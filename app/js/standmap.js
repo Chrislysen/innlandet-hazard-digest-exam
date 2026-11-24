@@ -145,6 +145,7 @@ export function createStandMap(view, host) {
     safe(() => map.setMaxPitch(saved.maxPitch));
     safe(() => { if (pin) { pin.remove(); pin = null; } });
     safe(() => sm.setLabels([]));
+    safe(() => sm.setMine([]));
     view.mode = saved.mode;
     safe(() => map.setTerrain(saved.mode === "3d" ? { source: "dem", exaggeration: 1.0 } : null));
   };
@@ -394,6 +395,19 @@ export function createStandMap(view, host) {
     if (typeof marker._updateOpacity === "function") marker._updateOpacity = () => {};
     return marker;
   }
+  // the person's saved places: a small named dot each ({ id, lat, lon, name, level }); a press goes to the place
+  let mine = [];
+  sm.setMine = (items, go) => {
+    for (const m of mine) m.remove();
+    mine = !sm.on ? [] : (items || []).map(it => {
+      const el = document.createElement("button");
+      el.type = "button"; el.className = `st-mine-pin l${it.level}`;
+      el.innerHTML = '<i></i><b></b>';
+      el.lastChild.textContent = it.name;
+      el.addEventListener("click", e => { e.stopPropagation(); go(it.id); });
+      return always(new maplibregl.Marker({ element: el, anchor: "left", offset: [-12, 0], opacityWhenCovered: "1" })).setLngLat([it.lon, it.lat]).addTo(map);
+    });
+  };
   // labels for warned municipalities: items [{ lon, lat, name, word, level }] in priority order; overlapping ones are hidden.
   // They name whole municipalities, so they are on the map only when it is zoomed out far enough for that to mean anything;
   // close to the ground they would be nine more things to move on every frame.

@@ -2,7 +2,10 @@
 // with #selftest=1; nothing here is loaded otherwise). It drives the mode the way a person would and reads back what the
 // map holds: layers, paint values, the camera, the pin, what is left after leaving. The result is written into the page as
 // JSON. It makes no claim about how the map looks; that still takes eyes.
+import { STORE_KEY } from "./myplaces.js";
+
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+
 async function until(cond, ms = 8000) {
   const t0 = performance.now();
   while (performance.now() - t0 < ms) { try { if (cond()) return true; } catch (e) { /* not yet */ } await sleep(50); }
@@ -35,6 +38,11 @@ export async function run({ view, stand, state }) {
     const before = { fill: JSON.stringify(map.getPaintProperty("muni-fill", "fill-opacity")), pitch: map.getPitch(), maxPitch: map.getMaxPitch(), layers: map.getStyle().layers.length };
 
     // ---- into the mode at the Hamar waterfront, 200-year flood
+    // two saved places, as the browser's own store would hold them (taken out again at the end)
+    const ownStore = localStorage.getItem(STORE_KEY);
+    localStorage.setItem(STORE_KEY, JSON.stringify({ v: 1, seen: {}, places: [
+      { id: "t1", name: "Testhytta", lat: 61.7712, lon: 9.5352, muni: "3437", muniName: "Sel", added: null },
+      { id: "t2", name: "Testhjem", lat: 61.1153, lon: 10.4662, muni: "3405", muniName: "Lillehammer", added: null }] }));
     stand.setFlood("200");
     const opening = stand.open({ preset: "hamar" });
     // Read straight after the call, before the browser has had a turn to tell the map that its frame changed: opening the
@@ -45,6 +53,8 @@ export async function run({ view, stand, state }) {
     await opening;
     await moved();
     check("standing mode is on", stand.active && view.standing === true);
+    const dots = () => [...document.querySelectorAll(".st-mine-pin")].map(e => e.textContent).sort().join(", ");
+    check("the saved places are on the map as named dots", dots() === "Testhjem, Testhytta", dots());
     check("its layers and sources are there", OWN_LAYERS.filter(id => id !== "stand-flomakt").every(id => map.getLayer(id)) && ["stand-zones", "stand-bld", "stand-wet"].every(id => map.getSource(id)));
     const order = map.getStyle().layers.map(l => l.id);
     check("water is drawn under the buildings and over the base map", order.indexOf("topo") < order.indexOf("sz1000") && order.indexOf("sz1000") < order.indexOf("sz200")
@@ -133,7 +143,8 @@ export async function run({ view, stand, state }) {
     check("after leaving: no layer or source of the mode is left", OWN_LAYERS.every(id => !map.getLayer(id)) && OWN_SOURCES.every(id => !map.getSource(id)),
       [...OWN_LAYERS.filter(id => map.getLayer(id)), ...OWN_SOURCES.filter(id => map.getSource(id))].join(" "));
     check("after leaving: the ordinary map's paint is back", JSON.stringify(map.getPaintProperty("muni-fill", "fill-opacity")) === before.fill && map.getStyle().layers.length === before.layers && map.getMaxPitch() === before.maxPitch);
-    check("after leaving: no pin or label is left, and the flag is off", document.querySelectorAll(".st-pin, .st-label").length === 0 && !view.standing && !stand.active);
+    check("after leaving: no pin, label or saved-place dot is left, and the flag is off", document.querySelectorAll(".st-pin, .st-label, .st-mine-pin").length === 0 && !view.standing && !stand.active);
+    if (ownStore === null) localStorage.removeItem(STORE_KEY); else localStorage.setItem(STORE_KEY, ownStore);
     check("after leaving: the view is sound", sound());
     // in and out twice more: nothing piles up
     for (let i = 0; i < 2; i++) { await stand.open({ preset: "lillehammer" }); await moved(); stand.close(); await sleep(300); }

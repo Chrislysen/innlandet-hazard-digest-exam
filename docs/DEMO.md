@@ -3,13 +3,16 @@
 Draft running order. Rehearse with a timer; cut step 5 first if time is short.
 
 ## Before the session
-- `python scripts/check_map.py` (expect 28 of 28 and 33 of 33): the map side of "Stand here" in a headless browser.
+- `python scripts/check_map.py` (expect 29 of 29 and 34 of 34): the map side of "Stand here" in a headless browser.
 - A phone on the same network: `python scripts/kiosk.py --lan` prints the address to open; `docs/PHONE_CHECK.md` is the list.
-- `$env:PYTHONPATH = "src"`; `python -m unittest discover -s tests` (expect 335, 2 skipped) and `node --test tests/js/*.test.mjs` (expect 68).
+- `$env:PYTHONPATH = "src"`; `python -m unittest discover -s tests` (expect 335, 2 skipped) and `node --test tests/js/*.test.mjs` (expect 166).
 - `python -m hazard app run`, then read and `approve` each digest (the approval is real, not scripted), then
   `python -m hazard app export` and `python -m hazard app serve --lan`.
 - Open the app on the phone and on the laptop. Check the base map loads on the venue network; if not, open
   `#nomap=1` and say so.
+- "My places": save two or three places beforehand in the browser that will be shown (they are remembered there), one of
+  them in a municipality that has a warning in a situation you will switch to. Switching situation then shows the news
+  for the place; "Turn on alerts on this device" gives the system notification on a laptop.
 - Have `logs/failures.md`, the latest `eval/results/*/summary.md` and `out/demo.html` open in tabs.
 
 ## Running order
