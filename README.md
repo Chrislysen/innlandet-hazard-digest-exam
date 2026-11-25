@@ -70,7 +70,7 @@ free sentence gave to which day, and it could not do that reliably (finding F15)
 
 Rules are a screen, not a judge: the last rows are the measured reason a person approves every digest. The tables behind
 each number, the advisory AI judge and the two AI runs are in [docs/RESULTS.md](docs/RESULTS.md). Every failure, its cause
-and its repair is in [`logs/failures.md`](logs/failures.md) (F12 to F34).
+and its repair is in [`logs/failures.md`](logs/failures.md) (F12 to F35).
 
 ## The app in short
 The first screen asks "Where are you?" and answers for that spot: the warning for the municipality (also one that starts on
@@ -120,7 +120,7 @@ python -m hazard eval                           # development set, template, fre
 python -m hazard eval --backend claude --max-total-usd 2
 python -m hazard eval --split heldout           # held-out set: final evaluation only
 python -m unittest discover -s tests -v         # 501 tests (2 skipped: the live test and the browser check)
-node --test tests/js/*.test.mjs                 # 339 tests of the app's logic (geometry, saved places, weather, snow, river, avalanche, the install worker, panel, layers)
+node --test tests/js/*.test.mjs                 # 342 tests of the app's logic (geometry, saved places, weather, snow, river, avalanche, the install worker, panel, layers)
 ```
 Each run writes `out/run_*/` with `items.json`, `draft.json`, `digest.md`, `digest.html` and `log.json` (attempts,
 checker problems, measured and assumed cost, fallback). Optional settings in the git-ignored `.env` (see

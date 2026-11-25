@@ -445,3 +445,28 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
 - **Open:** the server takes "today" from its own clock, so one outside Norwegian time would be a day off around midnight;
   a warning MET re-issues under a new number is told again; "none now" for the weather at a place does not say when it
   was fetched (the first screen does).
+
+## F35 — the street view stopped for a moment at every press, release and mouse move — 2026-11-25
+- **Found:** by moving around the street view on a laptop (Intel built-in graphics, a 2116 px wide window): it felt as
+  if the map was buffering. Measured in the page the same day: the map library's own drawing took 5 to 6 ms a frame, yet
+  the page stopped for 50 to 240 ms now and then, most often in ground not seen before.
+- **Cause:** two things, both in how the map uses the graphics card.
+  1. Over terrain, the map library finds the ground under a point on the screen by reading a pixel back from the
+     graphics card, and the page waits until the card has drawn everything it was given: 25 to 50 ms each time on this
+     laptop. The library does it for every mouse move over the map, every press and release and every touch, to give the
+     event a position, also when nothing reads it; its scroll zoom does it for every step of the wheel.
+  2. Smoothed edges (multisampling) were on for screens of normal density. They show only on the edges of 3D buildings,
+     and they doubled the work of every frame: about 95 against 180 frames a second in the street view, measured
+     headless on the same graphics card.
+- **Repair:** `app/js/mapview.js` works an event's position out the first time something reads it (a press on the map
+  does, while the event is handled, so it gets the same point: checked to the last digit in the browser); one scroll
+  reuses the point it found while the pointer stays put; smoothed edges are off (`#aa=1` turns them on, `#lazy=0` turns
+  the first change off, both for measuring).
+- **After:** `scripts/measure_map_motion.mjs` sends the same drags and wheel zooms to a headless Chrome on this laptop's
+  graphics card, before and after, two rounds each ([`logs/map_motion.md`](map_motion.md)): frames over 33 ms 127
+  before, 0 after; long tasks 18 before (the longest 107 ms), 0 after; read-backs of the ground 180 before, 32 after
+  (the ones left are the library's own: it settles the camera on the ground when a move ends, and a scroll finds its
+  point once). The edges of buildings show small steps when enlarged; at normal size the difference is hard to see (two
+  pictures compared side by side). Three tests in `tests/js/mapview.test.mjs`.
+- **Open:** not measured on a phone, where the same read-back happened for every touch; a headless browser does not draw
+  with the screen, so how smooth it feels is judged in the ordinary browser.

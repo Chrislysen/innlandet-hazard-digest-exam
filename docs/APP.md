@@ -208,6 +208,8 @@ on NVE's stored zones (`tests/js/wet.test.mjs`); the panel itself is run without
 every feed state (`tests/js/standui.test.mjs`). Three faults found while making it general are in the failure log:
 missing NVE layers at Otta (F27), landslides missing in the west (F28), a 3D view that broke on high ground (F29) and a
 verdict that ignored the smaller floods' areas (F30). The panel's own work is timed with `scripts/time_panel.mjs`.
+How smoothly the street view follows the mouse is measured with `node scripts/measure_map_motion.mjs` on the computer's
+own graphics card, before and after the repair in F35 ([`logs/map_motion.md`](../logs/map_motion.md)).
 The map side has a scripted check in a real browser, `python scripts/check_map.py`: headless Chrome at desktop and phone
 size, with every outside service made unreachable, 34 and 39 checks (`logs/map_check.md`); it also runs on GitHub.
 The ordinary map uses the same two sets of NVE zones as "Stand here" and opens on the one NVE has for the municipality.

@@ -22,6 +22,42 @@ export function loadMunis() {  // fetched and parsed once; also used by the "Sta
   return munisP || (munisP = getJSON("data/municipalities.geojson").catch(() => { munisP = null; return null; }));
 }
 
+// Over terrain the map finds the ground under a point on the screen by reading a pixel back from the graphics card, and the
+// read makes the page wait until the card has drawn everything it was given: 25 to 50 ms each time on a laptop's built-in
+// graphics. MapLibre does it for every mouse move, press and release and every touch on the map, to give the event a
+// position, also when nothing reads that position; and its scroll zoom does it for every step of the wheel. Here an event's
+// position is worked out the first time something reads it. A press on the map reads it while the event is handled, before
+// anything has moved, so it gets the same point as before. During one scroll the point found is reused while the pointer
+// stays put (the zoom keeps that point under the pointer, so it would be found again). #lazy=0 leaves MapLibre's own way,
+// for measuring (scripts/measure_map_motion.mjs).
+export function lazyLngLat(find) {
+  let found = null;
+  const get = () => found || (found = find());
+  const ll = Object.create(maplibregl.LngLat.prototype);
+  for (const k of ["lng", "lat"]) {
+    Object.defineProperty(ll, k, { enumerable: true, get: () => get()[k], set: v => { get()[k] = v; } });
+  }
+  return ll;
+}
+export function askGroundOnlyWhenNeeded(map) {
+  const exact = map.unproject.bind(map);
+  map.unproject = point => {
+    const at = Array.isArray(point) ? [point[0], point[1]] : [point.x, point.y];  // the event may reuse its point object
+    return lazyLngLat(() => exact(at));
+  };
+  const scroll = map.scrollZoom && map.scrollZoom._tr;
+  if (!scroll || typeof scroll.unproject !== "function") return;
+  const ground = scroll.unproject.bind(scroll);
+  let last = null;
+  for (const ev of ["mousedown", "touchstart", "dragstart"]) map.on(ev, () => { last = null; });  // another gesture moves the map
+  scroll.unproject = point => {
+    const x = Array.isArray(point) ? point[0] : point.x, y = Array.isArray(point) ? point[1] : point.y, now = performance.now();
+    if (last && Math.abs(last.x - x) < 3 && Math.abs(last.y - y) < 3 && now - last.t < 400) { last.t = now; return last.ll; }
+    last = { x, y, t: now, ll: ground(point) };
+    return last.ll;
+  };
+}
+
 export function createMapView(host, onIssue) {
   const view = { ok: false, mode: "2d", munis: null, issues: new Set() };
   const issue = kind => {  // reported asynchronously, so the caller always has the returned view first
@@ -33,8 +69,10 @@ export function createMapView(host, onIssue) {
     // test switch for the failure path: #nomap=1 behaves as if WebGL could not start
     const hashQ = new URLSearchParams(location.hash.slice(1));
     if (hashQ.get("nomap") === "1") throw new Error("map disabled by #nomap=1");
-    // smooth edges on 3D buildings; dense phone screens do not need it. #aa=0 or #aa=1 overrides, for measuring the cost
-    const antialias = hashQ.get("aa") === "1" || (hashQ.get("aa") !== "0" && (window.devicePixelRatio || 1) < 2);
+    // Smoothed edges (multisampling) only show on the edges of 3D buildings, and on a laptop's built-in graphics they
+    // doubled the work of every frame in the street view (about 95 against 180 frames a second, measured on Intel graphics).
+    // So they are off; #aa=1 turns them on, for comparing.
+    const antialias = hashQ.get("aa") === "1";
     map = new maplibregl.Map({
       container: host, bounds: INNLANDET, fitBoundsOptions: { padding: 24 }, attributionControl: false,
       maxPitch: 60, pixelRatio: Math.min(window.devicePixelRatio || 1, 2), dragRotate: true,
@@ -77,6 +115,7 @@ export function createMapView(host, onIssue) {
   view.ok = true;
   view.map = map;
   view.demTiles = DEM;
+  if (new URLSearchParams(location.hash.slice(1)).get("lazy") !== "0") askGroundOnlyWhenNeeded(map);
   map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
   map.on("error", e => {
