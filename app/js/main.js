@@ -73,7 +73,7 @@ async function boot() {
   view =createMapView($("map-host"), kind => { S.mapIssues.add(kind); renderMapOverlay(); if (kind === "mapFailed") document.body.classList.add("no-map"); });
   stand = createStand({ view, t, lang: () => S.lang, feed: () => S.feed, zonesIndex: () => S.zonesIndex, mjosa: () => S.mjosa,
     loadZones, loadClimateZones, levelChip, dayFactText, fmtDay: (d, l) => fmtDay(d, l), fmtDayLong: (d, l) => fmtDayLong(d, l), hz,
-    announce, changed: () => updateHash(), notify: showStandNotice,
+    announce, changed: () => { updateHash(); renderTabs(); }, notify: showStandNotice,
     // saved places stay in this browser; a browser that refuses storage gets a list that lasts until the page is closed
     weather: loadWeather,
     can: name => !!S.lookups && S.lookups.has(name),  // what this site's own server can look up (nothing on plain file hosting)
@@ -153,7 +153,7 @@ function openStandFromHash(q) {
   if (q.get("day")) stand.setDay(q.get("day"));
   if (q.get("flood")) stand.setFlood(q.get("flood"));
   if (q.get("climate")) stand.setClimate(q.get("climate"));
-  stand.open({ ...spec, raw: q.get("stand"), label: q.get("name") || null });
+  stand.open({ ...spec, raw: q.get("stand"), label: q.get("name") || null, tab: q.get("tab") });
 }
 
 // The Meteorological Institute's danger warnings for the county, read straight from MET. The request names the county and
@@ -293,10 +293,14 @@ function bindStatic() {
   $("btn-2d").addEventListener("click", () => { view.setMode("2d"); renderMapOverlay(); });
   $("btn-3d").addEventListener("click", () => { view.setMode("3d"); renderMapOverlay(); });
   $("btn-reset").addEventListener("click", () => view.frame(S.warningId ? selected().municipality_id : null, true));
-  for (const id of ["btn-stand", "btn-stand-fab"]) $(id).addEventListener("click", () => stand.open({ blank: true }));
+  // the three tabs: the county's warnings, one place, the saved places. Each opens at its start.
+  $("tab-list").addEventListener("click", () => { if (stand.active) { stand.close(); return; } if (S.warningId) deselect(); });
+  $("tab-place").addEventListener("click", () => stand.home("place"));
+  $("tab-mine").addEventListener("click", () => stand.home("mine"));
+  $("btn-settings").addEventListener("click", () => { renderSettings(); $("settings").showModal(); });
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape" || e.defaultPrevented) return;
-    if ($("drawer").open || $("demo").open) return;  // dialogs close themselves
+    if ($("drawer").open || $("demo").open || $("settings").open) return;  // dialogs close themselves
     if (stand.active) { stand.close(); return; }
     if (S.listOpen) { S.listOpen = false; renderShell(); return; }
     if (S.warningId) deselect();
@@ -346,14 +350,26 @@ function updateHash() {
   if (S.frame) q.set("frame", "1");
   if (S.home === "list" && !(stand && stand.active)) q.set("home", "list");
   const sv = stand && stand.hashParam();
-  if (sv) { q.set("stand", sv); if (stand.day()) q.set("day", stand.day()); if (stand.flood()) q.set("flood", stand.flood()); if (stand.climate()) q.set("climate", "1"); }
+  if (sv) { q.set("stand", sv); q.set("tab", stand.tab()); if (stand.day()) q.set("day", stand.day()); if (stand.flood()) q.set("flood", stand.flood()); if (stand.climate()) q.set("climate", "1"); }
   history.replaceState(null, "", "#" + q.toString().replace(/%2C/gi, ","));
 }
 
-function langToggle() {
-  return h("div", { class: "lang", role: "group", "aria-label": t("language") },
+function langToggle(variant) {
+  return h("div", { class: `lang${variant ? ` ${variant}` : ""}`, role: "group", "aria-label": t("language") },
     ...["nb", "en"].map(l => h("button", { type: "button", "data-key": `lang:${l}`, lang: l, "aria-pressed": String(S.lang === l),
-      "aria-label": l === "nb" ? "Norsk" : "English", onclick: () => { S.lang = l; S.ev = null; render(); } }, l === "nb" ? "NO" : "EN")));
+      "aria-label": l === "nb" ? "Norsk" : "English", onclick: () => { S.lang = l; S.ev = null; render(); if ($("settings").open) renderSettings(`lang:${l}`); } },
+    l === "nb" ? "Norsk" : "English")));
+}
+
+// The tabs in the top bar say where the person is: the county's warnings, one place, or the saved places.
+function renderTabs() {
+  const cur = stand && stand.active ? stand.tab() : "list";
+  $("tabs").setAttribute("aria-label", t("tabsLabel"));
+  for (const [k, id, label] of [["list", "tab-list", "tabList"], ["place", "tab-place", "tabPlace"], ["mine", "tab-mine", "tabMine"]]) {
+    const b = $(id);
+    b.textContent = t(label);
+    if (cur === k) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  }
 }
 
 function stateBadge(f) {
@@ -367,11 +383,14 @@ function stateBadge(f) {
 function renderTop() {
   $("app-name").textContent = t("appName");
   const sc = S.feedInfo && S.feedInfo.index.scenarios.find(s => s.slug === S.slug);
-  $("scenario-title").textContent = sc ? stitle(sc) : "";
-  $("state-badge").replaceChildren(...[stateBadge(S.feed)].filter(Boolean));
-  $("lang-slot").replaceChildren(langToggle());
-  $("btn-drawer").textContent = isPhone() ? t("scenShort") : t("scenButton");
-  $("btn-drawer").setAttribute("aria-label", t("scenButton"));
+  // the situation on the screen is the button that changes it
+  const title = sc ? stitle(sc) : "";
+  $("btn-drawer").replaceChildren(h("span", { class: "vk" }, t("showingLabel")), h("span", { id: "scenario-title", class: "vt" }, title),
+    ...[stateBadge(S.feed)].filter(Boolean), h("span", { class: "chev", "aria-hidden": "true" }, "▾"));
+  $("btn-drawer").setAttribute("aria-label", `${t("scenButton")}. ${t("showingLabel")}: ${title}`);
+  $("btn-settings").setAttribute("aria-label", t("settings"));
+  $("btn-settings").title = t("settings");
+  renderTabs();
   $("q").placeholder = t("search");
   $("q").setAttribute("aria-label", t("search"));
   $("list-h").textContent = t("list");
@@ -910,8 +929,6 @@ function renderMapOverlay() {
   $("btn-reset").replaceChildren(h("span", { class: "ico", "aria-hidden": "true" }, "↺"), h("span", { class: "rt" }, t("reset")));
   $("btn-reset").setAttribute("aria-label", w ? t("resetLabel") : t("overviewLabel"));
   $("map-tools").setAttribute("aria-label", t("map"));
-  $("btn-stand").textContent = t("standBtn");
-  $("btn-stand-fab").textContent = `📍 ${t("standBtn")}`;
   $("terrain-note").hidden = view.mode !== "3d";
   $("terrain-note").textContent = t("terrainNote");
 }
@@ -921,9 +938,7 @@ function renderDrawer() {
   const fi = S.feedInfo;
   $("drawer-h").textContent = t("scenarios");
   $("drawer-close").textContent = t("close");
-  $("drawer-disclaimer").textContent = t("disclaimer");
   $("drawer-intro").textContent = t("scenIntro");
-  $("drawer-phone-h").textContent = t("scenPhone");
   const ol = $("scenarios");
   const scen = fi ? fi.index.scenarios : [];
   // three kinds, each under a line that says what it is: what NVE has out now, real warnings from before, and made test data
@@ -938,8 +953,6 @@ function renderDrawer() {
   }).filter(Boolean));
   if (!scen.length) ol.append(h("li", { class: "note" },
     "No exported runs. Run: python -m hazard app run, approve, then python -m hazard app export."));
-  $("btn-demo").textContent = t("demo");
-  $("btn-device").textContent = t("notifyDevice");
 }
 
 function notification() {
@@ -1001,23 +1014,52 @@ function openDemo(notified, muniId, name) {
   updateHash();
 }
 
-async function notifyDevice() {
-  const note = $("device-note");
-  note.hidden = false;
-  const n = notification();
-  if (!n) { note.textContent = "Nothing to notify for this scenario."; return; }
-  if (!("Notification" in window) || !window.isSecureContext) {
-    note.textContent = "This browser only allows real notifications on https or localhost. The on-screen notification is used instead.";
-    return;
-  }
-  const p = await Notification.requestPermission();
-  if (p !== "granted") { note.textContent = "Notification permission was not given."; return; }
-  new Notification(n.mark ? `${n.mark} · ${n.title}` : n.title, { body: n.body });
-  note.textContent = "Sent.";
+// a real alert on this device, for trying alerts out: what a phone would get for the place in view, or for the situation as a
+// whole (through the installed worker where there is one, which is what phone browsers ask for)
+async function notifyDevice(note) {
+  const target = stand && stand.demoTarget(), n = target ? notificationFor(target.id, target.name) : notification();
+  if (!n) { note.textContent = t("devNothing"); return; }
+  if (!("Notification" in window) || !window.isSecureContext) { note.textContent = t("devNoSupport"); return; }
+  if (Notification.permission !== "granted") { note.textContent = t("devDenied"); return; }
+  const sent = await notifyVia({ title: n.mark ? `${n.mark} · ${n.title}` : n.title, body: n.body });
+  note.textContent = t(sent ? "devSent" : "devNoSupport");
 }
 
-$("btn-demo").addEventListener("click", () => { $("drawer").close(); openDemo(true); });
-$("btn-device").addEventListener("click", notifyDevice);
+// ---- settings: language, the lookups that name a square, alerts on this device, the presenter's tools, about ----------------
+function renderSettings(focusKey) {
+  $("settings-h").textContent = t("settings");
+  $("settings-close").textContent = t("close");
+  const again = key => { renderSettings(key); };
+  const sec = (title, ...kids) => h("section", { class: "set-sec" }, h("h3", null, title), ...kids.filter(Boolean));
+  const note = h("p", { class: "small muted", role: "status" });
+  const squares = !!S.lookups && (S.lookups.has("snow") || S.lookups.has("avalanche")), on = squares && stand.snowOn();
+  const alerts = !("Notification" in window) || !window.isSecureContext ? "none" : Notification.permission;
+  const target = stand && stand.demoTarget();
+  $("settings-body").replaceChildren(
+    sec(t("language"), langToggle("light")),
+    squares ? sec(t("setSnowH"), h("p", { class: "small" }, t("stSnowConsent")),
+      h("div", { class: "lang light", role: "group", "aria-label": t("setSnowH") }, ...[false, true].map(v => h("button", { type: "button", "data-key": `set-snow:${v}`,
+        "aria-pressed": String(on === v), onclick: () => { if (on !== v) stand.setSnow(v); again(`set-snow:${v}`); } }, t(v ? "setOn" : "setOff"))))) : null,
+    sec(t("setAlertsH"), alerts === "default"
+      ? h("button", { type: "button", class: "tool", "data-key": "set-alerts", onclick: async () => {
+        try { await Notification.requestPermission(); } catch (e) { /* the state is read again below */ }
+        if (stand.active) stand.refresh();
+        again("set-test"); } }, t("stAlertsOn"))
+      : h("p", { class: "small" }, t(alerts === "granted" ? "stAlertsGranted" : alerts === "denied" ? "stAlertsDenied" : "stAlertsNone")),
+    alerts === "granted" ? h("button", { type: "button", class: "tool", "data-key": "set-test", onclick: () => notifyDevice(note) }, t("setAlertsTest")) : null, note),
+    sec(t("setDemoH"), h("p", { class: "small muted" }, t(target ? "setDemoPlace" : "setDemoNote")),
+      h("div", { class: "row" },
+        h("button", { type: "button", class: "tool", "data-key": "set-demo", onclick: () => { $("settings").close(); if (target) openDemo(true, target.id, target.name); else openDemo(true); } }, t("demo")),
+        syntheticScenario() ? h("button", { type: "button", class: "tool ghost", "data-key": "set-synth", onclick: () => { $("settings").close(); stand.showSynthetic(); } }, t("stSynthetic")) : null)),
+    sec(t("setAboutH"), h("p", { class: "small" }, t("disclaimer")),
+      h("details", { class: "drawer-research" }, h("summary", null, "Research notes (in English)"),
+        h("p", { class: "small" }, "Only digests a person has approved (", h("code", null, "python -m hazard approve"),
+          ") carry text here; runs at the human gate show as \"pending\" with no text. Evaluation results, stress tests and the failure log are in the repository: ",
+          h("code", null, "eval/"), ", ", h("code", null, "logs/stress/"), ", ", h("code", null, "logs/failures.md"), "."))));
+  if (focusKey) { const el = $("settings").querySelector(`[data-key="${focusKey}"]`) || $("settings-close"); el.focus(); }
+}
+
+$("settings-close").addEventListener("click", () => $("settings").close());
 $("drawer-close").addEventListener("click", () => $("drawer").close());
 $("demo").addEventListener("close", updateHash);
 $("demo-close").addEventListener("click", () => $("demo").close());

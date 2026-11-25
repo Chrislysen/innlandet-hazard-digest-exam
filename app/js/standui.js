@@ -57,6 +57,7 @@ export function createStand(ctx) {
     explain: null, areaOf: null,  // the warning whose explanation is open; the warning whose whole area the map shows
     climate: false, climateChosen: false, wantClimate: false,
     what: null,  // the topic whose explanation is open
+    tab: "place",  // the tab the panel belongs to: "place" (any spot) or "mine" (the saved places)
     reading: null, limitDraft: null, wseq: 0,  // the saved place being read; a snow limit being typed; the latest weather request
     open: new Set(),  // the topics whose details are unfolded (weather, river, snow, avalanche start folded)
     mine: null, news: [], naming: null, weather: null, snowOn: false, snow: new Map(), aval: new Map(),
@@ -90,6 +91,8 @@ export function createStand(ctx) {
   // ---- opening, closing, placing the pin ----------------------------------------------------------------------------
   api.open = guard(async spec => {
     if (st.active) return;
+    const s = spec || { blank: true }, chosen = s.tab === "place" || s.tab === "mine";
+    st.tab = chosen ? s.tab : "place";
     st.active = true; st.msg = null; st.query = ""; st.hidden = false; st.flomaktChosen = false; st.flomakt = false; st.zoom = "street";
     st.climate = false; st.climateChosen = false;
     $("stand").hidden = false;
@@ -102,12 +105,13 @@ export function createStand(ctx) {
     if (!st.munis) { st.msg = t("stNoOutlines"); renderAll(); return; }
     st.mine = parseStore(ctx.placeStore.read()); st.naming = null; st.weather = null;
     st.snowOn = !!(ctx.snow || ctx.avalanche) && !!ctx.snowChoice && ctx.snowChoice.read();  // one switch for the lookups that name the square
+    // the front door: the saved places where there are any, otherwise the search for a place
+    if (!chosen && !s.preset && !validLatLon(s.lat, s.lon) && st.mine.places.length) st.tab = "mine";
     syncMine();
     askWeather();
     renderAll();
-    const s = spec || { blank: true };
-    if (s.preset) { const p = PRESETS[s.preset]; await place(p.lat, p.lon, { key: s.preset, bearing: p.bearing, fly: true }); }
-    else if (validLatLon(s.lat, s.lon)) await place(s.lat, s.lon, { given: s.raw, label: cleanName(s.label) || null, fly: true });  // a shared link may carry a name: shown as text, cut to length
+    if (s.preset) { const p = PRESETS[s.preset]; await place(p.lat, p.lon, { key: s.preset, bearing: p.bearing, fly: true, tab: st.tab }); }
+    else if (validLatLon(s.lat, s.lon)) await place(s.lat, s.lon, { given: s.raw, label: cleanName(s.label) || null, fly: true, tab: st.tab });  // a shared link may carry a name: shown as text, cut to length
     else {  // no pin yet: the county from above, with the municipalities that have a warning
       st.day = st.day || defaultDay(ctx.feed(), null);
       if (sm) { sm.overview(padding()); applyMap(); }
@@ -117,7 +121,7 @@ export function createStand(ctx) {
     ctx.changed();
   });
 
-  api.close = () => {
+  api.close = (o = {}) => {
     if (!st.active) return;
     st.active = false; st.pin = null; st.facts = null; st.day = null; st.step = 0; st.wantStep = 0; st.seq++;
     leaveReading();
@@ -125,7 +129,7 @@ export function createStand(ctx) {
     $("stand").hidden = true;
     document.body.classList.remove("standing");
     $("shell").classList.remove("stand-on");
-    ctx.onExit();
+    if (!o.quiet) ctx.onExit();
   };
 
   api.hashParam = () => {
@@ -144,6 +148,27 @@ export function createStand(ctx) {
   // called every ten minutes while the page is open and in view: answers that are due are asked for again, so that a
   // warning, a snowfall or a rising river that arrives while the app is open is told
   api.tick = () => { if (!st.active) return; watchRivers(); watchSnow(); askWeather(); renderAll(); };
+
+  // The tabs in the top bar: which one the panel belongs to, and the way to the start of each ("place": find a spot; "mine":
+  // the saved places). A press on a tab goes to its start, also from a place that is open.
+  api.tab = () => (st.active ? st.tab : null);
+  api.home = guard(async tab => {
+    const want = tab === "mine" ? "mine" : "place";
+    if (st.active && !st.pin) { st.tab = want; st.msg = null; renderAll(); toTop(); ctx.changed(); return; }
+    if (st.active) api.close({ quiet: true });
+    await api.open({ blank: true, tab: want });
+  });
+  // the switch for snow depth and the avalanche warning, also from the settings
+  api.snowOn = () => (st.active ? st.snowOn : !!ctx.snowChoice && ctx.snowChoice.read());
+  api.setSnow = on => { if (st.active) setSnow(on); else if (ctx.snowChoice) { st.snowOn = on; ctx.snowChoice.write(on); } };
+  // the place whose phone alert the settings can show: the spot in view, where it has a warning in the situation shown
+  api.demoTarget = () => {
+    const f = st.facts;
+    if (!st.active || !st.pin || !f || st.busy || !f.muni) return null;
+    const o = outlook(ctx.feed(), f.muni.id);
+    return o.kind === "now" || o.kind === "later" ? { id: f.muni.id, name: (savedHere() || {}).name || null } : null;
+  };
+  api.showSynthetic = guard(async () => { if (!st.active) await api.open({ blank: true, tab: "place" }); if (st.active) await showSynthetic(); });
   api.setFlood = v => { const y = Number(v); if (ZONE_PERIODS.includes(y)) st.wantStep = y; };
 
   // the panel keeps the place it was scrolled to; a new spot, or the first screen, is read from the top
@@ -163,10 +188,12 @@ export function createStand(ctx) {
     st.pin = { lat, lon, key: o.key || null, given: o.given || null, label: o.key ? PRESETS[o.key][L() === "nb" ? "nb" : "en"] : o.label || null };
     st.msg = null; st.busy = true; st.orbitOff(); st.areaOf = null; st.explain = null; st.naming = null; st.river.pick = null; st.open.clear(); st.what = null;
     st.limitDraft = null; leaveReading(o.mine || null);
+    st.tab = o.tab || (o.mine ? "mine" : "place");
     if (st.zoom === "area" && o.fly) st.zoom = "street";
     if (sm) { sm.setPin(lat, lon, t("stPinTag")); if (o.fly) sm.flyTo(lat, lon, o.bearing ?? 0, padding(), st.zoom); else sm.recenter(lat, lon, padding()); }
     renderAll();
     toTop();
+    ctx.changed();
     const facts = await standFacts(lat, lon, st.munis, { zonesIndex: ctx.zonesIndex(), loadZones: ctx.loadZones, loadClimateZones: ctx.loadClimateZones });
     if (seq !== st.seq || !st.active) return;
     st.facts = facts; st.busy = false;
@@ -335,32 +362,33 @@ export function createStand(ctx) {
   }
 
   function renderHead() {
-    const a = $("st-a"), f = st.facts, ready = !!st.pin && !!f && !st.busy;
+    const a = $("st-a"), f = st.facts, ready = !!st.pin && !!f && !st.busy, mineTab = st.tab === "mine";
     const held = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.key;
     const kids = [];
     kids.push(h("div", { class: "st-title" },
       h("button", { type: "button", class: "st-grip", "data-key": "grip", "aria-expanded": String(st.expanded), "aria-label": t("sheet"),
         onclick: () => { st.expanded = !st.expanded; $("stand").classList.toggle("expanded", st.expanded); renderAll(); if (sm && st.pin) setTimeout(() => sm.recenter(st.pin.lat, st.pin.lon, padding()), 280); } },
       h("span", { class: "bar", "aria-hidden": "true" })),
-      h("h2", { id: "st-h" }, st.pin ? t("stTitle") : t("stWhere")),
-      h("button", { type: "button", class: "tool st-dark", "data-key": "exit", "aria-label": t("stExitLabel"), onclick: () => api.close() }, t("stExit"))));
+      h("h2", { id: "st-h" }, mineTab ? (st.mine && st.mine.places.length ? `${t("stMine")} (${st.mine.places.length})` : t("stMine")) : st.pin ? t("stTitle") : t("stWhere"))));
     if (st.msg) kids.push(h("p", { class: "st-msg", role: "status" }, st.msg));
     if (ready) kids.push(answerCard(f), newsBlock());
     else if (st.pin) kids.push(h("div", { class: "st-place st-busy", role: "status" }, h("b", { class: "st-name" }, st.pin.label || t("stPinned")),
       h("span", { class: "st-hint" }, t("stLooking")), h("span", { class: "st-bar", "aria-hidden": "true" })));
-    kids.push(finder());
-    if (!st.pin) {
-      kids.push(mineBlock());
+    if (!mineTab) kids.push(finder());
+    if (st.pin && !ready && mineTab) kids.push(mineBlock());
+    if (!st.pin && mineTab) {
+      kids.push(mineBlock(), feedStatus());  // the saved places, each with its level and what is new since it was last shown
+    } else if (!st.pin) {
+      kids.push(newsLink());
       kids.push(h("p", { class: "st-purpose" }, t("stPurpose")));
       kids.push(h("details", { class: "st-guide" }, h("summary", null, t("stGuide")),
         h("ul", { class: "plain" }, ...TOPICS.map(k => h("li", null, h("span", { class: "st-ico" }, icon(k)),
           h("span", null, h("b", null, t({ warn: "stAnsW", flood: "stAnsF", slide: "stAnsS", met: "stAnsM", river: "stAnsR", snow: "stAnsSnow", aval: "stAnsAval" }[k])), t("stWhat")[k]))))));
       kids.push(h("p", { class: "st-hint" }, ctx.view.ok ? t("stTap") : t("stNoMapHint")));
       kids.push(feedStatus());  // a feed that says nothing is said so on the first screen, before any place is chosen
-      kids.push(showing(null));
     } else if (ready) {
       const fold = (key, sec) => { if (sec && !unfolded(key)) { sec.hidden = true; sec.setAttribute("hidden", ""); } return sec; };
-      kids.push(mineBlock(), showing(f), warningSection(f), fold("met", metSection(f)), fold("river", riverSection(f)), fold("snow", snowSection(f)), fold("aval", avalSection(f)));
+      kids.push(mineTab ? mineBlock() : null, warningSection(f), fold("met", metSection(f)), fold("river", riverSection(f)), fold("snow", snowSection(f)), fold("aval", avalSection(f)));
     }
     a.replaceChildren(...kids.filter(Boolean));
     if (held) { const el = a.querySelector(`[data-key="${CSS.escape(held)}"]`); if (el && document.activeElement !== el) el.focus({ preventScroll: true }); }
@@ -446,34 +474,36 @@ export function createStand(ctx) {
         onclick: () => jumpTo(key) }, t(FOLDED.includes(key) && st.open.has(key) ? "stLess" : "stMore")) : null);
   }
 
+  // The rows come in three groups, because they answer for three different times: the warning belongs to the situation
+  // chosen in the top bar (today, or an archived or a made-up one), NVE's maps are the same whatever the situation, and the
+  // weather, the river, the snow and the avalanche warning are always today's.
+  function topicGroup(g, rows) {
+    const id = `st-grp-${g}`, tag = g === "warn" ? exampleTag() : null;
+    const sub = g === "warn" ? ctx.scenario().title : g === "maps" ? t("stGrpMapsSub") : t(isLive() ? "stGrpNowLive" : metExample() ? "stGrpNowExample" : "stGrpNowSub");
+    return h("div", { class: `st-grp ${g}`, role: "group", "aria-labelledby": id },
+      h("div", { class: "st-grp-head" }, h("b", { class: "st-grp-name", id }, t({ warn: "stGrpWarn", maps: "stGrpMaps", now: "stGrpNow" }[g])),
+        h("span", { class: "st-grp-sub" }, ...(tag ? [tag, " "] : []), sub || ""),
+        g === "warn" ? h("button", { type: "button", class: "st-grp-btn", "data-key": "scen", onclick: () => ctx.openScenarios() }, t("stGrpSwitch")) : null),
+      h("ul", { class: "st-ans-rows plain" }, ...rows.map(([key, label, r]) => topicRow(key, label, r))));
+  }
+
   function answerCard(f) {
-    const p = st.pin, rows = [["warn", t("stAnsW"), warningAnswer(f)], ["flood", t("stAnsF"), floodAnswer(f)], ["slide", t("stAnsS"), slideAnswer()],   // flood and landslide first: what the app is for
-      ["met", t("stAnsM"), metAnswer(f)], ["river", t("stAnsR"), riverAnswer(f)], ["snow", t("stAnsSnow"), snowAnswer(f)], ["aval", t("stAnsAval"), avalAnswer(f)]].filter(r => r[2]);
+    const p = st.pin, groups = [   // flood and landslide first: what the app is for
+      ["warn", [["warn", t("stAnsW"), warningAnswer(f)]]],
+      ["maps", [["flood", t("stAnsF"), floodAnswer(f)], ["slide", t("stAnsS"), slideAnswer()]]],
+      ["now", [["met", t("stAnsM"), metAnswer(f)], ["river", t("stAnsR"), riverAnswer(f)], ["snow", t("stAnsSnow"), snowAnswer(f)], ["aval", t("stAnsAval"), avalAnswer(f)]]],
+    ].map(([g, rows]) => [g, rows.filter(r => r[2])]).filter(([, rows]) => rows.length);
     return h("section", { class: "st-answer", "aria-labelledby": "st-ans-h" },
       h("div", { class: "st-ans-place", id: "st-ans-h" }, h("b", { class: "st-name" }, (savedHere() || {}).name || p.label || t("stPinned")),
         h("span", { class: "st-muni" }, f.muni ? t("stMuni")(f.muni.name) : t("stOutside")),
         h("span", { class: "st-coords" }, `${p.lat.toFixed(4)}° N, ${p.lon.toFixed(4)}° E`)),
-      h("ul", { class: "st-ans-rows plain" }, ...rows.map(([key, label, r]) => topicRow(key, label, r))),
+      ...groups.map(([g, rows]) => topicGroup(g, rows)),
       saveRow(f));
   }
   // replaces only the card, so a search being typed in the same panel is left alone
   function syncAnswer() {
     const old = $("st-a").querySelector(".st-answer");
     if (old && st.facts && st.pin && !st.busy) old.replaceWith(answerCard(st.facts));
-  }
-
-  // which situation the warnings come from (every feed in this prototype is an archived or synthetic example), with the way
-  // to change it and, where the place has a warning, the alert a phone would show for it
-  function showing(f) {
-    const sc = ctx.scenario(), o = f ? outlook(ctx.feed(), f.muni && f.muni.id) : null;
-    if (!sc.title) return null;
-    return h("div", { class: "st-showing" },
-      h("p", null, t("stShowing")(sc.title, sc.kind)),
-      h("div", { class: "st-row2" },
-        h("button", { type: "button", class: "st-chip", "data-key": "scen", onclick: () => ctx.openScenarios() }, t("stSwitch")),
-        sc.kind !== "synthetic" && ctx.hasSynthetic() ? h("button", { type: "button", class: "st-chip accent", "data-key": "synth", onclick: showSynthetic }, t("stSynthetic")) : null,
-        o && (o.kind === "now" || o.kind === "later") ? h("button", { type: "button", class: "st-chip", "data-key": "phone", onclick: () => ctx.demo(f.muni.id, (savedHere() || {}).name) }, t("stPhone")) : null,
-        !st.pin ? h("button", { type: "button", class: "st-chip", "data-key": "all", onclick: () => api.close() }, t("stAllWarnings")) : null));
   }
 
   // Loads the synthetic test situation, puts the pin where its warning applies unless it already is there, and shows the
@@ -952,6 +982,9 @@ export function createStand(ctx) {
     watchRivers(); watchSnow();
   }
 
+  const newsLink = () => (st.news.length && st.mine && st.mine.places.length ? h("div", { class: "st-row2" },
+    h("button", { type: "button", class: "st-chip accent", "data-key": "news-mine", onclick: () => api.home("mine") }, t("stNewsGo"))) : null);
+
   // With a pin down the news is a short block under the answer, one line per place; a press goes to the place. On the first
   // screen the same news is part of the list of places instead (mineBlock).
   function newsBlock() {
@@ -991,8 +1024,9 @@ export function createStand(ctx) {
   function mineBlock() {
     if (!st.mine) return null;
     const ps = st.mine.places;
-    const head = h("h3", { id: "st-mine-h" }, ps.length ? `${t("stMine")} (${ps.length})` : t("stMine"));
-    if (!ps.length) return st.pin ? null : h("section", { class: "st-mine", "aria-labelledby": "st-mine-h" }, head, h("p", { class: "st-hint" }, t("stMineHint")));
+    const head = st.pin ? h("h3", { id: "st-mine-h" }, t("stMineGo")) : null;  // on the start of the tab its heading is the panel's own
+    if (!ps.length) return st.pin ? null : h("section", { class: "st-mine", "aria-labelledby": "st-h" }, h("p", { class: "st-hint" }, t("stMineHint")),
+      h("div", { class: "st-row2" }, h("button", { type: "button", class: "st-chip accent", "data-key": "find-place", onclick: () => api.home("place") }, t("stMineFind"))));
     const now = statusesNow(), here = savedHere(), newsOf = (id, src) => st.news.find(n => n.id === id && n.src === src) || null;
     const isNew = id => st.news.some(n => n.id === id), met = Object.fromEntries(ps.map(p => [p.id, alertsFor(p.lat, p.lon)]));
     const worst = p => Math.max(now[p.id].level, met[p.id].length ? met[p.id][0].level : 0);
@@ -1000,8 +1034,8 @@ export function createStand(ctx) {
     if (st.pin) return h("section", { class: "st-mine compact", "aria-labelledby": "st-mine-h" }, head,
       h("div", { class: "st-row2" }, ...sorted.map(p => h("button", { type: "button", class: `st-chip st-mine-chip l${now[p.id].level}${known(now[p.id]) ? "" : " unk"}`, "data-key": `mine:${p.id}`,
         "aria-pressed": String(!!here && here.id === p.id), onclick: () => goMine(p) }, h("span", { class: "st-ans-dot", "aria-hidden": "true" }), p.name)),
-        h("button", { type: "button", class: "st-chip accent", "data-key": "mine-all", onclick: async () => { api.close(); await api.open({ blank: true }); } }, t("stMineAll"))));
-    return h("section", { class: "st-mine", "aria-labelledby": "st-mine-h" }, head,
+        h("button", { type: "button", class: "st-chip accent", "data-key": "mine-all", onclick: () => api.home("mine") }, t("stMineAll"))));
+    return h("section", { class: "st-mine", "aria-labelledby": "st-h" },
       h("ul", { class: "plain st-mine-list" }, ...sorted.map(p => { const s = now[p.id], n = newsOf(p.id, "nve"), as = met[p.id];
         return h("li", null, h("button", { type: "button", class: `st-mine-row l${s.level}${known(s) ? "" : " unk"}${isNew(p.id) ? " new" : ""}`, "data-key": `mine:${p.id}`, onclick: () => goMine(p) },
           scaleBar(s), h("span", { class: "st-mine-top" }, h("b", null, p.name), p.muniName ? h("span", { class: "st-mine-muni" }, p.muniName) : null,

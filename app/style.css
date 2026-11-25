@@ -827,3 +827,48 @@ body.standing .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1) h
 /* a saved place whose warning cannot be determined looks unknown on its button and on the map, not like one without a warning */
 .st-mine-chip.unk .st-ans-dot { border-style: dashed; border-color: #9aa7bd; }
 .st-mine-pin.unk i { border-style: dashed; border-color: #9aa7bd; }
+/* ---- the top bar: three tabs (where the person is), the situation shown (the button that changes it), settings ------------ */
+.tabs { display: flex; gap: 2px; padding: 3px; border: 1px solid #ffffff33; border-radius: 12px; background: #ffffff0d; }
+.tabs button { border: 0; background: transparent; color: #cbd5e1; font: inherit; font-size: .9rem; font-weight: 600; min-height: 38px; padding: 0 14px;
+  border-radius: 9px; cursor: pointer; white-space: nowrap; }
+.tabs button[aria-current="page"] { background: var(--teal); color: var(--ink); }
+@media (hover: hover) { .tabs button:not([aria-current="page"]):hover { background: #ffffff1a; color: #fff; } }
+.scen-btn { display: inline-flex; align-items: center; gap: 8px; max-width: min(420px, 34vw); }
+.scen-btn .vk { color: #b6c2d4; font-weight: 500; }
+.scen-btn .vt { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.scen-btn .badge, .scen-btn .chev { flex: none; }
+.scen-btn .chev { color: #b6c2d4; }
+.icon-btn { display: inline-grid; place-items: center; padding: 0; }
+@media (min-width: 760px) { .topbar .brand { flex: 0 1 auto; } .tabs { margin: 0 auto; } }
+@media (min-width: 760px) and (max-width: 1099px) { .scen-btn .vk, .scen-btn .badge { display: none; } }
+@media (max-width: 759px) {
+  .topbar { flex-wrap: wrap; }
+  .tabs { order: 5; flex: 1 1 100%; }
+  .tabs button { flex: 1 1 0; padding: 0 6px; font-size: .85rem; min-height: 36px; }
+  .scen-btn { max-width: 50vw; padding: 0 10px; }
+  .scen-btn .vk, .scen-btn .badge { display: none; }
+}
+/* settings: the same side panel as the situations */
+.lang.light { border-color: var(--line); background: var(--card); }
+.lang.light button { color: var(--muted); padding: 0 var(--s3); }
+.lang.light button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.settings .set-sec { padding: var(--s3) 0; border-top: 1px solid var(--line); display: grid; gap: var(--s2); justify-items: start; }
+.settings .set-sec:first-child { border-top: 0; padding-top: 0; }
+.settings .set-sec h3 { margin: 0; }
+.settings .set-sec p { margin: 0; }
+/* the short answer in three groups: the warning (the situation chosen in the top bar), NVE's maps, and what is always today */
+.st-grp { display: grid; gap: 2px; }
+.st-grp + .st-grp { margin-top: 2px; padding-top: 10px; border-top: 1px solid #3a4a6b; }
+.st-grp-head { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.st-grp-name { font-size: .84rem; color: #fff; }
+.st-grp-sub { flex: 1 1 8rem; min-width: 0; font-size: .78rem; color: #93a4c4; }
+.st-grp-btn { border: 1px solid #3a4a6b; background: transparent; color: var(--teal); font: inherit; font-size: .78rem; font-weight: 600; border-radius: 8px;
+  min-height: 32px; padding: 0 10px; cursor: pointer; }
+@media (hover: hover) { .st-grp-btn:hover { border-color: var(--teal); } }
+/* a phone: the app's name gives way to the situation shown; the tabs are a row of their own */
+@media (max-width: 759px) {
+  .brand-text { display: none; }
+  .brand { flex: none; }
+  .top-actions { flex: 1 1 auto; min-width: 0; justify-content: flex-end; }
+  .scen-btn { flex: 1 1 auto; max-width: none; justify-content: space-between; }
+}

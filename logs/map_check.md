@@ -1,6 +1,6 @@
 # Scripted check of the map in "Stand here"
 
-Written by `scripts/check_map.py` on 2026-11-24 19:34 UTC. Browser: Google Chrome 158.0.8127.37, headless, software rendering.
+Written by `scripts/check_map.py` on 2026-11-25 14:29 UTC. Browser: Google Chrome 158.0.8127.37, headless, software rendering.
 The page was served from this computer with a synthetic feed, and every address outside it was unreachable: no base map,
 no terrain, no building tiles, nothing asked of NVE. The checks are in `app/js/selftest.js`. They read what the map holds
 (layers, paint values, the camera, the pin, what is left after leaving); they do not judge how it looks.
@@ -52,14 +52,14 @@ no terrain, no building tiles, nothing asked of NVE. The checks are in `app/js/s
 
 | Check | Result | Read back |
 |---|---|---|
-| the map takes the new size of its frame at once when the mode opens | ok | map 512x590, frame 512x590 |
+| the map takes the new size of its frame at once when the mode opens | ok | map 512x544, frame 512x544 |
 | standing mode is on | ok |  |
 | the saved places are on the map as named dots | ok | Testhjem, Testhytta, Testnabo |
 | its layers and sources are there | ok |  |
 | water is drawn under the buildings and over the base map | ok | bg topo shade akt muni-fill z1000 z200 z20 sz1000 sl1000 sz200 sl200 sz20 sl20 muni-line muni-sel slides stand-warn-glow stand-warn stand-bld stand-wet |
 | 200-year flood: the 20- and 200-year areas are drawn, the 1000-year area is not | ok | 0.74 0.74 0 |
 | the view is sound (no number missing) | ok | zoom 16.3 pitch 56 |
-| the pin is in the middle of the free part of the map | ok | 0 px off; pin at 256,218 in 512x590, free part {"left":0,"right":0,"top":118,"bottom":271} |
+| the pin is in the middle of the free part of the map | ok | 0 px off; pin at 256,206 in 512x544, free part {"left":0,"right":0,"top":118,"bottom":250} |
 | the controls on the map lie between the panel and the compass | ok | controls 8-456, panel ends 504, compass starts 8 |
 | street level: zoom and tilt as asked | ok | zoom 16.30 pitch 56 |
 | no municipality labels close to the ground | ok | 0 |
@@ -73,11 +73,11 @@ no terrain, no building tiles, nothing asked of NVE. The checks are in `app/js/s
 | back at street level | ok | zoom 16.30, 0 px off |
 | Otta: the pin is in the middle and the view is sound | ok | 0 px off, zoom 16.3 |
 | Otta: NVE's calculation with a climate surcharge was chosen by itself | ok |  |
-| show the area: the middle of the municipality is in view and the map is zoomed out to it | ok | zoom 9.50, middle at 256,219, corners -421,699 610,-34 -98,-34 933,699 |
+| show the area: the middle of the municipality is in view and the map is zoomed out to it | ok | zoom 9.50, middle at 256,206, corners -448,705 603,-42 -91,-42 960,705 |
 | zoomed out to a municipality: its neighbours' labels are on the map | ok | 4 |
 | phone: every button on the map is inside the screen | ok | 7 buttons, widest right edge 440 of 512 |
-| phone: no button covers the pin | ok | pin at 250,313 |
-| phone: the sheet does not cover the pin | ok | sheet top 419, pin bottom 325 |
+| phone: no button covers the pin | ok | pin at 250,346 |
+| phone: the sheet does not cover the pin | ok | sheet top 440, pin bottom 358 |
 | phone: the page does not scroll sideways | ok | 512 of 512 |
 | phone: the short answer is the first thing in the sheet | ok |  |
 | on the first screen every saved place has its dot, and no name lies on another | ok | 3 dots, 2 names shown, 0 moved to the left, 1 dot only |

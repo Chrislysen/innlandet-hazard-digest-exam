@@ -19,10 +19,19 @@ tiles fail, the warning facts, summary and links stay usable. The lock-screen no
 ### Stand here, and landslides
 <img src="img/stand_hamar.png" width="100%" alt="Stand here at street level on the Hamar waterfront: buildings in 3D, NVE's calculated 200-year flood area as water, the buildings that touch it in dark blue, a bar to choose the flood size with the sentence 'Where you stand is inside the area NVE has calculated to be under water in a 200-year flood', the warning for the municipality on the left and a compass of the warnings around on the right">
 
-**Stand here** is the first screen of the app. It asks "Where are you?" and answers one question for any place in
-Innlandet: what is known about this exact spot? Search a place (1,306 place names, searched in the browser), tap the
-map, or use your position. A short answer comes first, one line each: the warning (also one that starts on a later day),
-the flood sentence, and landslides nearby. Then:
+**The top bar** has three tabs and two buttons. **Overview** is the list of the county's warnings beside the map.
+**A place** answers for any spot. **My places** lists the saved places and opens on one of them. A press on a tab goes
+to its start. The button with the situation's name ("Showing: ...") is the one control that changes which warnings are
+shown: today's straight from NVE, a real archived situation, or synthetic test data. **Settings** hold the language, the
+switch for snow depth and the avalanche warning, alerts on this device, the phone-alert demonstration and notes about the
+app. The app opens on My places when something is saved, otherwise on A place.
+
+**A place** asks "Where are you?" and answers one question for any place in Innlandet: what is known about this exact
+spot? Search a place (1,306 place names, searched in the browser), tap the map, or use your position. A short answer
+comes first, one row per topic, in three groups because each answers for a different time: **Warning** (the situation
+chosen in the top bar, named on the group with a button to change it), **Maps** (NVE's flood zones and registered
+landslides, the same whatever the situation) and **Right now** (the weather warning, the river, the snow and the
+avalanche warning: always today, also when an archived situation is shown). Then:
 - **The warning** for the municipality, per day, with the approved summary and a button to the full warning.
 - **"What does this mean?"** on each warning opens NVE's own text for that day under four plain headings: what the level
   means, what can happen, what you should do, and the situation. It is NVE's text, unchanged; the app and the model write
@@ -53,9 +62,9 @@ Rules this mode keeps:
 - **A marked building touches the area on the map.** That is two map layers lying on top of each other (NVE's area,
   building outlines from OpenStreetMap), not a statement about damage.
 - **With a broken or unapproved feed** the card says "unable to determine", never "no warning".
-- **Every situation in this prototype is an example.** The line under the answer names it (real archived warnings, or
-  synthetic test data), "Change situation" switches it, and "See the phone alert for this place" shows the alert a
-  phone would get, marked as archived or synthetic. "Show a synthetic test warning" does it in one press: it loads the
+- **Every situation but today's is an example.** The warning's group names it (real archived warnings, or synthetic
+  test data) and "Change" switches it. In Settings, "Show the phone alert" shows the alert a phone would get for the place
+  in view, marked as archived or synthetic, and "Show a synthetic test warning" does it in one press: it loads the
   synthetic situation (a warning that starts on the second day and rises on the third), puts the pin where it applies and
   shows the phone alert.
 - **Privacy:** the position and the search stay in the browser. Places a person saves are kept in the browser's own

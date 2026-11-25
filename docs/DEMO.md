@@ -5,13 +5,13 @@ Draft running order. Rehearse with a timer; cut step 5 first if time is short.
 ## Before the session
 - `python scripts/check_map.py` (expect 34 of 34 and 39 of 39): the map side of "Stand here" in a headless browser.
 - A phone on the same network: `python scripts/kiosk.py --lan` prints the address to open; `docs/PHONE_CHECK.md` is the list.
-- `$env:PYTHONPATH = "src"`; `python -m unittest discover -s tests` (expect 501, 2 skipped) and `node --test tests/js/*.test.mjs` (expect 336).
+- `$env:PYTHONPATH = "src"`; `python -m unittest discover -s tests` (expect 501, 2 skipped) and `node --test tests/js/*.test.mjs` (expect 339).
 - `python -m hazard app run`, then read and `approve` each digest (the approval is real, not scripted), then
   `python -m hazard app export` and `python -m hazard app serve --lan`.
 - Open the app on the phone and on the laptop. Check the base map loads on the venue network; if not, open
   `#nomap=1` and say so.
 - The app now opens on "I dag, direkte fra NVE" when it runs from `python -m hazard app serve` or the demonstration site.
-  If there is no warning today, switch to an archived situation ("Bytt situasjon") to show one; links with `#s=...` still
+  If there is no warning today, switch to an archived situation (the situation button in the top bar, "Viser: ...") to show one; links with `#s=...` still
   open the situation they name.
 - "My places": save two or three places beforehand in the browser that will be shown (they are remembered there), one of
   them in a municipality that has a warning in a situation you will switch to. Switching situation then shows the news
@@ -134,13 +134,14 @@ window at 16:9. Base `http://127.0.0.1:8765`; add `&lang=nb` for Norwegian.
 5. On a warning card press **What does this mean?**: NVE's own words on what the level means, what can happen and what
    to do. Say: none of this is written by the model. Then **Show the area the warning covers**: the whole municipality,
    because that is what an NVE warning covers.
-6. Press **Show a synthetic test warning** (under the answer): the banner turns to "SYNTHETIC TEST DATA", the pin goes to
+6. Open **Settings** (top right) and press **Show a synthetic test warning**: the banner turns to "SYNTHETIC TEST DATA", the pin goes to
    Hamar and the phone alert appears. Tap it. The answer reads "No warning on Wednesday ... Yellow flood warning on
    Thursday ... The highest level is orange, on Friday": a warning that is coming.
-Link parameters: `stand=` a preset, `lat,lon` or `1`; `flood=20|200|1000`; `climate=1`; `day=`; `lang=`.
+Link parameters: `stand=` a preset, `lat,lon` or `1`; `tab=place|mine`; `flood=20|200|1000`; `climate=1`; `day=`; `lang=`.
 
-The app now opens on the question "Where are you?" (`/app/` or `/app/#s=<scenario>`): search or tap, then the short
-answer for the place: the warning (also one that starts on a later day), the flood sentence and landslides nearby. Under
-it, "Change situation" switches between the archived and synthetic scenarios, and "See the phone alert for this place"
-shows the alert a phone would get. Links with `w=`, `frame=1` or `notify=1` open as before; add `&home=list` to any
+The app opens on My places when something is saved, and otherwise on the question "Where are you?" (`/app/` or
+`/app/#s=<scenario>`): search or tap, then the short answer for the place in three groups: the warning in the situation
+shown, NVE's maps, and what is always today. The tabs in the top bar lead between the overview, a place and My places;
+the situation button ("Showing: ...") switches between today's, archived and synthetic situations; Settings show the
+phone alert for the place in view. Links with `w=`, `frame=1` or `notify=1` open as before; add `&home=list` to any
 other link to open on the list of warnings (for example `#s=truncated&home=list` for the broken-feed step).

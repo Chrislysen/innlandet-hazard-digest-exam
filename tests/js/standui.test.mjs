@@ -68,17 +68,21 @@ const answer = () => A().querySelector(".st-answer");
 const rows0 = () => answer().querySelectorAll(".st-ans")[0].textContent;
 const rows = () => answer().querySelectorAll(".st-ans").map(r => r.textContent);
 
-test("the first screen asks where you are and says which situation the warnings come from", async () => {
+test("the first screen asks where you are; a place's warning names the situation it comes from, with the way to change it", async () => {
   const { stand, seen } = make(FEED);
   await stand.open({ blank: true });
   assert.equal(stand.active, true);
-  assert.match(A().textContent, /Hvor er du\?/);
-  assert.match(A().textContent, /Viser: Etter Hans, 10\.–12\. aug\. 2023 \(ekte arkiverte varsler, ikke gjeldende\)/);
+  assert.equal(stand.tab(), "place");                                     // nothing saved: the front door is the search for a place
+  assert.match(A().textContent, /^Hvor er du\?/);
   assert.equal(answer(), null);                                           // no place yet, so no answer
   assert.ok(A().querySelector('[data-key="find"]'), "the search field is there");
-  A().querySelector('[data-key="scen"]').click();
+  assert.equal(key("exit"), null);                                        // the tabs in the top bar lead out, not a button in the panel
+  key("pre:hamar").click();
+  await until(() => answer(), "the place");
+  assert.equal(answer().querySelectorAll(".st-grp-head")[0].textContent, "VarselARKIVERT Etter Hans, 10.–12. aug. 2023Bytt");
+  key("scen").click();
   assert.equal(seen.scenarios, 1);
-  A().querySelector('[data-key="all"]').click();                          // "see all warnings" leaves the mode
+  stand.close();
   assert.equal(stand.active, false);
   assert.equal(seen.exits, 1);
   assert.deepEqual(seen.notices, []);
@@ -94,8 +98,7 @@ test("Hamar by the lake: the warning, with the higher level that comes the day a
   assert.match(r[2], /^Tidligere skredInnen 1 km: (1 registrert skred, i \d{4}|\d+ registrerte skred, det siste i \d{4}|ingen registrerte skred)\.$/);
   assert.match(answer().textContent, /Hamar, ved Mjøsa.*Hamar kommune/);
   assert.match(A().textContent, /Hamar: NVE varsler fare\./);            // the approved summary is shown under the facts
-  A().querySelector('[data-key="phone"]').click();
-  assert.deepEqual(seen.demo, ["3403"]);
+  assert.deepEqual(stand.demoTarget(), { id: "3403", name: null });      // the phone alert the settings show is this place's
   A().querySelector('[data-key="open:3403-flood"]').click();
   assert.deepEqual(seen.opened, ["3403-flood"]);
   // a larger flood: the sentence in the card follows the choice
@@ -207,20 +210,19 @@ test("'What does this mean?' shows NVE's own text for the chosen day under plain
 test("one press shows a synthetic test warning: the situation, a place it applies to, and the phone alert, all marked synthetic", async () => {
   const { stand, seen } = make(FEED);
   await stand.open({ blank: true });
-  A().querySelector('[data-key="synth"]').click();                         // from the first screen, before any place is chosen
+  await stand.showSynthetic();                                            // from the first screen, before any place is chosen
   await until(() => seen.demo.length === 1, "the phone alert");
   assert.deepEqual(seen.demo, ["3403"]);
   assert.match(answer().textContent, /Hamar, ved Mjøsa.*Hamar kommune/);    // the pin went to where the warning applies
   assert.match(rows()[0], /^Flom- og skredvarselIngen varsel onsdag 28\. oktober 2026\. Gult flomvarsel torsdag 29\. oktober 2026\. Høyeste nivå er oransje, fredag 30\. oktober 2026\.$/);
-  assert.match(A().textContent, /Viser: Syntetisk nivåendring \(syntetiske testdata, ikke et ekte varsel\)\./);
-  assert.equal(A().querySelector('[data-key="synth"]'), null);              // already in the synthetic situation: no button
+  assert.equal(answer().querySelectorAll(".st-grp-head")[0].textContent, "VarselSYNTETISK TESTDATA Syntetisk nivåendringBytt");
   stand.close();
 
   // from a place elsewhere: the pin moves to the municipality the synthetic warning is for
   const far = make(FEED);
   await far.stand.open({ preset: "lom" });
   assert.match(answer().textContent, /Lom kommune/);
-  A().querySelector('[data-key="synth"]').click();
+  await far.stand.showSynthetic();
   await until(() => far.seen.demo.length === 1, "the phone alert");
   assert.match(answer().textContent, /Hamar kommune/);
   far.stand.close();
@@ -282,7 +284,8 @@ test("a spot is saved under a name, is kept in the browser's store, and is liste
   assert.deepEqual(seen.alerts, []);
   stand.close();
   await stand.open({ blank: true });
-  assert.match(mine().textContent, /^Mine steder \(1\)/);
+  assert.equal(stand.tab(), "mine");                                      // something saved: the front door is the saved places
+  assert.match(A().textContent, /^Mine steder \(1\)Hytta ved vannet/);
   const row = mine().querySelector(".st-mine-row");
   assert.match(row.textContent, /^Hytta ved vannetHamarOransje flomvarsel fra \S+ 10\. aug, rødt \S+ 11\. aug$/);  // what starts when, then the highest level with its day
   assert.equal(row.querySelector(".st-scale").getAttribute("aria-label"), "Nivå 4 av 4");
@@ -308,8 +311,7 @@ test("what is new for a saved place is told once, marked as an example, and a kn
   stand.refresh();                                                        // the same situation again: nothing more is sent
   assert.equal(seen.alerts.length, 1);
   assert.ok(news(), "the news stays on the screen until it is closed");
-  key("phone").click();                                                   // the phone alert carries the place's own name
-  assert.deepEqual(seen.demo, ["3403:Hytta"]);
+  assert.deepEqual(stand.demoTarget(), { id: "3403", name: "Hytta" });   // the phone alert carries the place's own name
   key("news-close").click();
   assert.equal(news(), null);
   state.feed = CALM; stand.refresh();                                     // back to the first situation, which was already seen
@@ -633,7 +635,7 @@ test("today's warnings straight from NVE: the facts and NVE's own text are shown
   key("mine:a").click();
   await until(() => answer() && /Hytta/.test(answer().textContent), "the place");
   assert.match(rows[0], /Oransje flomvarsel/);
-  assert.match(A().textContent, /Viser: I dag, direkte fra NVE\./);
+  assert.equal(answer().querySelectorAll(".st-grp-head")[0].textContent, "VarselI dag, direkte fra NVEBytt");   // no example mark
   assert.match(A().textContent, /Ingen oppsummering: varselet er hentet direkte fra NVE, og en oppsummering vises først når en person har lest den\./);
   assert.doesNotMatch(A().textContent, /Hamar: NVE varsler fare\./);      // the summary text of the other feeds is nowhere
   assert.equal(A().querySelector(".st-sum"), null);
@@ -836,8 +838,9 @@ test("with a pin down, 'all my places' leads back to the first screen with the w
   assert.equal(mine().querySelectorAll(".st-mine-row").length, 0);        // a row of buttons here, not the list
   key("mine-all").click();
   await until(() => stand.active && !answer() && mine() && mine().querySelectorAll(".st-mine-row").length === 2, "the first screen");
-  assert.match(A().textContent, /Hvor er du\?/);
-  assert.equal(seen.exits, 1);                                            // through the ordinary way out and in again
+  assert.match(A().textContent, /^Mine steder \(2\)/);
+  assert.equal(stand.tab(), "mine");
+  assert.equal(seen.exits, 0);                                            // straight back to the list, not through the overview
 });
 
 // ---- reading a place: one row per topic ------------------------------------------------------------------------------------
@@ -1051,10 +1054,76 @@ test("an answer from a lookup is asked for again after a while, and what is type
 
 test("a saved place whose warning cannot be determined is marked as unknown on its button, not as having no warning", async () => {
   const { stand } = make({ status: "unable", text_nb: "Kan ikke avgjøre.", text_en: "Unable to determine." }, "nb", HYTTA);
-  await stand.open({ preset: "hamar" });
+  await stand.open({ blank: true });
   assert.ok(key("mine:a").classList.contains("unk"));
   stand.close();
   const b = make(CALM, "nb", HYTTA);
-  await b.stand.open({ preset: "hamar" });
+  await b.stand.open({ blank: true });
   assert.equal(key("mine:a").classList.contains("unk"), false);
+});
+
+// ---- the tabs, and the short answer in three groups ------------------------------------------------------------------------
+test("the tabs: a saved place is read under 'My places', any other spot under 'A place', and a tab opens at its start", async () => {
+  const { stand, seen } = make(CALM, "nb", HYTTA);
+  await stand.open({ blank: true });
+  assert.equal(stand.tab(), "mine");
+  assert.equal(key("find"), null);                                        // the search belongs to the other tab
+  key("mine:a").click();
+  await until(() => answer() && /Hytta/.test(answer().textContent), "the place");
+  assert.equal(stand.tab(), "mine");
+  assert.match(A().textContent, /^Mine steder \(2\)Hytta/);
+  assert.ok(key("mine:b"), "the other saved places are a press away");
+  assert.equal(key("find"), null);
+  await stand.home("place");
+  assert.equal(stand.tab(), "place");
+  assert.equal(answer(), null);                                           // the start of the tab: no place open
+  assert.match(A().textContent, /^Hvor er du\?/);
+  key("pre:lillehammer").click();
+  await until(() => answer() && /Lillehammer/.test(answer().textContent), "the spot");
+  assert.equal(stand.tab(), "place");
+  assert.equal(key("mine:a"), null);                                      // the saved places are under their own tab
+  await stand.home("mine");
+  assert.equal(stand.tab(), "mine");
+  assert.equal(answer(), null);
+  assert.equal(mine().querySelectorAll(".st-mine-row").length, 2);
+  await stand.home("mine");                                               // pressed again: still the list
+  assert.equal(mine().querySelectorAll(".st-mine-row").length, 2);
+  assert.equal(seen.exits, 0);                                            // moving between the tabs never passes through the overview
+  stand.close();
+  await stand.home("place");                                              // from the overview: the panel opens on the tab pressed
+  assert.equal(stand.active, true);
+  assert.equal(stand.tab(), "place");
+});
+
+test("'My places' with nothing saved says how to save a place and leads to the search; news leads the other way", async () => {
+  const { stand, state } = make(CALM, "nb", null);
+  await stand.open({ blank: true, tab: "mine" });
+  assert.equal(stand.tab(), "mine");
+  assert.match(mine().textContent, /finn stedet under «Et sted», og velg «Lagre stedet»/);
+  key("find-place").click();
+  await until(() => stand.tab() === "place" && key("find"), "the search");
+  key("pre:hamar").click();
+  await until(() => answer(), "the place");
+  await saveHere("Hytta");
+  await stand.home("place");
+  state.feed = SYNTH; stand.refresh();                                    // a warning for the saved place in another situation
+  key("news-mine").click();                                               // on the start of "A place" the news is a button to it
+  await until(() => stand.tab() === "mine", "the saved places");
+  assert.match(mine().textContent, /Nytt/);
+});
+
+test("the short answer comes in three groups: the warning with its situation, NVE's maps, and what is always today", async () => {
+  const { stand } = make(FEED, "nb", null, undefined, undefined, { stations: STATIONS, flow: flowAt(47.5) });
+  await stand.open({ preset: "hamar" });
+  await until(() => answer() && /m³\/s/.test(answer().textContent), "the flow");
+  assert.deepEqual(answer().querySelectorAll(".st-grp-head").map(x => x.textContent),
+    ["VarselARKIVERT Etter Hans, 10.–12. aug. 2023Bytt", "KartNVEs kart, de samme uansett situasjon", "Akkurat nåAlltid i dag, uansett situasjon"]);
+  assert.deepEqual(answer().querySelectorAll(".st-grp").map(g => g.querySelectorAll(".st-topic").map(r => r.querySelector("small").textContent)),
+    [["Flom- og skredvarsel"], ["Flomsone", "Tidligere skred"], ["Elva nå"]]);
+  stand.close();
+  const live = make({ ...FEED, status: "live" }, "en", null, undefined, undefined, { stations: STATIONS, flow: flowAt(47.5) });
+  await live.stand.open({ preset: "hamar" });
+  await until(() => answer() && /m³\/s/.test(answer().textContent), "the flow");
+  assert.deepEqual(answer().querySelectorAll(".st-grp-head").map(x => x.textContent),
+    ["WarningI dag, direkte fra NVEChange", "MapsNVE's maps, the same whatever the situation", "Right nowToday"]);
 });
