@@ -1,0 +1,82 @@
+{
+ "folder": "20261028_222423_claude_dev",
+ "respondents": 10,
+ "examples": [
+  {
+   "example": 1,
+   "case": "real-2019-07-25",
+   "item": "3433-flood",
+   "ai": 10,
+   "template": 0,
+   "like_gode": 0,
+   "no_answer": 0
+  },
+  {
+   "example": 2,
+   "case": "real-2023-04-13",
+   "item": "3447-landslide",
+   "ai": 10,
+   "template": 0,
+   "like_gode": 0,
+   "no_answer": 0
+  },
+  {
+   "example": 3,
+   "case": "real-2022-01-12",
+   "item": "3454-landslide",
+   "ai": 7,
+   "template": 3,
+   "like_gode": 0,
+   "no_answer": 0
+  },
+  {
+   "example": 4,
+   "case": "real-2025-03-04",
+   "item": "3435-landslide",
+   "ai": 10,
+   "template": 0,
+   "like_gode": 0,
+   "no_answer": 0
+  },
+  {
+   "example": 5,
+   "case": "real-2025-10-03",
+   "item": "3449-landslide",
+   "ai": 8,
+   "template": 2,
+   "like_gode": 0,
+   "no_answer": 0
+  },
+  {
+   "example": 6,
+   "case": "real-2019-04-27",
+   "item": "3454-landslide",
+   "ai": 8,
+   "template": 2,
+   "like_gode": 0,
+   "no_answer": 0
+  }
+ ],
+ "totals": {
+  "ai": 53,
+  "template": 7,
+  "like_gode": 0,
+  "no_answer": 0
+ },
+ "lean": {
+  "ai": 8,
+  "template": 0,
+  "neither": 2
+ },
+ "sign_test": {
+  "leaning_respondents": 8,
+  "tested": true,
+  "p_value": 0.0078125,
+  "p_fraction": "1/128"
+ },
+ "verdict": "AI version preferred",
+ "protocol_sha256_in_plan": "071db0ba98fe3f3714d3c74d2d606837503f71dec8fc72157f14e38a066909ba",
+ "protocol_sha256_now": "071db0ba98fe3f3714d3c74d2d606837503f71dec8fc72157f14e38a066909ba",
+ "protocol_unchanged": true,
+ "free_text_answers": 2
+}
