@@ -60,13 +60,14 @@
 \bibliographystyle{plainnat}
 \bibliography{references}
 
-\clearpage
 \appendix
+% The appendices are lettered in the order given here: A prompt log, B evaluation log, C meeting reports,
+% D index of the failure log, E departures from Compulsory 2, F supplementary detail. The letters in the file names
+% are older. appendix/D_context_files.tex and appendix/E_tables_figures.tex are generated as well and are not part of
+% the paper: the context files are in context/, the full tables in report/material/tables/ and docs/RESULTS.md.
 \InputIfFileExists{appendix/A_prompt_log}{}{\section{Prompt log}\label{app:prompts}}
 \InputIfFileExists{appendix/B_evaluation_log}{}{\section{Evaluation log: raw output of one full evaluation run}\label{app:evallog}}
 \InputIfFileExists{appendix/C_meeting_reports}{}{\section{Meeting reports}\label{app:meetings}}
-\InputIfFileExists{appendix/D_context_files}{}{\section{Context files}\label{app:context}}
-\InputIfFileExists{appendix/E_tables_figures}{}{\section{Full tables and figures}\label{app:tables}}
 \InputIfFileExists{appendix/F_failure_index}{}{\section{Index of the failure log}\label{app:failures}}
 \clearpage
 \InputIfFileExists{appendix_written/G_departures}{}{}

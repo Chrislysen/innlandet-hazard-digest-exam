@@ -45,6 +45,10 @@ Compulsory 2 is frozen in the public repo at tag
   counts of false all-clear, wrong facts and published runs are 0 (F39).
 - **2 Dec 2026, new workflow step observed on GitHub:** the step "Development and stress evaluation (template backend, free)"
   passed on Linux and Windows in run 46925869220 (commit `8978238`); evidence in `logs/ci/F39_run_46925869220.txt`.
+- **2 Dec 2026, white paper shortened:** the appendix holds the three logs the course brief requires (prompt log, raw output
+  of one evaluation run, meeting reports), the index of the failure log, the departures from Compulsory 2 and the
+  supplementary detail the main text points to. The copies of the context files and the full tables and figures are no
+  longer part of the paper; they are in `context/`, `report/material/tables/`, `report/appendix/` and `docs/RESULTS.md`.
 - **2 Dec 2026, white paper:** its sources (`report/main.tex`, `report/sections/`, `report/floats/`), the generated and the
   written appendices, the generators (`scripts/make_paper_material.py`, `scripts/make_paper_appendix.py`,
   `scripts/figures_to_pdf.py`) and the build (`scripts/build_paper.py`) are in the repository; the Compulsory 2 report is in

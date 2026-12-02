@@ -103,7 +103,7 @@ fetched.
 | `tests/` | unit and integration tests; `tests/js/` for the app's geometry |
 | `report/material/` | tables, figures and numbers generated from the result files (`scripts/make_paper_material.py`) |
 | `report/main.tex`, `report/sections/`, `report/floats/` | the white paper's sources; `report/main.pdf` is built with `scripts/build_paper.py` |
-| `report/appendix/` | the paper's generated appendices, written from the logs by `scripts/make_paper_appendix.py` |
+| `report/appendix/` | appendix files written from the logs by `scripts/make_paper_appendix.py`. The paper includes the prompt log, the evaluation log, the meeting reports and the index of the failure log. The copies of the context files (`D_context_files.tex`) and the full tables and figures (`E_tables_figures.tex`) are generated too and are not part of the paper |
 | `report/appendix_written/` | the paper's appendices written by hand |
 | `report/compulsory2/` | the Compulsory 2 report |
 | `scripts/figures_to_pdf.py` | turns the SVG figures of `report/material/figures/` into PDF for the paper (needs PyMuPDF) |
