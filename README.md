@@ -66,7 +66,10 @@ free sentence gave to which day, and it could not do that reliably (finding F15)
 | The same kinds of fault in forms nobody had tuned on | 51,156 of 82,361, then 34,902 of 82,361 |
 | Meaning-level faults the checker catches | 0 of 22,532 |
 | Labels checked by a second person | 0 of 38 cases, 0 of 66 sentences |
-| AI text against the template (blind rating), reader test, held-out set | not done yet |
+| Held-out set, run once on 2 Dec (template backend): outcome as expected | 10 of 10 |
+| Held-out set: wrong, missing or extra facts shown in a digest | 0 of 333 |
+| Held-out checker sentences: bad ones accepted, good ones rejected | 2 of 4, 1 of 2 |
+| AI text against the template (blind rating), reader test, held-out set with the AI backend | not done yet |
 
 Rules are a screen, not a judge: the last rows are the measured reason a person approves every digest. The tables behind
 each number, the advisory AI judge and the two AI runs are in [docs/RESULTS.md](docs/RESULTS.md). Every failure, its cause
@@ -119,7 +122,7 @@ python -m hazard demo                                              # every stage
 python -m hazard eval                           # development set, template, free
 python -m hazard eval --backend claude --max-total-usd 2
 python -m hazard eval --split heldout           # held-out set: final evaluation only
-python -m unittest discover -s tests -v         # 501 tests (2 skipped: the live test and the browser check)
+python -m unittest discover -s tests -v         # 522 tests (2 skipped: the live test and the browser check)
 node --test tests/js/*.test.mjs                 # 342 tests of the app's logic (geometry, saved places, weather, snow, river, avalanche, the install worker, panel, layers)
 ```
 Each run writes `out/run_*/` with `items.json`, `draft.json`, `digest.md`, `digest.html` and `log.json` (attempts,
@@ -150,9 +153,10 @@ checker problems, measured and assumed cost, fallback). Optional settings in the
 - Not yet measured: whether the AI text is more useful than the template. A blind rating protocol is proposed
   ([`eval/compare/PROTOCOL.md`](eval/compare/PROTOCOL.md)) but not yet agreed; no ratings yet. The reader test has no
   participants yet.
-- The held-out set (cases and sentences) has not been run; it is run once, at the end. One held-out window was used by
-  stress cases, and the held-out sentences were seen during the F25 repair (both recorded), so it is a weaker unseen
-  measure than planned.
+- The held-out set (cases and sentences) was run once, on 2 Dec 2026, with the template backend
+  ([summary](eval/results/20261202_123945_template_heldout/summary.md)); it has not been run with the AI backend. One
+  held-out window was used by stress cases, and the held-out sentences were seen during the F25 repair (both recorded),
+  so it is a weaker unseen measure than planned.
 - Expected outcomes and sentence labels were written by the team and still need a second review: 0 of 52 cases
   (38 development, 14 stress) and 0 of 66 sentences so far ([`eval/REVIEW.md`](eval/REVIEW.md), recorded with
   `scripts/record_review.py`).
@@ -170,9 +174,9 @@ checker problems, measured and assumed cost, fallback). Optional settings in the
   hosting the app shows the exported situations only. No avalanche danger had been assessed for any region when this was
   built (24 November), so an assessed warning has been seen in tests and in one historical answer only. Installed on a
   phone the app opens without a network, but it never shows a warning from a store: offline it says "unable".
-- The scheduled live run has not yet been started by the schedule itself; the runs on record were started by a push or
-  by hand ([`logs/live/`](logs/live/README.md)).
-- Meeting reports: 1 of at least 8 so far (`logs/meetings/`). White paper and tag `exam` by 3 Dec.
+- The schedule has started the live run by itself on 8 days (24 Nov to 1 Dec). Every one of them was all clear, so a
+  scheduled run on a day with a warning has not been seen ([`logs/live/`](logs/live/README.md)).
+- Meeting reports: 6 of at least 8 so far (`logs/meetings/`). White paper and tag `exam` by 3 Dec.
 
 ## Where to read more
 | Page | What it holds |

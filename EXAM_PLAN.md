@@ -83,7 +83,7 @@ done is under "Status on 2 Dec 2026" below.
 - Second AI run after the F22 repair ($0.50): `eval/results/20261028_222423_claude_dev`; agent draft used 23/29,
   first attempt 16/29. Its checker rows are wrong (F24, see failures.md).
 - API spend so far about $1.13 of $5 (including a $0.12 Sonnet test).
-- Held-out set: not run. Run once, at the end.
+- Held-out set: not run on 28 Oct. Run once on 2 Dec 2026 with the template backend (see the status below).
 
 ## Status on 2 Dec 2026
 - **Presentation:** recorded as a video on 26 Nov 2026.
@@ -91,12 +91,16 @@ done is under "Status on 2 Dec 2026" below.
 - **Automation:** `tests.yml` runs the tests and the template development evaluation on Linux and Windows on every
   push; `live.yml` runs the live pipeline on a schedule up to the human gate and keeps the kill-switch state between
   days. `logs/live/` lists 16 runs, 8 of them started by the schedule (24 Nov to 1 Dec).
-- **Not done:** the held-out run (once, at the end); the AI-versus-template ratings (`eval/compare/PROTOCOL.md` is a
+- **Held-out set:** run once on 2 Dec with the template backend, on commit `b615d6a`: 10 of 10 outcomes as expected,
+  0 of 333 facts wrong, and of the 6 checker sentences 2 of 4 bad ones accepted and 1 of 2 good ones rejected
+  (`eval/results/20261202_123945_template_heldout/`).
+- **Meeting reports:** 01 to 06 are in `logs/meetings/`; the runs from the recording are in `logs/demo/2026-11-26/`.
+- **Not done:** the held-out set with the AI backend; the AI-versus-template ratings (`eval/compare/PROTOCOL.md` is a
   proposal, no ratings exist); the reader test (`eval/reader_test/`, no participants); the second-author label review
   (`eval/REVIEW.md`, 0 of 52 cases and 0 of 66 sentences); a person's review of the 26 texts the advisory judge flagged
   (ST5, `logs/stress/ST5/review_sheet.csv`); the check on a real phone (`docs/PHONE_CHECK.md`).
-- **Open decisions:** F17 (reassuring official text is shown unaltered; the person at approval is the guard); whether
-  held-out window 2025-10-10 still counts as held out (it was used by stress cases, which is recorded).
+- **Open decisions:** F17 (reassuring official text is shown unaltered; the person at approval is the guard). The two
+  held-out cases on window 2025-10-10, which stress cases also used, are reported separately in the results.
 
 ## Open questions
 1. ~~Height datum~~ resolved: NN1954 + 0.21 m.

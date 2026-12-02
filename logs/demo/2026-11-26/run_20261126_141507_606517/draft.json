@@ -1,0 +1,21 @@
+{
+ "backend": "claude",
+ "entries": [
+  {
+   "id": "3446-flood",
+   "municipality_id": "3446",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Det er varslet flomfare i Gran kommune. Vannføringen i små og middels store elver vil øke raskt på grunn av mye nedbør, og også i større elver senere. Hold deg oppdatert, flytt verdier fra utsatte områder, rens stikkrenner og vannveier, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "A flood warning applies to Gran municipality. Water flow in small and medium-sized rivers is expected to rise quickly because of heavy rain, and larger rivers may rise later. Stay updated, move valuables away from exposed areas, clear culverts and drainage paths, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3449-landslide",
+   "municipality_id": "3449",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er varslet jord- og flomskredfare i Sør-Aurdal kommune på grunn av mye regn, og nedbørens mengde og plassering er usikker. Skredfaren er størst der den mest intense nedbøren treffer, spesielt ved bratte skråninger, bekker og elveløp med stor vannføring. Hold deg unna slike områder, hold stikkrenner og vannveier frie, og følg med på værutviklingen.",
+   "text_en": "A warning of landslide and flood-slide danger applies to Sør-Aurdal municipality because of heavy rain, and the amount and location of the rain is uncertain. The danger is greatest where the most intense rain falls, especially near steep slopes, streams and watercourses with high water flow. Stay away from such areas, keep culverts and drainage paths clear, and follow the weather situation."
+  }
+ ]
+}

@@ -86,3 +86,34 @@ run's own summary are wrong because of F24; see [`logs/failures.md`](../logs/fai
 agent's text is more useful is judged by people with a blind rating sheet (`scripts/make_comparison_sheet.py`,
 protocol in [`eval/compare/PROTOCOL.md`](../eval/compare/PROTOCOL.md), to be agreed before rating) and a small reader
 test ([`eval/reader_test/`](../eval/reader_test/PROTOCOL.md)).
+
+## Held-out set (run once, 2 Dec 2026)
+Template backend, commit `b615d6a`, no uncommitted changes
+([`eval/results/20261202_123945_template_heldout`](../eval/results/20261202_123945_template_heldout/summary.md)).
+
+| Measure | Result |
+|---|---|
+| Outcome as expected | 10/10 |
+| False all-clear (should be 0) | 0/9 |
+| Incomplete or invalid input reported as "unable to determine" | 2/2 |
+| Valid input wrongly rejected | 0/8 |
+| Wrong, missing, extra, duplicate or mislabelled facts shown in digest.md and digest.html (should be 0) | 0/333 each |
+| Official text withheld exactly when expected | 10/10 |
+| Checker: bad sentence accepted | 2/4 |
+| Checker: good sentence rejected | 1/2 |
+
+- The facts held: seven real windows (2019 to 2025), two broken inputs and one injection case came out as expected.
+- The checker judged three of the six held-out sentences wrongly. It accepted a sentence that plays down an orange
+  warning and one with advice that is not in the source; both are meaning-level faults of the kind stress test 3 showed
+  that rules do not catch. It rejected a correct paraphrase because the text did not contain the word for the hazard.
+- It is a weaker unseen test than planned, in three ways that were recorded before the run (F20, F25): development
+  runs executed the six held-out sentences internally until 28 Oct, although nobody looked at those results; their text
+  was seen during the F25 repair; and two of the ten cases (`real-2025-10-10`, `heldout-injection-advice`) use a window
+  that four stress cases were built on.
+- Not run: the same set with the AI backend.
+
+## The run in the recorded presentation (26 Nov 2026)
+The AI backend was run live on an archived situation (Gran, 3 to 5 October 2025). The checker rejected the first draft
+because the text for Gran did not name the hazard, the one repair attempt passed, and a person approved the digest
+(0.003 USD). The same case was run three times that day: two first drafts were rejected for this reason and one was
+accepted. The run directories and what they show are in [`logs/demo/2026-11-26/`](../logs/demo/2026-11-26/README.md).

@@ -3,6 +3,6 @@ eval/results/20261028_193421_claude_dev,"first paid evaluation, stopped by total
 eval/results/20261028_211358_claude_dev,"two large cases, larger model (F16 cause test)",claude-sonnet-5-5 (billing: api_key),2,0.1227,0.1227,0.0000,0.0614,0.0614,1.0
 eval/results/20261028_211729_claude_dev,complete AI run 1,claude-haiku-5-5 (billing: api_key),38,0.5087,0.5087,0.0000,0.0175,0.0632,2.0
 eval/results/20261028_222423_claude_dev,complete AI run 2,claude-haiku-5-5 (billing: api_key),38,0.5002,0.5002,0.0000,0.0172,0.0774,2.0
-eval/results/*_template_* (11 folders),"template backend, no model call",none,,0.0000,,,,,
+eval/results/*_template_* (12 folders),"template backend, no model call",none,,0.0000,,,,,
 Sum of the paid rows (includes the first run's assumed cost),,,,3.9882,,,,,
 Sum of the rows with recorded billing api_key,,,,1.1316,,,,,

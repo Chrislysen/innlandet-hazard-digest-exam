@@ -1,0 +1,21 @@
+{
+ "backend": "claude",
+ "entries": [
+  {
+   "id": "3446-flood",
+   "municipality_id": "3446",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Det er fare for flom i små og store elver og bekker i Gran etter mye nedbør. Vannføringen kan øke raskt, og det ventes mer regn. Følg med på situasjonen, hold deg unna elver og bekker med stor vannføring, og rens stikkrenner og andre vannveier.",
+   "text_en": "There is a flood hazard in small and medium-sized rivers and streams in Gran due to heavy rainfall. Water flow may increase quickly, and more rain is expected. Stay updated, keep away from rivers and streams with high water flow, and clear culverts and other water channels."
+  },
+  {
+   "id": "3449-landslide",
+   "municipality_id": "3449",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Det er fare for jordskred i Sør-Aurdal på grunn av mye regn som ventes. Skredfaren er størst der den kraftigste nedbøren treffer, særlig i bratte skråninger og langs bekker og elveløp med stor vannføring. Hold deg oppdatert, hold deg unna bratte skråninger og bekker med stor vannføring, og hold stikkrenner og vannveier frie for grus, søppel, kvist og løv.",
+   "text_en": "There is a landslide hazard in Sør-Aurdal due to heavy rain expected. The risk is greatest where the most intense rain falls, especially on steep slopes and along streams and river channels with high water flow. Stay updated, keep away from steep slopes and streams with high water flow, and keep culverts and water channels clear of gravel, debris, twigs and leaves."
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+Measure,template
+Cases selected and run,10/10 (100.0%)
+Outcome as expected,10/10 (100.0%)
+False all-clear (should be 0),0/9 (0.0%)
+Incomplete or invalid input reported as unable to determine,2/2 (100.0%)
+Valid input wrongly rejected,0/8 (0.0%)
+Date-level facts correct against the independent oracle,333/333 (100.0%)
+"Wrong, missing, extra, duplicate or mislabelled facts in digest.md (should be 0)",0/333 (0.0%)
+"Wrong, missing, extra, duplicate or mislabelled facts in digest.html (should be 0)",0/333 (0.0%)
+Official text withheld exactly when expected,10/10 (100.0%)
+Checker: bad sentence accepted,2/4 (50.0%)
+Checker: good sentence rejected,1/2 (50.0%)
+Cases whose source window was run or inspected during development,2/10 (20.0%)
+"Cost, USD (total)",0.0000
+Result folder,eval/results/20261202_123945_template_heldout
+Code commit,b615d6a
+Uncommitted changes in the tree,no

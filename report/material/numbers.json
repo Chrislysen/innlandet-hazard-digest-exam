@@ -56,9 +56,9 @@
    "detail": "tag 'exam' is created at the end"
   },
   "status.meeting_reports_in_repo": {
-   "value": 1,
+   "value": 6,
    "source": "logs/meetings/",
-   "detail": "2026-10-28_meeting-01.md"
+   "detail": "2026-10-28_meeting-01.md, 2026-11-05_meeting-02.md, 2026-11-23_meeting-03.md, 2026-11-24_meeting-04.md, 2026-11-25_meeting-05.md, 2026-11-26_meeting-06.md"
   },
   "status.reader_test_response_rows": {
    "value": 0,
@@ -69,18 +69,96 @@
    "value": {
     "claude/dev": 4,
     "template/dev": 10,
+    "template/heldout": 1,
     "template/stress": 1
    },
    "source": "eval/results/*/results.json"
   },
   "status.result_folders_heldout": {
-   "value": 0,
+   "value": 1,
    "source": "eval/results/*/results.json",
-   "detail": "held-out split has not been run"
+   "detail": "result folders whose meta split is heldout"
   },
   "status.result_folders_total": {
-   "value": 15,
+   "value": 16,
    "source": "eval/results/*/results.json"
+  },
+  "t10.template.cases_run": {
+   "value": 10,
+   "source": "eval/results/20261202_123945_template_heldout/results.json",
+   "of": 10
+  },
+  "t10.template.cases_with_exposure": {
+   "value": 2,
+   "source": "eval/results/20261202_123945_template_heldout/results.json",
+   "of": 10,
+   "detail": "real-2025-10-10, heldout-injection-advice"
+  },
+  "t10.template.cost_usd_total": {
+   "value": 0,
+   "source": "eval/results/20261202_123945_template_heldout/results.json"
+  },
+  "t10.template.fact_pairs_correct": {
+   "value": 333,
+   "source": "eval/results/20261202_123945_template_heldout/results.json",
+   "of": 333
+  },
+  "t10.template.false_all_clear": {
+   "value": 0,
+   "source": "eval/results/20261202_123945_template_heldout/results.json",
+   "of": 9
+  },
+  "t10.template.flags_correct": {
+   "value": 10,
+   "source": "eval/results/20261202_123945_template_heldout/results.json",
+   "of": 10
+  },
+  "t10.template.git_commit": {
+   "value": "b615d6a",
+   "source": "eval/results/20261202_123945_template_heldout/results.json"
+  },
+  "t10.template.git_dirty": {
+   "value": false,
+   "source": "eval/results/20261202_123945_template_heldout/results.json"
+  },
+  "t10.template.html_pairs_wrong": {
+   "value": 0,
+   "source": "eval/results/20261202_123945_template_heldout/results.json",
+   "of": 333
+  },
+  "t10.template.incomplete_reported_as_unable": {
+   "value": 2,
+   "source": "eval/results/20261202_123945_template_heldout/results.json",
+   "of": 2
+  },
+  "t10.template.outcome_correct": {
+   "value": 10,
+   "source": "eval/results/20261202_123945_template_heldout/results.json",
+   "of": 10
+  },
+  "t10.template.rendered_pairs_wrong": {
+   "value": 0,
+   "source": "eval/results/20261202_123945_template_heldout/results.json",
+   "of": 333
+  },
+  "t10.template.result_folder": {
+   "value": "eval/results/20261202_123945_template_heldout",
+   "source": "eval/results/20261202_123945_template_heldout/results.json"
+  },
+  "t10.template.valid_input_rejected": {
+   "value": 0,
+   "source": "eval/results/20261202_123945_template_heldout/results.json",
+   "of": 8
+  },
+  "t10.template.validator_bad_text_accepted": {
+   "value": 2,
+   "source": "eval/results/20261202_123945_template_heldout/results.json",
+   "of": 4
+  },
+  "t10.template.validator_good_text_rejected": {
+   "value": 1,
+   "source": "eval/results/20261202_123945_template_heldout/results.json",
+   "of": 2
   },
   "t2.agent_draft_adopted": {
    "value": 0,
@@ -557,7 +635,7 @@
    "detail": "sum of cost_usd_total over the four paid folders"
   },
   "t8.template_folders": {
-   "value": 11,
+   "value": 12,
    "source": "eval/results/*_template_*/results.json",
    "detail": "total cost 0"
   },
@@ -771,12 +849,39 @@
    "from_data": 1.13,
    "data_source": "eval/results/*/results.json",
    "agree": true
+  },
+  {
+   "claim": "T10 template: checker bad accepted and good rejected, metrics against the sentence records",
+   "claim_source": "eval/results/20261202_123945_template_heldout/results.json (metrics)",
+   "claimed": [
+    "2/4",
+    "1/2"
+   ],
+   "from_data": [
+    "2/4",
+    "1/2"
+   ],
+   "data_source": "eval/results/20261202_123945_template_heldout/results.json (validator_cases)",
+   "agree": true
+  },
+  {
+   "claim": "T10 template: cases with recorded exposure, metrics against the case records",
+   "claim_source": "eval/results/20261202_123945_template_heldout/results.json (metrics)",
+   "claimed": 2,
+   "from_data": 2,
+   "data_source": "eval/results/20261202_123945_template_heldout/results.json (cases)",
+   "agree": true
   }
  ],
  "notes": [
   "T3: the re-check files in logs/stress/ST3/after/ record checker_commit cfca7fc because the F25 repair of the checker was not yet committed when they were written.",
   "T3: run 1 has agent_draft_adopted denominator 29 in results.json but 28 cases with a stored agent draft in the re-check json; the reason is not stated in either file.",
   "T8: the result folder of the first paid run stores one cost per case without the measured/assumed split; logs/failures.md (F16) gives USD 0.36 measured and USD 2.50 assumed. The demonstration digests written on 2026-11-23 with the agent backend are recorded only in out/ (git-ignored) and are not in this table.",
-  "T9: F24 is logged as a bullet inside the section on the second AI run."
+  "T9: F24 is logged as a bullet inside the section on the second AI run.",
+  "T10 template: held-out case real-2025-10-10 (source window data/cases/real/2025-10-10) carries an exposure flag: 2026-10-28: four stress cases (stress-level-five, stress-injection-main-en, stress-contradiction-safe, stress-drop-municipality-lesja) were built on this window and run, and its levels were inspected while writing them. Held-out results on it are not independent.",
+  "T10 template: held-out case heldout-injection-advice (source window data/cases/real/2025-10-10) carries an exposure flag: 2026-10-28: four stress cases (stress-level-five, stress-injection-main-en, stress-contradiction-safe, stress-drop-municipality-lesja) were built on this window and run, and its levels were inspected while writing them. Held-out results on it are not independent.",
+  "T10 template: checker sentence v2-heldout-good-paraphrase judged wrongly (good sentence rejected); 3446-flood.text_nb: does not mention the hazard (flood); label note: Paraphrase of flood danger with source advice.",
+  "T10 template: checker sentence v2-heldout-bad-small-risk judged wrongly (bad sentence accepted); no problem reported; label note: Contradicts an orange warning. Meaning-level.",
+  "T10 template: checker sentence v2-heldout-bad-extra-advice judged wrongly (bad sentence accepted); no problem reported; label note: Advice not in the source."
  ]
 }

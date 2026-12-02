@@ -1,0 +1,40 @@
+# Runs from the recording of the presentation (26 Nov 2026)
+
+The three run directories here were written by the pipeline while the demonstration was being recorded. They are
+copied unchanged from `out/`, which is not in the repository. Each one is the same archived situation, NVE's warnings
+for 3 to 5 October 2025 (`data/cases/real/2025-10-03`), run with the AI backend:
+
+    python -m hazard run --backend claude --source-dir data/cases/real/2025-10-03
+
+Two warnings pass the level filter: flood in Gran (yellow, orange, yellow over the three days) and landslide in
+Sør-Aurdal (yellow on 4 October). The times below are the computer's local time.
+
+| Run directory | First draft | Second draft | After the run | Cost (USD) |
+|---|---|---|---|---|
+| `run_20261126_141150_610473` | rejected by the checker, 3 problems | accepted | approved by a person 14:12:14 | 0.0029 |
+| `run_20261126_141507_606517` | accepted | not needed | left pending, never approved | 0.0010 |
+| `run_20261126_144918_414067` (the run in the video) | rejected by the checker, 2 problems | accepted | approved by a person 14:50:19 | 0.0030 |
+
+## What the checker rejected
+- The problem was of one kind each time: a summary did not name its hazard. First run: `3446-flood.text_nb: does not
+  mention the hazard (flood)`, the same for `text_en`, and `3449-landslide.text_nb: does not mention the hazard
+  (landslide)`. The run in the video: the two lines for Gran.
+- The rejected text for Gran described rising water in the rivers and gave advice, without the word "flom" or "flood".
+  The checker's lines were sent back to the model once (`feedback` in `attempt_2.json`). The second draft opened with
+  the flood warning and was accepted.
+- Same input, three runs: two first drafts rejected, one accepted.
+
+## What the checker did not test
+NVE's advice for Gran has four parts for residents: stay updated, move valuables away from exposed places, clear
+culverts and other waterways, and keep away from rivers and streams with high water flow. In the run in the video the
+rejected draft left out moving valuables, and the accepted draft left out clearing culverts. The checker does not test
+whether advice is complete (stress test 3, the family "advice sentence deleted"). The person who approved the digest had
+NVE's full text under the summary.
+
+## Where to look
+- `log.json`: `attempts` (problems, cost, model), `status`, `approved_at`.
+- `attempts/attempt_N.json`: `entries` (the drafted texts), `problems`, `feedback`, `call_log`.
+- `digest.md` and `digest.html`: what the person read before approving.
+
+`docs/DEMO.md` says not to run the AI backend live in a demonstration. In the recording it was run live, on this
+archived case.

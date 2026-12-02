@@ -9,16 +9,22 @@ import csv
 import json
 import sys
 from collections import defaultdict
+from fractions import Fraction
+from math import lcm
 from pathlib import Path
 
 QUESTIONS = ("advice", "added", "clear", "useful", "nb_en")
 TESTED = ("clear", "useful")  # eval/compare/PROTOCOL.md: exact paired sign-flip test, each at p <= 0.025
 
 
-def sign_flip_p(diffs: list[float], scale: int = 12) -> float:
+def sign_flip_p(diffs: list[float], scale: int | None = None) -> float:
     """Exact two-sided paired sign-flip p-value (zeros dropped). Differences are rater means, so they are multiples
-    of 1/(number of raters); scaling to integers lets the null distribution be counted exactly."""
-    xs = [round(abs(x) * scale) for x in diffs if round(x * scale) != 0]
+    of 1/(number of raters) and, as fractions, exact for any number of raters; scaling by the least common multiple of
+    the denominators gives integers, so the null distribution is counted exactly."""
+    fr = [Fraction(x).limit_denominator(10 ** 4) for x in diffs]  # undoes the float rounding of a mean such as 1/3
+    scale = scale or lcm(*(f.denominator for f in fr))
+    diffs = [round(f * scale) for f in fr]
+    xs = [abs(x) for x in diffs if x != 0]
     if not xs:
         return 1.0
     counts = {0: 1}
@@ -28,7 +34,7 @@ def sign_flip_p(diffs: list[float], scale: int = 12) -> float:
             nxt[total + x] += c
             nxt[total - x] += c
         counts = nxt
-    observed = abs(sum(round(x * scale) for x in diffs))
+    observed = abs(sum(diffs))
     return sum(c for total, c in counts.items() if abs(total) >= observed) / 2 ** len(xs)
 
 

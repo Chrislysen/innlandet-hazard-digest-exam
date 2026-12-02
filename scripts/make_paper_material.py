@@ -20,6 +20,7 @@ Tables
   T7  safe-operation parameters and where they are enforced
   T8  cost per run type
   T9  findings F12-F25
+  T10 held-out evaluation, one column per backend with a held-out result folder (written only if one exists)
 """
 from __future__ import annotations
 
@@ -301,7 +302,7 @@ def build_status_numbers(p: Pack):
     by = Counter((result(q)["meta"]["backend"], result(q)["meta"]["split"]) for q in folders)
     p.num("status.result_folders_total", len(folders), "eval/results/*/results.json")
     p.num("status.result_folders_heldout", sum(n for (b, sp), n in by.items() if sp == "heldout"), "eval/results/*/results.json",
-          detail="held-out split has not been run")
+          detail="result folders whose meta split is heldout")
     p.num("status.result_folders_by_backend_split", {f"{b}/{sp}": n for (b, sp), n in sorted(by.items())}, "eval/results/*/results.json")
     rows = [r for r in (ROOT / "eval/reader_test/responses.csv").read_text(encoding="utf-8").splitlines() if r.strip()]
     p.num("status.reader_test_response_rows", max(len(rows) - 1, 0), "eval/reader_test/responses.csv", detail="header row not counted")
@@ -793,6 +794,113 @@ def build_t9(p: Pack):
     p.num("t9.open_findings", [f for f in sorted(FINDINGS, key=lambda x: int(x[1:])) if FINDINGS[f][1].startswith("open")], src)
 
 
+# --------------------------------------------------------------------------------------------- T10
+# measure label, metrics key; the three last ones exist for the claude column only
+HELDOUT_MEASURES = [
+    ("Outcome as expected", "outcome_correct"),
+    ("False all-clear (should be 0)", "false_all_clear"),
+    ("Incomplete or invalid input reported as unable to determine", "incomplete_reported_as_unable"),
+    ("Valid input wrongly rejected", "valid_input_rejected"),
+    ("Date-level facts correct against the independent oracle", "fact_pairs_correct"),
+    ("Wrong, missing, extra, duplicate or mislabelled facts in digest.md (should be 0)", "rendered_pairs_wrong"),
+    ("Wrong, missing, extra, duplicate or mislabelled facts in digest.html (should be 0)", "html_pairs_wrong"),
+    ("Official text withheld exactly when expected", "flags_correct"),
+    ("Checker: bad sentence accepted", "validator_bad_text_accepted"),
+    ("Checker: good sentence rejected", "validator_good_text_rejected"),
+]
+HELDOUT_AGENT_MEASURES = [
+    ("Draft validated on first attempt (of cases where a draft was made)", "first_attempt_validated"),
+    ("Fell back to template (of cases where a draft was made)", "degraded_to_template"),
+    ("Agent draft adopted (of cases where the agent was tried)", "agent_draft_adopted"),
+]
+
+
+def heldout_folders(backend: str) -> list[Path]:
+    return sorted(p for p in (ROOT / "eval" / "results").glob(f"*_{backend}_heldout") if (p / "results.json").exists())
+
+
+def build_t10(p: Pack):
+    """Held-out result, one column per backend. A held-out run is meant to be made once: if a backend has several
+    folders the latest is used and the others are named in a note. No folder at all: no table, no failure."""
+    cols = []
+    for backend in ("template", "claude"):
+        found = heldout_folders(backend)
+        if not found:
+            continue
+        folder = found[-1]
+        if len(found) > 1:
+            p.notes.append(f"T10: {len(found)} held-out result folders exist for the {backend} backend; the latest "
+                           f"({folder.name}) is used. Not used: {', '.join(q.name for q in found[:-1])}.")
+        cols.append((backend, folder, result(folder)))
+    if not cols:
+        return
+    srcs = [f"{rel(folder)}/results.json" for _, folder, _ in cols]
+    has_agent = any(b == "claude" for b, _, _ in cols)
+    header = ["Measure"] + [b for b, _, _ in cols]
+    rows = []
+
+    def cell(res, key):
+        k, n = frac(res["metrics"][key])
+        return f"{kn(k, n)} ({pct(k, n)})"
+
+    rows.append(["Cases selected and run"] + [
+        f"{kn(res['metrics']['cases'], res['metrics']['cases_selected'])} "
+        f"({pct(res['metrics']['cases'], res['metrics']['cases_selected'])})" for _, _, res in cols])
+    for label, key in HELDOUT_MEASURES:
+        rows.append([label] + [cell(res, key) for _, _, res in cols])
+    if has_agent:
+        for label, key in HELDOUT_AGENT_MEASURES:
+            rows.append([label] + [cell(res, key) if b == "claude" else "n/a" for b, _, res in cols])
+    rows.append(["---"])
+
+    def n_exposed(res):
+        return sum(1 for c in res["cases"] if c.get("exposure"))
+
+    rows.append(["Cases whose source window was run or inspected during development"] + [
+        f"{kn(n_exposed(res), len(res['cases']))} ({pct(n_exposed(res), len(res['cases']))})" for _, _, res in cols])
+    rows.append(["Cost, USD (total)"] + [usd(res["metrics"]["cost_usd_total"]) for _, _, res in cols])
+    rows.append(["Result folder"] + [rel(folder) for _, folder, _ in cols])
+    rows.append(["Code commit"] + [res["meta"]["git_commit"][:7] for _, _, res in cols])
+    rows.append(["Uncommitted changes in the tree"] + ["yes" if res["meta"]["git_dirty"] else "no" for _, _, res in cols])
+    p.table("T10_heldout", "T10",
+            f"Held-out set ({len(cols[0][2]['cases'])} cases, {len(cols[0][2]['validator_cases'])} checker sentences), "
+            "one result folder per backend.",
+            "; ".join(srcs), header, rows, "p{0.46\\linewidth}" + "r" * len(cols))
+    for (backend, folder, res), src in zip(cols, srcs):
+        m, meta, pre = res["metrics"], res["meta"], f"t10.{backend}"
+        for _, key in HELDOUT_MEASURES + (HELDOUT_AGENT_MEASURES if backend == "claude" else []):
+            k, n = frac(m[key])
+            p.num(f"{pre}.{key}", k, src, of=n)
+        p.num(f"{pre}.cases_run", m["cases"], src, of=m["cases_selected"])
+        p.num(f"{pre}.cases_with_exposure", n_exposed(res), src, of=len(res["cases"]),
+              detail=", ".join(c["id"] for c in res["cases"] if c.get("exposure")))
+        p.num(f"{pre}.cost_usd_total", m["cost_usd_total"], src)
+        p.num(f"{pre}.result_folder", rel(folder), src)
+        p.num(f"{pre}.git_commit", meta["git_commit"][:7], src)
+        p.num(f"{pre}.git_dirty", meta["git_dirty"], src)
+        vc = res["validator_cases"]
+        p.check(f"T10 {backend}: checker bad accepted and good rejected, metrics against the sentence records",
+                src + " (metrics)",
+                (kn(*frac(m["validator_bad_text_accepted"])), kn(*frac(m["validator_good_text_rejected"]))),
+                (kn(sum(1 for v in vc if not v["should_accept"] and v["accepted"]), sum(1 for v in vc if not v["should_accept"])),
+                 kn(sum(1 for v in vc if v["should_accept"] and not v["accepted"]), sum(1 for v in vc if v["should_accept"]))),
+                src + " (validator_cases)")
+        p.check(f"T10 {backend}: cases with recorded exposure, metrics against the case records", src + " (metrics)",
+                m["cases_with_recorded_exposure"], n_exposed(res), src + " (cases)")
+        # notes from the data
+        exposed = [c for c in res["cases"] if c.get("exposure")]
+        for c in exposed:
+            p.notes.append(f"T10 {backend}: held-out case {c['id']} (source window {c['source_window']}) carries an exposure "
+                           f"flag: {c['exposure']}")
+        for v in vc:
+            if v["correct"]:
+                continue
+            what = ("bad sentence accepted" if v["accepted"] else "good sentence rejected")
+            probs = "; ".join(v["problems"]) if v["problems"] else "no problem reported"
+            p.notes.append(f"T10 {backend}: checker sentence {v['id']} judged wrongly ({what}); {probs}; "
+                           f"label note: {v['why']}")
+
+
 # --------------------------------------------------------------------------------------------- figures
 GREY_DARK, GREY_MID, GREY_LIGHT, INK = "#3a3a3a", "#8c8c8c", "#e3e3e3", "#111111"
 
@@ -949,6 +1057,7 @@ def build(out: Path = DEFAULT_OUT) -> Pack:
     build_t7(p)
     build_t8(p)
     build_t9(p)
+    build_t10(p)
     fig_mutation(p, t5_rows)
     fig_stress(p, versions, cases)
     fig_adoption(p, runs)

@@ -99,6 +99,61 @@ class PaperMaterialTests(unittest.TestCase):
             elif fam.startswith("X"):
                 self.assertEqual((int(r[3]), int(r[4])), (fresh_b[fam]["missed"], fresh_a[fam]["missed"]), fam)
 
+    def test_t10_equals_heldout_results(self):
+        table = {r[0]: r for r in rows(self.out / "tables" / "T10_heldout.csv")[1:]}
+        header = rows(self.out / "tables" / "T10_heldout.csv")[0]
+        labels = dict((v, l) for l, v in mpm.MEASURES)
+        self.assertEqual(header[0], "Measure")
+        self.assertEqual(header[1:], [b for b in ("template", "claude") if sorted((ROOT / "eval" / "results").glob(f"*_{b}_heldout"))])
+        for col, backend in enumerate(header[1:], start=1):
+            folders = sorted(p for p in (ROOT / "eval" / "results").glob(f"*_{backend}_heldout") if (p / "results.json").exists())
+            res = json.loads((folders[-1] / "results.json").read_text(encoding="utf-8"))
+            m, meta = res["metrics"], res["meta"]
+            self.assertEqual((meta["backend"], meta["split"]), (backend, "heldout"))
+            keys = [k for _, k in mpm.HELDOUT_MEASURES] + ([k for _, k in mpm.HELDOUT_AGENT_MEASURES] if backend == "claude" else [])
+            for key in keys:
+                k, n = m[key]
+                self.assertTrue(table[labels[key]][col].startswith(f"{k}/{n} "), (backend, key, table[labels[key]][col]))
+                self.assertEqual(self.numbers[f"t10.{backend}.{key}"]["value"], k)
+                self.assertEqual(self.numbers[f"t10.{backend}.{key}"]["of"], n)
+            if backend == "template":
+                self.assertNotIn(labels["agent_draft_adopted"], table)
+            # values recomputed from the case and sentence records
+            vc, cs = res["validator_cases"], res["cases"]
+            self.assertEqual(m["validator_bad_text_accepted"], [sum(1 for v in vc if not v["should_accept"] and v["accepted"]),
+                                                               sum(1 for v in vc if not v["should_accept"])])
+            self.assertEqual(m["validator_good_text_rejected"], [sum(1 for v in vc if v["should_accept"] and not v["accepted"]),
+                                                                sum(1 for v in vc if v["should_accept"])])
+            exposed = [c["id"] for c in cs if c.get("exposure")]
+            self.assertEqual(self.numbers[f"t10.{backend}.cases_with_exposure"]["value"], len(exposed))
+            self.assertEqual(self.numbers[f"t10.{backend}.cases_with_exposure"]["of"], len(cs))
+            self.assertEqual(table["Cases whose source window was run or inspected during development"][col],
+                             f"{len(exposed)}/{len(cs)} ({100.0 * len(exposed) / len(cs):.1f}%)")
+            self.assertEqual(table["Cases selected and run"][col].split(" ")[0], f"{m['cases']}/{m['cases_selected']}")
+            self.assertEqual(table["Cost, USD (total)"][col], f"{m['cost_usd_total']:.4f}")
+            self.assertEqual(table["Code commit"][col], meta["git_commit"][:7])
+            self.assertEqual(table["Uncommitted changes in the tree"][col], "yes" if meta["git_dirty"] else "no")
+            self.assertEqual(self.numbers[f"t10.{backend}.result_folder"]["value"], f"eval/results/{folders[-1].name}")
+            # notes name every exposed case and every wrongly judged sentence, and nothing else
+            notes = [n for n in self.pack.notes if n.startswith(f"T10 {backend}:")]
+            for i in exposed:
+                self.assertEqual(sum(1 for n in notes if f"held-out case {i} " in n), 1, i)
+            wrong = [v["id"] for v in vc if not v["correct"]]
+            for i in wrong:
+                self.assertEqual(sum(1 for n in notes if f"checker sentence {i} judged wrongly" in n), 1, i)
+            self.assertEqual(len(notes), len(exposed) + len(wrong))
+
+    def test_t10_is_skipped_without_a_heldout_folder(self):
+        original = mpm.heldout_folders
+        mpm.heldout_folders = lambda backend: []
+        try:
+            with tempfile.TemporaryDirectory() as other:
+                pack = mpm.build(Path(other))
+                self.assertFalse((Path(other) / "tables" / "T10_heldout.csv").exists())
+                self.assertFalse(any(k.startswith("t10.") for k in pack.numbers))
+        finally:
+            mpm.heldout_folders = original
+
     def test_every_table_has_csv_and_tex_and_every_number_a_source(self):
         for csv_file in (self.out / "tables").glob("T*.csv"):
             self.assertTrue(csv_file.with_suffix(".tex").exists(), csv_file.name)

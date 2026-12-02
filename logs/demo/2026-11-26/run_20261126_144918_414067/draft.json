@@ -1,0 +1,21 @@
+{
+ "backend": "claude",
+ "entries": [
+  {
+   "id": "3446-flood",
+   "municipality_id": "3446",
+   "hazard": "flood",
+   "max_level": 3,
+   "text_nb": "Gran kommune har fått varsel om flomfare. Vannføringen i små og middels store elver ventes å øke raskt, og mer nedbør er ventet. Hold deg oppdatert, sikre og flytt verdier bort fra utsatte områder, og hold deg unna elver og bekker med stor vannføring.",
+   "text_en": "Gran municipality has received a flood warning. Water flow in small and medium-sized rivers is expected to rise quickly, and more rain is forecast. Stay updated, move valuables away from exposed areas, and keep away from rivers and streams with high water flow."
+  },
+  {
+   "id": "3449-landslide",
+   "municipality_id": "3449",
+   "hazard": "landslide",
+   "max_level": 2,
+   "text_nb": "Sør-Aurdal kommune har fått varsel om jordskred. Det ventes mye regn, opp mot 100 mm på 12 timer, og nedbørens plassering er usikker. Skredfaren er størst der den mest intense nedbøren treffer, særlig på bratte skråninger og langs bekker og elveløp med stor vannføring. Hold deg unna bratte skråninger og hold stikkrenner og andre vannveier frie for grus, søppel, kvist og løv.",
+   "text_en": "Sør-Aurdal municipality has received a landslide warning. A lot of rain is expected, up to 100 mm in 12 hours, and exactly where it will fall is uncertain. The landslide danger is greatest where the most intense rain hits, especially on steep slopes and along streams and river channels with high water flow. Keep away from steep slopes and keep culverts and other water channels clear of gravel, debris, twigs and leaves."
+  }
+ ]
+}
