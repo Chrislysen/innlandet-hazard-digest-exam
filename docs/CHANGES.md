@@ -43,6 +43,8 @@ Compulsory 2 is frozen in the public repo at tag
 - **2 Dec 2026, stress cases in the test workflow:** `tests.yml` runs the development and the stress split with the template
   backend, verifies each folder's manifest, uploads both summaries, and fails unless every outcome is as expected and the
   counts of false all-clear, wrong facts and published runs are 0 (F39).
+- **2 Dec 2026, new workflow step observed on GitHub:** the step "Development and stress evaluation (template backend, free)"
+  passed on Linux and Windows in run 46925869220 (commit `8978238`); evidence in `logs/ci/F39_run_46925869220.txt`.
 - **2 Dec 2026, white paper:** its sources (`report/main.tex`, `report/sections/`, `report/floats/`), the generated and the
   written appendices, the generators (`scripts/make_paper_material.py`, `scripts/make_paper_appendix.py`,
   `scripts/figures_to_pdf.py`) and the build (`scripts/build_paper.py`) are in the repository; the Compulsory 2 report is in

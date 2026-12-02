@@ -598,9 +598,15 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
   ends: exit 0. With "Outcome as expected" changed to 37/38, with a false all-clear count of 1/14, with 2/2023 wrong facts in
   digest.html and with 1/14 published: exit 1 with an error line in each case. This was a test of the shell lines against
   edited summaries, not a run on GitHub.
+  On GitHub the test workflow run 46925869220, started by the push of commit `8978238` to `main` (created 2 Dec 2026
+  16:28:43 UTC, finished 16:31:11 UTC), ended with success in all four jobs. The step "Development and stress evaluation
+  (template backend, free)" passed on Linux (Python 3.11 and 3.13) and on Windows (Python 3.13) and printed on each:
+  development split outcome as expected 38/38, false all-clear 0/36, wrong facts 0/2023 in `digest.md` and 0/2023 in
+  `digest.html`, approved or published 0/38; stress split 14/14, 0/14, 0/53, 0/53, 0/14; `eval-verify` OK for both result
+  folders. Evidence: `logs/ci/F39_run_46925869220.txt`.
 - **Not covered:** the check reads these lines of the summary only. "Valid input wrongly rejected", the checker's own
   sentence counts and the AI backend's measures are not read; the AI backend is not run by the workflow at all. A change that
   makes `summary.md` drop or rename one of these lines makes the step fail, because an empty value counts as a failure.
 - **Open:** the command itself still exits 0 after a wrong outcome, so anyone who runs it outside the workflow, in a script
-  for example, has to read the summary. This is stated in the README. Whether the new step passes on GitHub has not been
-  observed yet.
+  for example, has to read the summary. This is stated in the README. That the step fails on a wrong result has been shown only locally
+  (see After), not on GitHub.

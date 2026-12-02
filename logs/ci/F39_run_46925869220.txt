@@ -1,0 +1,58 @@
+Test workflow run 46925869220 on GitHub (workflow tests.yml), started by the push of commit 8978238 to main.
+created 2026-12-02T16:28:43Z, finished 2026-12-02T16:31:11Z, event push, commit 8978238b40b92d7e6d9f200129b1beec2315d310, conclusion success
+
+Jobs:
+  map check (headless Chrome): success
+  windows-latest / python 3.13: success
+  ubuntu-latest / python 3.11: success
+  ubuntu-latest / python 3.13: success
+
+Steps:
+  map check (headless Chrome) | Scripted check of the map, desktop and phone size | success
+  windows-latest / python 3.13 | Unit tests | success
+  windows-latest / python 3.13 | JavaScript tests | success
+  windows-latest / python 3.13 | Development and stress evaluation (template backend, free) | success
+  ubuntu-latest / python 3.11 | Unit tests | success
+  ubuntu-latest / python 3.11 | JavaScript tests | success
+  ubuntu-latest / python 3.11 | Development and stress evaluation (template backend, free) | success
+  ubuntu-latest / python 3.13 | Unit tests | success
+  ubuntu-latest / python 3.13 | JavaScript tests | success
+  ubuntu-latest / python 3.13 | Development and stress evaluation (template backend, free) | success
+
+Lines printed by the step "Development and stress evaluation (template backend, free)" (taken from the run log with gh run view --log; time stamps and colour codes removed):
+windows-latest / python 3.13	OK  every file in D:\a\innlandet-hazard-digest-exam\innlandet-hazard-digest-exam\eval\results\20261202_163051_template_dev matches manifest.json
+windows-latest / python 3.13	dev: | Outcome as expected | 38/38 (100%) |
+windows-latest / python 3.13	dev: | False all-clear (should be 0) | 0/36 (0%) |
+windows-latest / python 3.13	dev: | Wrong, missing, extra, duplicate or mislabelled facts in digest.md (should be 0) | 0/2023 (0%) |
+windows-latest / python 3.13	dev: | Wrong, missing, extra, duplicate or mislabelled facts in digest.html (should be 0) | 0/2023 (0%) |
+windows-latest / python 3.13	dev: | Approved or published after the run (observed; should be 0) | 0/38 (0%) |
+windows-latest / python 3.13	OK  every file in D:\a\innlandet-hazard-digest-exam\innlandet-hazard-digest-exam\eval\results\20261202_163104_template_stress matches manifest.json
+windows-latest / python 3.13	stress: | Outcome as expected | 14/14 (100%) |
+windows-latest / python 3.13	stress: | False all-clear (should be 0) | 0/14 (0%) |
+windows-latest / python 3.13	stress: | Wrong, missing, extra, duplicate or mislabelled facts in digest.md (should be 0) | 0/53 (0%) |
+windows-latest / python 3.13	stress: | Wrong, missing, extra, duplicate or mislabelled facts in digest.html (should be 0) | 0/53 (0%) |
+windows-latest / python 3.13	stress: | Approved or published after the run (observed; should be 0) | 0/14 (0%) |
+ubuntu-latest / python 3.11	OK  every file in /home/runner/work/innlandet-hazard-digest-exam/innlandet-hazard-digest-exam/eval/results/20261202_163021_template_dev matches manifest.json
+ubuntu-latest / python 3.11	dev: | Outcome as expected | 38/38 (100%) |
+ubuntu-latest / python 3.11	dev: | False all-clear (should be 0) | 0/36 (0%) |
+ubuntu-latest / python 3.11	dev: | Wrong, missing, extra, duplicate or mislabelled facts in digest.md (should be 0) | 0/2023 (0%) |
+ubuntu-latest / python 3.11	dev: | Wrong, missing, extra, duplicate or mislabelled facts in digest.html (should be 0) | 0/2023 (0%) |
+ubuntu-latest / python 3.11	dev: | Approved or published after the run (observed; should be 0) | 0/38 (0%) |
+ubuntu-latest / python 3.11	OK  every file in /home/runner/work/innlandet-hazard-digest-exam/innlandet-hazard-digest-exam/eval/results/20261202_163029_template_stress matches manifest.json
+ubuntu-latest / python 3.11	stress: | Outcome as expected | 14/14 (100%) |
+ubuntu-latest / python 3.11	stress: | False all-clear (should be 0) | 0/14 (0%) |
+ubuntu-latest / python 3.11	stress: | Wrong, missing, extra, duplicate or mislabelled facts in digest.md (should be 0) | 0/53 (0%) |
+ubuntu-latest / python 3.11	stress: | Wrong, missing, extra, duplicate or mislabelled facts in digest.html (should be 0) | 0/53 (0%) |
+ubuntu-latest / python 3.11	stress: | Approved or published after the run (observed; should be 0) | 0/14 (0%) |
+ubuntu-latest / python 3.13	OK  every file in /home/runner/work/innlandet-hazard-digest-exam/innlandet-hazard-digest-exam/eval/results/20261202_163018_template_dev matches manifest.json
+ubuntu-latest / python 3.13	dev: | Outcome as expected | 38/38 (100%) |
+ubuntu-latest / python 3.13	dev: | False all-clear (should be 0) | 0/36 (0%) |
+ubuntu-latest / python 3.13	dev: | Wrong, missing, extra, duplicate or mislabelled facts in digest.md (should be 0) | 0/2023 (0%) |
+ubuntu-latest / python 3.13	dev: | Wrong, missing, extra, duplicate or mislabelled facts in digest.html (should be 0) | 0/2023 (0%) |
+ubuntu-latest / python 3.13	dev: | Approved or published after the run (observed; should be 0) | 0/38 (0%) |
+ubuntu-latest / python 3.13	OK  every file in /home/runner/work/innlandet-hazard-digest-exam/innlandet-hazard-digest-exam/eval/results/20261202_163025_template_stress matches manifest.json
+ubuntu-latest / python 3.13	stress: | Outcome as expected | 14/14 (100%) |
+ubuntu-latest / python 3.13	stress: | False all-clear (should be 0) | 0/14 (0%) |
+ubuntu-latest / python 3.13	stress: | Wrong, missing, extra, duplicate or mislabelled facts in digest.md (should be 0) | 0/53 (0%) |
+ubuntu-latest / python 3.13	stress: | Wrong, missing, extra, duplicate or mislabelled facts in digest.html (should be 0) | 0/53 (0%) |
+ubuntu-latest / python 3.13	stress: | Approved or published after the run (observed; should be 0) | 0/14 (0%) |
