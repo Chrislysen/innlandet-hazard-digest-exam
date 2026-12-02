@@ -206,7 +206,7 @@ class PaperMaterialTests(unittest.TestCase):
             return folder
 
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp) / "repo"
+            root = Path(tmp).resolve() / "repo"  # resolved: a temp path can be in its short form on Windows
             make(root, "20261202_100000_template_heldout", "2026-12-02T10:00:00", "template")
             make(root, "20261202_110000_claude_heldout", "2026-12-02T11:00:00", "claude", models_in_meta=["claude-test-a"])
             make(root, "20261202_120000_claude_heldout", "2026-12-02T12:00:00", "claude", models_in_zip=["claude-test-b"])
