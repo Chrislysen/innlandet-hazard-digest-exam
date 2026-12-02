@@ -33,5 +33,6 @@ Compulsory 2 is frozen in the public repo at tag
 | F25 | The checker's word screens were easy to slip past: 31,931 of 96,602 injected mechanical faults accepted | repaired for the known forms; new forms and meaning-level faults still pass (measured) |
 | F26 | The advisory AI judge flagged 37 of 100 correct texts, mostly for naming their own municipality | prompt repaired (2 of 100); it now misses more deleted advice; stays advisory |
 | F36 | The held-out AI run was answered by a model nobody had chosen (the command did not name one) and stopped after 3 of 10 cases | repaired: the model is named in the code and every evaluation records which model answered; all ten cases then run with Haiku |
+| F37 | In a fresh clone the stored evaluation folders did not verify: two text files in each have other line ends than the ones that were hashed | repaired: the check does not compare line ends for those files, a run writes LF, and a test verifies every stored folder in the clones on GitHub |
 
 - **Phone and map view** (`app/`): described in [APP.md](APP.md). Its findings, F27 to F35, are in the failure log.

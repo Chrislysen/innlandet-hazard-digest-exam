@@ -1,6 +1,6 @@
 # Google Form: text and steps
 
-Text in code blocks and in backticks is pasted into Google Forms as it is. The steps are for the student.
+Text in code blocks and in backticks is pasted into Google Forms as it is.
 
 ## Steps
 

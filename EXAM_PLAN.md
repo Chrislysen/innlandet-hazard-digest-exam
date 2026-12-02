@@ -89,7 +89,7 @@ done is under "Status on 2 Dec 2026" below.
 
 ## Status on 2 Dec 2026
 - **Presentation:** recorded as a video on 26 Nov 2026.
-- **Built since 28 Oct:** listed in [`docs/CHANGES.md`](docs/CHANGES.md) and the README; the failure log runs to F36.
+- **Built since 28 Oct:** listed in [`docs/CHANGES.md`](docs/CHANGES.md) and the README; the failure log runs to F37.
 - **Automation:** `tests.yml` runs the tests and the template development evaluation on Linux and Windows on every
   push; `live.yml` runs the live pipeline on a schedule up to the human gate and keeps the kill-switch state between
   days. `logs/live/` lists 16 runs, 8 of them started by the schedule (24 Nov to 1 Dec).

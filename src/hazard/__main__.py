@@ -60,6 +60,10 @@ def main(argv=None) -> int:
             from . import evaluate
             problems = evaluate.verify_manifest(args.result_dir)
             print("\n".join(problems) or f"OK  every file in {args.result_dir} matches manifest.json")
+            converted = [] if problems else evaluate.line_end_differences(args.result_dir)
+            if converted:
+                print(f"     line ends differ from the run's in: {', '.join(converted)} "
+                      "(git stores text files with LF; the content is the same)")
             return 1 if problems else 0
         elif args.cmd == "app":
             from . import app

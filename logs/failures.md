@@ -498,3 +498,34 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
   held-out set was meant to be run once. Both folders are kept, and the Haiku run is the one reported as the result.
   That run was made before the repair, with the model named in the command; no paid run has been made after the
   repair.
+
+## F37 — the stored evaluation folders did not verify in a fresh clone — 2026-12-02 (found when the held-out folders were committed)
+- **What:** in a fresh clone, `python -m hazard eval-verify` reported `changed: results.json` and
+  `changed: summary.md`, with exit code 1, for all nine stored evaluation folders that have a manifest, back to the
+  first one of 28 Oct (F20). On the machine where the runs were made the same command said OK. A reader who ran the
+  check on a clone would have seen the evidence reported as changed.
+- **Found:** when the held-out folders were committed, git warned that it would replace CRLF line ends by LF in
+  `results.json`, `summary.md` and `manifest.json`. The committed files were then compared with the committed
+  manifests, and the command was run on the folders as git gives them out.
+- **Cause:** a run on Windows wrote `results.json` and `summary.md` with CRLF line ends, and the manifest lists the
+  SHA-256 of those bytes. Git stores text files with LF (`.gitattributes` since 24 Nov, the machine's git setting
+  before that), so a clone holds the two files with other line ends than the ones that were hashed. No test ran the
+  check on a stored folder: the tests built a folder and verified it in the same place.
+- **What held:** no content differs. The nine manifests list 1,645 files. The 1,627 inside the `cases.zip` archives
+  (every case's complete run) match byte for byte, because git does not convert a zip file. For each of the other 18
+  (`results.json` and `summary.md`, nine times) the listed hash is the hash of the committed file once its line ends
+  are converted back to CRLF.
+- **Repair:** `evaluate.verify_manifest` compares the files directly in a result folder without regard to line ends;
+  files inside `cases.zip` are still compared byte for byte. `eval-verify` says so when the line ends differ from the
+  run's. A run now writes `results.json`, `summary.md` and `manifest.json` with LF on every platform, so the manifest of
+  a new folder lists what git stores. The stored folders were not touched. Test:
+  `StoredEvaluationsTests.test_every_stored_folder_verifies` in `tests/test_eval_integrity.py` verifies every stored folder that has a manifest; on GitHub it runs
+  in fresh clones on Linux and on Windows.
+- **After:** all nine folders verify as git gives them out, and on the machine where they were made.
+- **Open:** a change of line ends alone in `results.json` or `summary.md` is no longer reported. Other hashes recorded
+  on the same machine have the same property and are left as recorded: the cases files named in `results.json`
+  (`meta.cases_sha256`, `meta.validator_cases_sha256`), the files of the three recorded demonstration runs
+  (`logs/demo/2026-11-26/run_*/log.json`) and the checker named in the ST3 result
+  (`logs/stress/ST3/after/mutations.json`). Each is the hash of the committed file with CRLF line ends (27 of 27
+  checked), so hashing the file in a clone gives another value. The nine result folders from before F20 have no
+  manifest.

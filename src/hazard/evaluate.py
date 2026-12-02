@@ -491,9 +491,11 @@ def evaluate(backend: str = "template", split: str = "dev", only: list[str] | No
     if _git("status", "--porcelain", "--", *_RESULT_INPUTS) != inputs_at_start:
         meta["inputs_changed_during_run"] = True
     metrics, md = summarise(recs, vrecs, meta)
+    # LF on every platform: git stores these files with LF, so the listed hash is the one of the committed file
     (out / "results.json").write_text(json.dumps({"meta": meta, "metrics": metrics, "cases": recs,
-                                                  "validator_cases": vrecs}, ensure_ascii=False, indent=1), "utf-8")
-    (out / "summary.md").write_text(md, "utf-8")
+                                                  "validator_cases": vrecs}, ensure_ascii=False, indent=1),
+                                      encoding="utf-8", newline="\n")
+    (out / "summary.md").write_text(md, encoding="utf-8", newline="\n")
     write_manifest(out)
     archive_cases(out)
     return out
@@ -512,7 +514,8 @@ def _stored(out: Path) -> dict[str, str]:
 
 
 def write_manifest(out: Path):
-    (out / "manifest.json").write_text(json.dumps({"files": dict(sorted(_stored(out).items()))}, indent=1), "utf-8")
+    (out / "manifest.json").write_text(json.dumps({"files": dict(sorted(_stored(out).items()))}, indent=1),
+                                       encoding="utf-8", newline="\n")
 
 
 def archive_cases(out: Path):
@@ -524,11 +527,39 @@ def archive_cases(out: Path):
     shutil.rmtree(out / "cases")
 
 
-def verify_manifest(out: Path) -> list[str]:
-    """Problems with a stored evaluation: changed, missing or unlisted files. Detects edits, not a rewritten manifest."""
+def _line_end_forms(path: Path) -> set[str]:
+    """SHA-256 of a file as it is, with every line end as LF, and with every line end as CRLF."""
+    raw = path.read_bytes()
+    lf = raw.replace(b"\r\n", b"\n")
+    return {hashlib.sha256(b).hexdigest() for b in (raw, lf, lf.replace(b"\n", b"\r\n"))}
+
+
+def _compare(out: Path) -> tuple[list[str], list[str]]:
+    """(problems, files that match the manifest only after their line ends were converted)."""
     listed = json.loads((out / "manifest.json").read_text(encoding="utf-8"))["files"]
     present = _stored(out)
     problems = [f"missing: {n}" for n in sorted(set(listed) - set(present))]
     problems += [f"not in manifest: {n}" for n in sorted(set(present) - set(listed))]
-    problems += [f"changed: {n}" for n in sorted(set(listed) & set(present)) if present[n] != listed[n]]
-    return problems
+    converted = []
+    for n in sorted(set(listed) & set(present)):
+        if present[n] == listed[n]:
+            continue
+        if "/" not in n and listed[n] in _line_end_forms(out / n):
+            converted.append(n)
+        else:
+            problems.append(f"changed: {n}")
+    return problems, converted
+
+
+def verify_manifest(out: Path) -> list[str]:
+    """Problems with a stored evaluation: changed, missing or unlisted files. Detects edits, not a rewritten manifest.
+
+    Line ends of the files directly in the folder (results.json, summary.md) are not compared: git stores text files
+    with LF, while a run on Windows listed the hash of the CRLF bytes it wrote (F37). Files under cases/ and the
+    members of cases.zip are compared byte for byte."""
+    return _compare(out)[0]
+
+
+def line_end_differences(out: Path) -> list[str]:
+    """Files directly in the folder that match the manifest only after their line ends were converted."""
+    return _compare(out)[1]

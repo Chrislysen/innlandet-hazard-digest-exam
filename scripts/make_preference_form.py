@@ -167,7 +167,7 @@ def screenshot(browser: str, page: Path, png: Path, tmp: Path) -> tuple[int, int
 def form_text(n: int) -> str:
     q = [f"Varsel {k} av {n}: Hvilken er best, A eller B?" for k in range(1, n + 1)]
     L = ["# Google Form: text and steps", "",
-         "Text in code blocks and in backticks is pasted into Google Forms as it is. The steps are for the student.", "",
+         "Text in code blocks and in backticks is pasted into Google Forms as it is.", "",
          "## Steps", "",
          "1. Create a blank form at forms.google.com.",
          "2. Paste the form title and the form description (below).",
