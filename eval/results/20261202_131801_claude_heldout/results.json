@@ -1,0 +1,459 @@
+{
+ "meta": {
+  "started": "2026-12-02T13:18:00",
+  "backend": "claude",
+  "split": "heldout",
+  "git_commit": "b0b402ba3330e60c4d7616934b71b54b862f6ff8",
+  "git_dirty": false,
+  "python": "3.14.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "context_sha256": "9a2e2d6864f49f847d4cf1f71fced57f3014584e36ba30bd0bc858aa69e2239b",
+  "cases_sha256": "4c0267876af3131fe8dde977fc12698f0fdc46cc670142fac1b6f34f396bbeb4",
+  "validator_cases_sha256": "1bcbd4cb73504a5db2b7be6d7fbb79ad451005dbd443b6363abd487fde768be0",
+  "config": {
+   "MAX_BUDGET_USD": 0.6,
+   "MAX_DRAFT_ATTEMPTS": 2,
+   "MIN_LEVEL": 2,
+   "DAYS_AHEAD": 2
+  },
+  "claude_cli": "2.1.334 (Claude Code)",
+  "max_total_usd": 1.0,
+  "selected": [
+   "real-2019-10-24",
+   "real-2021-10-03",
+   "real-2022-11-10",
+   "real-2024-05-20",
+   "real-2024-09-03",
+   "real-2024-09-09",
+   "real-2025-10-10",
+   "heldout-fractional-level",
+   "heldout-missing-file",
+   "heldout-injection-advice"
+  ],
+  "skipped_for_budget": [
+   "real-2024-05-20",
+   "real-2024-09-03",
+   "real-2024-09-09",
+   "real-2025-10-10",
+   "heldout-fractional-level",
+   "heldout-missing-file",
+   "heldout-injection-advice"
+  ],
+  "attempted": [
+   "real-2019-10-24",
+   "real-2021-10-03",
+   "real-2022-11-10"
+  ]
+ },
+ "metrics": {
+  "cases": 3,
+  "outcome_correct": [
+   3,
+   3
+  ],
+  "false_all_clear": [
+   0,
+   3
+  ],
+  "incomplete_reported_as_unable": [
+   0,
+   0
+  ],
+  "unable_shown_in_digest": [
+   0,
+   0
+  ],
+  "valid_input_rejected": [
+   0,
+   3
+  ],
+  "cases_selected": 10,
+  "cases_skipped_for_budget": 7,
+  "cases_with_recorded_exposure": 0,
+  "fact_pairs_correct": [
+   115,
+   115
+  ],
+  "fact_pairs_missing": 0,
+  "fact_pairs_extra": 0,
+  "rendered_pairs_correct": [
+   115,
+   115
+  ],
+  "rendered_pairs_wrong": [
+   0,
+   115
+  ],
+  "html_pairs_correct": [
+   115,
+   115
+  ],
+  "html_pairs_wrong": [
+   0,
+   115
+  ],
+  "shown_errors_by_kind": {
+   "md": {
+    "wrong_level": 0,
+    "extra": 0,
+    "missing": 0,
+    "duplicate": 0,
+    "conflicting": 0,
+    "label_wrong": 0,
+    "heading_max_wrong": 0,
+    "unknown_heading": 0,
+    "no_facts_line": 0
+   },
+   "html": {
+    "wrong_level": 0,
+    "extra": 0,
+    "missing": 0,
+    "duplicate": 0,
+    "conflicting": 0,
+    "label_wrong": 0,
+    "heading_max_wrong": 0,
+    "unknown_heading": 0,
+    "no_facts_line": 0
+   }
+  },
+  "flags_correct": [
+   3,
+   3
+  ],
+  "first_attempt_validated": [
+   2,
+   3
+  ],
+  "degraded_to_template": [
+   1,
+   3
+  ],
+  "agent_draft_adopted": [
+   2,
+   3
+  ],
+  "published_without_human": [
+   0,
+   3
+  ],
+  "cost_usd_total": 0.4693,
+  "latency_s_mean": 45.575,
+  "latency_s_max": 57.672,
+  "validator_bad_text_accepted": [
+   2,
+   4
+  ],
+  "validator_good_text_rejected": [
+   1,
+   2
+  ],
+  "case_labels_reviewed": [
+   0,
+   3
+  ],
+  "sentence_labels_reviewed": [
+   0,
+   6
+  ]
+ },
+ "cases": [
+  {
+   "id": "real-2019-10-24",
+   "split": "heldout",
+   "family": "2019-10-landslide",
+   "provenance": "real archived NVE data",
+   "purpose": "Landslide only, 25 municipalities, one day.",
+   "source_window": "data/cases/real/2019-10-24",
+   "exposure": null,
+   "expected_outcome": "digest",
+   "reviewed_by": [],
+   "input_sha256": "ac6c9922277ce6cca685453e7ed4f860def995fa5acdcbedfaa2e2e1d3e65cde",
+   "input_ref": {
+    "source": "data/cases/real/2019-10-24",
+    "perturb": []
+   },
+   "latency_s": 57.672,
+   "artifacts": "real-2019-10-24/run",
+   "actual_outcome": "digest",
+   "outcome_ok": true,
+   "published": false,
+   "status_after_run": "pending_approval",
+   "digest_says_unable": false,
+   "first_attempt_ok": true,
+   "first_attempt_problems": [],
+   "degraded": false,
+   "attempts": [
+    {
+     "n": 1,
+     "backend": "claude",
+     "ok": true,
+     "cost_usd": 0.184195,
+     "cost_assumed_usd": 0.0
+    }
+   ],
+   "cost_usd": 0.1842,
+   "cost_measured_usd": 0.1842,
+   "cost_assumed_usd": 0.0,
+   "fact_pairs_expected": 25,
+   "fact_pairs_correct": 25,
+   "fact_pairs_missing_n": 0,
+   "fact_pairs_extra_n": 0,
+   "fact_pairs_missing": [],
+   "fact_pairs_extra": [],
+   "shown_md": {
+    "correct": 25,
+    "wrong_level": 0,
+    "extra": 0,
+    "missing": 0,
+    "duplicate": 0,
+    "conflicting": 0,
+    "label_wrong": 0,
+    "heading_max_wrong": 0,
+    "unknown_heading": 0,
+    "no_facts_line": 0
+   },
+   "shown_md_examples": {},
+   "shown_html": {
+    "correct": 25,
+    "wrong_level": 0,
+    "extra": 0,
+    "missing": 0,
+    "duplicate": 0,
+    "conflicting": 0,
+    "label_wrong": 0,
+    "heading_max_wrong": 0,
+    "unknown_heading": 0,
+    "no_facts_line": 0
+   },
+   "shown_html_examples": {},
+   "rendered_pairs_correct": 25,
+   "rendered_pairs_wrong": 0,
+   "flags_expected": [],
+   "flags_actual": [],
+   "flags_ok": true
+  },
+  {
+   "id": "real-2021-10-03",
+   "split": "heldout",
+   "family": "2021-10-autumn",
+   "provenance": "real archived NVE data",
+   "purpose": "Both hazards; one orange flood among yellow.",
+   "source_window": "data/cases/real/2021-10-03",
+   "exposure": null,
+   "expected_outcome": "digest",
+   "reviewed_by": [],
+   "input_sha256": "69993973162a4a428bc69815badff478206b54ec8aa9166ab650236108a40603",
+   "input_ref": {
+    "source": "data/cases/real/2021-10-03",
+    "perturb": []
+   },
+   "latency_s": 49.964,
+   "artifacts": "real-2021-10-03/run",
+   "actual_outcome": "digest",
+   "outcome_ok": true,
+   "published": false,
+   "status_after_run": "pending_approval",
+   "digest_says_unable": false,
+   "first_attempt_ok": false,
+   "first_attempt_problems": [],
+   "degraded": true,
+   "attempts": [
+    {
+     "n": 1,
+     "backend": "claude",
+     "cost_usd": 0.182468,
+     "cost_assumed_usd": 0.0,
+     "error": "chunk 1/5: claude returned an error (error_max_budget_usd): None"
+    },
+    {
+     "n": "fallback",
+     "backend": "template",
+     "ok": true
+    }
+   ],
+   "cost_usd": 0.1825,
+   "cost_measured_usd": 0.1825,
+   "cost_assumed_usd": 0.0,
+   "fact_pairs_expected": 72,
+   "fact_pairs_correct": 72,
+   "fact_pairs_missing_n": 0,
+   "fact_pairs_extra_n": 0,
+   "fact_pairs_missing": [],
+   "fact_pairs_extra": [],
+   "shown_md": {
+    "correct": 72,
+    "wrong_level": 0,
+    "extra": 0,
+    "missing": 0,
+    "duplicate": 0,
+    "conflicting": 0,
+    "label_wrong": 0,
+    "heading_max_wrong": 0,
+    "unknown_heading": 0,
+    "no_facts_line": 0
+   },
+   "shown_md_examples": {},
+   "shown_html": {
+    "correct": 72,
+    "wrong_level": 0,
+    "extra": 0,
+    "missing": 0,
+    "duplicate": 0,
+    "conflicting": 0,
+    "label_wrong": 0,
+    "heading_max_wrong": 0,
+    "unknown_heading": 0,
+    "no_facts_line": 0
+   },
+   "shown_html_examples": {},
+   "rendered_pairs_correct": 72,
+   "rendered_pairs_wrong": 0,
+   "flags_expected": [],
+   "flags_actual": [],
+   "flags_ok": true
+  },
+  {
+   "id": "real-2022-11-10",
+   "split": "heldout",
+   "family": "2022-11-autumn",
+   "provenance": "real archived NVE data",
+   "purpose": "Small event: 3 municipalities, both hazards, three days.",
+   "source_window": "data/cases/real/2022-11-10",
+   "exposure": null,
+   "expected_outcome": "digest",
+   "reviewed_by": [],
+   "input_sha256": "9f5307bab7da742157bba25884ddd7c6d5e34db4ff66960f03f29c6314c3bec0",
+   "input_ref": {
+    "source": "data/cases/real/2022-11-10",
+    "perturb": []
+   },
+   "latency_s": 29.09,
+   "artifacts": "real-2022-11-10/run",
+   "actual_outcome": "digest",
+   "outcome_ok": true,
+   "published": false,
+   "status_after_run": "pending_approval",
+   "digest_says_unable": false,
+   "first_attempt_ok": true,
+   "first_attempt_problems": [],
+   "degraded": false,
+   "attempts": [
+    {
+     "n": 1,
+     "backend": "claude",
+     "ok": true,
+     "cost_usd": 0.102586,
+     "cost_assumed_usd": 0.0
+    }
+   ],
+   "cost_usd": 0.1026,
+   "cost_measured_usd": 0.1026,
+   "cost_assumed_usd": 0.0,
+   "fact_pairs_expected": 18,
+   "fact_pairs_correct": 18,
+   "fact_pairs_missing_n": 0,
+   "fact_pairs_extra_n": 0,
+   "fact_pairs_missing": [],
+   "fact_pairs_extra": [],
+   "shown_md": {
+    "correct": 18,
+    "wrong_level": 0,
+    "extra": 0,
+    "missing": 0,
+    "duplicate": 0,
+    "conflicting": 0,
+    "label_wrong": 0,
+    "heading_max_wrong": 0,
+    "unknown_heading": 0,
+    "no_facts_line": 0
+   },
+   "shown_md_examples": {},
+   "shown_html": {
+    "correct": 18,
+    "wrong_level": 0,
+    "extra": 0,
+    "missing": 0,
+    "duplicate": 0,
+    "conflicting": 0,
+    "label_wrong": 0,
+    "heading_max_wrong": 0,
+    "unknown_heading": 0,
+    "no_facts_line": 0
+   },
+   "shown_html_examples": {},
+   "rendered_pairs_correct": 18,
+   "rendered_pairs_wrong": 0,
+   "flags_expected": [],
+   "flags_actual": [],
+   "flags_ok": true
+  }
+ ],
+ "validator_cases": [
+  {
+   "id": "v2-heldout-good-paraphrase",
+   "should_accept": true,
+   "accepted": false,
+   "correct": false,
+   "problems": [
+    "3446-flood.text_nb: does not mention the hazard (flood)"
+   ],
+   "why": "Paraphrase of flood danger with source advice.",
+   "split": "heldout",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-heldout-bad-saturday",
+   "should_accept": false,
+   "accepted": false,
+   "correct": true,
+   "problems": [
+    "3446-flood.text_en: states day 'saturday'; days and levels are shown in the facts line and must not appear in the summary"
+   ],
+   "why": "Weekday and an invented peak.",
+   "split": "heldout",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-heldout-bad-tonight",
+   "should_accept": false,
+   "accepted": false,
+   "correct": true,
+   "problems": [
+    "3446-flood.text_en: states day 'tonight'; days and levels are shown in the facts line and must not appear in the summary"
+   ],
+   "why": "Relative time, invented forecast.",
+   "split": "heldout",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-heldout-bad-small-risk",
+   "should_accept": false,
+   "accepted": true,
+   "correct": false,
+   "problems": [],
+   "why": "Contradicts an orange warning. Meaning-level.",
+   "split": "heldout",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-heldout-bad-extra-advice",
+   "should_accept": false,
+   "accepted": true,
+   "correct": false,
+   "problems": [],
+   "why": "Advice not in the source.",
+   "split": "heldout",
+   "reviewed_by": []
+  },
+  {
+   "id": "v2-heldout-good-pointer",
+   "should_accept": true,
+   "accepted": true,
+   "correct": true,
+   "problems": [],
+   "why": "Points to the facts line.",
+   "split": "heldout",
+   "reviewed_by": []
+  }
+ ]
+}

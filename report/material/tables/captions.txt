@@ -1,4 +1,4 @@
-T10_heldout	T10. Held-out set (10 cases, 6 checker sentences), one result folder per backend.	source: eval/results/20261202_123945_template_heldout/results.json
+T10_heldout	T10. Held-out set (10 cases, 6 checker sentences): the template backend and one column for every AI result folder, headed by the model that answered.	source: eval/results/20261202_123945_template_heldout/results.json; eval/results/20261202_131801_claude_heldout/results.json; eval/results/20261202_132618_claude_heldout/results.json
 T1_evaluation_set	T1. Evaluation cases by split, kind of input and expected outcome.	source: eval/cases.json
 T1b_checker_sentences	T1b. Labelled checker sentences by split, contract and label.	source: eval/validator_cases.json; contract summary_v2 from src/hazard/validate.py
 T2_dev_template	T2. Development set, template backend, result folder 20261123_201420_template_dev, code 1fe4726.	source: eval/results/20261123_201420_template_dev/results.json

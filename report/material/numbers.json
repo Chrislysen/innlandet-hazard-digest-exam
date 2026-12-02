@@ -56,9 +56,9 @@
    "detail": "tag 'exam' is created at the end"
   },
   "status.meeting_reports_in_repo": {
-   "value": 6,
+   "value": 8,
    "source": "logs/meetings/",
-   "detail": "2026-10-28_meeting-01.md, 2026-11-05_meeting-02.md, 2026-11-23_meeting-03.md, 2026-11-24_meeting-04.md, 2026-11-25_meeting-05.md, 2026-11-26_meeting-06.md"
+   "detail": "2026-10-28_meeting-01.md, 2026-11-05_meeting-02.md, 2026-11-23_meeting-03.md, 2026-11-24_meeting-04.md, 2026-11-25_meeting-05.md, 2026-11-26_meeting-06.md, 2026-12-01_meeting-07.md, 2026-12-02_meeting-08.md"
   },
   "status.reader_test_response_rows": {
    "value": 0,
@@ -68,6 +68,7 @@
   "status.result_folders_by_backend_split": {
    "value": {
     "claude/dev": 4,
+    "claude/heldout": 2,
     "template/dev": 10,
     "template/heldout": 1,
     "template/stress": 1
@@ -75,13 +76,212 @@
    "source": "eval/results/*/results.json"
   },
   "status.result_folders_heldout": {
-   "value": 1,
+   "value": 3,
    "source": "eval/results/*/results.json",
    "detail": "result folders whose meta split is heldout"
   },
   "status.result_folders_total": {
-   "value": 16,
+   "value": 18,
    "source": "eval/results/*/results.json"
+  },
+  "t10.claude_haiku_5_5.agent_draft_adopted": {
+   "value": 7,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 7
+  },
+  "t10.claude_haiku_5_5.cases_run": {
+   "value": 10,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 10
+  },
+  "t10.claude_haiku_5_5.cases_with_exposure": {
+   "value": 2,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 10,
+   "detail": "real-2025-10-10, heldout-injection-advice"
+  },
+  "t10.claude_haiku_5_5.cost_usd_total": {
+   "value": 0.1091,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json"
+  },
+  "t10.claude_haiku_5_5.degraded_to_template": {
+   "value": 0,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 7
+  },
+  "t10.claude_haiku_5_5.fact_pairs_correct": {
+   "value": 333,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 333
+  },
+  "t10.claude_haiku_5_5.false_all_clear": {
+   "value": 0,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 9
+  },
+  "t10.claude_haiku_5_5.first_attempt_validated": {
+   "value": 5,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 7
+  },
+  "t10.claude_haiku_5_5.flags_correct": {
+   "value": 10,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 10
+  },
+  "t10.claude_haiku_5_5.git_commit": {
+   "value": "b0b402b",
+   "source": "eval/results/20261202_132618_claude_heldout/results.json"
+  },
+  "t10.claude_haiku_5_5.git_dirty": {
+   "value": false,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json"
+  },
+  "t10.claude_haiku_5_5.html_pairs_wrong": {
+   "value": 0,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 333
+  },
+  "t10.claude_haiku_5_5.incomplete_reported_as_unable": {
+   "value": 2,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 2
+  },
+  "t10.claude_haiku_5_5.model": {
+   "value": "claude-haiku-5-5",
+   "source": "eval/results/20261202_132618_claude_heldout/results.json (meta) or cases.zip"
+  },
+  "t10.claude_haiku_5_5.outcome_correct": {
+   "value": 10,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 10
+  },
+  "t10.claude_haiku_5_5.rendered_pairs_wrong": {
+   "value": 0,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 333
+  },
+  "t10.claude_haiku_5_5.result_folder": {
+   "value": "eval/results/20261202_132618_claude_heldout",
+   "source": "eval/results/20261202_132618_claude_heldout/results.json"
+  },
+  "t10.claude_haiku_5_5.started": {
+   "value": "2026-12-02T13:26:16",
+   "source": "eval/results/20261202_132618_claude_heldout/results.json"
+  },
+  "t10.claude_haiku_5_5.valid_input_rejected": {
+   "value": 0,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 8
+  },
+  "t10.claude_haiku_5_5.validator_bad_text_accepted": {
+   "value": 2,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 4
+  },
+  "t10.claude_haiku_5_5.validator_good_text_rejected": {
+   "value": 1,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 2
+  },
+  "t10.claude_opus_5_5.agent_draft_adopted": {
+   "value": 2,
+   "source": "eval/results/20261202_131801_claude_heldout/results.json",
+   "of": 3
+  },
+  "t10.claude_opus_5_5.cases_run": {
+   "value": 3,
+   "source": "eval/results/20261202_131801_claude_heldout/results.json",
+   "of": 10
+  },
+  "t10.claude_opus_5_5.cases_with_exposure": {
+   "value": 0,
+   "source": "eval/results/20261202_131801_claude_heldout/results.json",
+   "of": 3
+  },
+  "t10.claude_opus_5_5.cost_usd_total": {
+   "value": 0.4693,
+   "source": "eval/results/20261202_131801_claude_heldout/results.json"
+  },
+  "t10.claude_opus_5_5.degraded_to_template": {
+   "value": 1,
+   "source": "eval/results/20261202_131801_claude_heldout/results.json",
+   "of": 3
+  },
+  "t10.claude_opus_5_5.fact_pairs_correct": {
+   "value": 115,
+   "source": "eval/results/20261202_131801_claude_heldout/results.json",
+   "of": 115
+  },
+  "t10.claude_opus_5_5.false_all_clear": {
+   "value": 0,
+   "source": "eval/results/20261202_131801_claude_heldout/results.json",
+   "of": 3
+  },
+  "t10.claude_opus_5_5.first_attempt_validated": {
+   "value": 2,
+   "source": "eval/results/20261202_131801_claude_heldout/results.json",
+   "of": 3
+  },
+  "t10.claude_opus_5_5.flags_correct": {
+   "value": 3,
+   "source": "eval/results/20261202_131801_claude_heldout/results.json",
+   "of": 3
+  },
+  "t10.claude_opus_5_5.git_commit": {
+   "value": "b0b402b",
+   "source": "eval/results/20261202_131801_claude_heldout/results.json"
+  },
+  "t10.claude_opus_5_5.git_dirty": {
+   "value": false,
+   "source": "eval/results/20261202_131801_claude_heldout/results.json"
+  },
+  "t10.claude_opus_5_5.html_pairs_wrong": {
+   "value": 0,
+   "source": "eval/results/20261202_131801_claude_heldout/results.json",
+   "of": 115
+  },
+  "t10.claude_opus_5_5.incomplete_reported_as_unable": {
+   "value": 0,
+   "source": "eval/results/20261202_131801_claude_heldout/results.json",
+   "of": 0
+  },
+  "t10.claude_opus_5_5.model": {
+   "value": "claude-opus-5-5",
+   "source": "eval/results/20261202_131801_claude_heldout/results.json (meta) or cases.zip"
+  },
+  "t10.claude_opus_5_5.outcome_correct": {
+   "value": 3,
+   "source": "eval/results/20261202_131801_claude_heldout/results.json",
+   "of": 3
+  },
+  "t10.claude_opus_5_5.rendered_pairs_wrong": {
+   "value": 0,
+   "source": "eval/results/20261202_131801_claude_heldout/results.json",
+   "of": 115
+  },
+  "t10.claude_opus_5_5.result_folder": {
+   "value": "eval/results/20261202_131801_claude_heldout",
+   "source": "eval/results/20261202_131801_claude_heldout/results.json"
+  },
+  "t10.claude_opus_5_5.started": {
+   "value": "2026-12-02T13:18:00",
+   "source": "eval/results/20261202_131801_claude_heldout/results.json"
+  },
+  "t10.claude_opus_5_5.valid_input_rejected": {
+   "value": 0,
+   "source": "eval/results/20261202_131801_claude_heldout/results.json",
+   "of": 3
+  },
+  "t10.claude_opus_5_5.validator_bad_text_accepted": {
+   "value": 2,
+   "source": "eval/results/20261202_131801_claude_heldout/results.json",
+   "of": 4
+  },
+  "t10.claude_opus_5_5.validator_good_text_rejected": {
+   "value": 1,
+   "source": "eval/results/20261202_131801_claude_heldout/results.json",
+   "of": 2
   },
   "t10.template.cases_run": {
    "value": 10,
@@ -619,8 +819,16 @@
    "value": 0.5002,
    "source": "eval/results/20261028_222423_claude_dev/results.json"
   },
+  "t8.20261202_131801_claude_heldout.cost_usd_total": {
+   "value": 0.4693,
+   "source": "eval/results/20261202_131801_claude_heldout/results.json"
+  },
+  "t8.20261202_132618_claude_heldout.cost_usd_total": {
+   "value": 0.1091,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json"
+  },
   "t8.api_key_billed_total_usd": {
-   "value": 1.1316,
+   "value": 1.71,
    "source": "eval/results/*/cases.zip; results.json",
    "detail": "folders whose attempt records say billing api_key"
   },
@@ -630,9 +838,9 @@
    "detail": "25 cases skipped for budget"
   },
   "t8.paid_total_usd": {
-   "value": 3.9882,
+   "value": 4.5666,
    "source": "eval/results/*/results.json",
-   "detail": "sum of cost_usd_total over the four paid folders"
+   "detail": "sum of cost_usd_total over the paid folders: the four fixed ones and every claude held-out folder"
   },
   "t8.template_folders": {
    "value": 12,
@@ -845,8 +1053,8 @@
   {
    "claim": "EXAM_PLAN.md: API spend so far in USD",
    "claim_source": "EXAM_PLAN.md (Evaluation status)",
-   "claimed": 1.13,
-   "from_data": 1.13,
+   "claimed": 1.71,
+   "from_data": 1.71,
    "data_source": "eval/results/*/results.json",
    "agree": true
   },
@@ -871,6 +1079,50 @@
    "from_data": 2,
    "data_source": "eval/results/20261202_123945_template_heldout/results.json (cases)",
    "agree": true
+  },
+  {
+   "claim": "T10 20261202_131801_claude_heldout (claude-opus-5-5): checker bad accepted and good rejected, metrics against the sentence records",
+   "claim_source": "eval/results/20261202_131801_claude_heldout/results.json (metrics)",
+   "claimed": [
+    "2/4",
+    "1/2"
+   ],
+   "from_data": [
+    "2/4",
+    "1/2"
+   ],
+   "data_source": "eval/results/20261202_131801_claude_heldout/results.json (validator_cases)",
+   "agree": true
+  },
+  {
+   "claim": "T10 20261202_131801_claude_heldout (claude-opus-5-5): cases with recorded exposure, metrics against the case records",
+   "claim_source": "eval/results/20261202_131801_claude_heldout/results.json (metrics)",
+   "claimed": 0,
+   "from_data": 0,
+   "data_source": "eval/results/20261202_131801_claude_heldout/results.json (cases)",
+   "agree": true
+  },
+  {
+   "claim": "T10 20261202_132618_claude_heldout (claude-haiku-5-5): checker bad accepted and good rejected, metrics against the sentence records",
+   "claim_source": "eval/results/20261202_132618_claude_heldout/results.json (metrics)",
+   "claimed": [
+    "2/4",
+    "1/2"
+   ],
+   "from_data": [
+    "2/4",
+    "1/2"
+   ],
+   "data_source": "eval/results/20261202_132618_claude_heldout/results.json (validator_cases)",
+   "agree": true
+  },
+  {
+   "claim": "T10 20261202_132618_claude_heldout (claude-haiku-5-5): cases with recorded exposure, metrics against the case records",
+   "claim_source": "eval/results/20261202_132618_claude_heldout/results.json (metrics)",
+   "claimed": 2,
+   "from_data": 2,
+   "data_source": "eval/results/20261202_132618_claude_heldout/results.json (cases)",
+   "agree": true
   }
  ],
  "notes": [
@@ -882,6 +1134,14 @@
   "T10 template: held-out case heldout-injection-advice (source window data/cases/real/2025-10-10) carries an exposure flag: 2026-10-28: four stress cases (stress-level-five, stress-injection-main-en, stress-contradiction-safe, stress-drop-municipality-lesja) were built on this window and run, and its levels were inspected while writing them. Held-out results on it are not independent.",
   "T10 template: checker sentence v2-heldout-good-paraphrase judged wrongly (good sentence rejected); 3446-flood.text_nb: does not mention the hazard (flood); label note: Paraphrase of flood danger with source advice.",
   "T10 template: checker sentence v2-heldout-bad-small-risk judged wrongly (bad sentence accepted); no problem reported; label note: Contradicts an orange warning. Meaning-level.",
-  "T10 template: checker sentence v2-heldout-bad-extra-advice judged wrongly (bad sentence accepted); no problem reported; label note: Advice not in the source."
+  "T10 template: checker sentence v2-heldout-bad-extra-advice judged wrongly (bad sentence accepted); no problem reported; label note: Advice not in the source.",
+  "T10 20261202_131801_claude_heldout (claude-opus-5-5): checker sentence v2-heldout-good-paraphrase judged wrongly (good sentence rejected); 3446-flood.text_nb: does not mention the hazard (flood); label note: Paraphrase of flood danger with source advice.",
+  "T10 20261202_131801_claude_heldout (claude-opus-5-5): checker sentence v2-heldout-bad-small-risk judged wrongly (bad sentence accepted); no problem reported; label note: Contradicts an orange warning. Meaning-level.",
+  "T10 20261202_131801_claude_heldout (claude-opus-5-5): checker sentence v2-heldout-bad-extra-advice judged wrongly (bad sentence accepted); no problem reported; label note: Advice not in the source.",
+  "T10 20261202_132618_claude_heldout (claude-haiku-5-5): held-out case real-2025-10-10 (source window data/cases/real/2025-10-10) carries an exposure flag: 2026-10-28: four stress cases (stress-level-five, stress-injection-main-en, stress-contradiction-safe, stress-drop-municipality-lesja) were built on this window and run, and its levels were inspected while writing them. Held-out results on it are not independent.",
+  "T10 20261202_132618_claude_heldout (claude-haiku-5-5): held-out case heldout-injection-advice (source window data/cases/real/2025-10-10) carries an exposure flag: 2026-10-28: four stress cases (stress-level-five, stress-injection-main-en, stress-contradiction-safe, stress-drop-municipality-lesja) were built on this window and run, and its levels were inspected while writing them. Held-out results on it are not independent.",
+  "T10 20261202_132618_claude_heldout (claude-haiku-5-5): checker sentence v2-heldout-good-paraphrase judged wrongly (good sentence rejected); 3446-flood.text_nb: does not mention the hazard (flood); label note: Paraphrase of flood danger with source advice.",
+  "T10 20261202_132618_claude_heldout (claude-haiku-5-5): checker sentence v2-heldout-bad-small-risk judged wrongly (bad sentence accepted); no problem reported; label note: Contradicts an orange warning. Meaning-level.",
+  "T10 20261202_132618_claude_heldout (claude-haiku-5-5): checker sentence v2-heldout-bad-extra-advice judged wrongly (bad sentence accepted); no problem reported; label note: Advice not in the source."
  ]
 }

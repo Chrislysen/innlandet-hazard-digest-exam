@@ -66,14 +66,15 @@ free sentence gave to which day, and it could not do that reliably (finding F15)
 | The same kinds of fault in forms nobody had tuned on | 51,156 of 82,361, then 34,902 of 82,361 |
 | Meaning-level faults the checker catches | 0 of 22,532 |
 | Labels checked by a second person | 0 of 38 cases, 0 of 66 sentences |
-| Held-out set, run once on 2 Dec (template backend): outcome as expected | 10 of 10 |
-| Held-out set: wrong, missing or extra facts shown in a digest | 0 of 333 |
+| Held-out set, run on 2 Dec with the template and with the AI (Haiku): outcome as expected | 10 of 10, 10 of 10 |
+| Held-out set: wrong, missing or extra facts shown in a digest | 0 of 333, 0 of 333 |
+| Held-out set, AI backend: AI draft used; passed the checker at the first attempt | 7 of 7; 5 of 7 |
 | Held-out checker sentences: bad ones accepted, good ones rejected | 2 of 4, 1 of 2 |
-| AI text against the template (blind rating), reader test, held-out set with the AI backend | not done yet |
+| AI text against the template (blind rating, quick preference test), reader test | not done yet |
 
 Rules are a screen, not a judge: the last rows are the measured reason a person approves every digest. The tables behind
 each number, the advisory AI judge and the two AI runs are in [docs/RESULTS.md](docs/RESULTS.md). Every failure, its cause
-and its repair is in [`logs/failures.md`](logs/failures.md) (F12 to F35).
+and its repair is in [`logs/failures.md`](logs/failures.md) (F12 to F36).
 
 ## The app in short
 The first screen asks "Where are you?" and answers for that spot: the warning for the municipality (also one that starts on
@@ -122,20 +123,22 @@ python -m hazard demo                                              # every stage
 python -m hazard eval                           # development set, template, free
 python -m hazard eval --backend claude --max-total-usd 2
 python -m hazard eval --split heldout           # held-out set: final evaluation only
-python -m unittest discover -s tests -v         # 522 tests (2 skipped: the live test and the browser check)
+python -m unittest discover -s tests -v         # 560 tests (2 skipped: the live test and the browser check)
 node --test tests/js/*.test.mjs                 # 342 tests of the app's logic (geometry, saved places, weather, snow, river, avalanche, the install worker, panel, layers)
 ```
 Each run writes `out/run_*/` with `items.json`, `draft.json`, `digest.md`, `digest.html` and `log.json` (attempts,
 checker problems, measured and assumed cost, fallback). Optional settings in the git-ignored `.env` (see
 `.env.example`): `ANTHROPIC_API_KEY` bills the AI backend to an API account instead of the Claude login;
-`HAZARD_CLAUDE_MODEL` picks the model; `NVE_HYDAPI_KEY` is only needed for NVE's water-level and river data
+the AI backend uses Haiku 5.5 (`config.CLAUDE_MODEL`) unless `HAZARD_CLAUDE_MODEL` names another model;
+`NVE_HYDAPI_KEY` is only needed for NVE's water-level and river data
 (`scripts/fetch_map_data.py`, `scripts/fetch_river_stations.py` and the river lookup in `src/hazard/river.py`).
 
 ## Safe operation
 - **No tools for the agent:** `--tools "" --strict-mcp-config --setting-sources ""`; only the harness reads files and
   the network. Warning text is passed as untrusted data, and official text containing links or instructions is
   withheld (`approve --allow-flagged` is then required).
-- **Cost:** one $0.60 cap per run (`config.MAX_BUDGET_USD`) shared by at most two attempts; a total cap per evaluation (`--max-total-usd`).
+- **Cost:** one $0.60 cap per run (`config.MAX_BUDGET_USD`) shared by at most two attempts; a total cap per evaluation
+  (`--max-total-usd`); a case starts only while a whole run cap still fits under the total.
   A failed call without a cost report counts as the whole remainder spent.
 - **Human gate and hashes:** nothing is published or exported to the phone without `approve`, and nothing that changed
   after validation.
@@ -151,12 +154,16 @@ checker problems, measured and assumed cost, fallback). Optional settings in the
 
 ## Limits and what is next
 - Not yet measured: whether the AI text is more useful than the template. A blind rating protocol is proposed
-  ([`eval/compare/PROTOCOL.md`](eval/compare/PROTOCOL.md)) but not yet agreed; no ratings yet. The reader test has no
-  participants yet.
-- The held-out set (cases and sentences) was run once, on 2 Dec 2026, with the template backend
-  ([summary](eval/results/20261202_123945_template_heldout/summary.md)); it has not been run with the AI backend. One
-  held-out window was used by stress cases, and the held-out sentences were seen during the F25 repair (both recorded),
-  so it is a weaker unseen measure than planned.
+  ([`eval/compare/PROTOCOL.md`](eval/compare/PROTOCOL.md)) but not yet agreed; no ratings yet. A shorter preference
+  test with six examples is prepared ([`eval/preference/PROTOCOL.md`](eval/preference/PROTOCOL.md)); it has no answers
+  yet. The reader test has no participants yet.
+- The held-out set (cases and sentences) was run on 2 Dec 2026 with the template backend
+  ([summary](eval/results/20261202_123945_template_heldout/summary.md)) and with the AI backend, Haiku
+  ([summary](eval/results/20261202_132618_claude_heldout/summary.md)). A first AI run that day was answered by a model
+  nobody had chosen and stopped after 3 of 10 cases; those three cases were then run again with Haiku, so they have
+  been run twice with an AI backend (F36; both folders are kept). One held-out window was used by stress cases, and
+  the held-out sentences were seen during the F25 repair (both recorded), so it is a weaker unseen measure than
+  planned.
 - Expected outcomes and sentence labels were written by the team and still need a second review: 0 of 52 cases
   (38 development, 14 stress) and 0 of 66 sentences so far ([`eval/REVIEW.md`](eval/REVIEW.md), recorded with
   `scripts/record_review.py`).
@@ -176,7 +183,7 @@ checker problems, measured and assumed cost, fallback). Optional settings in the
   phone the app opens without a network, but it never shows a warning from a store: offline it says "unable".
 - The schedule has started the live run by itself on 8 days (24 Nov to 1 Dec). Every one of them was all clear, so a
   scheduled run on a day with a warning has not been seen ([`logs/live/`](logs/live/README.md)).
-- Meeting reports: 6 of at least 8 so far (`logs/meetings/`). White paper and tag `exam` by 3 Dec.
+- Meeting reports: 8 (`logs/meetings/`). White paper and tag `exam` by 3 Dec.
 
 ## Where to read more
 | Page | What it holds |

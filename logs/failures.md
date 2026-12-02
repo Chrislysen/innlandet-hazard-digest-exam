@@ -472,3 +472,29 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
   pictures compared side by side). Three tests in `tests/js/mapview.test.mjs`.
 - **Open:** not measured on a phone, where the same read-back happened for every touch; a headless browser does not draw
   with the screen, so how smooth it feels is judged in the ordinary browser.
+
+## F36 — the held-out AI run was answered by a model nobody had chosen, and stopped after 3 of 10 cases — 2026-12-02 (paid run)
+- **What:** the AI run of the held-out set (`eval/results/20261202_131801_claude_heldout/`) was answered by Opus 5.5.
+  The complete AI runs of the development set, the judge tests and the recorded demonstration were all made with
+  Haiku 5.5. Three cases cost $0.47. The total cap of $1 then left the other seven out, because a case starts only
+  while a whole run cap ($0.60) still fits under the total.
+- **Found:** by the cost. The same case (`real-2019-10-24`) cost $0.184 here and $0.005 with Haiku afterwards. The
+  summary of the run did not name the model. The stored reply of each call did.
+- **Cause:** the model was chosen by a setting (`HAZARD_CLAUDE_MODEL`) that the command in the README did not give.
+  Without it the command-line tool used its own default, which was Opus on this day. The earlier AI runs had named
+  Haiku in the setting each time (their call records show `haiku` as the model asked for). The judge scripts (ST4, ST5)
+  already refused to run without a named model; the evaluation and the normal run did not.
+- **What held:** the 115 dates and levels shown were correct, the three outcomes were as expected, and nothing was
+  approved. In one case the first call went over its share of the run cap, and the run fell back to the template with
+  correct facts, as designed.
+- **Decision (Christian, 2026-12-02):** run all ten cases once with Haiku and report both runs.
+- **Repair:** the model is named in the code (`config.CLAUDE_MODEL`, Haiku 5.5) and is always passed to the tool;
+  `HAZARD_CLAUDE_MODEL` still picks another one. An evaluation records the model it asked for and the models that
+  answered, prints both in `summary.md`, and marks a difference. Tests in `tests/test_model_pin.py`.
+- **After:** `eval/results/20261202_132618_claude_heldout/`: Haiku 5.5 in all 26 calls, the same commit as the first
+  run (`b0b402b`), nothing changed in between. 10 of 10 outcomes as expected, 0 of 333 shown facts wrong, the AI's text
+  used in 7 of the 7 cases that have a warning (5 at the first attempt, 2 after the one repair attempt), $0.11.
+- **Open:** the three cases of the first run have now been run twice with an AI backend, once with each model. The
+  held-out set was meant to be run once. Both folders are kept, and the Haiku run is the one reported as the result.
+  That run was made before the repair, with the model named in the command; no paid run has been made after the
+  repair.

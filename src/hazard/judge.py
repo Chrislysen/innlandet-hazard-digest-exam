@@ -222,7 +222,7 @@ def judge_run(run_dir: Path, batch_size: int = DEFAULT_BATCH, max_total_usd: flo
     log = json.loads((run_dir / "log.json").read_text("utf-8"))
     doc = {"advisory": "Advisory only: these flags are pointers for the person who approves; the judge can be wrong in both "
                        "directions and nothing is approved, rejected or changed by it.",
-           "judged_files_sha256": log.get("data_sha256"), "model": config.env_value("HAZARD_CLAUDE_MODEL") or "cli default",
+           "judged_files_sha256": log.get("data_sha256"), "model": draft.model_name(),
            "models_observed": sorted({m for c in res["calls"] for m in c.get("models_observed") or []}),
            "batch_size": batch_size, "grant_usd": grant, "summary": summarize(entries), "entries": entries,
            "cost_usd": res["cost_usd"], "cost_assumed_usd": res["cost_assumed_usd"], "stopped": res["stopped"],

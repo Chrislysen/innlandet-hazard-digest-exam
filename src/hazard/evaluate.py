@@ -252,10 +252,15 @@ def run_case(case: dict, backend: str, keep_dir: Path | None = None) -> dict:
         items = json.loads((run_dir / "items.json").read_text(encoding="utf-8")) if (run_dir / "items.json").exists() else []
         digest = (run_dir / "digest.md").read_text(encoding="utf-8") if (run_dir / "digest.md").exists() else ""
         page = (run_dir / "digest.html").read_text(encoding="utf-8") if (run_dir / "digest.html").exists() else ""
+        seen = set()  # the model names the CLI reported, from the stored call records of every attempt (F36)
+        for f in sorted((run_dir / "attempts").glob("attempt_*.json")):
+            for call in json.loads(f.read_text(encoding="utf-8")).get("call_log") or []:
+                seen.update(call.get("models_observed") or [])
         published = list((tmp / "out" / "published").glob("*")) if (tmp / "out" / "published").exists() else []
         if keep_dir is not None:
             shutil.copytree(run_dir, keep_dir / "run")
             rec["artifacts"] = keep_dir.name + "/run"
+    rec["models_observed"] = sorted(seen)
     rec["actual_outcome"] = log.get("outcome", "failed")
     rec["outcome_ok"] = rec["actual_outcome"] == exp["outcome"]
     # observed, not assumed: the run must still be waiting for a person and nothing may have been published
@@ -400,6 +405,11 @@ def summarise(recs: list[dict], vrecs: list[dict], meta: dict) -> tuple[dict, st
               "validator_good_text_rejected": "Validator: good text rejected (over-rejection)",
               "case_labels_reviewed": "Expected outcomes checked by a reviewer (eval/REVIEW.md)",
               "sentence_labels_reviewed": "Sentence labels checked by a reviewer"}
+    if meta["backend"] == "claude" and "model_requested" in meta:  # which model answered must be visible (F36)
+        seen = meta.get("models_observed") or []
+        L.insert(3, f"Model requested `{meta['model_requested']}`; "
+                    + (f"answered by `{', '.join(seen)}`." if seen else "no model call was made.")
+                    + (" **Not the model requested.**" if meta.get("model_mismatch") else ""))
     L.insert(-2, f"Cases selected {m['cases_selected']}, run {n}, skipped for budget {m['cases_skipped_for_budget']}. "
                  "Full per-case runs are kept in `cases.zip`; `manifest.json` lists a SHA-256 for every file.")
     L.insert(-2, "")
@@ -451,6 +461,8 @@ def evaluate(backend: str = "template", split: str = "dev", only: list[str] | No
             "config": {k: getattr(config, k) for k in ("MAX_BUDGET_USD", "MAX_DRAFT_ATTEMPTS", "MIN_LEVEL", "DAYS_AHEAD")}}
     if backend == "claude" and shutil.which("claude"):
         meta["claude_cli"] = subprocess.run(["claude", "--version"], capture_output=True, text=True).stdout.strip()
+    if backend == "claude":
+        meta["model_requested"] = draft_mod.model_name()
     meta["max_total_usd"] = max_total_usd
     meta["selected"] = [c["id"] for c in cases]
     # sentences run now, with the same code the cases run with (a paid run can take an hour; F24)
@@ -471,6 +483,11 @@ def evaluate(backend: str = "template", split: str = "dev", only: list[str] | No
         (keep / "record.json").write_text(json.dumps(recs[-1], ensure_ascii=False, indent=1, default=str), "utf-8")
         spent += recs[-1]["cost_usd"] or 0.0
     meta["attempted"] = [r["id"] for r in recs]
+    if backend == "claude":
+        meta["models_observed"] = sorted({m for r in recs for m in r["models_observed"]})
+        # loose match: a requested alias such as "haiku" matches any observed name that contains it
+        if any(meta["model_requested"].lower() not in m.lower() for m in meta["models_observed"]):
+            meta["model_mismatch"] = True
     if _git("status", "--porcelain", "--", *_RESULT_INPUTS) != inputs_at_start:
         meta["inputs_changed_during_run"] = True
     metrics, md = summarise(recs, vrecs, meta)

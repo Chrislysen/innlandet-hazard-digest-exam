@@ -37,6 +37,8 @@ CALL_TIMEOUT_S = 300           # one agent call
 DRAFT_DEADLINE_S = 900         # all drafting attempts of one run together
 MAX_CONSECUTIVE_FAILURES = 3   # kill switch: halt autonomous runs after this many failed runs
 MAX_SOURCE_TEXT_CHARS = 1200   # cap on untrusted text passed to the agent per field
+# The model the reported AI results were made with; named here so that the CLI's own default never decides (F36).
+CLAUDE_MODEL = "claude-haiku-5-5"
 
 
 def expected_municipalities() -> dict[str, str]:

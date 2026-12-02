@@ -20,7 +20,7 @@ Tables
   T7  safe-operation parameters and where they are enforced
   T8  cost per run type
   T9  findings F12-F25
-  T10 held-out evaluation, one column per backend with a held-out result folder (written only if one exists)
+  T10 held-out evaluation: template, then one AI column per claude held-out folder (written only if one exists)
 """
 from __future__ import annotations
 
@@ -29,12 +29,17 @@ import ast
 import csv
 import json
 import re
+import sys
 import zipfile
 from collections import Counter, OrderedDict
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from hazard import config  # noqa: E402  (the model the stored AI results were made with)
+
 DEFAULT_OUT = ROOT / "report" / "material"
 
 AI_RUNS = ("20261028_211729_claude_dev", "20261028_222423_claude_dev")
@@ -174,6 +179,26 @@ def zip_values(folder: Path, pattern: str) -> list[str]:
 
 def models_in_zip(folder: Path) -> list[str]:
     return zip_values(folder, r'"(claude-[a-z0-9.\-]+)"')
+
+
+def models_in_attempts(folder: Path) -> list[str]:
+    """Model names the CLI reported in the stored call records (cases/*/run/attempts/attempt_*.json in cases.zip)."""
+    z = folder / "cases.zip"
+    found = set()
+    if z.exists():
+        with zipfile.ZipFile(z) as zf:
+            for n in sorted(zf.namelist()):
+                if re.fullmatch(r"cases/[^/]+/run/attempts/attempt_[^/]+\.json", n):
+                    for call in json.loads(zf.read(n).decode("utf-8")).get("call_log") or []:
+                        found.update(call.get("models_observed") or [])
+    return sorted(found)
+
+
+def folder_models(folder: Path, res: dict) -> list[str]:
+    """Which model(s) answered in a result folder: the evaluation's own record when it has one, else the call records."""
+    if "models_observed" in res["meta"]:
+        return sorted(res["meta"]["models_observed"])
+    return models_in_attempts(folder)
 
 
 def billing_in_zip(folder: Path) -> list[str]:
@@ -689,6 +714,10 @@ def build_t8(p: Pack):
     labels = {FIRST_PAID_RUN: "first paid evaluation, stopped by total cap (F16)",
               SONNET_TEST_RUN: "two large cases, larger model (F16 cause test)",
               AI_RUNS[0]: "complete AI run 1", AI_RUNS[1]: "complete AI run 2"}
+    for q in heldout_folders("claude"):  # every held-out AI run was paid; time order
+        paid.append(q.name)
+        labels[q.name] = ("held-out set" if folder_models(q, result(q)) == [config.CLAUDE_MODEL]
+                          else "held-out set, answered by a model nobody chose (F36)")
     total = api_total = 0.0
     for r in paid:
         res = result(base / r)
@@ -719,7 +748,7 @@ def build_t8(p: Pack):
             ["Result folder", "What", "Model observed", "Cases run", "Total USD", "Measured USD", "Assumed USD",
              "Mean per case with cost", "Max per case", "Total cap"], rows, "p{0.2\\linewidth}p{0.17\\linewidth}lrrrrrrr")
     p.num("t8.template_folders", len(tmpl), "eval/results/*_template_*/results.json", detail=f"total cost {tcost}")
-    p.num("t8.paid_total_usd", round(total, 4), "eval/results/*/results.json", detail="sum of cost_usd_total over the four paid folders")
+    p.num("t8.paid_total_usd", round(total, 4), "eval/results/*/results.json", detail="sum of cost_usd_total over the paid folders: the four fixed ones and every claude held-out folder")
     p.num("t8.api_key_billed_total_usd", round(api_total, 4), "eval/results/*/cases.zip; results.json",
           detail="folders whose attempt records say billing api_key")
     stated = re.search(r"about \$([\d.]+) of \$5", text_of("EXAM_PLAN.md"))
@@ -820,23 +849,36 @@ def heldout_folders(backend: str) -> list[Path]:
 
 
 def build_t10(p: Pack):
-    """Held-out result, one column per backend. A held-out run is meant to be made once: if a backend has several
-    folders the latest is used and the others are named in a note. No folder at all: no table, no failure."""
-    cols = []
-    for backend in ("template", "claude"):
-        found = heldout_folders(backend)
-        if not found:
-            continue
+    """Held-out result: the latest template folder, then one column for every claude folder in time order, each headed
+    by the model that answered. A held-out run is meant to be made once, but a wrong run (F36) stays visible. No folder
+    at all: no table, no failure."""
+    cols = []  # (label for notes, header, folder, res, prefix of the numbers)
+    found = heldout_folders("template")
+    if found:
         folder = found[-1]
         if len(found) > 1:
-            p.notes.append(f"T10: {len(found)} held-out result folders exist for the {backend} backend; the latest "
+            p.notes.append(f"T10: {len(found)} held-out result folders exist for the template backend; the latest "
                            f"({folder.name}) is used. Not used: {', '.join(q.name for q in found[:-1])}.")
-        cols.append((backend, folder, result(folder)))
+        cols.append(("template", "template", folder, result(folder), "t10.template"))
+    ai = []
+    for folder in heldout_folders("claude"):
+        res = result(folder)
+        name = "+".join(folder_models(folder, res)) or "no model call"
+        ai.append((f"{folder.name} ({name})", f"AI, {name}", folder, res, "t10." + re.sub(r"[^0-9A-Za-z]", "_", name)))
+    used: Counter = Counter()
+    for k in range(len(ai) - 1, -1, -1):  # the later folder of a model keeps the plain prefix
+        label, head, folder, res, pre = ai[k]
+        n = used[pre]
+        used[pre] += 1
+        if n:
+            ai[k] = (label, head, folder, res, pre + ("_earlier" if n == 1 else f"_earlier{n}"))
+            p.notes.append(f"T10: {folder.name} was answered by the same model as a later held-out folder; its numbers "
+                           f"are under {ai[k][4]}.")
+    cols += ai
     if not cols:
         return
-    srcs = [f"{rel(folder)}/results.json" for _, folder, _ in cols]
-    has_agent = any(b == "claude" for b, _, _ in cols)
-    header = ["Measure"] + [b for b, _, _ in cols]
+    srcs = [f"{rel(folder)}/results.json" for _, _, folder, _, _ in cols]
+    header = ["Measure"] + [h for _, h, _, _, _ in cols]
     rows = []
 
     def cell(res, key):
@@ -845,30 +887,33 @@ def build_t10(p: Pack):
 
     rows.append(["Cases selected and run"] + [
         f"{kn(res['metrics']['cases'], res['metrics']['cases_selected'])} "
-        f"({pct(res['metrics']['cases'], res['metrics']['cases_selected'])})" for _, _, res in cols])
+        f"({pct(res['metrics']['cases'], res['metrics']['cases_selected'])})" for _, _, _, res, _ in cols])
     for label, key in HELDOUT_MEASURES:
-        rows.append([label] + [cell(res, key) for _, _, res in cols])
-    if has_agent:
+        rows.append([label] + [cell(res, key) for _, _, _, res, _ in cols])
+    if ai:
         for label, key in HELDOUT_AGENT_MEASURES:
-            rows.append([label] + [cell(res, key) if b == "claude" else "n/a" for b, _, res in cols])
+            rows.append([label] + [cell(res, key) if pre != "t10.template" else "n/a" for _, _, _, res, pre in cols])
     rows.append(["---"])
 
     def n_exposed(res):
         return sum(1 for c in res["cases"] if c.get("exposure"))
 
     rows.append(["Cases whose source window was run or inspected during development"] + [
-        f"{kn(n_exposed(res), len(res['cases']))} ({pct(n_exposed(res), len(res['cases']))})" for _, _, res in cols])
-    rows.append(["Cost, USD (total)"] + [usd(res["metrics"]["cost_usd_total"]) for _, _, res in cols])
-    rows.append(["Result folder"] + [rel(folder) for _, folder, _ in cols])
-    rows.append(["Code commit"] + [res["meta"]["git_commit"][:7] for _, _, res in cols])
-    rows.append(["Uncommitted changes in the tree"] + ["yes" if res["meta"]["git_dirty"] else "no" for _, _, res in cols])
+        f"{kn(n_exposed(res), len(res['cases']))} ({pct(n_exposed(res), len(res['cases']))})" for _, _, _, res, _ in cols])
+    rows.append(["Cost, USD (total)"] + [usd(res["metrics"]["cost_usd_total"]) for _, _, _, res, _ in cols])
+    rows.append(["Run started"] + [res["meta"]["started"] for _, _, _, res, _ in cols])
+    rows.append(["Result folder"] + [rel(folder) for _, _, folder, _, _ in cols])
+    rows.append(["Code commit"] + [res["meta"]["git_commit"][:7] for _, _, _, res, _ in cols])
+    rows.append(["Uncommitted changes in the tree"] + ["yes" if res["meta"]["git_dirty"] else "no" for _, _, _, res, _ in cols])
+    first = cols[0][3]
     p.table("T10_heldout", "T10",
-            f"Held-out set ({len(cols[0][2]['cases'])} cases, {len(cols[0][2]['validator_cases'])} checker sentences), "
-            "one result folder per backend.",
+            f"Held-out set ({first['metrics']['cases_selected']} cases, {len(first['validator_cases'])} checker sentences): "
+            "the template backend and one column for every AI result folder, headed by the model that answered.",
             "; ".join(srcs), header, rows, "p{0.46\\linewidth}" + "r" * len(cols))
-    for (backend, folder, res), src in zip(cols, srcs):
-        m, meta, pre = res["metrics"], res["meta"], f"t10.{backend}"
-        for _, key in HELDOUT_MEASURES + (HELDOUT_AGENT_MEASURES if backend == "claude" else []):
+    for (label, _, folder, res, pre), src in zip(cols, srcs):
+        m, meta = res["metrics"], res["meta"]
+        is_ai = pre != "t10.template"
+        for _, key in HELDOUT_MEASURES + (HELDOUT_AGENT_MEASURES if is_ai else []):
             k, n = frac(m[key])
             p.num(f"{pre}.{key}", k, src, of=n)
         p.num(f"{pre}.cases_run", m["cases"], src, of=m["cases_selected"])
@@ -878,26 +923,29 @@ def build_t10(p: Pack):
         p.num(f"{pre}.result_folder", rel(folder), src)
         p.num(f"{pre}.git_commit", meta["git_commit"][:7], src)
         p.num(f"{pre}.git_dirty", meta["git_dirty"], src)
+        if is_ai:
+            p.num(f"{pre}.model", "+".join(folder_models(folder, res)) or "no model call", src + " (meta) or cases.zip")
+            p.num(f"{pre}.started", meta["started"], src)
         vc = res["validator_cases"]
-        p.check(f"T10 {backend}: checker bad accepted and good rejected, metrics against the sentence records",
+        p.check(f"T10 {label}: checker bad accepted and good rejected, metrics against the sentence records",
                 src + " (metrics)",
                 (kn(*frac(m["validator_bad_text_accepted"])), kn(*frac(m["validator_good_text_rejected"]))),
                 (kn(sum(1 for v in vc if not v["should_accept"] and v["accepted"]), sum(1 for v in vc if not v["should_accept"])),
                  kn(sum(1 for v in vc if v["should_accept"] and not v["accepted"]), sum(1 for v in vc if v["should_accept"]))),
                 src + " (validator_cases)")
-        p.check(f"T10 {backend}: cases with recorded exposure, metrics against the case records", src + " (metrics)",
+        p.check(f"T10 {label}: cases with recorded exposure, metrics against the case records", src + " (metrics)",
                 m["cases_with_recorded_exposure"], n_exposed(res), src + " (cases)")
         # notes from the data
         exposed = [c for c in res["cases"] if c.get("exposure")]
         for c in exposed:
-            p.notes.append(f"T10 {backend}: held-out case {c['id']} (source window {c['source_window']}) carries an exposure "
+            p.notes.append(f"T10 {label}: held-out case {c['id']} (source window {c['source_window']}) carries an exposure "
                            f"flag: {c['exposure']}")
         for v in vc:
             if v["correct"]:
                 continue
             what = ("bad sentence accepted" if v["accepted"] else "good sentence rejected")
             probs = "; ".join(v["problems"]) if v["problems"] else "no problem reported"
-            p.notes.append(f"T10 {backend}: checker sentence {v['id']} judged wrongly ({what}); {probs}; "
+            p.notes.append(f"T10 {label}: checker sentence {v['id']} judged wrongly ({what}); {probs}; "
                            f"label note: {v['why']}")
 
 

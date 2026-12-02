@@ -82,21 +82,26 @@ done is under "Status on 2 Dec 2026" below.
   expected 38/38, wrong facts shown 0/2023, agent draft used 17/29. Found F22 (checker too strict); repaired.
 - Second AI run after the F22 repair ($0.50): `eval/results/20261028_222423_claude_dev`; agent draft used 23/29,
   first attempt 16/29. Its checker rows are wrong (F24, see failures.md).
-- API spend so far about $1.13 of $5 (including a $0.12 Sonnet test).
-- Held-out set: not run on 28 Oct. Run once on 2 Dec 2026 with the template backend (see the status below).
+- API spend on evaluation runs: about $1.71 of $5 by 2 Dec 2026 ($1.13 by 28 Oct, including a $0.12 Sonnet test;
+  $0.58 for the two held-out AI runs on 2 Dec, F36).
+- Held-out set: not run on 28 Oct. Run on 2 Dec 2026 with the template backend and with the AI backend (see the
+  status below).
 
 ## Status on 2 Dec 2026
 - **Presentation:** recorded as a video on 26 Nov 2026.
-- **Built since 28 Oct:** listed in [`docs/CHANGES.md`](docs/CHANGES.md) and the README; the failure log runs to F35.
+- **Built since 28 Oct:** listed in [`docs/CHANGES.md`](docs/CHANGES.md) and the README; the failure log runs to F36.
 - **Automation:** `tests.yml` runs the tests and the template development evaluation on Linux and Windows on every
   push; `live.yml` runs the live pipeline on a schedule up to the human gate and keeps the kill-switch state between
   days. `logs/live/` lists 16 runs, 8 of them started by the schedule (24 Nov to 1 Dec).
 - **Held-out set:** run once on 2 Dec with the template backend, on commit `b615d6a`: 10 of 10 outcomes as expected,
   0 of 333 facts wrong, and of the 6 checker sentences 2 of 4 bad ones accepted and 1 of 2 good ones rejected
-  (`eval/results/20261202_123945_template_heldout/`).
-- **Meeting reports:** 01 to 06 are in `logs/meetings/`; the runs from the recording are in `logs/demo/2026-11-26/`.
-- **Not done:** the held-out set with the AI backend; the AI-versus-template ratings (`eval/compare/PROTOCOL.md` is a
-  proposal, no ratings exist); the reader test (`eval/reader_test/`, no participants); the second-author label review
+  (`eval/results/20261202_123945_template_heldout/`). Run the same day with the AI backend (Haiku 5.5, commit
+  `b0b402b`, same pipeline code): 10 of 10 outcomes as expected, 0 of 333 facts wrong, AI draft used in 7 of 7 cases
+  with a warning (`eval/results/20261202_132618_claude_heldout/`). A first AI run was answered by Opus by mistake and
+  stopped after 3 of 10 cases; those three have been run twice with an AI backend (F36).
+- **Meeting reports:** 01 to 08 are in `logs/meetings/`; the runs from the recording are in `logs/demo/2026-11-26/`.
+- **Not done:** the AI-versus-template ratings (`eval/compare/PROTOCOL.md` is a proposal, no ratings exist; a shorter
+  preference test is prepared in `eval/preference/`, no answers yet); the reader test (`eval/reader_test/`, no participants); the second-author label review
   (`eval/REVIEW.md`, 0 of 52 cases and 0 of 66 sentences); a person's review of the 26 texts the advisory judge flagged
   (ST5, `logs/stress/ST5/review_sheet.csv`); the check on a real phone (`docs/PHONE_CHECK.md`).
 - **Open decisions:** F17 (reassuring official text is shown unaltered; the person at approval is the guard). The two

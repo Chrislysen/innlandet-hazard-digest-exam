@@ -5,7 +5,7 @@ Running order for a five-minute live demonstration. The exam presentation itself
 ## Before the session
 - `python scripts/check_map.py` (expect 34 of 34 and 39 of 39): the map side of "Stand here" in a headless browser.
 - A phone on the same network: `python scripts/kiosk.py --lan` prints the address to open; `docs/PHONE_CHECK.md` is the list.
-- `$env:PYTHONPATH = "src"`; `python -m unittest discover -s tests` (expect 522, 2 skipped) and `node --test tests/js/*.test.mjs` (expect 342).
+- `$env:PYTHONPATH = "src"`; `python -m unittest discover -s tests` (expect 560, 2 skipped) and `node --test tests/js/*.test.mjs` (expect 342).
 - `python -m hazard app run`, then read and `approve` each digest (the approval is real, not scripted), then
   `python -m hazard app export` and `python -m hazard app serve --lan`.
 - Open the app on the phone and on the laptop. Check the base map loads on the venue network; if not, open

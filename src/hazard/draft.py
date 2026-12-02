@@ -46,7 +46,8 @@ LOCKDOWN_FLAGS = ["--tools", "", "--strict-mcp-config", "--setting-sources", "",
 
 def claude_env() -> tuple[dict, str]:
     """Environment for the CLI. With ANTHROPIC_API_KEY in .env the calls are billed to that API account;
-    otherwise to the logged-in Claude account. HAZARD_CLAUDE_MODEL optionally picks the model."""
+    otherwise to the logged-in Claude account. The model is always named (model_name()); HAZARD_CLAUDE_MODEL
+    overrides config.CLAUDE_MODEL."""
     env = dict(os.environ)
     key = config.env_value("ANTHROPIC_API_KEY")
     if key:
@@ -54,9 +55,13 @@ def claude_env() -> tuple[dict, str]:
     return env, "api_key" if key else "claude_login"
 
 
+def model_name() -> str:
+    """The model every CLI call asks for. Never left to the CLI's own default (F36)."""
+    return config.env_value("HAZARD_CLAUDE_MODEL") or config.CLAUDE_MODEL
+
+
 def model_flags() -> list[str]:
-    model = config.env_value("HAZARD_CLAUDE_MODEL")
-    return ["--model", model] if model else []
+    return ["--model", model_name()]
 
 
 def verify_lockdown() -> dict:
@@ -200,7 +205,7 @@ def build_prompt(items: list[Item], feedback: str | None) -> str:
 
 
 def new_record(ids: list[str], prompt: str, budget: float) -> dict:
-    return {"ids": ids, "granted_usd": round(budget, 4), "model_requested": model_flags()[1:] or None,
+    return {"ids": ids, "granted_usd": round(budget, 4), "model_requested": [model_name()],
             "billing": claude_env()[1], "prompt": prompt, "cost_usd": None}
 
 
@@ -323,7 +328,7 @@ def draft_claude(items: list[Item], feedback: str | None = None, budget: float |
         entries += got
     return {"entries": entries, "backend": "claude", "cost_usd": round(known, 6), "cost_assumed_usd": round(assumed, 4),
             "calls": len(parts), "call_log": calls, "billing": claude_env()[1],
-            "model": config.env_value("HAZARD_CLAUDE_MODEL") or "cli default"}
+            "model": model_name()}
 
 
 BACKENDS = {"template": draft_template, "claude": draft_claude}

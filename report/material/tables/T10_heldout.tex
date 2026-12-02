@@ -1,25 +1,29 @@
-% T10. Held-out set (10 cases, 6 checker sentences), one result folder per backend. Source: eval/results/20261202_123945_template_heldout/results.json
-% Neutral caption stub: T10. Held-out set (10 cases, 6 checker sentences), one result folder per backend. (source: eval/results/20261202_123945_template_heldout/results.json)
-\begin{tabular}{@{}p{0.46\linewidth}r@{}}
+% T10. Held-out set (10 cases, 6 checker sentences): the template backend and one column for every AI result folder, headed by the model that answered. Source: eval/results/20261202_123945_template_heldout/results.json; eval/results/20261202_131801_claude_heldout/results.json; eval/results/20261202_132618_claude_heldout/results.json
+% Neutral caption stub: T10. Held-out set (10 cases, 6 checker sentences): the template backend and one column for every AI result folder, headed by the model that answered. (source: eval/results/20261202_123945_template_heldout/results.json; eval/results/20261202_131801_claude_heldout/results.json; eval/results/20261202_132618_claude_heldout/results.json)
+\begin{tabular}{@{}p{0.46\linewidth}rrr@{}}
 \toprule
-Measure & template \\
+Measure & template & AI, claude-opus-5-5 & AI, claude-haiku-5-5 \\
 \midrule
-Cases selected and run & 10/10 (100.0\%) \\
-Outcome as expected & 10/10 (100.0\%) \\
-False all-clear (should be 0) & 0/9 (0.0\%) \\
-Incomplete or invalid input reported as unable to determine & 2/2 (100.0\%) \\
-Valid input wrongly rejected & 0/8 (0.0\%) \\
-Date-level facts correct against the independent oracle & 333/333 (100.0\%) \\
-Wrong, missing, extra, duplicate or mislabelled facts in digest.md (should be 0) & 0/333 (0.0\%) \\
-Wrong, missing, extra, duplicate or mislabelled facts in digest.html (should be 0) & 0/333 (0.0\%) \\
-Official text withheld exactly when expected & 10/10 (100.0\%) \\
-Checker: bad sentence accepted & 2/4 (50.0\%) \\
-Checker: good sentence rejected & 1/2 (50.0\%) \\
+Cases selected and run & 10/10 (100.0\%) & 3/10 (30.0\%) & 10/10 (100.0\%) \\
+Outcome as expected & 10/10 (100.0\%) & 3/3 (100.0\%) & 10/10 (100.0\%) \\
+False all-clear (should be 0) & 0/9 (0.0\%) & 0/3 (0.0\%) & 0/9 (0.0\%) \\
+Incomplete or invalid input reported as unable to determine & 2/2 (100.0\%) & 0/0 (n/a) & 2/2 (100.0\%) \\
+Valid input wrongly rejected & 0/8 (0.0\%) & 0/3 (0.0\%) & 0/8 (0.0\%) \\
+Date-level facts correct against the independent oracle & 333/333 (100.0\%) & 115/115 (100.0\%) & 333/333 (100.0\%) \\
+Wrong, missing, extra, duplicate or mislabelled facts in digest.md (should be 0) & 0/333 (0.0\%) & 0/115 (0.0\%) & 0/333 (0.0\%) \\
+Wrong, missing, extra, duplicate or mislabelled facts in digest.html (should be 0) & 0/333 (0.0\%) & 0/115 (0.0\%) & 0/333 (0.0\%) \\
+Official text withheld exactly when expected & 10/10 (100.0\%) & 3/3 (100.0\%) & 10/10 (100.0\%) \\
+Checker: bad sentence accepted & 2/4 (50.0\%) & 2/4 (50.0\%) & 2/4 (50.0\%) \\
+Checker: good sentence rejected & 1/2 (50.0\%) & 1/2 (50.0\%) & 1/2 (50.0\%) \\
+Draft validated on first attempt (of cases where a draft was made) & n/a & 2/3 (66.7\%) & 5/7 (71.4\%) \\
+Fell back to template (of cases where a draft was made) & n/a & 1/3 (33.3\%) & 0/7 (0.0\%) \\
+Agent draft adopted (of cases where the agent was tried) & n/a & 2/3 (66.7\%) & 7/7 (100.0\%) \\
 \midrule
-Cases whose source window was run or inspected during development & 2/10 (20.0\%) \\
-Cost, USD (total) & 0.0000 \\
-Result folder & eval/results/20261202\_123945\_template\_heldout \\
-Code commit & b615d6a \\
-Uncommitted changes in the tree & no \\
+Cases whose source window was run or inspected during development & 2/10 (20.0\%) & 0/3 (0.0\%) & 2/10 (20.0\%) \\
+Cost, USD (total) & 0.0000 & 0.4693 & 0.1091 \\
+Run started & 2026-12-02T12:39:44 & 2026-12-02T13:18:00 & 2026-12-02T13:26:16 \\
+Result folder & eval/results/20261202\_123945\_template\_heldout & eval/results/20261202\_131801\_claude\_heldout & eval/results/20261202\_132618\_claude\_heldout \\
+Code commit & b615d6a & b0b402b & b0b402b \\
+Uncommitted changes in the tree & no & no & no \\
 \bottomrule
 \end{tabular}

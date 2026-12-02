@@ -83,7 +83,9 @@ fetched.
 | Does the app say the right thing about a place? | geometry against shapely; the panel under node with the real data; timing of the panel's own work | `scripts/check_standpoint.py`, `tests/js/`, `scripts/time_panel.mjs` |
 
 ## What can be swapped
-- **The model:** `HAZARD_CLAUDE_MODEL`; nothing else changes, because the model only writes text that is screened.
+- **The model:** Haiku 5.5 is named in `config.CLAUDE_MODEL` and always passed to the command-line tool, so the tool's
+  own default never decides (F36); `HAZARD_CLAUDE_MODEL` names another one. Nothing else changes, because the model
+  only writes text that is screened.
 - **The drafting backend:** `--backend template` is a complete, free pipeline; it is also the fallback.
 - **The source:** a new hazard or county needs a normaliser and a completeness rule (which places and days must be
   present); rules 1 to 5 do not change.
