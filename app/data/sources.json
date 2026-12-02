@@ -4,13 +4,14 @@
   "source": "Kartverket kommuneinfo API",
   "url": "https://ws.geonorge.no/kommuneinfo/v1/kommuner/{id}/omrade",
   "credit": "© Kartverket",
+  "licence": "CC BY 4.0",
   "status": "ok",
   "retrieved": "2026-10-28T19:49:51+00:00"
  },
  "flood_zones": {
   "source": "NVE Flomsoner2",
   "url": "https://kart.nve.no/enterprise/rest/services/Flomsoner2/MapServer/{14,17,19}/query",
-  "credit": "Kilde: NVE",
+  "credit": "Kilde: NVE. Norsk lisens for offentlige data (NLOD)",
   "licence": "NLOD",
   "retrieved": "2026-10-28T19:49:58+00:00",
   "index": "floodzones/index.json",
@@ -48,7 +49,7 @@
   "climate": {
    "source": "NVE Flomsoner2, klima layers (flood zones with climate surcharge)",
    "url": "https://kart.nve.no/enterprise/rest/services/Flomsoner2/MapServer/{20,21,22}/query",
-   "credit": "Kilde: NVE",
+   "credit": "Kilde: NVE. Norsk lisens for offentlige data (NLOD)",
    "licence": "NLOD",
    "retrieved": "2026-11-24T09:25:48+00:00",
    "dir": "floodzones/climate",
@@ -95,7 +96,7 @@
  "water_level": {
   "source": "NVE HydAPI",
   "station": "2.101.0",
-  "credit": "Kilde: NVE (HydAPI)",
+  "credit": "Kilde: NVE (HydAPI). NLOD",
   "licence": "NLOD",
   "available": true,
   "status": "ok",
@@ -106,16 +107,19 @@
  },
  "basemap": {
   "source": "Kartverket topo (online tiles, not bundled)",
-  "credit": "© Kartverket"
+  "credit": "© Kartverket (CC BY 4.0), kartverket.no",
+  "licence": "CC BY 4.0"
  },
  "terrain": {
   "source": "Terrarium elevation tiles (AWS Open Data, Tilezen/Joerd)",
-  "credit": "Terrain: Tilezen Joerd / AWS Open Data; includes data from Kartverket"
+  "credit": "Terrain: Tilezen Joerd / AWS Open Data; Norway terrain data © Kartverket (CC BY 4.0)",
+  "licence": "Norway terrain data: CC BY 4.0 (Kartverket digital terrain model, as the Joerd attribution list states)"
  },
  "landslide_events": {
   "source": "NVE Skredhendelser (registered landslide events)",
   "url": "https://kart.nve.no/enterprise/rest/services/Skredhendelser2/MapServer/0/query",
   "credit": "Kilde: NVE",
+  "licence": "NLOD",
   "retrieved": "2026-11-24T09:29:11+00:00",
   "status": "ok",
   "file": "landslide/events.json",
@@ -125,6 +129,7 @@
   "source": "NVE JordFlomskredAktsomhet (aktsomhetsområder for jord- og flomskred)",
   "url": "https://kart.nve.no/enterprise/rest/services/JordFlomskredAktsomhet/MapServer",
   "credit": "Kilde: NVE",
+  "licence": "NLOD",
   "use": "online map image only (export), not stored",
   "checked": "2026-11-24T09:29:11+00:00"
  },
@@ -132,6 +137,7 @@
   "source": "Kartverket stedsnavn (open place-name API) and the app's municipality file",
   "url": "https://api.kartverket.no/stedsnavn/v1/sted",
   "credit": "© Kartverket",
+  "licence": "CC BY 4.0",
   "retrieved": "2026-11-24T09:00:08+00:00",
   "status": "ok",
   "file": "places.json",
@@ -141,6 +147,7 @@
   "source": "OpenFreeMap vector tiles (OpenMapTiles schema), building outlines and heights from OpenStreetMap",
   "url": "https://tiles.openfreemap.org/planet",
   "credit": "OpenFreeMap © OpenMapTiles, data from OpenStreetMap",
+  "licence": "ODbL (OpenStreetMap data)",
   "use": "online tiles in \"Stand here\" only, not stored",
   "checked": "2026-11-24"
  },
@@ -148,6 +155,7 @@
   "source": "NVE Flomaktsomhet (aktsomhetsområder for flom, based on a 10 m terrain model)",
   "url": "https://kart.nve.no/enterprise/rest/services/Flomaktsomhet/MapServer",
   "credit": "Kilde: NVE",
+  "licence": "NLOD",
   "use": "online map image in \"Stand here\" where NVE has no calculated zone near the spot, not stored",
   "checked": "2026-11-24"
  }

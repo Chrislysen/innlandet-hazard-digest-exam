@@ -260,23 +260,106 @@ touched. Details and take URLs for recording: [`docs/DEMO.md`](DEMO.md).
 
 
 ## Data sources and credits
-| Data | Source | Credit / licence |
-|---|---|---|
-| Warnings | NVE Varsom API | "Varsler fra Flomvarslingen i Norge og www.varsom.no" / "Varsler fra Jordskredvarslingen i Norge og www.varsom.no"; NLOD |
-| Flood zones | NVE Flomsoner2 map service | Kilde: NVE; NLOD |
-| Lake level | NVE HydAPI, station 2.101.0 | Kilde: NVE; NLOD |
-| Landslide susceptibility (jord- og flomskred) | NVE JordFlomskredAktsomhet map service, shown as NVE's map image (online, not stored) | Kilde: NVE |
-| Registered landslide events | NVE Skredhendelser map service (`scripts/fetch_landslide_data.py`) | Kilde: NVE |
-| Flood levels for Mjøsa | NVE report 3/2025, Table 1-1 | NVE |
-| Weather danger warnings | MET Norway, MetAlerts 2.0 (read live by the app, not stored) | Meteorologisk institutt; CC BY 4.0 |
-| Snow depth, modelled | NVE seNorge, GridTimeSeries (asked by the app's server per square, kept one hour) | Kilde: NVE (seNorge); NLOD |
-| River flow and flood sizes | NVE HydAPI (stations bundled; latest flow asked by the app's server per station, kept 15 minutes) | Kilde: NVE (HydAPI); NLOD |
-| Avalanche warning | NVE avalanche warning API 6.3.2 (asked by the app's server per square, kept 30 minutes) | Varsler fra Snøskredvarslingen i Norge og www.varsom.no; NLOD |
-| Today's flood and landslide warnings | NVE Varsom API, the same as the pipeline (asked by the app's server, kept ten minutes) | as for Warnings |
-| Municipality outlines, base map | Kartverket | © Kartverket (base map tiles loaded online, not bundled) |
-| Terrain | Terrarium elevation tiles (AWS Open Data) | Tilezen Joerd; includes data from Kartverket |
-| Map library | MapLibre GL JS 4.7.1 (`app/vendor/`) | BSD-3-Clause |
+Every source in `app/data/sources.json` has a row. "Credit shown" is the text the app or digest shows. "Licence" is what
+the provider's own page or catalogue record states, checked on 2 December 2026 (see below).
+
+| Data | Source | Credit shown | Licence |
+|---|---|---|---|
+| Warnings | NVE Varsom API | "Varsler fra Flomvarslingen i Norge og www.varsom.no" / "Varsler fra Jordskredvarslingen i Norge og www.varsom.no" | NLOD (NVE's flood and landslide warning documentation) |
+| Flood zones, also with climate surcharge | NVE Flomsoner2 map service | Info panel: "Kilde: NVE. Norsk lisens for offentlige data (NLOD)"; map: "Flomsoner: Kilde: NVE" | NLOD 1.0 (Geonorge record "Flomsoner", which links this service) |
+| Lake level | NVE HydAPI, station 2.101.0 | Info panel: "Kilde: NVE (HydAPI). NLOD" | NLOD (HydAPI page) |
+| Landslide susceptibility (jord- og flomskred) | NVE JordFlomskredAktsomhet map service, shown as NVE's map image (online, not stored) | "Aktsomhetskart skred: Kilde: NVE" | NLOD 1.0 (Geonorge record "Aktsomhetskart for jord- og flomskred", which links this service) |
+| Flood susceptibility | NVE Flomaktsomhet map service, shown as NVE's map image in "Stand here" (online, not stored) | "Aktsomhetskart flom: Kilde: NVE" | NLOD 1.0 (Geonorge record "Flom aktsomhetsområder", which links this service) |
+| Registered landslide events | NVE Skredhendelser2 map service (`scripts/fetch_landslide_data.py`) | "Skredhendelser: Kilde: NVE" | NLOD 1.0 (Geonorge record "Skredhendelser", which links Skredhendelser1, not this service) |
+| Flood levels for Mjøsa | NVE report 3/2025, Table 1-1 | NVE | not checked |
+| Weather danger warnings | MET Norway, MetAlerts 2.0 (read live by the app, not stored) | "Kilde: Meteorologisk institutt (CC BY 4.0)" / "Source: MET Norway (CC BY 4.0)" | NLOD 2.0 and CC BY 4.0 (MET's licence page) |
+| Snow depth, modelled | NVE seNorge, GridTimeSeries (asked by the app's server per square, kept one hour) | Kilde: NVE (seNorge) | NLOD (NVE's GTS documentation) |
+| River flow and flood sizes | NVE HydAPI (stations bundled; latest flow asked by the app's server per station, kept 15 minutes) | Kilde: NVE (HydAPI) | NLOD (HydAPI page) |
+| Avalanche warning | NVE avalanche warning API 6.3.2 (asked by the app's server per square, kept 30 minutes) | Varsler fra Snøskredvarslingen i Norge og www.varsom.no | NLOD (NVE's avalanche warning documentation) |
+| Today's flood and landslide warnings | NVE Varsom API, the same as the pipeline (asked by the app's server, kept ten minutes) | as for Warnings | as for Warnings |
+| Municipality outlines | Kartverket kommuneinfo API | "Kommunegrenser: © Kartverket" | CC BY 4.0 |
+| Base map | Kartverket topo tiles (loaded online, not bundled) | Map: © Kartverket; info panel: "© Kartverket (CC BY 4.0), kartverket.no" | CC BY 4.0 |
+| Place names | Kartverket stedsnavn API (`scripts/fetch_places.py`) | © Kartverket (in `sources.json` only, not in the map's credit control) | CC BY 4.0 |
+| Terrain | Terrarium elevation tiles (AWS Open Data) | Map: "Terrain: Tilezen Joerd / AWS Open Data; Norway terrain data © Kartverket"; info panel adds "(CC BY 4.0)" | Norway part: CC BY 4.0 (Kartverket terrain model, as the Joerd list states); other parts not checked |
+| Building outlines and heights, "Stand here" | OpenFreeMap vector tiles, OpenMapTiles schema, data from OpenStreetMap (online, not stored) | "OpenFreeMap © OpenMapTiles Data from OpenStreetMap", taken by the map from the tiles' TileJSON | ODbL for the OpenStreetMap data |
+| Map library | MapLibre GL JS 4.7.1 (`app/vendor/`) | none | BSD-3-Clause (not part of the 2 December check) |
 
 The complete official Norwegian text is shown unabridged (only whitespace is normalised); the English text is an unofficial summary and labelled so.
-No NVE or Kartverket endorsement is implied. The licence terms for the map layers come from an external review and
-still have to be checked against the providers' own pages before the final release.
+No NVE or Kartverket endorsement is implied.
+
+### Licence check, 2 December 2026
+Each line gives what the provider's own page says, paraphrased, and the page. Checked against the providers' pages and
+records; this is not a legal assessment.
+
+- NVE, open data: its data have an open licence; data on api.nve.no are under the Norwegian Licence for Open Government Data
+  (NLOD), described as compatible with CC BY 3.0 Norway. Users are asked to link to the service where possible.
+  https://www.nve.no/om-nve/aapne-data-og-api-fra-nve/ and https://api.nve.no/doc/
+- NVE, flood warnings, landslide warnings and avalanche warnings: each documentation page carries the NLOD sentence and
+  the credit line NVE asks for: "Varsler fra Flomvarslingen i Norge og www.varsom.no", "Varsler fra Jordskredvarslingen i
+  Norge og www.varsom.no" and "Varsler fra Snøskredvarslingen i Norge og www.varsom.no". The strings in
+  `config.ATTRIBUTION` (flood, landslide) and `avalanche.CREDIT` are the same, character for character. All three pages add that a warning is
+  not complete unless all its data are shown. https://api.nve.no/doc/flomvarsling/
+  https://api.nve.no/doc/jordskredvarsling/ https://api.nve.no/doc/snoeskredvarsel/
+- NVE, GridTimeSeries (snow model): the documentation page carries the NLOD sentence.
+  https://api.nve.no/doc/gridtimeseries-data-gts/
+- NVE HydAPI: the section "License" says the data are under NLOD, compatible with CC BY 3.0 Norway; data are given "as
+  is"; users are asked to name the service as origin where possible; an API key is required. https://hydapi.nve.no/
+- NVE map services on kart.nve.no: the Geonorge catalogue records of NVE's datasets state open data, use constraint
+  "Lisens", licence "Norsk lisens for offentlige data (NLOD)" with a link to version 1.0 of the licence. Records read on
+  2 December: Flomsoner https://kartkatalog.geonorge.no/metadata/e95008fc-0945-4d66-8bc9-e50ab3f50401 ;
+  Aktsomhetskart for jord- og flomskred https://kartkatalog.geonorge.no/metadata/30e1883e-70e9-4510-9e97-00edbdcddc02 ;
+  Flom aktsomhetsområder https://kartkatalog.geonorge.no/metadata/60c5024f-bf93-4d7a-888a-5fe001427195 ;
+  Skredhendelser https://kartkatalog.geonorge.no/metadata/de19fbbf-3734-47a0-89f5-6c5769071cdd . The first three
+  records list the WMS of the same-named service (Flomsoner2, JordFlomskredAktsomhet, Flomaktsomhet) that the app reads
+  over its REST interface. The Skredhendelser record lists Skredhendelser1, not Skredhendelser2, so for the events layer
+  this is the record of NVE's dataset of that name. The JSON read for each record is
+  https://kartkatalog.geonorge.no/api/getdata/ followed by the same identifier.
+- NLOD 2.0: the licensee attributes the licensor as the licensor specifies and refers to the licence, with a link to the
+  licence and to the source where practically possible. The guidance says the reference may stand on an "About" page.
+  https://data.norge.no/nlod/en/2.0 . Versions named: NVE's api.nve.no and HydAPI pages say NLOD without a version number;
+  the catalogue records link version 1.0; MET names 2.0. These are written as the providers give them.
+- Kartverket: free products are under CC BY 4.0. The name is shown as ©Kartverket and linked to its websites where possible.
+  For database-protected products such as the place-name register, systematic use of single parts needs a source line with
+  a link to www.kartverket.no. https://www.kartverket.no/en/api-and-data/terms-of-use
+- MET Norway, licence: NLOD 2.0 and CC BY 4.0 unless specified otherwise; credit "MET Norway" (the Norwegian
+  Meteorological Institute); a link to the source is appreciated. https://api.met.no/doc/License
+- MET Norway, terms of service: requests carry an identifying User-Agent where possible; where not (simple cross-origin
+  requests in JavaScript) the site identifies itself by the Origin header. Browsers are advised to use a proxy; low-volume
+  sites may call directly. CC BY asks for credit, a link to the licence and a note of changes.
+  https://api.met.no/doc/TermsOfService
+- OpenStreetMap: data under the Open Database Licence (ODbL); credit OpenStreetMap and make clear the data are under ODbL.
+  https://www.openstreetmap.org/copyright
+- OpenFreeMap: attribution is required; MapLibre adds it automatically; otherwise "OpenFreeMap © OpenMapTiles Data from
+  OpenStreetMap". Its software is MIT; the map data are OpenStreetMap's. https://openfreemap.org/ The TileJSON at
+  https://tiles.openfreemap.org/planet, read the same day, carries that text with links to openfreemap.org, openmaptiles.org
+  and openstreetmap.org/copyright. The app takes the credit from there.
+- Terrarium terrain tiles (Joerd): the required attribution list includes "Norway terrain data © Kartverket"; the
+  Kartverket terrain model is listed as CC BY 4.0. The page leaves it to the user to check each provider's terms.
+  https://raw.githubusercontent.com/tilezen/joerd/master/docs/attribution.md
+
+### Open points
+Settled since the first version of this check: the licence of the kart.nve.no map datasets (catalogue records above), the
+credit wording for the three warning services (NVE's documentation pages) and the licence sentence for the warnings,
+avalanche and snow APIs (their documentation pages). What is still open:
+- The licence is named in the info panel's data line (`app/js/main.js`, `provenance`) for NVE's flood zones and lake level,
+  and for the base map and terrain, through the credit strings in `sources.json`. It is not named or linked anywhere else
+  a reader sees it: the digest footer (`FOOTER_NB`, `FOOTER_EN` in `src/hazard/pipeline.py`) and the attribution lines
+  (`config.ATTRIBUTION`) give the source and the Varsom address as plain text, and the info panel's warning line is the same
+  attribution. NLOD asks for a reference to the licence with a link where practically possible; nothing in the app or digest
+  links to a licence text.
+- MET's credit in the app names CC BY 4.0 but does not link the licence or MET's site.
+- Kartverket asks for a link to its website where possible. The info panel's credit now names kartverket.no as text, but the
+  app has no link to it, and the map's attribution control shows "© Kartverket" as plain text. The place-name credit is in
+  `sources.json` only.
+- The OpenStreetMap credit shown names OpenStreetMap and links to its copyright page, where ODbL is stated. The word
+  "ODbL" is not in the shown credit.
+- The Skredhendelser catalogue record lists Skredhendelser1; the app reads Skredhendelser2. The licence shown for it is that
+  of the record of the dataset of that name.
+- User-Agent. The app's server sends `KIUA2003-student-project (University of Inland Norway)` to NVE for warnings,
+  avalanche, snow and river flow (`config.USER_AGENT`), with no contact address or link. `scripts/fetch_map_data.py` sends
+  `hazard-digest-student-project/1.0`. MET Norway is not called from `src/hazard`: the browser calls
+  `api.met.no/weatherapi/metalerts/2.0` directly (`MET_ALERTS` in `app/js/main.js`) with a plain request. A browser cannot set
+  its own User-Agent, so the app identifies itself to MET only by the Origin header the browser sends, which is the address
+  the app is served from. MET's terms accept this for low-volume sites. They also advise a proxy, which the app does not use.
+- Not checked: the NVE report behind the Mjøsa flood levels, MapLibre's licence, and the AWS Open Data terms for the
+  Terrarium tiles (only the Joerd list was read).

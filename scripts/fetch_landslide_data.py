@@ -110,12 +110,12 @@ def main():
     (OUT / "events.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     src_file = ROOT / "app" / "data" / "sources.json"
     src = json.loads(src_file.read_text(encoding="utf-8"))
-    src["landslide_events"] = {"source": doc["source"], "url": doc["url"], "credit": doc["credit"],
+    src["landslide_events"] = {"source": doc["source"], "url": doc["url"], "credit": doc["credit"], "licence": "NLOD",
                                "retrieved": doc["retrieved"], "status": "ok", "file": "landslide/events.json",
                                "kept": len(events)}
     src["landslide_susceptibility"] = {
         "source": "NVE JordFlomskredAktsomhet (aktsomhetsområder for jord- og flomskred)", "url": SUSCEPTIBILITY,
-        "credit": "Kilde: NVE", "use": "online map image only (export), not stored", "checked": now()}
+        "credit": "Kilde: NVE", "licence": "NLOD", "use": "online map image only (export), not stored", "checked": now()}
     src_file.write_text(json.dumps(src, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(raw)} from NVE, kept {len(events)} in {len(per_muni)} municipalities, "
           f"{outside} outside Innlandet, {no_geom} without position")

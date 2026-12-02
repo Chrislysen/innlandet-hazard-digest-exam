@@ -243,7 +243,7 @@ def _write_json(path: Path, doc, nl: str):
 def climate_source(block) -> dict:
     ms = block["municipalities"]
     return {"source": "NVE Flomsoner2, klima layers (flood zones with climate surcharge)",
-            "url": ZONES.format(layer="{20,21,22}"), "credit": "Kilde: NVE", "licence": "NLOD",
+            "url": ZONES.format(layer="{20,21,22}"), "credit": "Kilde: NVE. Norsk lisens for offentlige data (NLOD)", "licence": "NLOD",
             "retrieved": block["generated"], "dir": "floodzones/climate",
             "status": "ok" if all(v["status"] in ("available", "verified-empty") for v in ms.values()) else "incomplete",
             "municipalities": {k: v["features"] for k, v in ms.items()
@@ -326,7 +326,7 @@ def mjosa():
 
 
 def water_level_source(m) -> dict:
-    return {"source": "NVE HydAPI", "station": "2.101.0", "credit": "Kilde: NVE (HydAPI)", "licence": "NLOD",
+    return {"source": "NVE HydAPI", "station": "2.101.0", "credit": "Kilde: NVE (HydAPI). NLOD", "licence": "NLOD",
             "available": m is not None, "status": "ok" if m else "skipped (no key)",
             "retrieved": m["retrieved"] if m else None}
 
@@ -354,9 +354,9 @@ if __name__ == "__main__":
     (OUT / "sources.json").write_text(json.dumps({
         "retrieved": now(),  # end of the whole run; each source below has its own time
         "municipality_outlines": {"source": "Kartverket kommuneinfo API", "url": KOMMUNE.format(id="{id}") + "/omrade",
-                                  "credit": "© Kartverket", "status": "ok", "retrieved": t_outlines},
-        "flood_zones": {"source": "NVE Flomsoner2", "url": ZONES.format(layer="{14,17,19}"), "credit": "Kilde: NVE",
-                        "licence": "NLOD", "retrieved": zi["generated"], "index": "floodzones/index.json",
+                                  "credit": "© Kartverket", "licence": "CC BY 4.0", "status": "ok", "retrieved": t_outlines},
+        "flood_zones": {"source": "NVE Flomsoner2", "url": ZONES.format(layer="{14,17,19}"),
+                        "credit": "Kilde: NVE. Norsk lisens for offentlige data (NLOD)", "licence": "NLOD", "retrieved": zi["generated"], "index": "floodzones/index.json",
                         "status": "ok" if all(v["status"] in ("available", "verified-empty")
                                               for v in zi["municipalities"].values()) else "incomplete",
                         "municipalities": {k: v["features"] for k, v in zi["municipalities"].items()
@@ -364,8 +364,9 @@ if __name__ == "__main__":
                         **({"climate": climate_source(zi["climate"])} if "climate" in zi else {})},
         "water_level": water_level_source(m),
         "flood_levels": {"source": "NVE report 3/2025, Flomsonekart for Mjøsa, Table 1-1"},
-        "basemap": {"source": "Kartverket topo (online tiles, not bundled)", "credit": "© Kartverket"},
+        "basemap": {"source": "Kartverket topo (online tiles, not bundled)", "credit": "© Kartverket (CC BY 4.0), kartverket.no", "licence": "CC BY 4.0"},
         "terrain": {"source": "Terrarium elevation tiles (AWS Open Data, Tilezen/Joerd)",
-                    "credit": "Terrain: Tilezen Joerd / AWS Open Data; includes data from Kartverket"},
+                    "credit": "Terrain: Tilezen Joerd / AWS Open Data; Norway terrain data © Kartverket (CC BY 4.0)",
+                    "licence": "Norway terrain data: CC BY 4.0 (Kartverket digital terrain model, as the Joerd attribution list states)"},
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     print("wrote", OUT, "on", date.today())

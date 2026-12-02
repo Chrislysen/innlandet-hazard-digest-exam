@@ -82,7 +82,7 @@ export function createMapView(host, onIssue) {
         sources: {
           topo: { type: "raster", tiles: [TOPO], tileSize: 256, maxzoom: 18, attribution: "© Kartverket" },
           dem: { type: "raster-dem", tiles: [DEM], tileSize: 256, maxzoom: 14, encoding: "terrarium",
-            attribution: "Terrain: Tilezen Joerd / AWS Open Data" },
+            attribution: "Terrain: Tilezen Joerd / AWS Open Data; Norway terrain data © Kartverket" },
           dem2: { type: "raster-dem", tiles: [DEM], tileSize: 256, maxzoom: 14, encoding: "terrarium" },  // hillshade has its own source
           muni: { type: "geojson", data: EMPTY, promoteId: "id", attribution: "Kommunegrenser: © Kartverket" },
           zones: { type: "geojson", data: EMPTY, attribution: "Flomsoner: Kilde: NVE" },

@@ -182,8 +182,8 @@ def main() -> int:
     src_file = DATA / "sources.json"
     text = src_file.read_bytes().decode("utf-8")  # read_text would translate CRLF
     src = json.loads(text)
-    src["places"] = {"source": doc["source"], "url": doc["url"], "credit": doc["credit"], "retrieved": doc["retrieved"],
-                     "status": "ok", "file": "places.json", "kept": len(rows)}
+    src["places"] = {"source": doc["source"], "url": doc["url"], "credit": doc["credit"], "licence": "CC BY 4.0",
+                     "retrieved": doc["retrieved"], "status": "ok", "file": "places.json", "kept": len(rows)}
     nl = "\r\n" if "\r\n" in text else "\n"
     tmp = src_file.with_suffix(".json.tmp")
     tmp.write_bytes(json.dumps(src, ensure_ascii=False, indent=1).replace("\n", nl).encode("utf-8"))
