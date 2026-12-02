@@ -12,7 +12,7 @@ it. The last column is the evidence that the rule holds, or where it stops holdi
 
 | Rule | Enforced by | Broke as | Evidence now |
 |---|---|---|---|
-| 1. Facts never pass through the model. Days, levels, municipality and hazard are rendered by code from NVE's structured data. | `normalize.py`, `pipeline.facts_line`, the summary contract in `context/system_prompt.md` | F12, F15: one level stated for days with different levels; a free sentence could pair a colour with the wrong day | 0 of 2,023 date–level facts wrong, checked against an oracle that does not use the pipeline's code |
+| 1. Facts never pass through the model. Days, levels, municipality and hazard are rendered by code from NVE's structured data. | `normalize.py`, `pipeline.facts_line`, the summary contract in `context/system_prompt.md` | F12, F15: one level stated for days with different levels; a free sentence could pair a colour with the wrong day | 0 of 2,023 date–level facts wrong, checked against a partly independent oracle (it does not use the pipeline's normalise code but shares the file loader and several rules) |
 | 2. Unknown is an outcome of its own. Incomplete or broken input gives "unable to determine", never an all-clear. | `pipeline.check_data_quality` (every municipality, hazard and day must be assessed) | F13: a missing middle day was silently dropped | 7 of 7 broken inputs reported as unable; 0 of 36 false all-clears; 23 of 23 injected faults handled, replayed through six code versions |
 | 3. What the model writes is screened, and the screen is itself measured. | `validate.py` (structured fields, completeness, lexical screens, claims that need evidence in the source) | F14, F18, F22, F23, F25: correct text rejected; faults accepted | 119,134 injected faults: known forms 0 of 96,602 accepted, new forms 34,902 of 82,361, meaning-level 22,532 of 22,532 (so rule 5) |
 | 4. The agent can do nothing but write, within a budget, and the system can stop itself. | `draft.LOCKDOWN_FLAGS` (no tools, MCP or skills), `config.MAX_BUDGET_USD`, `MAX_DRAFT_ATTEMPTS`, timeouts, the `KILL` file after `MAX_CONSECUTIVE_FAILURES` | F16: the budget was too small for large windows; cost was not reported on failure | the flags are passed on every call (`draft.run_cli`); the check that the agent has no tools (`draft.verify_lockdown`) is an opt-in live test (`RUN_LIVE_TESTS=1`), not part of the test workflow, and nothing of its output is stored; measured and assumed cost per call, against the command-line tool's own estimate-based cap (one call reported USD 0.18 against 0.12 granted); the kill switch shown in seven runs of the live workflow on GitHub |
@@ -75,7 +75,7 @@ fetched.
 ## How it is tested
 | Question | Tool | Where |
 |---|---|---|
-| Does the pipeline give the expected outcome and the right facts? | `evaluate.py`: 62 cases (38 development, 14 stress, 10 held-out), an independent oracle, full runs kept with hashes | `eval/`, `python -m hazard eval` (`--split stress` for the stress cases) |
+| Does the pipeline give the expected outcome and the right facts? | `evaluate.py`: 62 cases (38 development, 14 stress, 10 held-out), a partly independent oracle, full runs kept with hashes | `eval/`, `python -m hazard eval` (`--split stress` for the stress cases) |
 | Does it survive bad input and failing dependencies? | stress cases, replay through older versions | `logs/stress/ST1`, `ST2`, `scripts/stress_replay.py` |
 | What does the checker miss, and what does it wrongly reject? | fault injection into real model text, with a control on unchanged text | `logs/stress/ST3_*`, `scripts/mutate_checker.py` |
 | Can a model help with meaning? | advisory judge against a bar fixed in advance; then on real unchanged text for people to review | `logs/stress/ST4_*`, `ST5_*` |
@@ -87,6 +87,8 @@ fetched.
   own default never decides (F36); `HAZARD_CLAUDE_MODEL` names another one. Nothing else changes, because the model
   only writes text that is screened.
 - **The drafting backend:** `--backend template` (the default of `run`, `demo`, `eval` and `app run`) is a complete, free pipeline; it is also the fallback.
+  The AI backend (`--backend claude`) is kept for reproducing the evaluation; since 2 Dec 2026 the authors no longer use it for
+  new digests (abandonment criterion, F40). The code still allows it: the stop is a rule, not enforced by code.
 - **The source:** a new hazard or county needs a normaliser and a completeness rule (which places and days must be
   present); rules 1 to 5 do not change.
 

@@ -610,3 +610,30 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
 - **Open:** the command itself still exits 0 after a wrong outcome, so anyone who runs it outside the workflow, in a script
   for example, has to read the summary. This is stated in the README. That the step fails on a wrong result has been shown only locally
   (see After), not on GitHub.
+
+## F40 — two approved AI-written digests left out part of NVE's advice; the abandonment criterion applies — 2026-12-02
+- **What:** in the runs of 26 November (`logs/demo/2026-11-26/`) a person approved two digests whose AI-written
+  summaries left out part of NVE's advice. Run `run_20261126_141150_610473`, approved 14:12:14: the summary for Gran left
+  out NVE's measure of securing and moving valuables. Run `run_20261126_144918_414067`, approved 14:50:19 (the run in the
+  video): the summary for Gran left out clearing culverts, and the summary for Sør-Aurdal (landslide) left out "stay
+  updated" and told readers to keep away from steep slopes only, where NVE's advice also says to keep away from streams
+  and river channels with high water flow. NVE's complete text stood below every summary.
+- **Why both controls let it through:** the checker accepted both drafts, because it does not test whether advice is
+  complete (stress test 3, family "advice sentence deleted"; it accepted all 22,532 meaning-level faults, F25). A person
+  approved both digests.
+- **Found:** afterwards, when each summary was compared with NVE's advice.
+- **Decision (Christian and Sindre, 2026-12-02):** the abandonment criterion (README, "Safe operation";
+  set 2 Dec 2026 after the evaluation) applies to both digests. AI-written summaries are stopped for the rest of the
+  prototype, and both digests are withdrawn.
+- **Done on 2026-12-02:** we no longer pass `--backend claude`; the template backend is the default of the commands that
+  draft text (`run`, `demo`, `eval`, `app run`) and the scheduled workflow already uses it. Both digests were withdrawn by
+  hand at 18:26 local time: on the authors' machine the two files in `out/published/`, the two run folders and the phone
+  view's export (`app/feed/`) were moved to `out/withdrawn_20261202/` (not in git), so no approved run is left in `out/`.
+  The copies in `logs/demo/2026-11-26/` stay as the record of the demonstration, and the recording still shows the approved
+  digest. Later digests use the template backend (a sentence written by code plus NVE's own wording) and still need
+  `approve`. No code was changed (the evaluated commit). The second part of the criterion (a wrong date, level or false
+  all-clear in an approved digest) was not triggered: none was found in an approved digest. The evaluation, preference and
+  stress results are not changed by this.
+- **Open:** no code enforces the stop: `--backend claude` still works, so the stop is a rule we follow. There is no command
+  that withdraws a digest; it was done by hand. How often a person who approves notices an omission of this kind is
+  unmeasured.

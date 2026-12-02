@@ -178,3 +178,8 @@ The AI backend was run live on an archived situation (Gran, 3 to 5 October 2025)
 because the text for Gran did not name the hazard, the one repair attempt passed, and a person approved the digest
 (0.003 USD). The same case was run three times that day: two first drafts were rejected for this reason and one was
 accepted. The run directories and what they show are in [`logs/demo/2026-11-26/`](../logs/demo/2026-11-26/README.md).
+
+Both digests approved that day had summaries that left out parts of NVE's advice (the checker does not test whether
+advice is complete). On 2 Dec 2026 this met the students' abandonment criterion (F40): AI-written summaries are stopped
+for the rest of the prototype and both digests were withdrawn by hand. The folders in `logs/demo/2026-11-26/` stay as the
+record. None of the results in this file is changed by this.

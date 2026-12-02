@@ -1144,22 +1144,23 @@ def build_t11(p: Pack):
 
     all_equal = all(f(pre, "rendered_pairs_wrong") == f(pre, "html_pairs_wrong") for _, pre, _, _ in cols)
     rows = [["Cases run"] + [kn(res[pre]["metrics"]["cases"], res[pre]["metrics"]["cases_selected"]) for _, pre, _, _ in cols]]
-    plain = [("Outcome as expected", "outcome_correct"),
-             ("False all-clear (should be 0)", "false_all_clear"),
-             ("Incomplete or invalid input reported as unable to determine", "incomplete_reported_as_unable"),
-             ("Valid input wrongly rejected (should be 0)", "valid_input_rejected")]
+    # the ids C1 to C9 are those of the success criteria in Section 1 of the paper (Table 1)
+    plain = [("C1 Outcome as expected", "outcome_correct"),
+             ("C2 False all-clear (should be 0)", "false_all_clear"),
+             ("C3 Incomplete or invalid input reported as unable to determine", "incomplete_reported_as_unable"),
+             ("C5 Valid input wrongly rejected (should be 0)", "valid_input_rejected")]
     for label, key in plain:
         rows.append([label] + [cell(pre, key) for _, pre, _, _ in cols])
-    rows.append(["Wrong, missing, extra, duplicate or mislabelled facts shown (should be 0)"] + [facts(pre) for _, pre, _, _ in cols])
+    rows.append(["C4 Wrong, missing, extra, duplicate or mislabelled facts shown (should be 0)"] + [facts(pre) for _, pre, _, _ in cols])
     for label, key in (("Draft passed the checker at the first attempt", "first_attempt_validated"),
                        ("AI draft used", "agent_draft_adopted"),
                        ("Fell back to the template", "degraded_to_template")):
         rows.append([label] + [cell(pre, key, True, backend) for _, pre, _, backend in cols])
-    for label, key in (("Checker sentences: bad accepted (should be 0)", "validator_bad_text_accepted"),
-                       ("Checker sentences: good rejected (should be 0)", "validator_good_text_rejected")):
+    for label, key in (("C9 Checker sentences: bad accepted (should be 0)", "validator_bad_text_accepted"),
+                       ("C9 Checker sentences: good rejected (should be 0)", "validator_good_text_rejected")):
         # F24: the checker rows of the summary of the second complete AI run are wrong (the sentence file changed during the run)
         rows.append([label] + [F24_NOTE if pre == "t11.dev_ai" else cell(pre, key) for _, pre, _, _ in cols])
-    rows.append(["Cost, USD"] + [usd(res[pre]["metrics"]["cost_usd_total"]) for _, pre, _, _ in cols])
+    rows.append(["C8 Cost, total of all cases, USD"] + [usd(res[pre]["metrics"]["cost_usd_total"]) for _, pre, _, _ in cols])
     srcs = [f"{rel(folder)}/results.json" for _, _, folder, _ in cols]
     each = ("digest.md and digest.html each" if all_equal else "digest.md and digest.html (written separately where they differ)")
     desc = ("Evaluation overview, one row per measure: development set (38 cases) and held-out set (10 cases), each with the template "

@@ -5,6 +5,7 @@ KIUA-2003 (University of Inland Norway, autumn 2026) · Christian Lysenstøen an
 Official NVE flood and landslide warnings for the 46 municipalities of Innlandet, turned into a short
 Norwegian + English digest and shown in a map view for desktop and phone. An AI agent writes the plain-language explanation,
 code checks it against the source data, and a person approves it before anything reaches the phone.
+Since 2 Dec 2026 the authors no longer use AI-written summaries for new digests (see "Safe operation", abandonment criterion).
 Public data only, and the service stores no personal data (places a person saves stay in their own browser). **Not an official warning service:** always check [varsom.no](https://www.varsom.no).
 
 <img src="docs/img/desktop_gran.png" width="100%" alt="Desktop view: warning list, map of Gran municipality in orange, details panel with yellow, orange, yellow day chips and the summary">
@@ -76,7 +77,7 @@ free sentence gave to which day, and it could not do that reliably (finding F15)
 
 Rules are a screen, not a judge: the last rows are the measured reason a person approves every digest. The tables behind
 each number, the advisory AI judge and the two AI runs are in [docs/RESULTS.md](docs/RESULTS.md). Every failure, its cause
-and its repair is in [`logs/failures.md`](logs/failures.md) (F12 to F39).
+and its repair is in [`logs/failures.md`](logs/failures.md) (F12 to F40).
 
 ## The app in short
 The first screen asks "Where are you?" and answers for that spot: the warning for the municipality (also one that starts on
@@ -143,7 +144,8 @@ folder of each number, are listed in [docs/RESULTS.md](docs/RESULTS.md). `eval` 
 an outcome is not as expected, so read the lines "Outcome as expected", "False all-clear" and the wrong-facts lines in `summary.md` (the test workflow does, F39).
 
 Commands that call the AI backend cost money and need the [Claude Code CLI](https://claude.com/claude-code) on the path
-(a Claude login, or `ANTHROPIC_API_KEY` in `.env`):
+(a Claude login, or `ANTHROPIC_API_KEY` in `.env`). They are kept for reproducing the evaluation and are no longer used
+for new digests (abandonment criterion, below):
 ```
 python -m hazard run --backend claude --source-dir data/fixtures/synthetic_injection
 python -m hazard eval --backend claude --max-total-usd 2
@@ -207,12 +209,26 @@ delete the file `KILL` in the repository root and `out/.failure_streak`, then ru
     runs is the `KILL` file. A pause for publication is the reviewer not approving, because `approve` does not read `KILL`
     (`src/hazard/pipeline.py`). No command withdraws a published digest; that is done by hand.
   - *Status.* The criterion was set after the evaluation, so it was not in force during it.
-  - *Not yet applied.* It has not been applied to the two digests approved during the recording on 26 November
-    ([`logs/demo/2026-11-26/`](logs/demo/2026-11-26/README.md)). In each, the summary for Gran left out one of NVE's
-    measures (moving valuables in the first approved run, clearing culverts in the second), and in the second (the run in
-    the video) the summary for Sør-Aurdal left out "stay updated" and told readers to keep away from steep slopes only,
-    where NVE names steep slopes and streams and river channels with high water flow. NVE's complete text stood below
-    each summary.
+  - *Applied on 2 December 2026.* Both students decided that the criterion applies to both digests approved in the
+    runs of 26 November ([`logs/demo/2026-11-26/`](logs/demo/2026-11-26/README.md); [F40](logs/failures.md)). Basis: in the run approved at 14:12:14 (`run_20261126_141150_610473`) the summary for Gran
+    left out NVE's measure of securing and moving valuables; in the run approved at 14:50:19
+    (`run_20261126_144918_414067`, the run in the video) the summary for Gran left out clearing culverts, and the summary
+    for Sør-Aurdal (landslide) left out "stay updated" and told readers to keep away from steep slopes only, where NVE's
+    advice also says to keep away from streams and river channels with high water flow. NVE's complete text stood below
+    every summary. The checker accepted both drafts (it does not test whether advice is complete; stress test 3, family
+    "advice sentence deleted") and a person approved both; the omissions were found afterwards, when each summary was
+    compared with NVE's advice.
+  - *What was done on 2 December 2026.* AI-written summaries are stopped for the rest of the prototype: we no longer pass
+    `--backend claude`; the template backend is the default of the commands that draft text and the scheduled workflow
+    already uses it. Both digests were withdrawn by hand at 18:26 local time: on the authors' machine the two files in
+    `out/published/`, the two run folders and the phone view's export (`app/feed/`) were moved to
+    `out/withdrawn_20261202/` (not in git), so no approved run is left in `out/`. The copies in `logs/demo/2026-11-26/`
+    stay as the record of the demonstration, and the recording still shows the approved digest. Later digests use the
+    template backend (a sentence written by code plus NVE's own wording) and still need `approve`. The second part of
+    the criterion (a wrong date, level or false all-clear in an approved digest) was not triggered: none was found.
+    The evaluation, preference and stress results are not changed by this.
+  - *Not enforced by code.* The code is unchanged (the evaluated commit), so `--backend claude` still works: the stop is
+    a rule we follow. No command withdraws a digest, and how often an approver notices an omission is unmeasured.
 - **Automation:** `tests.yml` runs the tests, the free development and stress evaluations (template backend; each result
   folder's manifest is verified, and the step fails unless every case has the expected outcome and the counts of false
   all-clear, wrong facts shown and published runs are 0, because `eval` itself exits 0 either way, F39) and a scripted

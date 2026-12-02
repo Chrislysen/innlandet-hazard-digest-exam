@@ -581,7 +581,7 @@ def glass_index() -> dict:
 STAGE_ROOT = TMP / "stage"
 _STAGE: list = []
 REAL_FEED = False
-FEED_COMMANDS = ["python -m hazard app run --backend claude   (or: --backend template)",
+FEED_COMMANDS = ["python -m hazard app run   (uses the template backend)",
                  "python -m hazard approve out/run_...   (once per run, after reading its digest)",
                  "python -m hazard app export"]
 MIME = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",

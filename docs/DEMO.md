@@ -90,6 +90,8 @@ Running order for a five-minute live demonstration. The exam presentation itself
 ## Recording with the real approved feed
 Default `/stage` shows the sandbox feed (template text). To record the real digests instead:
 1. `python -m hazard app run --backend claude` (or `--backend template`). Paid for `claude`; it writes `out/run_...`.
+   Since 2 Dec 2026 `--backend claude` is kept for reproducing the evaluation and is no longer used for new digests
+   (abandonment criterion, F40): use `--backend template` for a feed that is shown.
 2. Read each digest, then approve it yourself: `python -m hazard approve out/run_...`, once per run. Nothing reaches
    the phone app without this; a run left unapproved shows as "waiting for a person".
 3. `python -m hazard app export` writes `app/feed/` (git-ignored).

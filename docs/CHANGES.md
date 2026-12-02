@@ -9,8 +9,8 @@ Compulsory 2 is frozen in the public repo at tag
 - **Evaluation harness** (`python -m hazard eval`): 62 cases: 38 for development (real archived NVE windows
   2018–2025, real windows with a fault added on purpose, fixtures), 14 stress cases written after the repairs
   ([stress tests](../logs/stress/ST1_input_perturbation.md)) and 10 kept back as a held-out set (one held-out window was
-  later used by stress cases; this is recorded in the case file). An **independent oracle** reads the raw NVE data
-  without the pipeline's own code. A separate set of labelled sentences tests the checker. Every evaluation keeps the
+  later used by stress cases; this is recorded in the case file). A **partly independent oracle** reads the raw NVE data
+  without the pipeline's normalise code (it shares the file loader and several rules). A separate set of labelled sentences tests the checker. Every evaluation keeps the
   complete run of every case (`cases.zip`) with SHA-256 hashes (`python -m hazard eval-verify <dir>`).
 - **Unable to determine:** missing days, municipalities or files and truncated or malformed payloads give a visibly
   different notice instead of a digest or an all-clear.
@@ -36,6 +36,7 @@ Compulsory 2 is frozen in the public repo at tag
 | F37 | In a fresh clone the stored evaluation folders did not verify: two text files in each have other line ends than the ones that were hashed | repaired: the check does not compare line ends for those files, a run writes LF, and a test verifies every stored folder in the clones on GitHub |
 | F38 | The scheduled live run was documented as twice a day; GitHub started it once a day (8 runs, 24 Nov to 1 Dec), 9 to 19 hours after its slot, because the second slot was not on the default branch until 2 Dec | documents corrected; both slots on `main` since 2 Dec; the late start is not explained; no check for a late or missing run yet |
 | F39 | `python -m hazard eval` exits 0 when an outcome is wrong, so the test workflow could not fail on one | repaired in the workflow (the step reads the summary, for the development and the stress split); the command itself is unchanged |
+| F40 | Two AI-written digests approved in the runs of 26 Nov left out part of NVE's advice; the checker and the approval let them through | abandonment criterion applied: AI-written summaries stopped, both digests withdrawn by hand; no code enforces the stop |
 
 - **2 Dec 2026, evaluation on the submitted code** (commit `69fc1aa`): the development set (38 of 38 outcomes as expected,
   `eval/results/20261202_154205_template_dev`) and the 14 stress cases (14 of 14, `eval/results/20261202_161733_template_stress`)
@@ -61,8 +62,12 @@ Compulsory 2 is frozen in the public repo at tag
   held-out case counts in the two stress write-ups; the cost accounting in the plan; the status of the research notes; the
   note on the number F19 and on F24 in the failure log.
 - **2 Dec 2026, abandonment criterion:** the students set a rule for when AI-written summaries stop and when publication
-  pauses (README, "Safe operation"). It was set after the evaluation and has not been applied to the two digests approved
-  during the recording on 26 November (`logs/demo/2026-11-26/`).
+  pauses (README, "Safe operation"). It was set after the evaluation.
+- **2 Dec 2026, evening, abandonment criterion applied:** both students decided that the
+  criterion applies to both digests approved in the runs of 26 November (`logs/demo/2026-11-26/`), because their
+  summaries left out parts of NVE's advice (F40). AI-written summaries are stopped: `--backend claude` is no longer
+  passed, and no code enforces this. Both digests were withdrawn by hand at 18:26 local time (moved to
+  `out/withdrawn_20261202/`, not in git). The evaluation, preference and stress results are not changed.
 - **2 Dec 2026, licence check:** each external data source was checked against the provider's own page or catalogue record
   and the result is in [APP.md](APP.md), "Data sources and credits". NVE's open data, HydAPI and the map datasets name NLOD
   (the map records version 1.0), MET names NLOD 2.0 and CC BY 4.0, Kartverket CC BY 4.0, OpenStreetMap ODbL. The terrain

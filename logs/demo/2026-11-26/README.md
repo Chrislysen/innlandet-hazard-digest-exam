@@ -1,5 +1,10 @@
 # Runs from the recording of the presentation (26 Nov 2026)
 
+**Note, 2 Dec 2026:** both approved digests of these runs (`run_20261126_141150_610473` and `run_20261126_144918_414067`)
+were withdrawn on 2 Dec 2026 under the students' abandonment criterion (`logs/failures.md`, F40): on the authors' machine
+the digests and their run folders were moved out of `out/`. This folder stays as the record of the demonstration, and
+nothing below it was changed.
+
 The three run directories here were written by the pipeline while the demonstration was being recorded. They are
 copied unchanged from `out/`, which is not in the repository. Each one is the same archived situation, NVE's warnings
 for 3 to 5 October 2025 (`data/cases/real/2025-10-03`), run with the AI backend:

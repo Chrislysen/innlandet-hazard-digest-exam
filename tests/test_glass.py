@@ -364,7 +364,7 @@ class RealFeedTests(unittest.TestCase):
         self.assertIn("does not exist", info["error"])
         cmds = info["commands"]
         self.assertEqual(len(cmds), 3)
-        self.assertTrue(cmds[0].startswith("python -m hazard app run --backend claude"))
+        self.assertEqual(cmds[0], "python -m hazard app run   (uses the template backend)")
         self.assertTrue(cmds[1].startswith("python -m hazard approve out/run_"))
         self.assertEqual(cmds[2], "python -m hazard app export")
         self.assertEqual(get(port, "/app/feed/current.json")[0], 404)

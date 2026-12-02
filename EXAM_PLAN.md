@@ -96,7 +96,11 @@ done is under "Status on 2 Dec 2026" below.
 
 ## Status on 2 Dec 2026
 - **Presentation:** recorded as a video on 26 Nov 2026.
-- **Built since 28 Oct:** listed in [`docs/CHANGES.md`](docs/CHANGES.md) and the README; the failure log runs to F39.
+- **Abandonment criterion, applied 2 Dec 2026 (evening):** both students decided that it applies to
+  both digests approved in the runs of 26 November, whose summaries left out parts of NVE's advice (F40). AI-written summaries are
+  stopped for the rest of the prototype (`--backend claude` is no longer passed; no code enforces this), and both digests
+  were withdrawn by hand at 18:26 local time. The recording still shows the approved digest.
+- **Built since 28 Oct:** listed in [`docs/CHANGES.md`](docs/CHANGES.md) and the README; the failure log runs to F40.
 - **Evaluation on the submitted code (commit `69fc1aa`, 2 Dec 2026):** development set,
   `eval/results/20261202_154205_template_dev`, 38 of 38 outcomes as expected; stress cases,
   `eval/results/20261202_161733_template_stress`, 14 of 14 (`docs/RESULTS.md`).

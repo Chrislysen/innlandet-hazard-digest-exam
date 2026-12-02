@@ -275,26 +275,26 @@ class PaperMaterialTests(unittest.TestCase):
         table = {r[0]: r[1:] for r in rows(self.out / "tables" / "T11_results_overview.csv")[1:]}
         self.assertEqual(len(table), 12)
         self.assertEqual(table["Cases run"], [f"{r['metrics']['cases']}/{r['metrics']['cases_selected']}" for r in res])
-        simple = {"Outcome as expected": "outcome_correct", "False all-clear (should be 0)": "false_all_clear",
-                  "Incomplete or invalid input reported as unable to determine": "incomplete_reported_as_unable",
-                  "Valid input wrongly rejected (should be 0)": "valid_input_rejected"}
+        simple = {"C1 Outcome as expected": "outcome_correct", "C2 False all-clear (should be 0)": "false_all_clear",
+                  "C3 Incomplete or invalid input reported as unable to determine": "incomplete_reported_as_unable",
+                  "C5 Valid input wrongly rejected (should be 0)": "valid_input_rejected"}
         for label, key in simple.items():
             self.assertEqual(table[label], [f"{r['metrics'][key][0]}/{r['metrics'][key][1]}" for r in res], key)
         facts = [r["metrics"]["rendered_pairs_wrong"] for r in res]
         for r, f in zip(res, facts):
             self.assertEqual(r["metrics"]["html_pairs_wrong"], f)  # equal in every column: the count is shown once
-        self.assertEqual(table["Wrong, missing, extra, duplicate or mislabelled facts shown (should be 0)"],
+        self.assertEqual(table["C4 Wrong, missing, extra, duplicate or mislabelled facts shown (should be 0)"],
                          [f"{f[0]}/{f[1]}" for f in facts])
         for label, key in (("Draft passed the checker at the first attempt", "first_attempt_validated"),
                            ("AI draft used", "agent_draft_adopted"), ("Fell back to the template", "degraded_to_template")):
             m = [r["metrics"][key] for r in res]
             self.assertEqual(table[label], ["n/a", f"{m[1][0]}/{m[1][1]}", "n/a", f"{m[3][0]}/{m[3][1]}"], key)
-        for label, key in (("Checker sentences: bad accepted (should be 0)", "validator_bad_text_accepted"),
-                           ("Checker sentences: good rejected (should be 0)", "validator_good_text_rejected")):
+        for label, key in (("C9 Checker sentences: bad accepted (should be 0)", "validator_bad_text_accepted"),
+                           ("C9 Checker sentences: good rejected (should be 0)", "validator_good_text_rejected")):
             m = [r["metrics"][key] for r in res]
             # F24: the checker rows of the second complete AI run are wrong, so that column does not show them
             self.assertEqual(table[label], [f"{m[0][0]}/{m[0][1]}", "n/a", f"{m[2][0]}/{m[2][1]}", f"{m[3][0]}/{m[3][1]}"], key)
-        self.assertEqual(table["Cost, USD"], [f"{r['metrics']['cost_usd_total']:.4f}" for r in res])
+        self.assertEqual(table["C8 Cost, total of all cases, USD"], [f"{r['metrics']['cost_usd_total']:.4f}" for r in res])
         # the partial held-out run answered by another model is not a column
         self.assertNotIn("131801", json.dumps(rows(self.out / "tables" / "T11_results_overview.csv")))
         caption = [c for c in self.pack.captions if c.startswith("T11_results_overview")][0]
@@ -322,7 +322,7 @@ class PaperMaterialTests(unittest.TestCase):
             pack = mpm.Pack(Path(other))
             mpm.build_t11(pack)
             table = {r[0]: r for r in rows(Path(other) / "tables" / "T11_results_overview.csv")[1:]}
-            cell = table["Wrong, missing, extra, duplicate or mislabelled facts shown (should be 0)"][3]
+            cell = table["C4 Wrong, missing, extra, duplicate or mislabelled facts shown (should be 0)"][3]
             self.assertEqual(cell, f"md 0/{res['metrics']['rendered_pairs_wrong'][1]}; html 1/{res['metrics']['html_pairs_wrong'][1]}")
             caption = [c for c in pack.captions if c.startswith("T11_results_overview")][0]
             self.assertIn("written separately where they differ", caption)
