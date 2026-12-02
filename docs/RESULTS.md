@@ -3,8 +3,8 @@
 Every number here comes from a result file in the repository; the link beside it is the file. The short version is in the [README](../README.md). What failed on the way is in [`logs/failures.md`](../logs/failures.md).
 
 ## Results so far
-Development set, template backend, commit `1fe4726`
-([`eval/results/20261123_201420_template_dev`](../eval/results/20261123_201420_template_dev/summary.md)):
+Development set, template backend, run on 2 Dec 2026 on the submitted code: commit `69fc1aa`, no uncommitted changes
+([`eval/results/20261202_154205_template_dev`](../eval/results/20261202_154205_template_dev/summary.md)):
 
 | Measure | Result |
 |---|---|
@@ -18,8 +18,33 @@ Development set, template backend, commit `1fe4726`
 | Checker: good sentence rejected | 0/21 |
 | Labels checked by a second person | 0/38 cases, 0/66 sentences |
 
+The run of 23 Nov 2026 (commit `1fe4726`, [`eval/results/20261123_201420_template_dev`](../eval/results/20261123_201420_template_dev/summary.md))
+is kept and gave the same counts.
+
 The checker sentences are development sentences, and many were written after the failure they test (F22, F23, F25).
 A perfect score on them says little, which the next test showed.
+
+**Stress cases** (14 cases, template backend, run on 2 Dec 2026 on the submitted code: commit `69fc1aa`, no uncommitted
+changes, [`eval/results/20261202_161733_template_stress`](../eval/results/20261202_161733_template_stress/summary.md);
+the cases and what they test are in [`logs/stress/ST1_input_perturbation.md`](../logs/stress/ST1_input_perturbation.md) and
+[`logs/stress/ST2_dependency_failure.md`](../logs/stress/ST2_dependency_failure.md)):
+
+| Measure | Result |
+|---|---|
+| Outcome as expected | 14/14 |
+| False all-clear (should be 0) | 0/14 |
+| Incomplete or invalid input reported as "unable to determine" | 11/11 |
+| Valid input wrongly rejected | 0/3 |
+| Wrong, missing, extra, duplicate or mislabelled facts shown in digest.md and digest.html (should be 0) | 0/53 each |
+| Official text withheld exactly when expected | 14/14 |
+| Approved or published after the run (observed) | 0/14 |
+
+The older stress evidence is the replay of the same fault inputs through six versions of the code, made on 28 Oct 2026
+([`logs/stress/replay/`](../logs/stress/replay/matrix.md)): the first version handled 5 of 23 cases and the current one 23
+of 23. Its "current" version is commit `27c5c35`, not the submitted code. A run of the 14 stress cases on 28 Oct 2026
+(`eval/results/20261028_203608_template_stress`, commit `b5950d7`, with uncommitted changes) also had 14/14 outcomes as expected.
+The 14 stress cases were written by the people who wrote the repairs, so they show that the repairs hold for these inputs
+and not that other faults are handled.
 
 **The checker attacked by code** ([before](../logs/stress/ST3_checker_mutation.md),
 [after repair](../logs/stress/ST3_after_repair.md), `python scripts/mutate_checker.py`): 119,134 faults injected into
@@ -78,17 +103,33 @@ does not mean correct: this judge missed 17 of 30 deleted-advice faults in the t
 | Cost (measured) | $0.51 | $0.50 |
 
 Re-checking the drafts the agent already wrote against the current checker (free, `scripts/recheck_attempts.py`)
-gives an acceptable agent draft in 27/28 and 26/29 cases. That is a re-check of stored text, not a new run. An earlier
+gives an acceptable agent draft in 27/28 and 26/29 cases. In the first run one of the 29 digest cases has no stored agent
+draft (`real-2023-08-07`: the first call failed at chunk 2 of 7 with `error_max_structured_output_retries`, and the run fell
+back to the template), which is why the first run's re-check counts 28; the second run's counts 29. That is a re-check of stored
+text, not a new run. An earlier
 Sonnet test on two large windows ($0.12) confirmed the budget cause of F16. The checker rows printed in the second
 run's own summary are wrong because of F24; see [`logs/failures.md`](../logs/failures.md).
 
-**Not done yet:** the AI-versus-template usefulness comparison. Facts are equally correct with both; whether the
-agent's text is more useful is judged by people with a blind rating sheet (`scripts/make_comparison_sheet.py`,
-protocol in [`eval/compare/PROTOCOL.md`](../eval/compare/PROTOCOL.md), to be agreed before rating) and a small reader
-test ([`eval/reader_test/`](../eval/reader_test/PROTOCOL.md)). A shorter preference test is prepared: six old warnings,
-each shown with the AI's text and with the template's, and one question, which is better
-([`eval/preference/PROTOCOL.md`](../eval/preference/PROTOCOL.md)). It has no answers yet, and it measures preference,
-not correctness.
+**Quick preference test** (2 Dec 2026; [protocol](../eval/preference/PROTOCOL.md), fixed and hashed before any answer in commit
+`2e10a0b`; [results and limits](../eval/preference/20261028_222423_claude_dev/RESULTS.md)): six old warnings, each shown with the
+AI's text and with the template's, and one question, which is better. Ten respondents answered on 2 Dec 2026 between 14:51 and
+15:00. The AI's version was chosen in 53 of 60 choices (10, 10, 7, 10, 8 and 8 of 10 in the six examples), the template's in 7 of
+60, "Like gode" (equally good) in 0. Of the ten respondents, 8 chose the AI's version more often, 0 the template's, and 2 neither
+(both chose A in all six examples, which gives three and three). Exact two-sided sign test over the 8: p = 0.0078 (1/128). Under
+the reading rule fixed in the protocol the verdict is "AI version preferred".
+
+- This is a preference, not a measure of correctness: respondents did not compare a summary with NVE's text.
+- The template sentence is the same in every example, so it can be recognised after the first one.
+- Six examples from one stored run, and ten respondents who were fellow students and friends or family of the authors, all outside the project team and asked by the authors: a small convenience sample. The protocol fixed no
+  number of respondents in advance, and all ten answered within nine minutes.
+- Each picture shows both the Norwegian and the English text, so the test does not say which language was read.
+- The answers file (`responses.csv`) was copied from the ten individual responses shown in the form, because the form's own CSV
+  download did not complete; its times are to the minute.
+
+**Not done yet:** the blind rating of the two texts by people with a rating sheet (`scripts/make_comparison_sheet.py`, protocol
+in [`eval/compare/PROTOCOL.md`](../eval/compare/PROTOCOL.md), proposed and not yet agreed; no ratings) and the small reader test
+([`eval/reader_test/`](../eval/reader_test/PROTOCOL.md), no participants). Facts are equally correct with both texts. Whether the
+AI's text is more useful to a reader is not measured.
 
 ## Held-out set (2 Dec 2026)
 Template backend: commit `b615d6a`, no uncommitted changes
@@ -115,13 +156,16 @@ AI backend: Haiku 5.5, commit `b0b402b`, which has the same pipeline code
 - The checker judged three of the six held-out sentences wrongly. It accepted a sentence that plays down an orange
   warning and one with advice that is not in the source; both are meaning-level faults of the kind stress test 3 showed
   that rules do not catch. It rejected a correct paraphrase because the text did not contain the word for the hazard.
-- It is a weaker unseen test than planned, in three ways that were recorded before the run (F20, F25): development
-  runs executed the six held-out sentences internally until 28 Oct, although nobody looked at those results; their text
-  was seen during the F25 repair; and two of the ten cases (`real-2025-10-10`, `heldout-injection-advice`) use a window
-  that four stress cases were built on.
+- It is a weaker unseen test than planned, in four ways that were recorded before the run (F20, F25, `eval/cases.json`):
+  development runs executed the six held-out sentences internally until 28 Oct, although nobody looked at those results;
+  their text was seen during the F25 repair; two of the ten cases (`real-2025-10-10`, `heldout-injection-advice`) use a
+  window that four stress cases were built on; and the two held-out fault cases (`heldout-fractional-level`,
+  `heldout-missing-file`) put a new fault into inputs that development cases also use (`window_also_used_by`).
 - With the AI backend the facts held in the same way, and the AI's text was used in all seven cases that have a
-  warning. Two first drafts were rejected by the checker and passed after the one repair attempt: one did not name the
-  hazard in three summaries, the other wrote about "the coming days", and days may only stand in the facts line.
+  warning. Two first drafts were rejected by the checker and passed after the one repair attempt. In window 2024-09-03,
+  9 of the Norwegian summaries did not name the hazard. In window 2024-09-09, 36 summaries did not name the hazard (24
+  Norwegian, 12 English) and 8 named days ("the coming days"), which may only stand in the facts line. The counts are
+  the checker's problem lines in `attempts/attempt_1.json` of the two cases, inside the folder's `cases.zip`.
 - A first AI run the same day was answered by Opus 5.5 and not by Haiku, because the command did not name the model.
   It stopped at the total cap after 3 of 10 cases ($0.47): 3 of 3 outcomes as expected, 0 of 115 facts wrong, and 1 of
   3 fell back to the template when a call went over its share of the cap

@@ -34,5 +34,35 @@ Compulsory 2 is frozen in the public repo at tag
 | F26 | The advisory AI judge flagged 37 of 100 correct texts, mostly for naming their own municipality | prompt repaired (2 of 100); it now misses more deleted advice; stays advisory |
 | F36 | The held-out AI run was answered by a model nobody had chosen (the command did not name one) and stopped after 3 of 10 cases | repaired: the model is named in the code and every evaluation records which model answered; all ten cases then run with Haiku |
 | F37 | In a fresh clone the stored evaluation folders did not verify: two text files in each have other line ends than the ones that were hashed | repaired: the check does not compare line ends for those files, a run writes LF, and a test verifies every stored folder in the clones on GitHub |
+| F38 | The scheduled live run was documented as twice a day; GitHub started it once a day (8 runs, 24 Nov to 1 Dec), 9 to 19 hours after its slot, because the second slot was not on the default branch until 2 Dec | documents corrected; both slots on `main` since 2 Dec; the late start is not explained; no check for a late or missing run yet |
+| F39 | `python -m hazard eval` exits 0 when an outcome is wrong, so the test workflow could not fail on one | repaired in the workflow (the step reads the summary, for the development and the stress split); the command itself is unchanged |
+
+- **2 Dec 2026, evaluation on the submitted code** (commit `69fc1aa`): the development set (38 of 38 outcomes as expected,
+  `eval/results/20261202_154205_template_dev`) and the 14 stress cases (14 of 14, `eval/results/20261202_161733_template_stress`)
+  are stored; the older folders are kept ([RESULTS.md](RESULTS.md)).
+- **2 Dec 2026, stress cases in the test workflow:** `tests.yml` runs the development and the stress split with the template
+  backend, verifies each folder's manifest, uploads both summaries, and fails unless every outcome is as expected and the
+  counts of false all-clear, wrong facts and published runs are 0 (F39).
+- **2 Dec 2026, white paper:** its sources (`report/main.tex`, `report/sections/`, `report/floats/`), the generated and the
+  written appendices, the generators (`scripts/make_paper_material.py`, `scripts/make_paper_appendix.py`,
+  `scripts/figures_to_pdf.py`) and the build (`scripts/build_paper.py`) are in the repository; the Compulsory 2 report is in
+  `report/compulsory2/`.
+- **2 Dec 2026, README:** the reproduction steps now include the clone, the commands for PowerShell and bash, the optional
+  tools and what each is for, the stress split, `eval-verify`, the kill-switch reset and the real test counts.
+- **2 Dec 2026, quick preference test:** answered by ten respondents; the AI's version was chosen in 53 of 60 choices
+  (a preference, not a measure of correctness; [RESULTS.md](RESULTS.md)).
+- **2 Dec 2026, corrections to documents:** the schedule wording (README, ARCHITECTURE, EXAM_PLAN, `logs/live/`); the
+  held-out case counts in the two stress write-ups; the cost accounting in the plan; the status of the research notes; the
+  note on the number F19 and on F24 in the failure log.
+- **2 Dec 2026, abandonment criterion:** the students set a rule for when AI-written summaries stop and when publication
+  pauses (README, "Safe operation"). It was set after the evaluation and has not been applied to the two digests approved
+  during the recording on 26 November (`logs/demo/2026-11-26/`).
+- **2 Dec 2026, licence check:** each external data source was checked against the provider's own page or catalogue record
+  and the result is in [APP.md](APP.md), "Data sources and credits". NVE's open data, HydAPI and the map datasets name NLOD
+  (the map records version 1.0), MET names NLOD 2.0 and CC BY 4.0, Kartverket CC BY 4.0, OpenStreetMap ODbL. The terrain
+  credit now carries the Kartverket line the Joerd list asks for, and the info panel's data line names the licence for NVE's
+  flood zones and lake level, the base map and the terrain. Open points are listed there.
+- **2 Dec 2026, corrections after a check against the repository:** the white paper and the documents (README, ARCHITECTURE,
+  `logs/demo/2026-11-26/README.md`) were corrected where a statement did not match the code or the stored results.
 
 - **Phone and map view** (`app/`): described in [APP.md](APP.md). Its findings, F27 to F35, are in the failure log.

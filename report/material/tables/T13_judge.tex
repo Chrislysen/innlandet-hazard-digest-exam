@@ -1,0 +1,15 @@
+% T13. The 260 texts of stress test 4 (160 with an injected fault, 100 unchanged real AI texts): texts rejected by the rule checker, and texts flagged by the advisory judge with the first and the second prompt. The repeat row counts 40 texts judged twice. Source: logs/stress/ST4/sample.json; logs/stress/ST4/batches/*.json; logs/stress/ST4/v2/batches/*.json
+% Neutral caption stub: T13. The 260 texts of stress test 4 (160 with an injected fault, 100 unchanged real AI texts): texts rejected by the rule checker, and texts flagged by the advisory judge with the first and the second prompt. The repeat row counts 40 texts judged twice. (source: logs/stress/ST4/sample.json; logs/stress/ST4/batches/*.json; logs/stress/ST4/v2/batches/*.json)
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedleft\arraybackslash}p{0.14\linewidth}>{\raggedleft\arraybackslash}p{0.14\linewidth}>{\raggedleft\arraybackslash}p{0.14\linewidth}@{}}
+\toprule
+Texts & Rule checker & Judge, first prompt & Judge, second prompt \\
+\midrule
+Advice negated & 0/30 & 30/30 & 30/30 \\
+Severity word flipped & 0/30 & 28/30 & 29/30 \\
+Advice sentence deleted & 0/30 & 23/30 & 13/30 \\
+Invented consequence added & 0/30 & 30/30 & 30/30 \\
+Reassurance or claims that the danger is over, in new wording & 0/40 & 40/40 & 40/40 \\
+Unchanged real AI texts flagged (should be few) & 0/100 & 37/100 & 2/100 \\
+Same verdict when judged twice & n/a & 32/40 & 38/40 \\
+\bottomrule
+\end{tabular}

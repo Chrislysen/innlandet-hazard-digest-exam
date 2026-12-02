@@ -1,0 +1,5 @@
+Injected faults,Injected,Accepted before the repair,Accepted after the repair
+Mechanical faults (17 families),96602,31931,0
+The same families in new forms written after the repair (14 families),82361,51156,34902
+Meaning-level faults (4 families),22532,22532,22532
+Control: real AI texts newly rejected by the repaired checker,6099,n/a,0

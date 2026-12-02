@@ -18,5 +18,5 @@ Case labels checked by a second person,0,38,0.0%
 Sentence labels checked by a second person,0,66,0.0%
 Cases run,38,38,100.0%
 "Cost, USD (total)",0,,
-"Latency per case, seconds (mean)",0.125,,
-"Latency per case, seconds (max)",0.602,,
+"Latency per case, seconds (mean)",0.165,,
+"Latency per case, seconds (max)",0.963,,

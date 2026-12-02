@@ -44,7 +44,7 @@ for a reader.
 | 3 Draft | AI agent through the Claude Code CLI with **no tools**, budget cap, JSON schema; or the template | `draft.py`, `context/` |
 | 4 Validate | Exact ids, hazards and levels; nothing missing; no colour, date or level in the summary; no invented numbers, links or advice; injection scan; final output gate | `validate.py` |
 | 5 Human gate | `approve` refuses failed runs and any file changed after validation (SHA-256) | `pipeline.approve` |
-| Phone | Shows only approved text; a waiting run shows "waiting for approval" and no text | `app/`, `src/hazard/app.py` |
+| Phone | Shows summaries only from approved runs; a waiting run shows "waiting for approval" and no text. It also shows today's warnings as code reads them from NVE, without a summary | `app/`, `src/hazard/app.py`, `src/hazard/live.py` |
 
 ### Who writes what
 <img src="docs/img/contract.svg" alt="Facts line written by code with one level per day; summary written by the AI with no colours or dates; checker examples" width="100%">
@@ -65,16 +65,18 @@ free sentence gave to which day, and it could not do that reliably (finding F15)
 | Mechanical faults the checker accepted, before and after its repair | 31,931 of 96,602, then 0 of 96,602 |
 | The same kinds of fault in forms nobody had tuned on | 51,156 of 82,361, then 34,902 of 82,361 |
 | Meaning-level faults the checker catches | 0 of 22,532 |
+| Stress cases (14, template backend, run on the submitted code on 2 Dec): outcome as expected; false all-clear | 14 of 14; 0 of 14 |
 | Labels checked by a second person | 0 of 38 cases, 0 of 66 sentences |
 | Held-out set, run on 2 Dec with the template and with the AI (Haiku): outcome as expected | 10 of 10, 10 of 10 |
 | Held-out set: wrong, missing or extra facts shown in a digest | 0 of 333, 0 of 333 |
 | Held-out set, AI backend: AI draft used; passed the checker at the first attempt | 7 of 7; 5 of 7 |
 | Held-out checker sentences: bad ones accepted, good ones rejected | 2 of 4, 1 of 2 |
-| AI text against the template (blind rating, quick preference test), reader test | not done yet |
+| Quick preference test, six examples, ten respondents: the AI's version chosen, the template's, "equally good" | 53, 7 and 0 of 60 choices; 8 of 10 respondents lean to the AI's version, 0 to the template's, 2 neither (sign test p = 0.0078) |
+| AI text against the template: blind rating, reader test | not done yet |
 
 Rules are a screen, not a judge: the last rows are the measured reason a person approves every digest. The tables behind
 each number, the advisory AI judge and the two AI runs are in [docs/RESULTS.md](docs/RESULTS.md). Every failure, its cause
-and its repair is in [`logs/failures.md`](logs/failures.md) (F12 to F37).
+and its repair is in [`logs/failures.md`](logs/failures.md) (F12 to F39).
 
 ## The app in short
 The first screen asks "Where are you?" and answers for that spot: the warning for the municipality (also one that starts on
@@ -111,42 +113,114 @@ What it shows, the rules it keeps, how it was checked and its data sources: [doc
 The demonstration site (`python scripts/kiosk.py`) and the running order for a demonstration: [docs/DEMO.md](docs/DEMO.md).
 
 ## Run it
-Python 3.11+, standard library only. Optional: [Claude Code CLI](https://claude.com/claude-code) for `--backend claude`.
+Get the code and work from the repository root:
+```
+git clone https://github.com/Chrislysen/innlandet-hazard-digest-exam.git
+cd innlandet-hazard-digest-exam
+```
+Python 3.11 or newer. The pipeline, the evaluation and most tests use the standard library only (the test workflow covers
+Python 3.11 and 3.13). Tell Python where the code is, once per terminal:
 ```powershell
-$env:PYTHONPATH = "src"
-python -m hazard run --source-dir data/fixtures/synthetic_orange   # offline, free
-python -m hazard run                                               # live NVE data
-python -m hazard run --backend claude --source-dir data/fixtures/synthetic_injection
-python -m hazard approve out/run_YYYYMMDD_HHMMSS_xxxxxx            # human gate
-python -m hazard demo                                              # every stage on one page (out/demo.html)
+$env:PYTHONPATH = "src"        # PowerShell
+```
+```bash
+export PYTHONPATH=src          # bash, zsh
+```
+A normal run, offline and free, then the evaluation run (the commands are the same in both shells):
+```
+python -m hazard run --source-dir data/fixtures/synthetic_orange   # normal run on a saved input; writes out/run_*/
+python -m hazard approve out/run_YYYYMMDD_HHMMSS_xxxxxx            # human gate; use the folder that `run` printed
+python -m hazard status                                            # kill switch and failure streak
+python -m hazard demo --no-open                                    # every stage on one page (out/demo.html); without --no-open it also opens a browser
+python -m hazard run                                               # normal run on live NVE data (needs a network)
 
-python -m hazard eval                           # development set, template, free
+python -m hazard eval                                              # evaluation run: development set, template backend, free
+python -m hazard eval --split stress                               # the 14 stress cases, template backend, free
+python -m hazard eval-verify eval/results/<folder>                 # check a stored result folder against its manifest.json
+```
+Each evaluation writes a new folder under `eval/results/` and prints its name after `WROTE`. The stored results, with the
+folder of each number, are listed in [docs/RESULTS.md](docs/RESULTS.md). `eval` exits 0 whenever it completes, also when
+an outcome is not as expected, so read the lines "Outcome as expected", "False all-clear" and the wrong-facts lines in `summary.md` (the test workflow does, F39).
+
+Commands that call the AI backend cost money and need the [Claude Code CLI](https://claude.com/claude-code) on the path
+(a Claude login, or `ANTHROPIC_API_KEY` in `.env`):
+```
+python -m hazard run --backend claude --source-dir data/fixtures/synthetic_injection
 python -m hazard eval --backend claude --max-total-usd 2
-python -m hazard eval --split heldout           # held-out set: final evaluation only
-python -m unittest discover -s tests -v         # 571 tests (2 skipped: the live test and the browser check)
+```
+The held-out set was run for the report on 2 Dec 2026, with the template backend and with the AI backend (results in
+[docs/RESULTS.md](docs/RESULTS.md); F36 records that three cases were run twice with an AI backend). Its command is shown so
+that a reader can reproduce that run: `python -m hazard eval --split heldout`. It is not a command for development. It
+writes another result folder and, with `--backend claude`, costs money.
+
+The tests:
+```
+python -m unittest discover -s tests -v         # 639 tests
 node --test tests/js/*.test.mjs                 # 342 tests of the app's logic (geometry, saved places, weather, snow, river, avalanche, the install worker, panel, layers)
 ```
+What is skipped depends on what is installed. Counts on 2 Dec 2026 with shapely, Pillow, PyMuPDF and Node.js installed: unittest reported 639 tests, the skipped ones included. In a clean clone without `.env`, 3 were skipped: the browser check (`test_map_check.BrowserTests`, needs `HAZARD_MAP_CHECK=1` and Chrome), the live lockdown test (`test_pipeline.AgentLockdownTests`, needs `RUN_LIVE_TESTS=1` and the `claude` CLI, costs a few cents) and `test_river_data.RiverStationsFileTests.test_the_key_is_not_in_the_file` (needs a `.env` with `NVE_HYDAPI_KEY`). On a machine that has that key, 2 are skipped. Without shapely the map-data and places-data tests are skipped as well (`tests/test_map_data.py`, `tests/test_places_data.py`), without Pillow `test_install` skips the maskable-icon test, without PyMuPDF `test_paper_material` skips `test_svg_figures_convert_to_vector_pdf`, and without Node.js the `test_compare` test that calls it. In a shallow clone `test_mutation` skips two tests that need an older commit, so clone with the full history.
+
+Optional, each for one purpose only:
+- Node.js 18 or newer: the JavaScript tests (`node --test`) and the Python tests that call Node.
+- `python -m pip install -r requirements-build.txt` (shapely): the map-data tests (`tests/test_map_data.py`,
+  `tests/test_places_data.py`) and the data scripts `scripts/fetch_*.py` and `scripts/check_standpoint.py`.
+- Pillow: `scripts/make_icons.py` and one test. PyMuPDF: `scripts/figures_to_pdf.py` and one test.
+- A LaTeX installation (`pdflatex`, `bibtex`): `python scripts/build_paper.py`, which builds the white paper.
+- Chrome or Chromium: `python scripts/check_map.py` and the browser test (`HAZARD_MAP_CHECK=1`).
+- A git-ignored `.env` (see `.env.example`): `ANTHROPIC_API_KEY` bills the AI backend to an API account instead of the
+  Claude login; the AI backend uses Haiku 5.5 (`config.CLAUDE_MODEL`) unless `HAZARD_CLAUDE_MODEL` names another model;
+  `NVE_HYDAPI_KEY` is only needed for NVE's water-level and river data (`scripts/fetch_map_data.py`,
+  `scripts/fetch_river_stations.py` and the river lookup in `src/hazard/river.py`).
+
 Each run writes `out/run_*/` with `items.json`, `draft.json`, `digest.md`, `digest.html` and `log.json` (attempts,
-checker problems, measured and assumed cost, fallback). Optional settings in the git-ignored `.env` (see
-`.env.example`): `ANTHROPIC_API_KEY` bills the AI backend to an API account instead of the Claude login;
-the AI backend uses Haiku 5.5 (`config.CLAUDE_MODEL`) unless `HAZARD_CLAUDE_MODEL` names another model;
-`NVE_HYDAPI_KEY` is only needed for NVE's water-level and river data
-(`scripts/fetch_map_data.py`, `scripts/fetch_river_stations.py` and the river lookup in `src/hazard/river.py`).
+checker problems, measured and assumed cost, fallback). If the kill switch has stopped runs on your machine (see below),
+delete the file `KILL` in the repository root and `out/.failure_streak`, then run again.
 
 ## Safe operation
 - **No tools for the agent:** `--tools "" --strict-mcp-config --setting-sources ""`; only the harness reads files and
-  the network. Warning text is passed as untrusted data, and official text containing links or instructions is
-  withheld (`approve --allow-flagged` is then required).
+  the network. Warning text is passed as untrusted data, and official text containing a link to a site other than varsom.no or nve.no, or instruction-like text, is
+  withheld (`approve --allow-flagged` is then required). The check that the agent really has no tools
+  (`draft.verify_lockdown`) is an opt-in live test (`RUN_LIVE_TESTS=1`, needs the CLI, costs a few cents). It is not
+  part of the test workflow, and the repository holds no stored output of it.
 - **Cost:** one $0.60 cap per run (`config.MAX_BUDGET_USD`) shared by at most two attempts; a total cap per evaluation
   (`--max-total-usd`); a case starts only while a whole run cap still fits under the total.
-  A failed call without a cost report counts as the whole remainder spent.
+  A failed call without a cost report counts as the whole remainder spent. Each call is granted what is left of the
+  cap divided by the calls still to make, as the command-line tool's own estimate-based limit, not a billing guarantee, and one call has been seen above its grant:
+  USD 0.18 reported against USD 0.12 granted (`eval/results/20261202_131801_claude_heldout`, case `real-2021-10-03`).
+  The cost was counted and the case fell back to the template.
 - **Human gate and hashes:** nothing is published or exported to the phone without `approve`, and nothing that changed
   after validation.
-- **Kill switch:** a `KILL` file stops all runs; it is set automatically after 3 failed runs in a row
-  (`python -m hazard status`).
-- **Automation:** `tests.yml` runs the tests and the free development evaluation on Linux and Windows for every push.
-  `live.yml` is scheduled to run the pipeline twice a day (05:17 and 14:23 UTC) against live NVE data with the template backend, up to the human
-  gate; nothing is approved or published by it. It keeps the KILL file and the failure streak between days in the
+- **Kill switch:** a `KILL` file in the repository root stops the commands that start a pipeline run:
+  `python -m hazard run`, `python -m hazard app run` and `scripts/live_run.py` (they exit with "HALTED"). It is set
+  automatically after 3 failed runs in a row, and `python -m hazard status` shows it and the failure streak (kept in
+  `out/.failure_streak`). Other commands do not read it: `approve`, `demo`, the paid `judge`, `app export` and `app serve`
+  (including its "Today, straight from NVE" feed). An evaluation uses its own temporary file and streak. To reset it
+  locally, delete `KILL` and `out/.failure_streak`.
+- **Abandonment criterion (set 2 December 2026).** The students' wording:
+
+  > We will stop using AI-written summaries for the remainder of this prototype if we confirm that one approved summary changes NVE's advice in a way that could alter what a reader does. Examples include reversing an instruction, leaving out a critical precaution, or telling readers the danger has passed when NVE still advises caution. We will withdraw the affected digest. For subsequent digests, a reviewer may approve NVE's original wording once the source data have been verified.
+  >
+  > A wrong date, wrong warning level or false all-clear in an approved digest will also trigger a pause in publication while we check the source data and the code that displays those facts. If we cannot verify coverage, the digest will show "unable to determine."
+
+  - *How it is carried out as the code stands.* The template backend is the default of the commands that draft text (`run`, `demo`, `eval`, `app run`; `--backend template`
+    in `src/hazard/__main__.py`), so stopping AI-written summaries means no longer passing `--backend claude`. A pause for
+    runs is the `KILL` file. A pause for publication is the reviewer not approving, because `approve` does not read `KILL`
+    (`src/hazard/pipeline.py`). No command withdraws a published digest; that is done by hand.
+  - *Status.* The criterion was set after the evaluation, so it was not in force during it.
+  - *Not yet applied.* It has not been applied to the two digests approved during the recording on 26 November
+    ([`logs/demo/2026-11-26/`](logs/demo/2026-11-26/README.md)). In each, the summary for Gran left out one of NVE's
+    measures (moving valuables in the first approved run, clearing culverts in the second), and in the second (the run in
+    the video) the summary for Sør-Aurdal left out "stay updated" and told readers to keep away from steep slopes only,
+    where NVE names steep slopes and streams and river channels with high water flow. NVE's complete text stood below
+    each summary.
+- **Automation:** `tests.yml` runs the tests, the free development and stress evaluations (template backend; each result
+  folder's manifest is verified, and the step fails unless every case has the expected outcome and the counts of false
+  all-clear, wrong facts shown and published runs are 0, because `eval` itself exits 0 either way, F39) and a scripted
+  check of the map, on Linux and Windows for every push (the map check on Linux only).
+  `live.yml` has two daily slots (05:17 and 14:23 UTC), both on `main` since 2 Dec 2026, and runs the pipeline against
+  live NVE data with the template backend, up to the human gate; nothing is approved or published by it. So far it has
+  made 8 scheduled runs, one a day from 24 Nov to 1 Dec, on the code of 24 Nov, started 9 to 19 hours after the slot
+  (F38). It keeps the KILL file and the failure streak between days in the
   Actions cache, and uploads the run folder and a record (`scripts/live_run.py`) for 90 days. A person resets the kill
   switch by dispatching `live.yml` with `reset_kill`; evidence is collected with `scripts/collect_live_runs.py`
   into `logs/live/`.
@@ -154,16 +228,19 @@ the AI backend uses Haiku 5.5 (`config.CLAUDE_MODEL`) unless `HAZARD_CLAUDE_MODE
 
 ## Limits and what is next
 - Not yet measured: whether the AI text is more useful than the template. A blind rating protocol is proposed
-  ([`eval/compare/PROTOCOL.md`](eval/compare/PROTOCOL.md)) but not yet agreed; no ratings yet. A shorter preference
-  test with six examples is prepared ([`eval/preference/PROTOCOL.md`](eval/preference/PROTOCOL.md)); it has no answers
-  yet. The reader test has no participants yet.
+  ([`eval/compare/PROTOCOL.md`](eval/compare/PROTOCOL.md)) but not yet agreed; no ratings yet. The reader test has no
+  participants yet. A shorter preference test with six examples was answered on 2 Dec 2026 by ten fellow students and friends or family of the authors, outside the project team
+  ([`eval/preference/PROTOCOL.md`](eval/preference/PROTOCOL.md), [results](eval/preference/20261028_222423_claude_dev/RESULTS.md)):
+  they chose the AI's version in 53 of 60 choices. That is a preference, not a measure of correctness, and the sample is
+  small.
 - The held-out set (cases and sentences) was run on 2 Dec 2026 with the template backend
   ([summary](eval/results/20261202_123945_template_heldout/summary.md)) and with the AI backend, Haiku
   ([summary](eval/results/20261202_132618_claude_heldout/summary.md)). A first AI run that day was answered by a model
   nobody had chosen and stopped after 3 of 10 cases; those three cases were then run again with Haiku, so they have
-  been run twice with an AI backend (F36; both folders are kept). One held-out window was used by stress cases, and
-  the held-out sentences were seen during the F25 repair (both recorded), so it is a weaker unseen measure than
-  planned.
+  been run twice with an AI backend (F36; both folders are kept). It is a weaker unseen measure than planned, in four
+  ways that were recorded before the run: development runs executed the six held-out sentences until 28 Oct, their text
+  was seen during the F25 repair, two cases use a window that four stress cases were built on, and the two held-out
+  fault cases put a new fault into inputs that development cases also use (`docs/RESULTS.md`).
 - Expected outcomes and sentence labels were written by the team and still need a second review: 0 of 52 cases
   (38 development, 14 stress) and 0 of 66 sentences so far ([`eval/REVIEW.md`](eval/REVIEW.md), recorded with
   `scripts/record_review.py`).
@@ -171,7 +248,8 @@ the AI backend uses Haiku 5.5 (`config.CLAUDE_MODEL`) unless `HAZARD_CLAUDE_MODE
   none of the meaning-level faults (F25); the human gate is the safeguard.
 - Not tested on a real phone ([`docs/PHONE_CHECK.md`](docs/PHONE_CHECK.md) is the list for doing it). The map has a
   scripted check in headless Chrome (`python scripts/check_map.py`), which reads what the map holds and does not judge
-  how it looks. Licence terms for the map layers still have to be checked against the providers' own pages.
+  how it looks. The licence terms of the data sources were checked against the providers' own pages on 2 Dec 2026; what
+  was found and what is still open is in [`docs/APP.md`](docs/APP.md#data-sources-and-credits).
 - Alerts for saved places come while the app is open; a prototype without its own server cannot notify a closed phone,
   and some phone browsers refuse system notifications from a plain page (the news is then shown in the app only).
   Snow depth is NVE's model for a 1 km square, not a measurement at the place, and it needs the app's own server
@@ -181,8 +259,10 @@ the AI backend uses Haiku 5.5 (`config.CLAUDE_MODEL`) unless `HAZARD_CLAUDE_MODE
   hosting the app shows the exported situations only. No avalanche danger had been assessed for any region when this was
   built (24 November), so an assessed warning has been seen in tests and in one historical answer only. Installed on a
   phone the app opens without a network, but it never shows a warning from a store: offline it says "unable".
-- The schedule has started the live run by itself on 8 days (24 Nov to 1 Dec). Every one of them was all clear, so a
-  scheduled run on a day with a warning has not been seen ([`logs/live/`](logs/live/README.md)).
+- The schedule has started the live run by itself on 8 days (24 Nov to 1 Dec), once a day and late (F38). Every one of
+  them was all clear, so a scheduled run on a day with a warning has not been seen
+  ([`logs/live/`](logs/live/README.md)). Whether two runs a day now happen has not been observed, and no check notices a
+  scheduled run that starts late or not at all.
 - Meeting reports: 8 (`logs/meetings/`). White paper and tag `exam` by 3 Dec.
 
 ## Where to read more
@@ -195,3 +275,5 @@ the AI backend uses Haiku 5.5 (`config.CLAUDE_MODEL`) unless `HAZARD_CLAUDE_MODE
 | [docs/DEMO.md](docs/DEMO.md) | running order and links for a demonstration |
 | [`logs/failures.md`](logs/failures.md) | every failure found, with cause, repair and evidence |
 | [`logs/stress/`](logs/stress/) | the five stress tests |
+| [`report/main.pdf`](report/main.pdf) | the white paper. Sources are in `report/`; build it with `python scripts/build_paper.py`. The appendices are generated from the logs by `python scripts/make_paper_appendix.py`, and the tables and figures by `python scripts/make_paper_material.py` |
+| [`report/compulsory2/`](report/compulsory2/) | the Compulsory 2 report |

@@ -1,0 +1,8 @@
+Texts,Rule checker,"Judge, first prompt","Judge, second prompt"
+Advice negated,0/30,30/30,30/30
+Severity word flipped,0/30,28/30,29/30
+Advice sentence deleted,0/30,23/30,13/30
+Invented consequence added,0/30,30/30,30/30
+"Reassurance or claims that the danger is over, in new wording",0/40,40/40,40/40
+Unchanged real AI texts flagged (should be few),0/100,37/100,2/100
+Same verdict when judged twice,n/a,32/40,38/40

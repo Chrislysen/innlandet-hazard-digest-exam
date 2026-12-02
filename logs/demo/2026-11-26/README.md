@@ -27,9 +27,16 @@ Sør-Aurdal (yellow on 4 October). The times below are the computer's local time
 ## What the checker did not test
 NVE's advice for Gran has four parts for residents: stay updated, move valuables away from exposed places, clear
 culverts and other waterways, and keep away from rivers and streams with high water flow. In the run in the video the
-rejected draft left out moving valuables, and the accepted draft left out clearing culverts. The checker does not test
-whether advice is complete (stress test 3, the family "advice sentence deleted"). The person who approved the digest had
-NVE's full text under the summary.
+rejected draft left out moving valuables, and the accepted draft left out clearing culverts. In the first approved run
+(`run_20261126_141150_610473`) the accepted summary for Gran also left out moving valuables. The checker does not test
+whether advice is complete (stress test 3, the family "advice sentence deleted").
+
+NVE's advice for Sør-Aurdal (landslide) says to stay updated and follow the weather radar, to keep away from steep
+slopes and from streams and river channels with high water flow, and to keep culverts and other waterways clear. In the
+first approved run the accepted summary has this advice except following the weather radar. In the run in the video the
+accepted summary leaves out "stay updated" and tells readers to keep away from steep slopes only; its description of the
+danger does name streams and river channels with high water flow, and it has the advice on culverts. The checker does
+not test this either. The person who approved each digest had NVE's full text under the summary.
 
 ## Where to look
 - `log.json`: `attempts` (problems, cost, model), `status`, `approved_at`.

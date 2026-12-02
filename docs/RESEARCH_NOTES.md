@@ -1,5 +1,15 @@
 # Research notes for the white paper (23 Nov 2026)
 
+Status 2 Dec 2026: the paper's reference list (`report/references.bib`, 12 entries) was checked on 2 Dec 2026 against the
+publishers' own records (ACL Anthology, the DOI registrar, the arXiv API). Of the sources in these notes, 12 are cited in the
+paper: Hackett et al. (2025), Kryscinski et al. (2020, FactCC), Laban et al. (2023, SummEdits), Ma et al. (2023, BUMP),
+Maynez et al. (2020), Pagnoni et al. (2021, FRANK), Rajpurkar et al. (2018), Ribeiro et al. (2020, CheckList), Shen et al.
+(2023), Taylor et al. (2024), van Miltenburg et al. (2021) and Zheng et al. (2023). The notes mark each of them as opened,
+which in these notes means that the page was read, not that the whole paper was. Every source marked "not opened" or
+"none read" below is not cited in the paper. Opened sources that are not cited (for example the Varsom pages, Ji et al.,
+Wang et al., Liu et al., Tang et al., SummaC, FIB, Llama Guard, Ticona and Anastasopoulos) stay here as background. The
+notes below are otherwise unchanged from 23 Nov 2026.
+
 Working notes, not report text. "Opened" means the page was read; "not opened" means only a search result was seen
 and the source must be read by us before it is cited.
 

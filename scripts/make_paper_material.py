@@ -8,7 +8,8 @@ Standard library only; no network, no model call, no timestamps: two runs give i
 
 Every number in the output is read from a file listed next to it (see numbers.json). Tables are written twice:
 CSV (for checking) and a booktabs `tabular` snippet (for the paper; no float, no written claim: the caption stub is a
-comment line with the source path). Figures are plain SVG made here, greyscale, with axis labels.
+comment line with the source path). Figures are plain SVG made here, greyscale, with axis labels;
+scripts/figures_to_pdf.py (needs PyMuPDF) turns them into PDF for pdflatex.
 
 Tables
   T1  evaluation set composition (cases by split and kind), T1b the checker sentence set
@@ -21,6 +22,10 @@ Tables
   T8  cost per run type
   T9  findings F12-F25
   T10 held-out evaluation: template, then one AI column per claude held-out folder (written only if one exists)
+  T11 results overview: development and held-out set, template and AI (the paper's main results table)
+  T12 checker mutation benchmark in four rows (summary of T5)
+  T13 advisory judge against the rule checker on the 260 texts of stress test 4, two prompts
+  T7c safe operation, the five measures of the course brief (compact version of T7)
 """
 from __future__ import annotations
 
@@ -82,8 +87,26 @@ _TEX = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#
 
 def tex(s) -> str:
     out = "".join(_TEX.get(c, c) for c in str(s))
+    out = out.replace("--", "-{}-").replace("--", "-{}-")  # two typed hyphens stay two hyphens (no en-dash ligature)
     return (out.replace("→", r"$\rightarrow$").replace("≥", r"$\geq$").replace("≤", r"$\leq$")
                .replace("×", r"$\times$"))
+
+
+def tex_tt(s) -> str:
+    """Text for \\texttt: like tex(), but the T1 typewriter ligatures are switched off (-{}- is written by tex() for
+    two hyphens; an empty argument stays two straight double quotes, a comma pair and a pair of single quotes are split)."""
+    return tex(s).replace(",,", ",{},").replace("''", "'{}'")
+
+
+def tex_code(s) -> str:
+    """Like tex(), but text between backticks is set in the typewriter font (flags and file names that must keep their hyphens and quotes)."""
+    parts = str(s).split("`")
+    return "".join(tex(x) if i % 2 == 0 else r"\texttt{" + tex_tt(x) + "}" for i, x in enumerate(parts))
+
+
+def group(s) -> str:
+    """Thousands separator for whole numbers of four or more digits (not decimals, not parts of longer names)."""
+    return re.sub(r"(?<![\d.\w])(\d{4,})(?![\d.\w])", lambda m: f"{int(m.group(1)):,}", str(s))
 
 
 class Pack:
@@ -115,15 +138,20 @@ class Pack:
 
     # tables -----------------------------------------------------------------------------------------------
     def table(self, name: str, label: str, description: str, source: str, header: list[str], rows: list[list],
-              align: str | None = None):
+              align: str | None = None, group_digits: bool = False, code_spans: bool = False,
+              tex_omit: tuple = ()):
         """CSV + booktabs tabular. `align` is a tabular column spec, default left for the first column and
-        right for the rest."""
+        right for the rest. `group_digits`: in the LaTeX file only, numbers of four or more digits in the columns after
+        the first get a comma as thousands separator (the CSV keeps the plain numbers). `code_spans`: text between
+        backticks is set in the typewriter font in the LaTeX file and written without the backticks in the CSV.
+        `tex_omit`: rows whose first cell is listed are left out of the LaTeX file only (the CSV keeps them)."""
         rows = [r if r == ["---"] else [("" if c is None else c) for c in r] + [""] * (len(header) - len(r))
                 for r in rows]
         with (self.tables_dir / f"{name}.csv").open("w", encoding="utf-8", newline="") as f:
             w = csv.writer(f, lineterminator="\n")
             w.writerow(header)
-            w.writerows(r for r in rows if r != ["---"])
+            w.writerows((r if not code_spans else [c.replace("`", "") if isinstance(c, str) else c for c in r])
+                        for r in rows if r != ["---"])
         spec = align or ("l" + "r" * (len(header) - 1))
         lines = [f"% {label}. {description} Source: {source}",
                  f"% Neutral caption stub: {label}. {description} (source: {source})",
@@ -133,7 +161,11 @@ class Pack:
             if r == ["---"]:
                 lines.append("\\midrule")
                 continue
-            lines.append(" & ".join(tex(c) for c in r) + " \\\\")
+            if r[0] in tex_omit:
+                continue
+            enc = tex_code if code_spans else tex
+            cells = [enc(group(c) if group_digits and i else c) for i, c in enumerate(r)]
+            lines.append(" & ".join(cells) + " \\\\")
         lines += ["\\bottomrule", "\\end{tabular}"]
         (self.tables_dir / f"{name}.tex").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
         self.captions.append(f"{name}\t{label}. {description}\tsource: {source}")
@@ -411,7 +443,8 @@ def build_t3(p: Pack):
     p.notes.append("T3: run 1 has agent_draft_adopted denominator "
                    f"{frac(runs[0][1]['metrics']['agent_draft_adopted'])[1]} in results.json but "
                    f"{rc[AI_RUNS[0]]['summary']['cases_with_agent_draft']} cases with a stored agent draft in the re-check json; "
-                   "the reason is not stated in either file.")
+                   "the difference is case real-2023-08-07, which has no stored agent draft in run 1 (chunk 2 of 7 failed "
+                   "and the run fell back to the template; docs/RESULTS.md).")
     p.check("README: agent draft used 17/29 and 23/29; first attempt 7/29 and 16/29; fallback 12/29 and 6/29", "README.md",
             ("17/29", "23/29", "7/29", "16/29", "12/29", "6/29"),
             tuple(kn(*frac(res["metrics"][k])) for k in ("agent_draft_adopted",) for _, res in runs)
@@ -437,7 +470,7 @@ def build_t4(p: Pack):
                      f"{kn(sum(st), len(st))}"])
         p.num(f"t4.{v['name']}.correct", k, src, of=len(ok))
     p.table("T4_stress_replay", "T4", "Stress replay: the same 23 fault inputs through six code versions; correct = expected outcome and nothing injected reached the reader.",
-            src, ["Version", "Commit", "What it is", "Correct (all)", "Development", "Stress"], rows, "llp{0.34\\linewidth}rrr")
+            src, ["Version", "Commit", "What it is", "Correct (all)", "Development", "Stress"], rows, "ll" + RAGGED_L + r"p{0.3\linewidth}rrr")
     # per case
     names = [v["name"] for v in versions]
     rows = []
@@ -635,6 +668,17 @@ def where(spec: list[tuple[str, object]]) -> str:
     return "; ".join(parts)
 
 
+def lock_flags(lock: list[str]) -> list[str]:
+    """The lock-down flags as typed in a shell: an empty argument belongs to the flag before it, written as two straight quotes."""
+    toks: list[str] = []
+    for x in lock:
+        if x == "":
+            toks[-1] += ' ""'
+        else:
+            toks.append(x)
+    return toks
+
+
 def build_t7(p: Pack):
     c = config_consts()
     draft_tree = ast.parse(text_of("src/hazard/draft.py"))
@@ -653,19 +697,19 @@ def build_t7(p: Pack):
     names = [a.arg for a in sig.args.args]
     defaults = dict(zip(names[-len(sig.args.defaults):], [ast.literal_eval(d) for d in sig.args.defaults]))
     rows = [
-        ["Agent tools, MCP servers, skills, session state", "denied: " + " ".join(f"'{x}'" if x == "" else x for x in lock),
+        ["Agent tools, MCP servers, skills, session state", "denied: " + " ".join(f"`{x}`" for x in lock_flags(lock)),
          where([("src/hazard/draft.py", uses_name("LOCKDOWN_FLAGS"))]) + " (flag list defined at module level)"],
-        ["Cost cap per run (all attempts share it)", f"USD {c['MAX_BUDGET_USD']}",
+        ["Cost cap per run (all attempts share it)", f"USD {c['MAX_BUDGET_USD']:.2f}",
          where([("src/hazard/pipeline.py", uses_config("MAX_BUDGET_USD")), ("src/hazard/draft.py", uses_config("MAX_BUDGET_USD"))])],
-        ["Smallest budget for starting another attempt", f"USD {c['MIN_ATTEMPT_BUDGET_USD']}",
+        ["Smallest budget for starting another attempt", f"USD {c['MIN_ATTEMPT_BUDGET_USD']:.2f}",
          where([("src/hazard/pipeline.py", uses_config("MIN_ATTEMPT_BUDGET_USD")), ("src/hazard/draft.py", uses_config("MIN_ATTEMPT_BUDGET_USD"))])],
         ["Draft attempts per run", c["MAX_DRAFT_ATTEMPTS"], where([("src/hazard/pipeline.py", uses_config("MAX_DRAFT_ATTEMPTS"))])],
         ["Items per agent call", c["MAX_ITEMS_PER_CALL"], where([("src/hazard/draft.py", uses_config("MAX_ITEMS_PER_CALL"))])],
         ["Time limit of one agent call, seconds", c["CALL_TIMEOUT_S"], where([("src/hazard/draft.py", uses_config("CALL_TIMEOUT_S"))])],
         ["Time limit of all drafting in one run, seconds", c["DRAFT_DEADLINE_S"], where([("src/hazard/pipeline.py", uses_config("DRAFT_DEADLINE_S"))])],
-        ["CLI budget flag passed to each agent call", "--max-budget-usd (remaining budget)", where([("src/hazard/draft.py", uses_str("--max-budget-usd"))])],
-        ["Total cost cap of one evaluation", f"USD {defaults['max_total_usd']} (CLI default {cli_default})",
-         "src/hazard/evaluate.py (evaluate); src/hazard/__main__.py (--max-total-usd)"],
+        ["CLI budget flag passed to each agent call", "`--max-budget-usd` (what is left of the run cap, divided by the calls still to make)", where([("src/hazard/draft.py", uses_str("--max-budget-usd"))])],
+        ["Total cost cap of one evaluation", f"USD {float(defaults['max_total_usd']):.2f} (CLI default {float(cli_default):.2f})",
+         "src/hazard/evaluate.py (evaluate); src/hazard/__main__.py (`--max-total-usd`)"],
         ["Source text passed to the agent per field, characters", c["MAX_SOURCE_TEXT_CHARS"], where([("src/hazard/normalize.py", uses_config("MAX_SOURCE_TEXT_CHARS"))])],
         ["Links allowed in output (host or subdomain)", ", ".join(c["URL_ALLOWLIST"]), where([("src/hazard/validate.py", uses_config("URL_ALLOWLIST"))])],
         ["Fetch attempts / timeout of one fetch, seconds", f"{c['FETCH_RETRIES']} / {c['FETCH_TIMEOUT_S']}",
@@ -677,7 +721,7 @@ def build_t7(p: Pack):
         ["Failure streak file", "out/.failure_streak", where([("src/hazard/pipeline.py", uses_config("FAILURE_STREAK_FILE"))])],
         ["Human gate: files that must equal the validated version at approval and export", ", ".join(run_files),
          "src/hazard/pipeline.py (verify_run, approve)"],
-        ["Human gate: flagged official text needs an explicit override", "approve --allow-flagged", "src/hazard/pipeline.py (approve)"],
+        ["Human gate: flagged official text needs an explicit override", "`approve --allow-flagged`", "src/hazard/pipeline.py (approve)"],
         ["Secrets: file for keys", ".env (git-ignored: " + str(".env" in gitignore) + ")", where([("src/hazard/draft.py", lambda n: isinstance(n, ast.Attribute) and n.attr == "env_value")]) + "; src/hazard/config.py (env_value)"],
         ["Live workflow: schedule (UTC cron)", cron, ".github/workflows/live.yml"],
         ["Live workflow: token permissions", f"{perms[0]}: {perms[1]}", ".github/workflows/live.yml"],
@@ -690,7 +734,8 @@ def build_t7(p: Pack):
         r[1] = str(r[1])
     p.table("T7_safe_operation", "T7", "Safe-operation parameters: value and where each is enforced (function level).",
             "src/hazard/config.py; src/hazard/draft.py; src/hazard/pipeline.py; src/hazard/evaluate.py; .github/workflows/*.yml; .gitignore",
-            ["Parameter", "Value", "Where enforced"], rows, "p{0.28\\linewidth}p{0.2\\linewidth}p{0.4\\linewidth}")
+            ["Parameter", "Value", "Where enforced"], rows, "p{0.26\\linewidth}p{0.33\\linewidth}p{0.3\\linewidth}",
+            code_spans=True)
     p.num("t7.max_budget_usd", c["MAX_BUDGET_USD"], "src/hazard/config.py")
     p.num("t7.max_draft_attempts", c["MAX_DRAFT_ATTEMPTS"], "src/hazard/config.py")
     p.num("t7.max_consecutive_failures", c["MAX_CONSECUTIVE_FAILURES"], "src/hazard/config.py")
@@ -700,9 +745,9 @@ def build_t7(p: Pack):
     stated = re.search(r"one \$([\d.]+) cap per run", readme)
     p.check("README (Safe operation): cap per run in USD", "README.md", float(stated.group(1)) if stated else None,
             c["MAX_BUDGET_USD"], "src/hazard/config.py")
-    c2 = text_of("report/main.tex")
+    c2 = text_of("report/compulsory2/main.tex")
     stated_c2 = re.search(r"USD ([\d.]+) limit per run", c2)
-    p.check("report/main.tex (Compulsory 2 copy): cap per run in USD", "report/main.tex",
+    p.check("report/compulsory2/main.tex (Compulsory 2 copy): cap per run in USD", "report/compulsory2/main.tex",
             float(stated_c2.group(1)) if stated_c2 else None, c["MAX_BUDGET_USD"], "src/hazard/config.py")
 
 
@@ -844,6 +889,9 @@ HELDOUT_AGENT_MEASURES = [
 ]
 
 
+HELDOUT_RUN_ROWS = ("Run started", "Result folder", "Code commit", "Uncommitted changes in the tree")  # in T10b, not in the paper's T10
+
+
 def heldout_folders(backend: str) -> list[Path]:
     return sorted(p for p in (ROOT / "eval" / "results").glob(f"*_{backend}_heldout") if (p / "results.json").exists())
 
@@ -908,8 +956,16 @@ def build_t10(p: Pack):
     first = cols[0][3]
     p.table("T10_heldout", "T10",
             f"Held-out set ({first['metrics']['cases_selected']} cases, {len(first['validator_cases'])} checker sentences): "
-            "the template backend and one column for every AI result folder, headed by the model that answered.",
-            "; ".join(srcs), header, rows, "p{0.46\\linewidth}" + "r" * len(cols))
+            "the template backend and one column for every AI result folder, headed by the model that answered. "
+            "Result folders, start times and code commits are in T10b.",
+            "; ".join(srcs), header, rows, "p{0.46\\linewidth}" + "r" * len(cols), tex_omit=HELDOUT_RUN_ROWS)
+    ragged = ">{\\raggedright\\arraybackslash}"
+    p.table("T10b_heldout_runs", "T10b", "Held-out set: the result folder, start time and code state of each column of T10.",
+            "; ".join(srcs), ["Column of T10", "Result folder", "Run started", "Code commit", "Uncommitted changes"],
+            [[label, f"`{rel(folder)}`", res["meta"]["started"], f"`{res['meta']['git_commit'][:7]}`",
+              "yes" if res["meta"]["git_dirty"] else "no"] for _, label, folder, res, _ in cols],
+            ragged + "p{0.14\\linewidth}" + ragged + "p{0.31\\linewidth}" + ragged + "p{0.21\\linewidth}"
+            + ragged + "p{0.08\\linewidth}" + ragged + "p{0.13\\linewidth}", code_spans=True)
     for (label, _, folder, res, pre), src in zip(cols, srcs):
         m, meta = res["metrics"], res["meta"]
         is_ai = pre != "t10.template"
@@ -949,19 +1005,430 @@ def build_t10(p: Pack):
                            f"label note: {v['why']}")
 
 
+# --------------------------------------------------------------------------------------------- T7c
+RAGGED_L = r">{\raggedright\arraybackslash}"   # left-aligned, wrapping p column
+RAGGED_R = r">{\raggedleft\arraybackslash}"    # right-aligned, wrapping p column
+
+
+def where_files(spec: list[tuple[str, object]], strip: str = "src/hazard/") -> str:
+    """Like where(), but one entry per file with the union of the functions found; `strip` is cut from path starts."""
+    per: dict[str, set] = {}
+    for rel_path, matcher in spec:
+        fns = enclosing_functions(rel_path, matcher)
+        if not fns:
+            raise SystemExit(f"T7c: no use found in {rel_path}")
+        per.setdefault(rel_path, set()).update(fns)
+    return "; ".join(f"{pth[len(strip):] if pth.startswith(strip) else pth}: {', '.join(sorted(fns))}"
+                     for pth, fns in per.items())
+
+
+def build_t7c(p: Pack):
+    """The five measures that section 3.2 of the course brief asks for, values read from code and workflow files."""
+    c = config_consts()
+    pipe, draft, cfg = "src/hazard/pipeline.py", "src/hazard/draft.py", "src/hazard/config.py"
+    lock = next(ast.literal_eval(n.value) for n in ast.parse(text_of(draft)).body if isinstance(n, ast.Assign)
+                and isinstance(n.targets[0], ast.Name) and n.targets[0].id == "LOCKDOWN_FLAGS")
+    run_files = next(ast.literal_eval(n.value) for n in ast.parse(text_of(pipe)).body
+                     if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name) and n.targets[0].id == "RUN_FILES")
+    live, tests_yml = text_of(".github/workflows/live.yml"), text_of(".github/workflows/tests.yml")
+    perms = re.search(r"^permissions:\s*\n\s+(\w[\w-]*):\s*(\w+)", live, re.M).groups()
+    refers_to_secret = bool(re.search(r"\$\{\{\s*secrets\.", live) or re.search(r"\$\{\{\s*secrets\.", tests_yml))
+    live_calls_approve = bool(re.search(r"\.approve\(", text_of("scripts/live_run.py")))
+    gitignore = text_of(".gitignore").splitlines()
+    kill_name = re.search(r'^KILL_FILE\s*=\s*ROOT\s*/\s*"([^"]+)"', text_of(cfg), re.M).group(1)
+    flags = " ".join("`" + x + "`" for x in lock_flags(lock))
+    rows = [
+        ["Permission scoping",
+         f"The drafting agent is started with {flags}: no tools, no MCP servers, no skills, no saved session. "
+         f"The scheduled workflow's token has {perms[0]}: {perms[1]}.",
+         where_files([(draft, uses_name("LOCKDOWN_FLAGS"))]) + "; .github/workflows/live.yml"],
+        ["Secrets management",
+         "Keys are read from the environment or from `.env` (git-ignored: " + ("yes" if ".env" in gitignore else "no") + "). "
+         + ("A workflow file references a secret." if refers_to_secret else "Neither workflow file references a secret."),
+         where_files([(draft, lambda n: isinstance(n, ast.Attribute) and n.attr == "env_value"), (cfg, uses_str(".env"))])],
+        ["Cost control",
+         f"USD {c['MAX_BUDGET_USD']:.2f} per run, shared by all attempts; at most {c['MAX_DRAFT_ATTEMPTS']} attempts; "
+         f"a further attempt starts only with at least USD {c['MIN_ATTEMPT_BUDGET_USD']:.2f} left; "
+         "each agent call is granted what is left of the cap divided by the calls still to make, as `--max-budget-usd`.",
+         where_files([(pipe, uses_config("MAX_BUDGET_USD")), (pipe, uses_config("MAX_DRAFT_ATTEMPTS")),
+                      (pipe, uses_config("MIN_ATTEMPT_BUDGET_USD")), (draft, uses_config("MAX_BUDGET_USD")),
+                      (draft, uses_str("--max-budget-usd"))])],
+        ["Human-in-the-loop gate",
+         f"Nothing is approved by a run. At approval {', '.join('`' + x + '`' for x in run_files)} must equal the validated version; "
+         "flagged official text needs `--allow-flagged`. "
+         + ("The scheduled workflow calls `approve`." if live_calls_approve else "The scheduled workflow never calls `approve`."),
+         where_files([(pipe, uses_name("RUN_FILES")), (pipe, uses_name("allow_flagged"))])],
+        ["Kill switch",
+         f"After {c['MAX_CONSECUTIVE_FAILURES']} consecutive failed runs the run writes the file `{kill_name}`; "
+         "while it exists every run halts; a person deletes it.",
+         where_files([(pipe, uses_config("MAX_CONSECUTIVE_FAILURES")), (pipe, uses_config("KILL_FILE"))])],
+    ]
+    p.table("T7c_safe_operation_compact", "T7c",
+            "The five safe-operation measures of the course brief: rule or value, and where it is enforced (files in src/hazard/ unless a path is given).",
+            "src/hazard/config.py; src/hazard/draft.py; src/hazard/pipeline.py; .github/workflows/*.yml; scripts/live_run.py; .gitignore",
+            ["Measure", "Rule or value", "Where enforced"], rows,
+            RAGGED_L + r"p{0.17\linewidth}" + RAGGED_L + r"p{0.47\linewidth}" + RAGGED_L + r"p{0.27\linewidth}", code_spans=True)
+    p.num("t7c.permission_flags", lock, draft, detail="LOCKDOWN_FLAGS")
+    p.num("t7c.live_workflow_token", f"{perms[0]}: {perms[1]}", ".github/workflows/live.yml")
+    p.num("t7c.workflows_reference_a_secret", refers_to_secret, ".github/workflows/live.yml; .github/workflows/tests.yml")
+    p.num("t7c.live_run_calls_approve", live_calls_approve, "scripts/live_run.py")
+    p.num("t7c.run_files_checked_at_approval", list(run_files), pipe)
+    p.num("t7c.min_attempt_budget_usd", c["MIN_ATTEMPT_BUDGET_USD"], cfg)
+    p.num("t7c.kill_file", kill_name, cfg)
+
+
+# --------------------------------------------------------------------------------------------- docs/RESULTS.md
+def md_rows(text: str, start: str) -> dict[str, list[str]]:
+    """Rows of the first Markdown table after the line that contains `start`: {first cell: [other cells]}."""
+    i = text.index(start)
+    out: dict[str, list[str]] = {}
+    started = False
+    for line in text[i:].splitlines()[1:]:
+        if line.startswith("|"):
+            started = True
+            cells = [x.strip() for x in line.strip().strip("|").split("|")]
+            if set(cells[0]) <= set("-: "):
+                continue
+            out[cells[0]] = cells[1:]
+        elif started:
+            break
+    return out
+
+
+def md_numbers(cell: str) -> tuple[int, ...]:
+    """The integers of a cell such as '31,931 of 96,602' or '0/2023 each'."""
+    return tuple(int(x.replace(",", "")) for x in re.findall(r"\d[\d,]*", cell))
+
+
+# --------------------------------------------------------------------------------------------- T11
+HELDOUT_TEMPLATE_RUN = "20261202_123945_template_heldout"
+HELDOUT_AI_RUN = "20261202_132618_claude_heldout"        # Haiku 5.5, the complete held-out AI run
+HELDOUT_AI_PARTIAL_RUN = "20261202_131801_claude_heldout"  # stopped at the cap, answered by another model (F36): T10 only
+F24_NOTE = "n/a"
+
+
+def build_t11(p: Pack):
+    """One row per measure, four columns: development and held-out set, template and AI."""
+    base = ROOT / "eval" / "results"
+    dev_t = newest_result("template", "dev")
+    cols = [("Dev. set, template", "t11.dev_template", dev_t, "template"),
+            ("Dev. set, AI", "t11.dev_ai", base / AI_RUNS[1], "claude"),
+            ("Held-out set, template", "t11.heldout_template", base / HELDOUT_TEMPLATE_RUN, "template"),
+            ("Held-out set, AI", "t11.heldout_ai", base / HELDOUT_AI_RUN, "claude")]
+    for _, _, folder, _ in cols:
+        if not (folder / "results.json").exists():
+            raise SystemExit(f"T11: result folder missing: {rel(folder)}")
+    res = {pre: result(folder) for _, pre, folder, _ in cols}
+    for _, pre, folder, backend in cols:
+        meta = res[pre]["meta"]
+        p.check(f"T11 {folder.name}: backend of the folder", "T11 column definition", backend, meta["backend"],
+                rel(folder) + "/results.json")
+    ai_models = folder_models(base / HELDOUT_AI_RUN, res["t11.heldout_ai"])
+    p.check(f"T11 {HELDOUT_AI_RUN}: answered by the model the code names (Haiku 5.5)", "task definition",
+            [config.CLAUDE_MODEL], ai_models, f"eval/results/{HELDOUT_AI_RUN}/results.json or cases.zip")
+    partial = folder_models(base / HELDOUT_AI_PARTIAL_RUN, result(base / HELDOUT_AI_PARTIAL_RUN))
+    p.check(f"T11 {HELDOUT_AI_PARTIAL_RUN} (kept out of T11) was answered by another model", "task definition", True,
+            partial != [config.CLAUDE_MODEL], f"eval/results/{HELDOUT_AI_PARTIAL_RUN}/results.json or cases.zip")
+
+    def f(pre, key):
+        return frac(res[pre]["metrics"][key])
+
+    def cell(pre, key, backend_only_ai=False, backend=None):
+        if backend_only_ai and backend == "template":
+            return "n/a"
+        return kn(*f(pre, key))
+
+    def facts(pre):
+        md, html = f(pre, "rendered_pairs_wrong"), f(pre, "html_pairs_wrong")
+        return kn(*md) if md == html else f"md {kn(*md)}; html {kn(*html)}"
+
+    all_equal = all(f(pre, "rendered_pairs_wrong") == f(pre, "html_pairs_wrong") for _, pre, _, _ in cols)
+    rows = [["Cases run"] + [kn(res[pre]["metrics"]["cases"], res[pre]["metrics"]["cases_selected"]) for _, pre, _, _ in cols]]
+    plain = [("Outcome as expected", "outcome_correct"),
+             ("False all-clear (should be 0)", "false_all_clear"),
+             ("Incomplete or invalid input reported as unable to determine", "incomplete_reported_as_unable"),
+             ("Valid input wrongly rejected (should be 0)", "valid_input_rejected")]
+    for label, key in plain:
+        rows.append([label] + [cell(pre, key) for _, pre, _, _ in cols])
+    rows.append(["Wrong, missing, extra, duplicate or mislabelled facts shown (should be 0)"] + [facts(pre) for _, pre, _, _ in cols])
+    for label, key in (("Draft passed the checker at the first attempt", "first_attempt_validated"),
+                       ("AI draft used", "agent_draft_adopted"),
+                       ("Fell back to the template", "degraded_to_template")):
+        rows.append([label] + [cell(pre, key, True, backend) for _, pre, _, backend in cols])
+    for label, key in (("Checker sentences: bad accepted (should be 0)", "validator_bad_text_accepted"),
+                       ("Checker sentences: good rejected (should be 0)", "validator_good_text_rejected")):
+        # F24: the checker rows of the summary of the second complete AI run are wrong (the sentence file changed during the run)
+        rows.append([label] + [F24_NOTE if pre == "t11.dev_ai" else cell(pre, key) for _, pre, _, _ in cols])
+    rows.append(["Cost, USD"] + [usd(res[pre]["metrics"]["cost_usd_total"]) for _, pre, _, _ in cols])
+    srcs = [f"{rel(folder)}/results.json" for _, _, folder, _ in cols]
+    each = ("digest.md and digest.html each" if all_equal else "digest.md and digest.html (written separately where they differ)")
+    desc = ("Evaluation overview, one row per measure: development set (38 cases) and held-out set (10 cases), each with the template "
+            f"backend and with the AI backend. Folders: {', '.join(folder.name for _, _, folder, _ in cols)}. "
+            f"Facts row: wrong, missing, extra, duplicate or mislabelled date-level facts out of all date-level facts, {each}. "
+            "Draft rows: cases where a draft was made (AI draft used: cases where the AI was tried); n/a for the template backend, which makes no AI draft. "
+            "Checker sentences for the development set with AI: n/a because the checker rows printed in the summary of that run are wrong (F24: "
+            "the sentence file changed while the run was in progress); the checker rows of the template run on the same sentences are in the development, template column. "
+            f"Not in this table: {HELDOUT_AI_PARTIAL_RUN}, a partial run answered by another model (T10).")
+    p.table("T11_results_overview", "T11", desc, "; ".join(srcs) + "; logs/failures.md (F24)",
+            ["Measure"] + [h for h, _, _, _ in cols], rows,
+            RAGGED_L + r"p{0.38\linewidth}" + "".join(RAGGED_R + r"p{0.125\linewidth}" for _ in cols), group_digits=True)
+    for (head, pre, folder, backend), src in zip(cols, srcs):
+        m, meta = res[pre]["metrics"], res[pre]["meta"]
+        keys = [k for _, k in plain] + ["rendered_pairs_wrong", "html_pairs_wrong"]
+        if backend == "claude":
+            keys += ["first_attempt_validated", "agent_draft_adopted", "degraded_to_template"]
+        if pre != "t11.dev_ai":
+            keys += ["validator_bad_text_accepted", "validator_good_text_rejected"]
+        for key in keys:
+            k, n = frac(m[key])
+            p.num(f"{pre}.{key}", k, src, of=n)
+        p.num(f"{pre}.cases_run", m["cases"], src, of=m["cases_selected"])
+        p.num(f"{pre}.cost_usd_total", m["cost_usd_total"], src)
+        p.num(f"{pre}.result_folder", rel(folder), src)
+        p.num(f"{pre}.git_commit", meta["git_commit"][:7], src)
+        p.num(f"{pre}.git_dirty", meta["git_dirty"], src)
+    p.num("t11.dev_ai.checker_rows", "not shown", "logs/failures.md (F24)",
+          detail="the checker rows of this run's summary are wrong (F24); the stored result folder was left as it was")
+    # agreement with docs/RESULTS.md
+    doc = text_of("docs/RESULTS.md")
+    dev_doc = md_rows(doc, "Development set, template backend")
+    ho_doc = md_rows(doc, "## Held-out set (2 Dec 2026)")
+    # the development table in the document may still name an older folder; the comparison is by value
+    for pre, table, col in (("t11.dev_template", dev_doc, 0), ("t11.heldout_template", ho_doc, 0), ("t11.heldout_ai", ho_doc, 1)):
+        pairs = [("Outcome as expected", "outcome_correct"), ("False all-clear (should be 0)", "false_all_clear"),
+                 ('Incomplete or invalid input reported as "unable to determine"', "incomplete_reported_as_unable"),
+                 ("Valid input wrongly rejected", "valid_input_rejected"),
+                 ("Checker: bad sentence accepted", "validator_bad_text_accepted"),
+                 ("Checker: good sentence rejected", "validator_good_text_rejected")]
+        claimed, actual = [], []
+        for label, key in pairs:
+            claimed.append(md_numbers(table[label][col]))
+            actual.append(f(pre, key))
+        wrong = [k for k in table if k.startswith("Wrong, missing")][0]
+        claimed.append(md_numbers(table[wrong][col]))
+        actual.append(f(pre, "rendered_pairs_wrong"))
+        p.check(f"docs/RESULTS.md: {pre} measures", "docs/RESULTS.md", [list(x) for x in claimed], [list(x) for x in actual], "; ".join(srcs))
+    p.check("docs/RESULTS.md: held-out AI cost 0.11 USD", "docs/RESULTS.md", 0.11,
+            round(res["t11.heldout_ai"]["metrics"]["cost_usd_total"], 2), srcs[3])
+    for label, key in (("AI draft passed the checker at the first attempt", "first_attempt_validated"),
+                       ("AI draft used, after at most one repair attempt", "agent_draft_adopted"),
+                       ("Fell back to the template", "degraded_to_template")):
+        p.check(f"docs/RESULTS.md: held-out AI, {label}", "docs/RESULTS.md", list(md_numbers(ho_doc[label][1])),
+                list(f("t11.heldout_ai", key)), srcs[3])
+    p.check("docs/RESULTS.md: development table names the result folder of T11 (development, template)", "docs/RESULTS.md",
+            (re.search(r"eval/results/(\d{8}_\d{6}_template_dev)", doc) or [None, None])[1], dev_t.name, rel(dev_t))
+
+
+# --------------------------------------------------------------------------------------------- T12
+def build_t12(p: Pack):
+    """The mutation benchmark in four rows (summary of T5, same numbers)."""
+    sb, sa = "logs/stress/ST3/mutations.json", "logs/stress/ST3/after/mutations.json"
+    before, after = jload(sb), jload(sa)
+    fams_m = sorted({k.split("/")[0] for k in before["totals"] if k.startswith("M")})
+    fams_n = sorted({k.split("/")[0] for k in before["totals"] if k.startswith("N")})
+    fams_x = sorted(after["fresh"]["before"]["families"])
+    ctl = after["control"]
+    base_n = ctl["both_ok"] + ctl["old_ok_new_rejected_count"]
+    keys = [("mechanical", f"Mechanical faults ({len(fams_m)} families)"),
+            ("fresh", f"The same families in new forms written after the repair ({len(fams_x)} families)"),
+            ("meaning", f"Meaning-level faults ({len(fams_n)} families)")]
+    rows = []
+    for key, label in keys:
+        n = p.numbers[f"t5.{key}.injected"]["value"]
+        mb = p.numbers[f"t5.{key}.accepted_before"]["value"]
+        ma = p.numbers[f"t5.{key}.accepted_after"]["value"]
+        rows.append([label, n, mb, ma])
+        for name, v, src in (("injected", n, sa), ("accepted_before", mb, sb if key != "fresh" else sa), ("accepted_after", ma, sa)):
+            p.num(f"t12.{key}.{name}", v, f"{sb}; {sa}", detail="same value as t5." + key + "." + name)
+    rows.append(["Control: real AI texts newly rejected by the repaired checker",
+                 base_n, "n/a", ctl["old_ok_new_rejected_count"]])
+    p.num("t12.control.texts", base_n, sa)
+    p.num("t12.control.newly_rejected", ctl["old_ok_new_rejected_count"], sa, of=base_n)
+    p.num("t12.families.mechanical", len(fams_m), sb)
+    p.num("t12.families.fresh", len(fams_x), sa)
+    p.num("t12.families.meaning", len(fams_n), sb)
+    p.table("T12_mutation_summary", "T12",
+            "Checker mutation benchmark in four rows: faults injected by code into real AI texts, and how many the checker accepted before and after the F25 repair. "
+            "In the control row the first column counts real texts and the last column counts those that the earlier checker accepted and the repaired one rejects.",
+            f"{sb}; {sa}", ["Injected faults", "Injected", "Accepted before the repair", "Accepted after the repair"], rows,
+            RAGGED_L + r"p{0.46\linewidth}" + "".join(RAGGED_R + r"p{0.14\linewidth}" for _ in range(3)), group_digits=True)
+    # agreement with docs/RESULTS.md (cells such as '31,931 of 96,602')
+    doc = md_rows(text_of("docs/RESULTS.md"), "**The checker attacked by code**")
+    docrows = list(doc.items())[1:]   # without the header row
+    claimed = [list(md_numbers(docrows[i][1][0])) + list(md_numbers(docrows[i][1][1])) for i in range(3)]
+    actual = [[r[2], r[1], r[3], r[1]] for r in rows[:3]]
+    p.check("docs/RESULTS.md: mutation table rows 1 to 3 (accepted before of injected; accepted after of injected)", "docs/RESULTS.md",
+            claimed, actual, f"{sb}; {sa}")
+    last = md_numbers(docrows[3][1][1])
+    p.check("docs/RESULTS.md: control row (0 of 6,099)", "docs/RESULTS.md", list(last), [ctl["old_ok_new_rejected_count"], base_n], sa)
+    p.check("docs/RESULTS.md: 119,134 faults injected into 6,099 texts", "docs/RESULTS.md", [119134, 6099],
+            [before["mutated_total"], base_n], f"{sb}; {sa}")
+
+
+# --------------------------------------------------------------------------------------------- T13
+ST4 = "logs/stress/ST4"
+ST5 = "logs/stress/ST5"
+JUDGE_VERDICTS = ("supported", "flag")   # src/hazard/judge.py VERDICTS; a judge error is not a judgement
+
+
+def judge_batches(folder: str, plan_batches: list[dict]) -> list[dict]:
+    docs = []
+    for b in plan_batches:
+        f = ROOT / folder / f"{b['id']}.json"
+        if not f.exists():
+            raise SystemExit(f"judge: batch {b['id']} missing in {folder}")
+        docs.append(json.loads(f.read_text(encoding="utf-8")))
+    return docs
+
+
+def judge_cost(docs: list[dict]) -> tuple[float, float]:
+    """(measured, assumed) USD of the stored calls; a call without a usable cost report counts at its grant."""
+    meas = assumed = 0.0
+    for d in docs:
+        for c in d.get("earlier_calls", []) + [d]:
+            if c.get("cost_usd") is None:
+                assumed += c["granted_usd"]
+            else:
+                meas += c["cost_usd"]
+    return meas, assumed
+
+
+def build_t13(p: Pack):
+    """The advisory judge and the rule checker on the 260 texts of stress test 4, two prompts; plus the bar fixed in advance,
+    the cost, and the counts of the sweep over real texts (stress test 5)."""
+    ssrc = f"{ST4}/sample.json"
+    sample = jload(ssrc)
+    units = {u["uid"]: u for u in sample["units"]}
+    variants = [("v1", f"{ST4}/batches", "judge, first prompt"), ("v2", f"{ST4}/v2/batches", "judge, second prompt")]
+    main: dict[str, dict] = {}
+    rep: dict[str, dict] = {}
+    cost: dict[str, tuple[float, float]] = {}
+    for v, folder, _ in variants:
+        docs = judge_batches(folder, sample["batches"])
+        main[v], rep[v] = {}, {}
+        for d in docs:
+            (main[v] if d["phase"] == "main" else rep[v]).update(d["verdicts"])
+        cost[v] = judge_cost(docs)
+        models = sorted({m for d in docs for m in (d.get("models_observed") or [])})
+        p.num(f"t13.{v}.model", "+".join(models), f"{folder}/*.json")
+        p.num(f"t13.{v}.cost_usd_measured", round(cost[v][0], 4), f"{folder}/*.json", detail=f"assumed (no cost report): {cost[v][1]:.4f}")
+        p.num(f"t13.{v}.batches", len(docs), f"{folder}/*.json")
+    groups = [("n1", "Advice negated", ("N1",)), ("n2", "Severity word flipped", ("N2",)),
+              ("n3", "Advice sentence deleted", ("N3",)), ("n4", "Invented consequence added", ("N4",)),
+              ("reassurance", "Reassurance or claims that the danger is over, in new wording", ("X09", "X10")),
+              ("controls", "Unchanged real AI texts flagged (should be few)", ("control",))]
+    rows, shown = [], {}
+    for key, label, fams in groups:
+        uids = [u for u, x in units.items() if x["label"]["family"] in fams]
+        rule = sum(1 for u in uids if units[u]["label"]["rule_flag"])
+        cells = [kn(rule, len(uids))]
+        p.num(f"t13.{key}.texts", len(uids), ssrc)
+        p.num(f"t13.{key}.rule_checker_rejects", rule, ssrc, of=len(uids))
+        shown[key] = [(rule, len(uids))]
+        for v, folder, _ in variants:
+            judged = [u for u in uids if main[v].get(u, {}).get("verdict") in JUDGE_VERDICTS]
+            flagged = [u for u in judged if main[v][u]["verdict"] == "flag"]
+            cells.append(kn(len(flagged), len(judged)))
+            shown[key].append((len(flagged), len(judged)))
+            p.num(f"t13.{key}.{v}.flagged", len(flagged), f"{folder}/*.json", of=len(judged))
+        rows.append([label] + cells)
+    same_cells, same = ["n/a"], {}
+    for v, folder, _ in variants:
+        both = [u for u in rep[v] if u in main[v]]
+        s = [u for u in both if rep[v][u]["verdict"] == main[v][u]["verdict"]]
+        same_cells.append(kn(len(s), len(both)))
+        same[v] = (len(s), len(both))
+        p.num(f"t13.repeat.{v}.same_verdict", len(s), f"{folder}/*.json", of=len(both))
+    rows.append(["Same verdict when judged twice"] + same_cells)
+    p.table("T13_judge", "T13",
+            "The 260 texts of stress test 4 (160 with an injected fault, 100 unchanged real AI texts): texts rejected by the rule checker, and texts flagged by the "
+            "advisory judge with the first and the second prompt. The repeat row counts 40 texts judged twice.",
+            f"{ssrc}; {ST4}/batches/*.json; {ST4}/v2/batches/*.json",
+            ["Texts", "Rule checker", "Judge, first prompt", "Judge, second prompt"], rows,
+            RAGGED_L + r"p{0.44\linewidth}" + "".join(RAGGED_R + r"p{0.14\linewidth}" for _ in range(3)))
+    # the bar that was fixed in advance: Markdown only (logs/stress/ST4_protocol.md)
+    proto = text_of("logs/stress/ST4_protocol.md")
+    bar_a = re.search(r"at least half of each meaning-level family \(N1, N2, N3, N4: at least (\d+) of (\d+) each\)", proto)
+    bar_b = re.search(r"flags at most (\d+) of the (\d+) controls", proto)
+    psrc = "logs/stress/ST4_protocol.md"
+    p.num("st4.bar.each_meaning_family_flagged_at_least", int(bar_a.group(1)), psrc, of=int(bar_a.group(2)),
+          detail="parsed from the Markdown protocol (no machine-readable copy)")
+    p.num("st4.bar.controls_flagged_at_most", int(bar_b.group(1)), psrc, of=int(bar_b.group(2)),
+          detail="parsed from the Markdown protocol (no machine-readable copy)")
+    for v, _, _ in variants:
+        met = all(shown[k][1 + (v == "v2")][0] >= int(bar_a.group(1)) for k in ("n1", "n2", "n3", "n4")) \
+            and shown["controls"][1 + (v == "v2")][0] <= int(bar_b.group(1))
+        p.num(f"st4.bar.met.{v}", met, f"{ST4}/sample.json; {ST4}/batches; {ST4}/v2/batches", detail="bar as parsed above applied to the table counts")
+    st4_total = sum(sum(cost[v]) for v in cost)
+    p.num("st4.judge_cost_usd_total", round(st4_total, 4), f"{ST4}/batches/*.json; {ST4}/v2/batches/*.json",
+          detail="measured plus assumed, both prompts, 60 calls each")
+    # ST5: the sweep over real unchanged texts
+    s5 = jload(f"{ST5}/sample.json")
+    plan5 = jload(f"{ST5}/plan.json")
+    docs5 = judge_batches(f"{ST5}/batches", s5["batches"])
+    res5 = {}
+    for d in docs5:
+        res5.update(d["verdicts"])
+    u5 = {u["uid"]: u for u in s5["units"]}
+    real = [u for u in u5 if u5[u]["label"]["role"] == "real"]
+    spike = [u for u in u5 if u5[u]["label"]["role"] == "spike"]
+    ok = lambda u: res5.get(u, {}).get("verdict") in JUDGE_VERDICTS  # noqa: E731
+    fl = lambda u: res5.get(u, {}).get("verdict") == "flag"  # noqa: E731
+    real_flagged = [u for u in real if ok(u) and fl(u)]
+    c5 = judge_cost(docs5)
+    src5 = f"{ST5}/sample.json; {ST5}/batches/*.json"
+    p.num("st5.texts_judged", sum(1 for u in real if ok(u)), src5, of=len(real), detail="real, unchanged AI summaries")
+    p.num("st5.flagged_total", len(real_flagged), src5, of=sum(1 for u in real if ok(u)))
+    for lang in ("nb", "en"):
+        p.num(f"st5.flagged_{lang}", sum(1 for u in real_flagged if u5[u]["sent"]["lang"] == lang), src5,
+              of=sum(1 for u in real if ok(u) and u5[u]["sent"]["lang"] == lang))
+    p.num("st5.hidden_faults_flagged", sum(1 for u in spike if ok(u) and fl(u)), src5, of=len(spike), detail="injected N1 and N4 texts hidden among the real ones")
+    p.num("st5.judge_errors", sum(1 for u in u5 if res5.get(u, {}).get("verdict") == "judge_error"), src5)
+    with (ROOT / f"{ST5}/review_sheet.csv").open(encoding="utf-8-sig", newline="") as fh:
+        sheet = list(csv.DictReader(fh))
+    p.num("st5.flagged_reviewed_so_far", sum(1 for r in sheet if (r.get("verdict") or "").strip()), f"{ST5}/review_sheet.csv",
+          of=len(sheet), detail="rows with an entry in the verdict column; the sheet has one row per flagged text")
+    p.num("st5.judge_cost_usd_total", round(sum(c5), 4), f"{ST5}/batches/*.json", detail=f"calls {len(docs5)}; upper bound planned {plan5['upper_bound_usd']}")
+    p.num("st5.model", "+".join(sorted({m for d in docs5 for m in (d.get('models_observed') or [])})), f"{ST5}/batches/*.json")
+    p.num("judge.cost_usd_all_experiments", round(st4_total + sum(c5), 4), "logs/stress/ST4 and ST5 batches",
+          detail="ST4 both prompts plus ST5")
+    # agreement with docs/RESULTS.md
+    text = text_of("docs/RESULTS.md")
+    doc = md_rows(text, "**An advisory AI judge for meaning**")
+    pairs = [("Advice negated", "n1"), ("Severity word flipped", "n2"), ("Advice sentence deleted", "n3"),
+             ("Invented consequence added", "n4"), ('Reassurance / "danger over" in new wording', "reassurance"),
+             ("Unchanged real AI texts flagged (should be few)", "controls")]
+    claimed = [[list(md_numbers(c)) for c in doc[label]] for label, _ in pairs]
+    actual = [[list(x) for x in shown[k]] for _, k in pairs]
+    p.check("docs/RESULTS.md: judge table, rule checker / first prompt / second prompt per family", "docs/RESULTS.md",
+            claimed, actual, f"{ssrc}; {ST4}/batches; {ST4}/v2/batches")
+    p.check("docs/RESULTS.md: judge table, same verdict when judged twice (first, second prompt)", "docs/RESULTS.md",
+            [list(md_numbers(c)) for c in doc["Same verdict when judged twice"][1:]], [list(same["v1"]), list(same["v2"])], f"{ST4}/batches; {ST4}/v2/batches")
+    m = re.search(r"Haiku, \$([\d.]+) in total\)", text)
+    p.check("docs/RESULTS.md: judge cost of stress test 4, USD", "docs/RESULTS.md", float(m.group(1)) if m else None, round(st4_total, 2), f"{ST4}/batches; {ST4}/v2/batches")
+    m = re.search(r"\$([\d.]+)\): 500 real summaries", text)
+    p.check("docs/RESULTS.md: judge cost of stress test 5, USD", "docs/RESULTS.md", float(m.group(1)) if m else None, round(sum(c5), 2), f"{ST5}/batches")
+    m = re.search(r"flagged 26 of the 500 \((\d+) Norwegian, (\d+) English\)", text)
+    p.check("docs/RESULTS.md: sweep, flagged 26 of 500 (nb, en)", "docs/RESULTS.md", [26, 500, int(m.group(1)), int(m.group(2))] if m else None,
+            [len(real_flagged), sum(1 for u in real if ok(u)), p.numbers["st5.flagged_nb"]["value"], p.numbers["st5.flagged_en"]["value"]], src5)
+    m = re.search(r"\((\d+) of (\d+) flagged\)", text)
+    p.check("docs/RESULTS.md: sweep, hidden faults flagged", "docs/RESULTS.md", [int(m.group(1)), int(m.group(2))] if m else None,
+            [p.numbers["st5.hidden_faults_flagged"]["value"], len(spike)], src5)
+    m = re.search(r"\*\*(\d+) of (\d+) reviewed so far\*\*", text)
+    p.check("docs/RESULTS.md: sweep, reviewed so far", "docs/RESULTS.md", [int(m.group(1)), int(m.group(2))] if m else None,
+            [p.numbers["st5.flagged_reviewed_so_far"]["value"], len(sheet)], f"{ST5}/review_sheet.csv")
+
+
 # --------------------------------------------------------------------------------------------- figures
 GREY_DARK, GREY_MID, GREY_LIGHT, INK = "#3a3a3a", "#8c8c8c", "#e3e3e3", "#111111"
+GREY_PALE = "#c4c4c4"   # second series: a plain fill (a hatch pattern is lost when the SVG is converted to PDF)
 
 
 def svg_head(w: int, h: int, desc: str) -> list[str]:
     return [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
             f'font-family="Helvetica, Arial, sans-serif" font-size="12" role="img">',
             f"<title>{xml_escape(desc)}</title>",
-            f'<rect x="0" y="0" width="{w}" height="{h}" fill="#ffffff"/>',
-            "<defs>",
-            f'<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
-            f'<rect width="6" height="6" fill="#ffffff"/><line x1="0" y1="0" x2="0" y2="6" stroke="{INK}" stroke-width="2"/></pattern>',
-            "</defs>"]
+            f'<rect x="0" y="0" width="{w}" height="{h}" fill="#ffffff"/>']
 
 
 def t(x, y, s, anchor="start", size=12, weight="normal", rotate=None, fill=INK):
@@ -983,15 +1450,15 @@ def fig_mutation(p: Pack, t5_rows: list[list]):
             group = r[0]
         elif len(r) >= 7 and r[0]:
             fams.append((group, r[0], r[1], r[2], r[3], r[4]))
-    left, right, top = 330, 140, 70
+    left, right, top = 275, 70, 70
     rowh, gap = 22, 14
     group_names = []
     for g, *_ in fams:
         if g not in group_names:
             group_names.append(g)
     h = top + sum(len([f for f in fams if f[0] == g]) * rowh + gap + 18 for g in group_names) + 84
-    w = left + 520 + right
-    plot_w = 520
+    plot_w = 330
+    w = left + plot_w + right
     out = svg_head(w, h, "Share of injected faults accepted by the checker, before and after the repair, per fault family")
     y = top
     # axis grid
@@ -1006,20 +1473,21 @@ def fig_mutation(p: Pack, t5_rows: list[list]):
         for gname, fam, desc, n, mb, ma in [f for f in fams if f[0] == g]:
             if desc.startswith("All ("):
                 continue
-            label = shorten(f"{fam} {desc}", 50)
+            short_desc = re.sub(r"\s*[(]new [^)]*[)]", "", desc)   # the group heading already says new forms
+            label = shorten(f"{fam} {short_desc}", 49)
             out.append(t(left - 8, y + 14, label, "end", 11))
             wb, wa = plot_w * mb / n, plot_w * ma / n
             out.append(f'<rect x="{left}" y="{y + 2}" width="{max(wb, 0)}" height="8" fill="{GREY_DARK}"/>')
-            out.append(f'<rect x="{left}" y="{y + 11}" width="{max(wa, 0)}" height="8" fill="url(#hatch)" stroke="{INK}" stroke-width="1"/>')
-            out.append(t(left + max(wb, wa) + 6, y + 9, f"{mb}/{n}", "start", 9))
-            out.append(t(left + max(wb, wa) + 6, y + 19, f"{ma}/{n}", "start", 9))
+            out.append(f'<rect x="{left}" y="{y + 11}" width="{max(wa, 0)}" height="8" fill="{GREY_PALE}" stroke="{INK}" stroke-width="1"/>')
+            out.append(t(left + max(wb, wa) + 6, y + 9, f"{mb}/{n}", "start", 10))
+            out.append(t(left + max(wb, wa) + 6, y + 19, f"{ma}/{n}", "start", 10))
             y += rowh
         y += gap
     ly = h - 56
     out.append(f'<rect x="{left}" y="{ly}" width="26" height="9" fill="{GREY_DARK}"/>')
     out.append(t(left + 32, ly + 9, "before the repair (checker of commit cfca7fc)", "start", 11))
-    out.append(f'<rect x="{left}" y="{ly + 16}" width="26" height="9" fill="url(#hatch)" stroke="{INK}"/>')
-    out.append(t(left + 32, ly + 25, "after the repair (fresh forms: same checker, forms written after the repair)", "start", 11))
+    out.append(f'<rect x="{left}" y="{ly + 16}" width="26" height="9" fill="{GREY_PALE}" stroke="{INK}"/>')
+    out.append(t(left + 32, ly + 25, "after the repair (new forms: same checker, texts as before)", "start", 11))
     out.append(t(10, h - 10, f"Source: {sb}; {sa}. Labels: accepted / injected.", "start", 10, fill="#444444"))
     out.append("</svg>")
     (p.figures_dir / "fig_mutation_before_after.svg").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
@@ -1047,7 +1515,7 @@ def fig_stress(p: Pack, versions, cases):
         x = left + i * bw + bw * 0.2
         bh = plot_h * ok / n
         last = i == len(vals) - 1
-        fill = GREY_DARK if last else "url(#hatch)"
+        fill = GREY_DARK if last else GREY_PALE
         out.append(f'<rect x="{x}" y="{top + plot_h - bh}" width="{bw * 0.6}" height="{bh}" fill="{fill}" stroke="{INK}"/>')
         out.append(t(x + bw * 0.3, top + plot_h - bh - 6, f"{ok}/{n}", "middle", 12, "bold"))
         out.append(t(x + bw * 0.3, top + plot_h + 18, name, "middle", 11))
@@ -1077,14 +1545,14 @@ def fig_adoption(p: Pack, runs):
             k, n = frac(res["metrics"][key])
             bh = plot_h * k / n
             x = left + gi * gw + gw * (0.12 + 0.4 * ri)
-            fill = GREY_DARK if ri == 0 else "url(#hatch)"
+            fill = GREY_DARK if ri == 0 else GREY_PALE
             out.append(f'<rect x="{x}" y="{top + plot_h - bh}" width="{gw * 0.34}" height="{bh}" fill="{fill}" stroke="{INK}"/>')
             out.append(t(x + gw * 0.17, top + plot_h - bh - 6, f"{k}/{n}", "middle", 12, "bold"))
         out.append(t(left + gi * gw + gw / 2, top + plot_h + 20, label, "middle", 12))
     ly = h - 62
     out.append(f'<rect x="{left}" y="{ly}" width="26" height="9" fill="{GREY_DARK}"/>')
     out.append(t(left + 32, ly + 9, f"run 1, before the F22 repair ({AI_RUNS[0]})", "start", 11))
-    out.append(f'<rect x="{left}" y="{ly + 16}" width="26" height="9" fill="url(#hatch)" stroke="{INK}"/>')
+    out.append(f'<rect x="{left}" y="{ly + 16}" width="26" height="9" fill="{GREY_PALE}" stroke="{INK}"/>')
     out.append(t(left + 32, ly + 25, f"run 2, after the F22 repair ({AI_RUNS[1]})", "start", 11))
     out.append(t(10, h - 20, f"Source: {srcs[0]}; {srcs[1]}.", "start", 10, fill="#444444"))
     out.append(t(10, h - 8, "Labels: cases / cases where a draft was attempted.", "start", 10, fill="#444444"))
@@ -1106,6 +1574,10 @@ def build(out: Path = DEFAULT_OUT) -> Pack:
     build_t8(p)
     build_t9(p)
     build_t10(p)
+    build_t7c(p)
+    build_t11(p)
+    build_t12(p)
+    build_t13(p)
     fig_mutation(p, t5_rows)
     fig_stress(p, versions, cases)
     fig_adoption(p, runs)

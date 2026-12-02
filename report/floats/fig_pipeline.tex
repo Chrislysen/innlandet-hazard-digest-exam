@@ -1,0 +1,67 @@
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[
+      font=\scriptsize,
+      x=1cm, y=1cm,
+      code/.style={draw, line width=0.5pt, minimum width=1.62cm, minimum height=0.95cm,
+                   align=center, inner sep=2pt},
+      model/.style={code, fill=black!20},
+      person/.style={code, line width=1.4pt, rounded corners=3pt},
+      advis/.style={code, dashed, minimum height=0.65cm},
+      arr/.style={-{Stealth[length=1.5mm,width=1.2mm]}, line width=0.5pt},
+      lab/.style={inner sep=1pt, fill=white}]
+    % main path
+    \node[code]   (b1) at (0.81,0)   {fetch NVE\\data and\\normalise};
+    \node[code]   (b2) at (2.868,0)  {data-quality\\guard};
+    \node[model]  (b3) at (4.926,0)  {draft:\\agent or\\template};
+    \node[code]   (b4) at (6.984,0)  {rule\\checker};
+    \node[code]   (b5) at (9.042,0)  {render,\\output\\check};
+    \node[person] (b6) at (11.1,0)   {person\\approves};
+    \node[code]   (b7) at (13.158,0) {export\\to app};
+    \foreach \a/\b in {b1/b2,b2/b3,b3/b4,b4/b5,b5/b6,b6/b7}
+      \draw[arr] (\a.east) -- (\b.west);
+    % one repair attempt
+    \draw[arr] (7.2,0.475) -- (7.2,0.9) -- (5.2,0.9) -- (5.2,0.475);
+    \node[lab] at (6.2,0.9) {repair, once};
+    % nothing at yellow or above: no drafting
+    \draw[arr] (2.868,0.475) -- (2.868,1.3) -- (9.042,1.3) -- (9.042,0.475);
+    \node[lab] at (5.95,1.3) {none at yellow or above: all-clear, no draft};
+    % advisory judge
+    \node[advis] (jd) at (11.9,1.15) {advisory judge, off by default:\\note for the person, never gates};
+    \draw[arr, dashed] (11.1,0.825) -- (b6.north);
+    % schedule
+    \draw[line width=0.5pt] (0,1.85) -- (10.07,1.85);
+    \draw[line width=0.5pt] (0,1.75) -- (0,1.95);
+    \draw[line width=0.5pt] (10.07,1.75) -- (10.07,1.95);
+    \draw[dotted, line width=0.6pt] (10.07,1.75) -- (10.07,-0.75);
+    \node[inner sep=1pt, anchor=south] at (5.03,1.85) {scheduled run (\texttt{live.yml}), template backend: stops at the dotted line};
+    % exits and fallback
+    \node[code, minimum width=2.7cm] (un) at (2.55,-1.95) {unable to determine\\(not approvable)};
+    \draw[arr] (1.4,-0.475) -- (1.4,-1.625);
+    \draw[arr] (2.868,-0.475) -- (2.868,-1.625);
+    \node[lab, anchor=west, align=left] at (2.93,-0.9) {incomplete or\\invalid input};
+    \node[code, minimum width=2.2cm] (tp) at (7.0,-1.95) {template fallback\\(code)};
+    \draw[arr] (5.2,-0.475) -- (5.2,-1.95) -- (tp.west);
+    \node[lab, anchor=west] at (5.25,-0.8) {agent error};
+    \draw[arr] (7.4,-0.475) -- (7.4,-1.625);
+    \node[lab, anchor=east] at (7.35,-1.3) {rejected twice};
+    \draw[arr] (tp.east) -- (9.042,-1.95) -- (b5.south);
+    \node[lab, anchor=west, align=left] at (9.1,-1.35) {checked again,\\marked degraded};
+    % kill switch
+    \node[code, minimum width=6.7cm, minimum height=0.55cm] (ks) at (3.35,-3.0)
+      {kill switch: file \texttt{KILL} halts a run before the fetch;\\three failed runs in a row create it};
+    \draw[arr] (0.5,-2.725) -- (0.5,-0.475);
+    \node[lab, anchor=west] at (0.55,-1.6) {halts};
+    % legend
+    \node[code, minimum width=0.45cm, minimum height=0.22cm, inner sep=0pt] at (7.45,-2.85) {};
+    \node[anchor=west] at (7.75,-2.85) {code};
+    \node[model, minimum width=0.45cm, minimum height=0.22cm, inner sep=0pt] at (9.2,-2.85) {};
+    \node[anchor=west] at (9.5,-2.85) {model, no tools};
+    \node[person, minimum width=0.45cm, minimum height=0.22cm, inner sep=0pt] at (7.45,-3.2) {};
+    \node[anchor=west] at (7.75,-3.2) {person};
+    \node[advis, minimum width=0.45cm, minimum height=0.22cm, inner sep=0pt] at (9.2,-3.2) {};
+    \node[anchor=west] at (9.5,-3.2) {advisory only};
+  \end{tikzpicture}
+  \caption{The pipeline as built. Code decides every exit and writes the facts line; the model only drafts the summary; a person approves before anything is exported. The scheduled run on GitHub stops before the human gate.}
+  \label{fig:pipeline}
+\end{figure}

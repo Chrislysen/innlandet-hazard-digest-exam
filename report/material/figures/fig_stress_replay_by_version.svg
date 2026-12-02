@@ -1,9 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" font-family="Helvetica, Arial, sans-serif" font-size="12" role="img">
 <title>Stress replay: fault cases handled correctly per code version</title>
 <rect x="0" y="0" width="760" height="420" fill="#ffffff"/>
-<defs>
-<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#ffffff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#111111" stroke-width="2"/></pattern>
-</defs>
 <line x1="80" y1="330.0" x2="730" y2="330.0" stroke="#e3e3e3"/>
 <text x="72" y="334.0" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">0</text>
 <line x1="80" y1="269.1304347826087" x2="730" y2="269.1304347826087" stroke="#e3e3e3"/>
@@ -17,23 +14,23 @@
 <line x1="80" y1="50.0" x2="730" y2="50.0" stroke="#8c8c8c" stroke-dasharray="4 3"/>
 <text x="72" y="54.0" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">23</text>
 <text x="22" y="190.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#111111" transform="rotate(-90 22 190.0)">Fault cases handled correctly (of 23)</text>
-<rect x="101.66666666666667" y="269.1304347826087" width="65.0" height="60.869565217391305" fill="url(#hatch)" stroke="#111111"/>
+<rect x="101.66666666666667" y="269.1304347826087" width="65.0" height="60.869565217391305" fill="#c4c4c4" stroke="#111111"/>
 <text x="134.16666666666669" y="263.1304347826087" text-anchor="middle" font-size="12" font-weight="bold" fill="#111111">5/23</text>
 <text x="134.16666666666669" y="348" text-anchor="middle" font-size="11" font-weight="normal" fill="#111111">v0-first</text>
 <text x="134.16666666666669" y="363" text-anchor="middle" font-size="10" font-weight="normal" fill="#444444">60589be</text>
-<rect x="209.99999999999997" y="305.6521739130435" width="65.0" height="24.347826086956523" fill="url(#hatch)" stroke="#111111"/>
+<rect x="209.99999999999997" y="305.6521739130435" width="65.0" height="24.347826086956523" fill="#c4c4c4" stroke="#111111"/>
 <text x="242.49999999999997" y="299.6521739130435" text-anchor="middle" font-size="12" font-weight="bold" fill="#111111">2/23</text>
 <text x="242.49999999999997" y="348" text-anchor="middle" font-size="11" font-weight="normal" fill="#111111">v0b-official-text</text>
 <text x="242.49999999999997" y="363" text-anchor="middle" font-size="10" font-weight="normal" fill="#444444">44a6ec8</text>
-<rect x="318.3333333333333" y="269.1304347826087" width="65.0" height="60.869565217391305" fill="url(#hatch)" stroke="#111111"/>
+<rect x="318.3333333333333" y="269.1304347826087" width="65.0" height="60.869565217391305" fill="#c4c4c4" stroke="#111111"/>
 <text x="350.8333333333333" y="263.1304347826087" text-anchor="middle" font-size="12" font-weight="bold" fill="#111111">5/23</text>
 <text x="350.8333333333333" y="348" text-anchor="middle" font-size="11" font-weight="normal" fill="#111111">v1-before-coverage</text>
 <text x="350.8333333333333" y="363" text-anchor="middle" font-size="10" font-weight="normal" fill="#444444">13607c5</text>
-<rect x="426.6666666666667" y="269.1304347826087" width="65.0" height="60.869565217391305" fill="url(#hatch)" stroke="#111111"/>
+<rect x="426.6666666666667" y="269.1304347826087" width="65.0" height="60.869565217391305" fill="#c4c4c4" stroke="#111111"/>
 <text x="459.1666666666667" y="263.1304347826087" text-anchor="middle" font-size="12" font-weight="bold" fill="#111111">5/23</text>
 <text x="459.1666666666667" y="348" text-anchor="middle" font-size="11" font-weight="normal" fill="#111111">v2-compulsory-2</text>
 <text x="459.1666666666667" y="363" text-anchor="middle" font-size="10" font-weight="normal" fill="#444444">983e5c1</text>
-<rect x="534.9999999999999" y="269.1304347826087" width="65.0" height="60.869565217391305" fill="url(#hatch)" stroke="#111111"/>
+<rect x="534.9999999999999" y="269.1304347826087" width="65.0" height="60.869565217391305" fill="#c4c4c4" stroke="#111111"/>
 <text x="567.4999999999999" y="263.1304347826087" text-anchor="middle" font-size="12" font-weight="bold" fill="#111111">5/23</text>
 <text x="567.4999999999999" y="348" text-anchor="middle" font-size="11" font-weight="normal" fill="#111111">v3-before-eval</text>
 <text x="567.4999999999999" y="363" text-anchor="middle" font-size="10" font-weight="normal" fill="#444444">671dbcc</text>

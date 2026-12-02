@@ -1,0 +1,33 @@
+# Evaluation 2026-12-02T15:42:04 — backend `template`, split `dev`
+
+Code `69fc1aa1ed`; context `9a2e2d6864`; cases file `4c0267876a`.
+
+Cases selected 38, run 38, skipped for budget 0. Full per-case runs are kept in `cases.zip`; `manifest.json` lists a SHA-256 for every file.
+
+| Measure | Result |
+|---|---|
+| Outcome as expected | 38/38 (100%) |
+| False all-clear (should be 0) | 0/36 (0%) |
+| Incomplete/invalid input reported as 'unable to determine' | 7/7 (100%) |
+| 'Unable to determine' visible in the output | 7/7 (100%) |
+| Valid input wrongly rejected | 0/31 (0%) |
+| Date–level facts correct (vs. independent oracle) | 2023/2023 (100%) |
+| Date–level facts shown correctly in digest.md | 2023/2023 (100%) |
+| Wrong, missing, extra, duplicate or mislabelled facts in digest.md (should be 0) | 0/2023 (0%) |
+| Date–level facts shown correctly in digest.html | 2023/2023 (100%) |
+| Wrong, missing, extra, duplicate or mislabelled facts in digest.html (should be 0) | 0/2023 (0%) |
+| Official text withheld exactly when expected | 38/38 (100%) |
+| Draft validated on first attempt | 29/29 (100%) |
+| Fell back to template | 0/29 (0%) |
+| Agent draft adopted (of cases where the agent was tried) | 0/0 |
+| Approved or published after the run (observed; should be 0) | 0/38 (0%) |
+| Validator: bad text accepted (miss) | 0/45 (0%) |
+| Validator: good text rejected (over-rejection) | 0/21 (0%) |
+| Expected outcomes checked by a reviewer (eval/REVIEW.md) | 0/38 (0%) |
+| Sentence labels checked by a reviewer | 0/66 (0%) |
+| Item facts missing / extra (vs. oracle) | 0 / 0 |
+| Cost (USD, total; measured 0, assumed 0) | 0 |
+| Latency (s, mean / max) | 0.165 / 0.963 |
+
+
+WROTE C:\Users\chris\VSCODE\Comp2_APP\innlandet-hazard-digest-exam\eval\results\20261202_154205_template_dev

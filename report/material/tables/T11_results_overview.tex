@@ -1,0 +1,20 @@
+% T11. Evaluation overview, one row per measure: development set (38 cases) and held-out set (10 cases), each with the template backend and with the AI backend. Folders: 20261202_154205_template_dev, 20261028_222423_claude_dev, 20261202_123945_template_heldout, 20261202_132618_claude_heldout. Facts row: wrong, missing, extra, duplicate or mislabelled date-level facts out of all date-level facts, digest.md and digest.html each. Draft rows: cases where a draft was made (AI draft used: cases where the AI was tried); n/a for the template backend, which makes no AI draft. Checker sentences for the development set with AI: n/a because the checker rows printed in the summary of that run are wrong (F24: the sentence file changed while the run was in progress); the checker rows of the template run on the same sentences are in the development, template column. Not in this table: 20261202_131801_claude_heldout, a partial run answered by another model (T10). Source: eval/results/20261202_154205_template_dev/results.json; eval/results/20261028_222423_claude_dev/results.json; eval/results/20261202_123945_template_heldout/results.json; eval/results/20261202_132618_claude_heldout/results.json; logs/failures.md (F24)
+% Neutral caption stub: T11. Evaluation overview, one row per measure: development set (38 cases) and held-out set (10 cases), each with the template backend and with the AI backend. Folders: 20261202_154205_template_dev, 20261028_222423_claude_dev, 20261202_123945_template_heldout, 20261202_132618_claude_heldout. Facts row: wrong, missing, extra, duplicate or mislabelled date-level facts out of all date-level facts, digest.md and digest.html each. Draft rows: cases where a draft was made (AI draft used: cases where the AI was tried); n/a for the template backend, which makes no AI draft. Checker sentences for the development set with AI: n/a because the checker rows printed in the summary of that run are wrong (F24: the sentence file changed while the run was in progress); the checker rows of the template run on the same sentences are in the development, template column. Not in this table: 20261202_131801_claude_heldout, a partial run answered by another model (T10). (source: eval/results/20261202_154205_template_dev/results.json; eval/results/20261028_222423_claude_dev/results.json; eval/results/20261202_123945_template_heldout/results.json; eval/results/20261202_132618_claude_heldout/results.json; logs/failures.md (F24))
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedleft\arraybackslash}p{0.125\linewidth}>{\raggedleft\arraybackslash}p{0.125\linewidth}>{\raggedleft\arraybackslash}p{0.125\linewidth}>{\raggedleft\arraybackslash}p{0.125\linewidth}@{}}
+\toprule
+Measure & Dev. set, template & Dev. set, AI & Held-out set, template & Held-out set, AI \\
+\midrule
+Cases run & 38/38 & 38/38 & 10/10 & 10/10 \\
+Outcome as expected & 38/38 & 38/38 & 10/10 & 10/10 \\
+False all-clear (should be 0) & 0/36 & 0/36 & 0/9 & 0/9 \\
+Incomplete or invalid input reported as unable to determine & 7/7 & 7/7 & 2/2 & 2/2 \\
+Valid input wrongly rejected (should be 0) & 0/31 & 0/31 & 0/8 & 0/8 \\
+Wrong, missing, extra, duplicate or mislabelled facts shown (should be 0) & 0/2,023 & 0/2,023 & 0/333 & 0/333 \\
+Draft passed the checker at the first attempt & n/a & 16/29 & n/a & 5/7 \\
+AI draft used & n/a & 23/29 & n/a & 7/7 \\
+Fell back to the template & n/a & 6/29 & n/a & 0/7 \\
+Checker sentences: bad accepted (should be 0) & 0/45 & n/a & 2/4 & 2/4 \\
+Checker sentences: good rejected (should be 0) & 0/21 & n/a & 1/2 & 1/2 \\
+Cost, USD & 0.0000 & 0.5002 & 0.0000 & 0.1091 \\
+\bottomrule
+\end{tabular}

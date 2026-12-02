@@ -1,0 +1,12 @@
+% T12. Checker mutation benchmark in four rows: faults injected by code into real AI texts, and how many the checker accepted before and after the F25 repair. In the control row the first column counts real texts and the last column counts those that the earlier checker accepted and the repaired one rejects. Source: logs/stress/ST3/mutations.json; logs/stress/ST3/after/mutations.json
+% Neutral caption stub: T12. Checker mutation benchmark in four rows: faults injected by code into real AI texts, and how many the checker accepted before and after the F25 repair. In the control row the first column counts real texts and the last column counts those that the earlier checker accepted and the repaired one rejects. (source: logs/stress/ST3/mutations.json; logs/stress/ST3/after/mutations.json)
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.46\linewidth}>{\raggedleft\arraybackslash}p{0.14\linewidth}>{\raggedleft\arraybackslash}p{0.14\linewidth}>{\raggedleft\arraybackslash}p{0.14\linewidth}@{}}
+\toprule
+Injected faults & Injected & Accepted before the repair & Accepted after the repair \\
+\midrule
+Mechanical faults (17 families) & 96,602 & 31,931 & 0 \\
+The same families in new forms written after the repair (14 families) & 82,361 & 51,156 & 34,902 \\
+Meaning-level faults (4 families) & 22,532 & 22,532 & 22,532 \\
+Control: real AI texts newly rejected by the repaired checker & 6,099 & n/a & 0 \\
+\bottomrule
+\end{tabular}

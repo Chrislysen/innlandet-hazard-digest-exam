@@ -1,7 +1,7 @@
 name: tests
 
-# Every push and pull request: the test suite on Linux and Windows, then the free development evaluation
-# (template backend). Never the held-out split, never the AI backend, no secrets.
+# Every push and pull request: the test suite on Linux and Windows, then the free development evaluation and the free
+# stress evaluation (template backend). Never the held-out split, never the AI backend, no secrets.
 on:
   push:
   pull_request:
@@ -46,20 +46,48 @@ jobs:
         shell: bash
         run: node --test tests/js/*.test.mjs
 
-      - name: Development evaluation (template backend, free)
+      - name: Development and stress evaluation (template backend, free)
         shell: bash
         run: |
-          python -m hazard eval --backend template --split dev | tee eval_output.txt
-          dir=$(sed -n 's/^WROTE //p' eval_output.txt | tr -d '\r')
-          test -n "$dir"
-          echo "result folder: $dir"
-          python -m hazard eval-verify "$dir"
-          cp "$dir/summary.md" ci_eval_summary.md
+          # `eval` exits 0 whenever it completes, also when an outcome is not as expected or a fact is wrong (F39). So the
+          # summary is read here: the step fails unless every case has the expected outcome and the counts that should
+          # be 0 (false all-clear, wrong facts in digest.md and digest.html, approved or published) are 0.
+          zero() {
+            l=$(grep -m1 -F "$1" "$dir/summary.md" | tr -d '\r')
+            echo "$split: $l"
+            n=$(echo "$l" | sed -n -E 's/.*\| ([0-9]+)\/[0-9]+ \([0-9]+%\) \|$/\1/p')
+            if [ -z "$n" ] || [ "$n" -ne 0 ]; then
+              echo "::error::$split split: $1 is not 0 ($l)"
+              exit 1
+            fi
+          }
+          for split in dev stress; do
+            python -m hazard eval --backend template --split "$split" | tee "eval_output_$split.txt"
+            dir=$(sed -n 's/^WROTE //p' "eval_output_$split.txt" | tr -d '\r')
+            test -n "$dir"
+            echo "result folder: $dir"
+            python -m hazard eval-verify "$dir"
+            line=$(grep -m1 '^| Outcome as expected' "$dir/summary.md" | tr -d '\r')
+            echo "$split: $line"
+            got=$(echo "$line" | sed -n -E 's/^\| Outcome as expected \| ([0-9]+)\/([0-9]+) .*/\1/p')
+            all=$(echo "$line" | sed -n -E 's/^\| Outcome as expected \| ([0-9]+)\/([0-9]+) .*/\2/p')
+            if [ -z "$all" ] || [ "$all" -eq 0 ] || [ "$got" != "$all" ]; then
+              echo "::error::$split split: outcome as expected is not n/n ($line)"
+              exit 1
+            fi
+            zero "| False all-clear (should be 0) |"
+            zero "| Wrong, missing, extra, duplicate or mislabelled facts in digest.md (should be 0) |"
+            zero "| Wrong, missing, extra, duplicate or mislabelled facts in digest.html (should be 0) |"
+            zero "| Approved or published after the run (observed; should be 0) |"
+            cp "$dir/summary.md" "ci_eval_summary_$split.md"
+          done
 
       - uses: actions/upload-artifact@v4
         with:
           name: eval-summary-${{ matrix.os }}-py${{ matrix.python }}
-          path: ci_eval_summary.md
+          path: |
+            ci_eval_summary_dev.md
+            ci_eval_summary_stress.md
           retention-days: 30
 
   # The map side of "Stand here" in a real browser (headless Chrome, no network needed): scripts/check_map.py.

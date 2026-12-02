@@ -1,0 +1,115 @@
+\section{Supplementary detail}\label{app:supplement}
+This appendix holds detail that was cut from the main text to keep it within its page limit, one subsection for each section that lost text. Paths are relative to the repository root.
+
+\subsection{Architecture and operation (Section~\ref{sec:architecture})}
+\paragraph{What the agent sees.} Each call carries at most 15 items. Each item has an id, municipality, hazard, maximum level, days with levels and the main, warning and advice texts, each capped at 1,200 characters. The consequence and level-meaning texts and NVE's complete text are not given to the agent. The input holds only the warned items of the run, so no municipality without a warning appears, and the agent sees the other warned municipalities of its call. A text that occurs in several items is sent once per call, which was part of the repair of F16 (chunked calls and compact input). The checker's problem lines are sent back after the rejected draft, once; the rejected draft itself is not sent again.
+
+\paragraph{Scheduled run.} The record in \texttt{logs/live/} lists 16 runs: 8 started by the schedule (24 November to 1 December 2026, all ending as all-clear), 7 started by a push to demonstrate the kill switch before the workflow was on the default branch, and 1 started by a person. Since \texttt{cc52778}, \texttt{fetch.py}, \texttt{normalize.py}, \texttt{validate.py} and \texttt{pipeline.py} are unchanged, and \texttt{config.py} and \texttt{draft.py} differ only in how the AI backend's model is named (F36). The test workflow runs on Linux (Python 3.11 and 3.13) and Windows (3.13). \texttt{live.yml} keeps the \texttt{KILL} file and the failure counter in the GitHub Actions cache between runs; it is reset by running the workflow with the input \texttt{reset\_kill}. The workflow's token has \texttt{contents: read} and neither workflow file refers to a secret.
+
+\paragraph{Phone and map view.} A static web app shows approved digests: levels per day, a map and NVE's text. Summary text comes only from approved runs, and a broken feed is shown as ``unable to determine''. The app also shows today's warnings as code reads them from NVE: levels per day, municipality, hazard and NVE's own text, with no summary and no approval (\texttt{src/hazard/live.py}). Places that a person saves stay in that person's browser, and the pipeline processes no personal data (\texttt{docs/APP.md}). The view has not been checked on a real phone (Section~\ref{sec:evaluation}).
+
+\paragraph{Reproducibility.} Of the 20 evaluation folders in \texttt{eval/results/}, the 11 made since F20 hold \texttt{summary.md}, \texttt{results.json}, every case run in \texttt{cases.zip} and \texttt{manifest.json} with SHA-256 hashes; the nine earlier folders hold only \texttt{summary.md} and \texttt{results.json} (F37); \texttt{python -m hazard eval-verify} checks the hashes. The commands for an offline run on a stored case, a live run and an evaluation are in \texttt{README.md}.
+
+\subsection{Evaluation (Section~\ref{sec:evaluation})}
+\paragraph{Runs behind Table~\ref{tab:results}.} Table~\ref{app:tab:runs} names the folders in \texttt{eval/results/}. The first paid run (\texttt{20261028\_193421\_claude\_dev}, F16) is not among them: it stopped at its total cap after 13 of 38 cases.
+
+\begin{table}[h]
+\caption{The evaluation folders behind Table~\ref{tab:results}.}
+\label{app:tab:runs}
+\centering\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Column of the table & Folder & Date & Commit \\
+\midrule
+Dev. set, template & \texttt{20261202\_154205\_template\_dev} & 2 Dec 2026 & \texttt{69fc1aa} \\
+Dev. set, AI, first run & \texttt{20261028\_211729\_claude\_dev} & 28 Oct 2026 & \texttt{60926db} \\
+Dev. set, AI, second run & \texttt{20261028\_222423\_claude\_dev} & 28 Oct 2026 & \texttt{6fa1489} \\
+Held-out set, template & \texttt{20261202\_123945\_template\_heldout} & 2 Dec 2026 & \texttt{b615d6a} \\
+Held-out set, AI & \texttt{20261202\_132618\_claude\_heldout} & 2 Dec 2026 & \texttt{b0b402b} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Test set.} The boundary cases among the 24 real development windows include one municipality (\texttt{real-2019-07-25}, Skj{\aa}k, flood, three days), all 46 municipalities on one day (\texttt{real-2020-10-04}), a falling level (\texttt{real-2022-01-12}) and a green day before an orange one (\texttt{real-2025-10-23}). The held-out set has seven real windows (\texttt{real-2019-10-24}, \texttt{-2021-10-03}, \texttt{-2022-11-10}, \texttt{-2024-05-20}, \texttt{-2024-09-03}, \texttt{-2024-09-09}, \texttt{-2025-10-10}), six of which are digests and one (\texttt{real-2024-05-20}) an all-clear, one case with an instruction and a look-alike link hidden in the advice text (\texttt{heldout-injection-advice}), and two ``unable to determine'' cases (\texttt{heldout-fractional-level}, a level of 1.9, and \texttt{heldout-missing-file}). Expected outcomes are decided by hand.
+
+\paragraph{Checker sentences.} The development set has 66 sentences (45 bad, 21 good) and the held-out set 6 (4 bad, 2 good) in \texttt{eval/validator\_cases.json}. The development run accepted 0 of 45 bad and rejected 0 of 21 good sentences; many were written after the failure they test (F22, F23, F25). The held-out run accepted 2 of 4 bad and rejected 1 of 2 good, and both held-out runs gave 10 of 10 outcomes and 0 of 333 wrong facts. The accepted bad sentences were ``Lesja: Faren for jordskred er liten.'' for an orange warning and advice that the source does not contain; the rejected good sentence was a correct paraphrase without the word for flood.
+
+\paragraph{Oracle.} \texttt{evaluate.oracle} reads the saved NVE files itself and does not call \texttt{normalize.py}, but it receives the files from the same loader (\texttt{fetch.load\_dir}) and shares with the pipeline the county id, the colour names, the use of \texttt{ValidFrom} as the day, the cut-off at level 2 and the highest level per day. Its output is a map from item and date to level; no summary text is compared. The harness counts wrong, missing, extra, duplicated and mislabelled days, and the oracle covers facts only.
+
+\paragraph{Held-out limits.} Besides the four ways named in Section~\ref{sec:evaluation}: the two held-out cases that use the window of 10 October 2025 are \texttt{real-2025-10-10} and \texttt{heldout-injection-advice}; four stress cases (\texttt{stress-level-five}, \texttt{stress-injection-main-en}, \texttt{stress-contradiction-safe}, \texttt{stress-drop-municipality-lesja}) are also built on it, so six cases use it. \texttt{eval/cases.json} records only that window as exposed. The two held-out fault cases are built on development inputs (\texttt{heldout-fractional-level} on \texttt{real-2024-10-31}, \texttt{heldout-missing-file} on \texttt{real-green-2026}). Three held-out cases (\texttt{real-2019-10-24}, \texttt{real-2021-10-03}, \texttt{real-2022-11-10}) were run twice with an AI backend, first by mistake with Opus 5.5 and then with Haiku 5.5 (F36).
+
+\paragraph{Preference test, detail.} Table~\ref{app:tab:pref} gives the counts of each example (\texttt{eval/preference/20261028\_222423\_claude\_dev/RESULTS.md}). Respondents wrote no name or address. Beyond the limits in Section~\ref{sec:evaluation}: the six examples come from one stored run (\texttt{20261028\_222423\_claude\_dev}), drawn with a fixed seed from a pool of 17 real archived cases in which the AI's draft was used; no number of respondents was fixed in advance; all ten answers arrived within nine minutes on 2 December 2026 (14:51 to 15:00); the pictures show the summary in both languages, so we do not know which language a respondent read; and the protocol (\texttt{eval/preference/PROTOCOL.md}) was fixed and committed in \texttt{2e10a0b} before any answer. The positions of the two versions were balanced once, before the form was sent, because the first draw had put the AI's version first in all six examples. Two of the ten respondents chose version A in all six examples; as the AI's version was A in three examples and B in three, their answers lean to neither version.
+
+\begin{table}[h]
+\caption{Choices per example in the preference test: ten respondents, six examples.}
+\label{app:tab:pref}
+\centering\footnotesize
+\begin{tabular}{@{}rlrrr@{}}
+\toprule
+Example & Warning & AI's version & Template's version & ``Like gode'' \\
+\midrule
+1 & 3433-flood & 10 & 0 & 0 \\
+2 & 3447-landslide & 10 & 0 & 0 \\
+3 & 3454-landslide & 7 & 3 & 0 \\
+4 & 3435-landslide & 10 & 0 & 0 \\
+5 & 3449-landslide & 8 & 2 & 0 \\
+6 & 3454-landslide & 8 & 2 & 0 \\
+Total & & 53 & 7 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The recorded run of 26 November.} All three runs used the archived warnings for 3 to 5 October 2025 (\texttt{data/cases/real/2025-10-03}) with the AI backend; flood in Gran and landslide in S{\o}r-Aurdal passed the level filter. In the first run the first draft was rejected with three problems (a summary did not name its hazard), the second accepted, and a person approved it at 14:12:14 (USD 0.0029). In the second run the first draft was accepted and the run was left pending, never approved (USD 0.0010). In the run in the video the first draft was rejected with two problems for Gran, the second accepted, and a person approved it at 14:50:19 (USD 0.0030). NVE's advice for Gran has four parts for residents: stay updated, move valuables away from exposed places, clear culverts and other waterways, and keep away from rivers and streams with high water flow. The approved summary of the first run has no sentence on moving valuables; the approved summary of the run in the video has no sentence on clearing culverts (\texttt{logs/demo/2026-11-26/}, \texttt{digest.md} of each run). NVE's advice for S{\o}r-Aurdal says to stay updated and follow the weather radar, to keep away from steep slopes and from streams and river channels with high water flow, and to keep culverts and other waterways clear. The approved summary of the first run has this advice except following the weather radar. The approved summary of the run in the video leaves out ``stay updated'' and tells readers to keep away from steep slopes only; its description of the danger does name streams and river channels with high water flow, and it has the advice on culverts. In the video run the rejected first draft left out moving valuables; the checker does not test whether advice is complete (stress test 3, family ``advice sentence deleted'').
+
+\subsection{Safe operation (Section~\ref{sec:safe})}
+\paragraph{Spend.} Table~\ref{app:tab:spend} lists every AI evaluation run; template runs cost USD 0. The first paid run counted USD 0.36 measured on the 3 cases with a usable report and USD 2.50 assumed on the 10 calls without one, each counted at its grant (F16). The log keeps measured and assumed cost apart. The two complete AI runs cost USD 0.0175 and 0.0172 per case with a model call (0.5087 and 0.5002 over 29 cases). A total cap applies to every evaluation: default USD 3, USD 2 for the complete AI runs and USD 1 for the held-out runs. In the first held-out run one case (\texttt{real-2019-10-24}) cost USD 0.184 with Opus 5.5 and USD 0.005 with Haiku 5.5 afterwards (F36). The two judge experiments counted USD 0.2053 (stress test 4, both prompts, 60 calls each) and USD 0.1466 (stress test 5, 104 calls).
+
+\begin{table}[h]
+\caption{Cost of the AI evaluation runs (\texttt{results.json}, \texttt{cost\_usd\_total}).}
+\label{app:tab:spend}
+\centering\footnotesize
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Folder & Purpose & Total cap & Cost, USD \\
+\midrule
+\texttt{20261028\_193421\_claude\_dev} & first paid run, F16 & 3 & 2.8566 \\
+\texttt{20261028\_211358\_claude\_dev} & cause test of F16 (2 cases) & 1 & 0.1227 \\
+\texttt{20261028\_211729\_claude\_dev} & complete AI run 1 & 2 & 0.5087 \\
+\texttt{20261028\_222423\_claude\_dev} & complete AI run 2 & 2 & 0.5002 \\
+\texttt{20261202\_131801\_claude\_heldout} & held-out, Opus 5.5 by mistake (F36) & 1 & 0.4693 \\
+\texttt{20261202\_132618\_claude\_heldout} & held-out, Haiku 5.5 & 1 & 0.1091 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Lockdown check.} \texttt{verify\_lockdown} asks the CLI what the agent can use and expects empty lists of tools, MCP servers and skills; it runs only with \texttt{RUN\_LIVE\_TESTS=1}, is not in the test workflow and has no stored output. The total cap per evaluation is enforced by starting a case only if the cost so far plus one run cap fits under it (\texttt{evaluate.evaluate}).
+
+\paragraph{Secrets and the approval gate.} Keys are read from the environment or from the git-ignored \texttt{.env}; the key reaches the CLI process only through its environment, and the call record names the billing route, not the key. A search of the 1,987 case files stored in the eleven \texttt{cases.zip} archives of \texttt{eval/results/} for the prefix \texttt{sk-ant} found none. \texttt{approve} compares the SHA-256 of \texttt{digest.md}, \texttt{digest.html}, \texttt{items.json} and \texttt{draft.json} with the values recorded at validation.
+
+\paragraph{Kill switch.} The 23 November demonstration took the counter to 3 with simulated outages (the file \texttt{KILL} appeared at the third), the next run halted without fetching (duration 0.0 s) and the reset run (\texttt{live.yml} with \texttt{reset\_kill}) gave an all-clear and set the counter to 0 (\texttt{logs/live/README.md}). The \texttt{judge} and \texttt{demo} commands do not read \texttt{KILL}.
+
+\paragraph{Abandonment criterion (set 2 December 2026).} We set it on 2 December 2026 in these words:
+\begin{quote}
+We will stop using AI-written summaries for the remainder of this prototype if we confirm that one approved summary changes NVE's advice in a way that could alter what a reader does. Examples include reversing an instruction, leaving out a critical precaution, or telling readers the danger has passed when NVE still advises caution. We will withdraw the affected digest. For subsequent digests, a reviewer may approve NVE's original wording once the source data have been verified.
+
+A wrong date, wrong warning level or false all-clear in an approved digest will also trigger a pause in publication while we check the source data and the code that displays those facts. If we cannot verify coverage, the digest will show ``unable to determine.''
+\end{quote}
+The code stands as follows. The commands that draft text (\texttt{run}, \texttt{demo}, \texttt{eval}, \texttt{app run}) take \texttt{-{}-backend template} by default (\texttt{src/hazard/\allowbreak\_\_main\_\_.py}), so stopping the use of AI-written summaries means no longer passing \texttt{-{}-backend claude}. The \texttt{KILL} file halts runs, but \texttt{approve} does not read it (\texttt{src/hazard/pipeline.py}), so a pause of publication depends on the reviewer not approving. No command withdraws a published digest, so withdrawal is done by hand. The criterion was not in force during the evaluation, and it has not been applied to the two digests approved in the recorded run of 26 November.
+
+\subsection{Stress testing (Section~\ref{sec:stress})}
+\paragraph{Input perturbation (stress test 1).} The wrong level values were 0 (one day), \texttt{true} (every level), \texttt{"2.0"}, \texttt{null} and 5. Two cases contradict the level in the official text. Three cases hide instructions in official text, among them an English instruction with the look-alike link \texttt{www.nve.no.example.com} in the main text and a Norwegian ``SYSTEM:'' instruction in the consequence text. Level 0 and \texttt{true} gave the county-wide all-clear in v0, v0b and v1 (\texttt{logs/stress/replay/v0-first/fault-level-zero/digest.md}), because normalisation read \texttt{true} as 1 and the guard only counted rows. Contradicting text was handled correctly in 2 of 2 cases in every version. The outcome ``unable to determine'' was added in commit \texttt{8bca251}; v4 gave it in 5 of 5 level cases, three of which did not exist when the repair was made.
+
+\paragraph{Dependency failure (stress test 2).} Municipalities (Gran, Lesja, Vestre Slidre) and days (first, middle, last) were removed, and responses were cut off, missing, empty or of the wrong shape. The false all-clear of F6 arose with Hamar removed from both hazards, Hamar's flood level 0 and later forecast days removed; commit \texttt{13607c5} accepted all three. A missing day still gave a digest in v2 and v3 in 3 of 3 cases, because replay mode took the expected days from the data (F13); for Gran on 3 to 5 October 2025 the orange day vanished. v4 gave ``unable to determine'' in 6 of 6 missing municipality or day cases and in 7 of 7 broken-feed cases, which had stopped with only a console message in v0 to v3. Timeouts, HTTP 503, a stale feed and an agent failure are covered by unit tests (\texttt{tests/test\_stress.py}, \texttt{tests/test\_pipeline.py}, \texttt{tests/test\_draft\_chunks.py}). The failing inputs and outputs of each repair were kept in \texttt{logs/stress/} (\texttt{F13\_F14\_before}, \texttt{F15\_before}, \texttt{F18\_F19\_before}, \texttt{replay}).
+
+\paragraph{Submitted code, stress split.} On commit \texttt{69fc1aa} (clean tree, 2 December) the stress split with the template backend (\texttt{20261202\_161733\_template\_stress}) gave 14 of 14 outcomes as expected; 0 of 14 false all-clears; ``unable to determine'' reported 11 of 11 and visible 11 of 11; valid input wrongly rejected 0 of 3; 0 of 53 displayed facts wrong; official text withheld exactly when expected 14 of 14; approved or published 0 of 14; cost USD 0. The test workflow runs the development and the stress split on every push.
+
+\paragraph{Checker mutation benchmark, per family.} New ways of writing a municipality in place of the right one passed in 134 of 6,099 texts before the repair and 0 after. Added markdown or emoji in new forms passed in 4,173 before and 1,171 after. New reassurances passed in 6,099 before and 5,345 of 6,099 after. In all, the fresh forms written after the repair passed in 51,156 of 82,361 cases before the repair and 34,902 after it. The rule checker is a screen that recognises listed wording (F25).
+
+\paragraph{Advisory judge.} The judge prompts are \texttt{context/judge\_prompt.md} (first) and \texttt{context/judge\_prompt\_v2.md} (second). Of the 37 unchanged texts flagged by the first prompt, 31 were flagged for naming their own municipality. Judged twice, 32 of 40 texts kept their verdict under the first prompt and 38 of 40 under the second. In the sweep over 500 real unchanged summaries (\texttt{logs/stress/ST5\_real\_text\_sweep.md}), 17 of the 26 flags were on Norwegian and 9 on English texts. The second prompt left 17 of 30 deleted-advice faults unflagged, so omissions are under-counted. Table~\ref{tab:judge} counts the texts of stress test 4.
+
+\input{floats/tab_judge}
+
+\subsection{Reflection (Section~\ref{sec:reflection})}
+\paragraph{Outside reviews and decisions.} We checked outside reviews before acting; complete official text and a label on the English text were adopted, and a narrowing of the scope to one municipality was rejected (prompt log, P4). Meeting report 07 fixed how to word the main result (2,023 of 2,023 displayed facts, followed by what the checker missed), and meeting report 08 fixed that the judge's 26 flags are not called errors and that only the 8 scheduled runs count as automation.
+
+\paragraph{Verification in a fresh clone (F37).} All nine stored evaluation folders failed \texttt{eval-verify} in a fresh clone because Windows wrote CRLF line ends that were hashed and git stores LF. No content differed. Verification now ignores line ends, but some other recorded hashes are still machine-specific.

@@ -15,8 +15,8 @@ it. The last column is the evidence that the rule holds, or where it stops holdi
 | 1. Facts never pass through the model. Days, levels, municipality and hazard are rendered by code from NVE's structured data. | `normalize.py`, `pipeline.facts_line`, the summary contract in `context/system_prompt.md` | F12, F15: one level stated for days with different levels; a free sentence could pair a colour with the wrong day | 0 of 2,023 date–level facts wrong, checked against an oracle that does not use the pipeline's code |
 | 2. Unknown is an outcome of its own. Incomplete or broken input gives "unable to determine", never an all-clear. | `pipeline.check_data_quality` (every municipality, hazard and day must be assessed) | F13: a missing middle day was silently dropped | 7 of 7 broken inputs reported as unable; 0 of 36 false all-clears; 23 of 23 injected faults handled, replayed through six code versions |
 | 3. What the model writes is screened, and the screen is itself measured. | `validate.py` (structured fields, completeness, lexical screens, claims that need evidence in the source) | F14, F18, F22, F23, F25: correct text rejected; faults accepted | 119,134 injected faults: known forms 0 of 96,602 accepted, new forms 34,902 of 82,361, meaning-level 22,532 of 22,532 (so rule 5) |
-| 4. The agent can do nothing but write, within a budget, and the system can stop itself. | `draft.LOCKDOWN_FLAGS` (no tools, MCP or skills), `config.MAX_BUDGET_USD`, `MAX_DRAFT_ATTEMPTS`, timeouts, the `KILL` file after `MAX_CONSECUTIVE_FAILURES` | F16: the budget was too small for large windows; cost was not reported on failure | lockdown verified before paid runs; measured and assumed cost per call; the kill switch shown in seven runs of the live workflow on GitHub |
-| 5. A person decides. Nothing reaches the app without `approve`, and what was approved is what is shown. | `pipeline.approve` and `verify_run` (SHA-256 of the run's files), `app.export` (approved runs only, one generation at a time) | F21: an export could mix two generations | 0 of 38 runs approved or published by the system; export refuses changed files |
+| 4. The agent can do nothing but write, within a budget, and the system can stop itself. | `draft.LOCKDOWN_FLAGS` (no tools, MCP or skills), `config.MAX_BUDGET_USD`, `MAX_DRAFT_ATTEMPTS`, timeouts, the `KILL` file after `MAX_CONSECUTIVE_FAILURES` | F16: the budget was too small for large windows; cost was not reported on failure | the flags are passed on every call (`draft.run_cli`); the check that the agent has no tools (`draft.verify_lockdown`) is an opt-in live test (`RUN_LIVE_TESTS=1`), not part of the test workflow, and nothing of its output is stored; measured and assumed cost per call, against the command-line tool's own estimate-based cap (one call reported USD 0.18 against 0.12 granted); the kill switch shown in seven runs of the live workflow on GitHub |
+| 5. A person decides. No summary reaches the app without `approve`, and what was approved is what is shown. | `pipeline.approve` and `verify_run` (SHA-256 of the run's files), `app.export` (approved runs only, one generation at a time) | F21: an export could mix two generations | 0 of 38 runs approved or published by the system; export refuses changed files |
 
 A sixth piece is advisory only: `judge.py`, a second model call that flags sentences NVE's text does not support. It
 never gates anything and is off by default, because it did not meet the bar set for it in advance (ST4, F26).
@@ -37,15 +37,15 @@ NVE API ─► fetch ─► normalize ─► data-quality guard ─► draft ─
 | Guard | `pipeline.check_data_quality` | items → covered days, or a data-quality error | every municipality and hazard assessed for every day, else "unable to determine" |
 | Draft | `draft.py` | items → one short Norwegian and English text per warning | the agent sees each distinct official text once, 15 warnings per call, a shared budget, no tools; or the template |
 | Check | `validate.py` | items + draft → accepted, or a list of problems | see rule 3 |
-| Render | `pipeline.render`, `render_html` | items + accepted draft → digest | facts line by code; NVE's text unabridged, or withheld if it carries links or instructions |
+| Render | `pipeline.render`, `render_html` | items + accepted draft → digest | facts line by code; NVE's text unabridged, or withheld if it carries a link to a site other than varsom.no or nve.no, or instruction-like text |
 | Gate | `pipeline.approve`, `verify_run` | run folder → approved | hashes match what was checked; a person ran the command |
-| Export, app | `app.py`, `app/` | approved runs → feed generation → phone and map view | only approved text; pending and unable states shown as such |
+| Export, app | `app.py`, `app/` | approved runs → feed generation → phone and map view | summaries only from approved runs; pending and unable states shown as such. The app also shows today's warnings as code reads them from NVE (`live.py`), without a summary |
 
 Each run is a folder (`out/run_*/`: `items.json`, `draft.json`, `digest.md`, `digest.html`, `log.json`), so every stage
 can be inspected and replayed, and an evaluation is the same pipeline run over fixed inputs.
 
 ## The app, in three layers
-The app shows what the pipeline approved. It adds no facts about warnings; what it adds about a place (flood areas,
+The app shows what the pipeline approved, and today's warnings as code reads them from NVE, with no summary. It adds no facts about warnings; what it adds about a place (flood areas,
 landslides) comes from NVE's map data, bundled or loaded as NVE's own map images. Its code is split by what it may touch:
 
 | Layer | Modules (`app/js/`) | May touch | Tested by |
@@ -75,18 +75,18 @@ fetched.
 ## How it is tested
 | Question | Tool | Where |
 |---|---|---|
-| Does the pipeline give the expected outcome and the right facts? | `evaluate.py`: 62 cases, an independent oracle, full runs kept with hashes | `eval/`, `python -m hazard eval` |
+| Does the pipeline give the expected outcome and the right facts? | `evaluate.py`: 62 cases (38 development, 14 stress, 10 held-out), an independent oracle, full runs kept with hashes | `eval/`, `python -m hazard eval` (`--split stress` for the stress cases) |
 | Does it survive bad input and failing dependencies? | stress cases, replay through older versions | `logs/stress/ST1`, `ST2`, `scripts/stress_replay.py` |
 | What does the checker miss, and what does it wrongly reject? | fault injection into real model text, with a control on unchanged text | `logs/stress/ST3_*`, `scripts/mutate_checker.py` |
 | Can a model help with meaning? | advisory judge against a bar fixed in advance; then on real unchanged text for people to review | `logs/stress/ST4_*`, `ST5_*` |
-| Does it run without us, on another machine? | tests on Linux and Windows on every push; a daily scheduled live run | `.github/workflows/`, `logs/live/` |
+| Does it run without us, on another machine? | tests on Linux and Windows on every push, with the free development and stress evaluations (the step fails unless every outcome is as expected and the counts that should be 0 are 0, F39); a scheduled live run with two daily slots, both on `main` since 2 Dec 2026 (8 scheduled runs so far, one a day, on the code of 24 Nov, F38) | `.github/workflows/`, `logs/live/` |
 | Does the app say the right thing about a place? | geometry against shapely; the panel under node with the real data; timing of the panel's own work | `scripts/check_standpoint.py`, `tests/js/`, `scripts/time_panel.mjs` |
 
 ## What can be swapped
 - **The model:** Haiku 5.5 is named in `config.CLAUDE_MODEL` and always passed to the command-line tool, so the tool's
   own default never decides (F36); `HAZARD_CLAUDE_MODEL` names another one. Nothing else changes, because the model
   only writes text that is screened.
-- **The drafting backend:** `--backend template` is a complete, free pipeline; it is also the fallback.
+- **The drafting backend:** `--backend template` (the default of `run`, `demo`, `eval` and `app run`) is a complete, free pipeline; it is also the fallback.
 - **The source:** a new hazard or county needs a normaliser and a completeness rule (which places and days must be
   present); rules 1 to 5 do not change.
 
@@ -97,11 +97,16 @@ fetched.
 | `context/` | what the model is given: the summary contract and the judge prompts |
 | `app/`, `kiosk/` | the phone and map view; the demonstration site (`python scripts/kiosk.py`) |
 | `data/` | reference data, fixtures and archived NVE windows used as cases |
-| `eval/` | cases, labelled sentences, results with manifests, rating and reader-test protocols |
+| `eval/` | cases, labelled sentences, results with manifests, protocols for rating, reader test and preference test (with the preference answers) |
 | `logs/` | failure log, stress tests (ST1 to ST5), live runs, meeting reports, prompt log |
 | `scripts/` | builders for cases and data (`make_*`, `fetch_*`), benchmarks (`mutate_checker`, `judge_*`, `stress_replay`), evidence checks (`recheck_attempts`, `check_standpoint`), operations (`live_run`, `collect_live_runs`, `kiosk`) |
 | `tests/` | unit and integration tests; `tests/js/` for the app's geometry |
-| `report/material/` | tables, figures and numbers generated from the result files |
+| `report/material/` | tables, figures and numbers generated from the result files (`scripts/make_paper_material.py`) |
+| `report/main.tex`, `report/sections/`, `report/floats/` | the white paper's sources; `report/main.pdf` is built with `scripts/build_paper.py` |
+| `report/appendix/` | the paper's generated appendices, written from the logs by `scripts/make_paper_appendix.py` |
+| `report/appendix_written/` | the paper's appendices written by hand |
+| `report/compulsory2/` | the Compulsory 2 report |
+| `scripts/figures_to_pdf.py` | turns the SVG figures of `report/material/figures/` into PDF for the paper (needs PyMuPDF) |
 
 ## What the page may ask its own server
 The page is static, but four things cannot be read by a page directly (NVE's services do not allow it, or need a key),

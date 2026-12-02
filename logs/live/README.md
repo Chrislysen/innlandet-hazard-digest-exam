@@ -1,9 +1,9 @@
 # Live runs
 
-Unattended runs of the pipeline against the live NVE API (template backend, up to the human gate), scheduled for the morning and the afternoon.
+Unattended runs of the pipeline against the live NVE API (template backend, up to the human gate). The workflow file names two daily slots, 05:17 and 14:23 UTC. Both have been on `main` only since 2 Dec 2026; until then one slot was in force, so the eight scheduled runs below (one a day, 24 Nov to 1 Dec) ran the code of 24 Nov and started 9 to 19 hours after that slot (F38 in `logs/failures.md`).
 Written by `scripts/collect_live_runs.py` from the GitHub Actions runs of `.github/workflows/live.yml` (all branches); the full records are in `runs.json`. Nothing in these runs was approved or published.
 
-Streak is the number of failed runs in a row before and after the run. `ENGAGED` means the KILL file existed: a run that finds it is halted without fetching (outcome `halted`). Runs marked simulated outage fetch from an unreachable address on purpose, to show the kill switch. Outcome `unable_to_determine` is the correct result when the data cannot be fetched or is incomplete; it is not an all-clear. Trigger `schedule` is the daily run, `workflow_dispatch` a person starting it; `push` runs are the demonstration before the workflow was on the default branch, where dispatch is not possible.
+Streak is the number of failed runs in a row before and after the run. `ENGAGED` means the KILL file existed: a run that finds it is halted without fetching (outcome `halted`). Runs marked simulated outage fetch from an unreachable address on purpose, to show the kill switch. Outcome `unable_to_determine` is the correct result when the data cannot be fetched or is incomplete; it is not an all-clear. Trigger `schedule` is a run started by the schedule, `workflow_dispatch` a person starting it; `push` runs are the demonstration before the workflow was on the default branch, where dispatch is not possible.
 
 | Date (UTC) | Trigger | Outcome | Items | Streak | KILL | Notes | Run |
 |---|---|---|---|---|---|---|---|

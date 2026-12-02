@@ -1,0 +1,46 @@
+\section{Departures from the Compulsory 2 plan}\label{app:departures}
+The course brief asks that every departure of the built system from the Compulsory 2 plan is stated and justified. Tables~\ref{app:tab:departures} and~\ref{app:tab:departures2} list them. The ``planned'' column quotes or paraphrases the Compulsory 2 report (\texttt{report/\allowbreak compulsory2/\allowbreak main.\allowbreak tex}, line numbers of that file in brackets); the ``why'' column gives the finding or file that records the reason.
+
+\begin{table}[htbp]
+\caption{Departures from the Compulsory 2 plan.}
+\label{app:tab:departures}
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Topic & Planned in Compulsory 2 & Built & Why \\
+\midrule
+Cost cap per run & USD 0.25 per run (lines 40, 69) & USD 0.60 per run (\texttt{config.\allowbreak MAX\_\allowbreak BUDGET\_\allowbreak USD}) & The first paid evaluation ran out of budget on most real windows: in 10 of the 13 cases that ran, the CLI call failed (F16). The calls were then chunked, their input compacted, and the cap raised (\texttt{docs/\allowbreak CHANGES.\allowbreak md}). \\
+\addlinespace
+Who writes dates and levels & The model writes the entries; the checker compares maximum level, colours and numbers with the source (lines 34, 36, 56) & Code renders every date and level in the facts line; the summary may not state them (\texttt{context/\allowbreak system\_\allowbreak prompt.\allowbreak md}, rule 3) & F12: the template stated one level for days with different levels and the checker accepted it. F15: pairing colours with days in free sentences accepted wrong text and rejected correct text. \\
+\addlinespace
+Failed input & Missing, malformed or incomplete data is ``a failed run, never an all clear'' (line 38) & A separate outcome, ``unable to determine'', with its own notice (\texttt{docs/\allowbreak CHANGES.\allowbreak md}) & In the replay the Compulsory 2 version stopped with a console message and no digest, which a reader can take as nothing to report (\texttt{logs/\allowbreak stress/\allowbreak ST1\_\allowbreak input\_\allowbreak perturbation.\allowbreak md}). \\
+\addlinespace
+Success criteria & Seven criteria, 1 to 5 decided by code, 6 by a person, 7 the cost (lines 34--40) & Nine criteria C1 to C9 (Section~\ref{sec:problem}) & C4 compares what the reader sees with the source, because code now writes dates and levels. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Departures from the Compulsory 2 plan, continued.}
+\label{app:tab:departures2}
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Topic & Planned in Compulsory 2 & Built & Why \\
+\midrule
+Judge of fluency and usefulness & An LLM judge of fluency and usefulness, with its prompt and failure modes documented and calibrated against our own ratings of a sample (line 84, item iii) & Not built. An advisory judge of unsupported content exists and is off by default & It missed its bar, fixed in advance, with both prompts (F26). No ratings exist: the rating protocol is a proposal (\texttt{eval/\allowbreak compare/\allowbreak PROTOCOL.\allowbreak md}). \\
+\addlinespace
+Human rating and reader test & A reviewer rates fluency and usefulness (line 39); the exam plan of 28 October adds a reader test (\texttt{EXAM\_\allowbreak PLAN.\allowbreak md}, line 32) & Not done. A short preference test of ten readers was run on 2 December (\texttt{eval/\allowbreak preference/\allowbreak }) & No participants for the reader test and no agreed rating protocol; the preference test does not measure usefulness. \\
+\addlinespace
+Test set & At least 30 cases (line 84); risk: ``we rely on synthetic cases'' (line 110) & 38 development, 14 stress and 10 held-out cases; 24 of the 29 development digest cases are real archived windows & Compulsory 2 named the mitigation: build cases from real historical periods where the API has them (line 110). The 14 stress cases were written after the repairs and the 10 held-out cases kept back (\texttt{docs/\allowbreak CHANGES.\allowbreak md}). \\
+\addlinespace
+Demonstration & Live demonstrations in weeks 46 and 47 (line 95) & A video recorded on 26 November 2026 & The lecturer allowed a recording in place of the live demonstration (\texttt{EXAM\_\allowbreak PLAN.\allowbreak md}, lines 6 to 7; meeting report 05, \texttt{logs/\allowbreak meetings/\allowbreak 2026-11-25\_\allowbreak meeting-05.\allowbreak md}). \\
+\addlinespace
+Phone and map view & Not in the report; the stage table lists five stages ending at \texttt{approve} (lines 54--58) & A static web app of approved digests: levels per day, a map and NVE's text (\texttt{docs/\allowbreak APP.\allowbreak md}) & Planned in the exam plan of 28 October (\texttt{EXAM\_\allowbreak PLAN.\allowbreak md}, line 31) to show a warning with its map, per-day levels, official text and approval status. \\
+\addlinespace
+Scheduled run & Four of the five stages run without a person at the keyboard (line 44); the report names no schedule &\texttt{live.\allowbreak yml}: a scheduled live run with the template backend, up to the human gate & Runs without a person at the keyboard; a second daily slot because NVE can issue or change a warning during the day (header of \texttt{live.\allowbreak yml}). It has had two slots on the default branch only since 2 December (F38). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two items of the Compulsory 2 plan were kept as planned: the kill switch (a \texttt{KILL} file engaged after three consecutive failed runs, line 69) and the human approval gate (lines 39, 58).

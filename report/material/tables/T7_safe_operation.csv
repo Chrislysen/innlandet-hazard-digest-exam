@@ -1,13 +1,13 @@
 Parameter,Value,Where enforced
-"Agent tools, MCP servers, skills, session state",denied: --tools '' --strict-mcp-config --setting-sources '' --disable-slash-commands --no-session-persistence,"src/hazard/draft.py (run_cli, verify_lockdown) (flag list defined at module level)"
-Cost cap per run (all attempts share it),USD 0.6,src/hazard/pipeline.py (run); src/hazard/draft.py (draft_claude)
+"Agent tools, MCP servers, skills, session state","denied: --tools """" --strict-mcp-config --setting-sources """" --disable-slash-commands --no-session-persistence","src/hazard/draft.py (run_cli, verify_lockdown) (flag list defined at module level)"
+Cost cap per run (all attempts share it),USD 0.60,src/hazard/pipeline.py (run); src/hazard/draft.py (draft_claude)
 Smallest budget for starting another attempt,USD 0.02,src/hazard/pipeline.py (run); src/hazard/draft.py (draft_claude)
 Draft attempts per run,2,src/hazard/pipeline.py (run)
 Items per agent call,15,src/hazard/draft.py (draft_claude)
 "Time limit of one agent call, seconds",300,src/hazard/draft.py (draft_claude)
 "Time limit of all drafting in one run, seconds",900,src/hazard/pipeline.py (run)
-CLI budget flag passed to each agent call,--max-budget-usd (remaining budget),"src/hazard/draft.py (run_cli, verify_lockdown)"
-Total cost cap of one evaluation,USD 3.0 (CLI default 3.0),src/hazard/evaluate.py (evaluate); src/hazard/__main__.py (--max-total-usd)
+CLI budget flag passed to each agent call,"--max-budget-usd (what is left of the run cap, divided by the calls still to make)","src/hazard/draft.py (run_cli, verify_lockdown)"
+Total cost cap of one evaluation,USD 3.00 (CLI default 3.00),src/hazard/evaluate.py (evaluate); src/hazard/__main__.py (--max-total-usd)
 "Source text passed to the agent per field, characters",1200,src/hazard/normalize.py (clean_text)
 Links allowed in output (host or subdomain),"varsom.no, nve.no",src/hazard/validate.py (host_allowed)
 "Fetch attempts / timeout of one fetch, seconds",3 / 30,src/hazard/fetch.py (fetch_hazard)

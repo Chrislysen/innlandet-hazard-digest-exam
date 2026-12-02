@@ -1,0 +1,33 @@
+\section{Problem and success criteria}\label{sec:problem}
+\paragraph{The need.} NVE publishes flood and landslide warnings for the 46 municipalities of Innlandet through Varsom as structured data, per municipality and day, in language written for specialists. A tourism operator, a municipal front desk or a sports club that wants to tell people the danger over the next three days, in plain language and in English, must rewrite them by hand with every forecast update. One run gives a digest (a facts line of days and levels written by code, a short Norwegian Bokm{\aa}l and English summary, and NVE's complete text), an all-clear that names its days, or an ``unable to determine'' notice; a rule checker screens the summary, and a person approves it.
+
+\paragraph{What Varsom offers.} When we looked on 23 November 2026, varsom.no (\url{https://www.varsom.no/en/}) showed flood and landslide forecasts for three days with four levels and ``Not assessed'', and offered free e-mail or SMS alerts and an app, so a per-day forecast is not our contribution. We found no evidence there of plain-language summaries, of links from a summary sentence to its source text, or of an explicit ``unable to determine'' state; that is absence of evidence, not a finding.
+
+\paragraph{Constraints.} The pipeline processes no personal data and reads NVE's open Varsom API (no key, no scraping). NVE's terms let anyone reuse the warnings but call a warning incomplete unless all its data are presented, and prefer that nothing is left out at the reuser's discretion \citep{nveapi}; so a digest with warnings shows NVE's complete text under each summary (withheld, with a pointer to varsom.no, when flagged) and credits NVE with the line it specifies for each hazard shown (F4). The English summary is labelled unofficial, because NVE's English text can differ (F5), and the rules forbid calling a place safe.
+
+\paragraph{Research question.} \emph{How effectively can a staged AI workflow produce understandable Norwegian--English hazard digests while preserving source facts and detecting incomplete warning data?} Its sub-questions ask whether the AI improves usefulness over the template, whether it preserves the source meaning, and whether the safeguards prevent misleading output without refusing valid input. We answer the third, the second for facts only, and the first in part: ten readers preferred the AI's version (Section~\ref{sec:evaluation}), which is not usefulness.
+
+\paragraph{Success criteria.} A run is correct only if all nine criteria in Table~\ref{tab:criteria} hold; they replace the seven of Compulsory 2, and C4 now compares what the reader sees with the source, because code writes dates and levels. Code decides C1 to C8 but not C9: it can show that a summary holds no unsupported number, date or link, not that it matches NVE's meaning. A person decides at approval, and the checker is measured as a screen.
+
+\begin{table}[t]
+\caption{The success criteria, the party that decides each, and its measure in Section~\ref{sec:evaluation}.}
+\label{tab:criteria}
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{4.3cm}@{}}
+\toprule
+ID & A run is correct only if & Decided by & Measure \\
+\midrule
+C1 & it ends in the outcome its input calls for: digest, all-clear or ``unable to determine'' & code, hand-written expectation & Outcome as expected\\
+C2 & it never reports an all-clear when the input holds a warning or is incomplete & code & False all-clear (should be 0)\\
+C3 & incomplete or invalid input is reported as ``unable to determine'', visibly in the output & code & Incomplete or invalid input reported as unable to determine\\
+C4 & every date-level fact in \texttt{digest.md} and \texttt{digest.html} equals the source & code, independent oracle & Wrong, missing, extra, duplicate or mislabelled facts\\
+C5 & valid input is not rejected & code & Valid input wrongly rejected\\
+C6 & official text is withheld exactly when it carries a foreign link or instruction-like text & code & Official text withheld exactly when expected\\
+C7 & nothing is approved or published by the run itself & code (observed) & Approved or published after the run\\
+C8 & the run stays within its cost cap & code & Cost (USD)\\
+C9 & the summary means what the source means and is useful to the reader & person at approval; code only screens & Checker sentences; mutation benchmark; advisory judge\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Related work.} Generated summaries contain content the source does not support \citep{maynez2020,pagnoni2021}, so the checker screens each summary and a person reads it. A system that may abstain needs an explicit outcome \citep{rajpurkar2018}; ours is ``unable to determine''. Likelihood and impact information changes the public's response to severe weather warnings \citep{taylor2024}; we did not measure the effect of our wording.

@@ -10,3 +10,10 @@ report/*.log
 report/*.out
 app/feed/
 .claude/worktrees/
+report/*.bbl
+report/*.blg
+report/*.toc
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+report/*.synctex

@@ -32,6 +32,11 @@
    "source": "eval/cases.json",
    "detail": "real-2025-10-10, heldout-injection-advice"
   },
+  "judge.cost_usd_all_experiments": {
+   "value": 0.3519,
+   "source": "logs/stress/ST4 and ST5 batches",
+   "detail": "ST4 both prompts plus ST5"
+  },
   "sentences.contract_run": {
    "value": "summary_v2",
    "source": "src/hazard/validate.py"
@@ -49,6 +54,79 @@
   "sentences.total_in_file": {
    "value": 101,
    "source": "eval/validator_cases.json"
+  },
+  "st4.bar.controls_flagged_at_most": {
+   "value": 10,
+   "source": "logs/stress/ST4_protocol.md",
+   "of": 100,
+   "detail": "parsed from the Markdown protocol (no machine-readable copy)"
+  },
+  "st4.bar.each_meaning_family_flagged_at_least": {
+   "value": 15,
+   "source": "logs/stress/ST4_protocol.md",
+   "of": 30,
+   "detail": "parsed from the Markdown protocol (no machine-readable copy)"
+  },
+  "st4.bar.met.v1": {
+   "value": false,
+   "source": "logs/stress/ST4/sample.json; logs/stress/ST4/batches; logs/stress/ST4/v2/batches",
+   "detail": "bar as parsed above applied to the table counts"
+  },
+  "st4.bar.met.v2": {
+   "value": false,
+   "source": "logs/stress/ST4/sample.json; logs/stress/ST4/batches; logs/stress/ST4/v2/batches",
+   "detail": "bar as parsed above applied to the table counts"
+  },
+  "st4.judge_cost_usd_total": {
+   "value": 0.2053,
+   "source": "logs/stress/ST4/batches/*.json; logs/stress/ST4/v2/batches/*.json",
+   "detail": "measured plus assumed, both prompts, 60 calls each"
+  },
+  "st5.flagged_en": {
+   "value": 9,
+   "source": "logs/stress/ST5/sample.json; logs/stress/ST5/batches/*.json",
+   "of": 250
+  },
+  "st5.flagged_nb": {
+   "value": 17,
+   "source": "logs/stress/ST5/sample.json; logs/stress/ST5/batches/*.json",
+   "of": 250
+  },
+  "st5.flagged_reviewed_so_far": {
+   "value": 0,
+   "source": "logs/stress/ST5/review_sheet.csv",
+   "of": 26,
+   "detail": "rows with an entry in the verdict column; the sheet has one row per flagged text"
+  },
+  "st5.flagged_total": {
+   "value": 26,
+   "source": "logs/stress/ST5/sample.json; logs/stress/ST5/batches/*.json",
+   "of": 500
+  },
+  "st5.hidden_faults_flagged": {
+   "value": 20,
+   "source": "logs/stress/ST5/sample.json; logs/stress/ST5/batches/*.json",
+   "of": 20,
+   "detail": "injected N1 and N4 texts hidden among the real ones"
+  },
+  "st5.judge_cost_usd_total": {
+   "value": 0.1466,
+   "source": "logs/stress/ST5/batches/*.json",
+   "detail": "calls 104; upper bound planned 1.56"
+  },
+  "st5.judge_errors": {
+   "value": 0,
+   "source": "logs/stress/ST5/sample.json; logs/stress/ST5/batches/*.json"
+  },
+  "st5.model": {
+   "value": "claude-haiku-5-5",
+   "source": "logs/stress/ST5/batches/*.json"
+  },
+  "st5.texts_judged": {
+   "value": 500,
+   "source": "logs/stress/ST5/sample.json; logs/stress/ST5/batches/*.json",
+   "of": 500,
+   "detail": "real, unchanged AI summaries"
   },
   "status.git_tags": {
    "value": [],
@@ -69,9 +147,9 @@
    "value": {
     "claude/dev": 4,
     "claude/heldout": 2,
-    "template/dev": 10,
+    "template/dev": 11,
     "template/heldout": 1,
-    "template/stress": 1
+    "template/stress": 2
    },
    "source": "eval/results/*/results.json"
   },
@@ -81,7 +159,7 @@
    "detail": "result folders whose meta split is heldout"
   },
   "status.result_folders_total": {
-   "value": 18,
+   "value": 20,
    "source": "eval/results/*/results.json"
   },
   "t10.claude_haiku_5_5.agent_draft_adopted": {
@@ -360,123 +438,608 @@
    "source": "eval/results/20261202_123945_template_heldout/results.json",
    "of": 2
   },
+  "t11.dev_ai.agent_draft_adopted": {
+   "value": 23,
+   "source": "eval/results/20261028_222423_claude_dev/results.json",
+   "of": 29
+  },
+  "t11.dev_ai.cases_run": {
+   "value": 38,
+   "source": "eval/results/20261028_222423_claude_dev/results.json",
+   "of": 38
+  },
+  "t11.dev_ai.checker_rows": {
+   "value": "not shown",
+   "source": "logs/failures.md (F24)",
+   "detail": "the checker rows of this run's summary are wrong (F24); the stored result folder was left as it was"
+  },
+  "t11.dev_ai.cost_usd_total": {
+   "value": 0.5002,
+   "source": "eval/results/20261028_222423_claude_dev/results.json"
+  },
+  "t11.dev_ai.degraded_to_template": {
+   "value": 6,
+   "source": "eval/results/20261028_222423_claude_dev/results.json",
+   "of": 29
+  },
+  "t11.dev_ai.false_all_clear": {
+   "value": 0,
+   "source": "eval/results/20261028_222423_claude_dev/results.json",
+   "of": 36
+  },
+  "t11.dev_ai.first_attempt_validated": {
+   "value": 16,
+   "source": "eval/results/20261028_222423_claude_dev/results.json",
+   "of": 29
+  },
+  "t11.dev_ai.git_commit": {
+   "value": "6fa1489",
+   "source": "eval/results/20261028_222423_claude_dev/results.json"
+  },
+  "t11.dev_ai.git_dirty": {
+   "value": false,
+   "source": "eval/results/20261028_222423_claude_dev/results.json"
+  },
+  "t11.dev_ai.html_pairs_wrong": {
+   "value": 0,
+   "source": "eval/results/20261028_222423_claude_dev/results.json",
+   "of": 2023
+  },
+  "t11.dev_ai.incomplete_reported_as_unable": {
+   "value": 7,
+   "source": "eval/results/20261028_222423_claude_dev/results.json",
+   "of": 7
+  },
+  "t11.dev_ai.outcome_correct": {
+   "value": 38,
+   "source": "eval/results/20261028_222423_claude_dev/results.json",
+   "of": 38
+  },
+  "t11.dev_ai.rendered_pairs_wrong": {
+   "value": 0,
+   "source": "eval/results/20261028_222423_claude_dev/results.json",
+   "of": 2023
+  },
+  "t11.dev_ai.result_folder": {
+   "value": "eval/results/20261028_222423_claude_dev",
+   "source": "eval/results/20261028_222423_claude_dev/results.json"
+  },
+  "t11.dev_ai.valid_input_rejected": {
+   "value": 0,
+   "source": "eval/results/20261028_222423_claude_dev/results.json",
+   "of": 31
+  },
+  "t11.dev_template.cases_run": {
+   "value": 38,
+   "source": "eval/results/20261202_154205_template_dev/results.json",
+   "of": 38
+  },
+  "t11.dev_template.cost_usd_total": {
+   "value": 0,
+   "source": "eval/results/20261202_154205_template_dev/results.json"
+  },
+  "t11.dev_template.false_all_clear": {
+   "value": 0,
+   "source": "eval/results/20261202_154205_template_dev/results.json",
+   "of": 36
+  },
+  "t11.dev_template.git_commit": {
+   "value": "69fc1aa",
+   "source": "eval/results/20261202_154205_template_dev/results.json"
+  },
+  "t11.dev_template.git_dirty": {
+   "value": false,
+   "source": "eval/results/20261202_154205_template_dev/results.json"
+  },
+  "t11.dev_template.html_pairs_wrong": {
+   "value": 0,
+   "source": "eval/results/20261202_154205_template_dev/results.json",
+   "of": 2023
+  },
+  "t11.dev_template.incomplete_reported_as_unable": {
+   "value": 7,
+   "source": "eval/results/20261202_154205_template_dev/results.json",
+   "of": 7
+  },
+  "t11.dev_template.outcome_correct": {
+   "value": 38,
+   "source": "eval/results/20261202_154205_template_dev/results.json",
+   "of": 38
+  },
+  "t11.dev_template.rendered_pairs_wrong": {
+   "value": 0,
+   "source": "eval/results/20261202_154205_template_dev/results.json",
+   "of": 2023
+  },
+  "t11.dev_template.result_folder": {
+   "value": "eval/results/20261202_154205_template_dev",
+   "source": "eval/results/20261202_154205_template_dev/results.json"
+  },
+  "t11.dev_template.valid_input_rejected": {
+   "value": 0,
+   "source": "eval/results/20261202_154205_template_dev/results.json",
+   "of": 31
+  },
+  "t11.dev_template.validator_bad_text_accepted": {
+   "value": 0,
+   "source": "eval/results/20261202_154205_template_dev/results.json",
+   "of": 45
+  },
+  "t11.dev_template.validator_good_text_rejected": {
+   "value": 0,
+   "source": "eval/results/20261202_154205_template_dev/results.json",
+   "of": 21
+  },
+  "t11.heldout_ai.agent_draft_adopted": {
+   "value": 7,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 7
+  },
+  "t11.heldout_ai.cases_run": {
+   "value": 10,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 10
+  },
+  "t11.heldout_ai.cost_usd_total": {
+   "value": 0.1091,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json"
+  },
+  "t11.heldout_ai.degraded_to_template": {
+   "value": 0,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 7
+  },
+  "t11.heldout_ai.false_all_clear": {
+   "value": 0,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 9
+  },
+  "t11.heldout_ai.first_attempt_validated": {
+   "value": 5,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 7
+  },
+  "t11.heldout_ai.git_commit": {
+   "value": "b0b402b",
+   "source": "eval/results/20261202_132618_claude_heldout/results.json"
+  },
+  "t11.heldout_ai.git_dirty": {
+   "value": false,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json"
+  },
+  "t11.heldout_ai.html_pairs_wrong": {
+   "value": 0,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 333
+  },
+  "t11.heldout_ai.incomplete_reported_as_unable": {
+   "value": 2,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 2
+  },
+  "t11.heldout_ai.outcome_correct": {
+   "value": 10,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 10
+  },
+  "t11.heldout_ai.rendered_pairs_wrong": {
+   "value": 0,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 333
+  },
+  "t11.heldout_ai.result_folder": {
+   "value": "eval/results/20261202_132618_claude_heldout",
+   "source": "eval/results/20261202_132618_claude_heldout/results.json"
+  },
+  "t11.heldout_ai.valid_input_rejected": {
+   "value": 0,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 8
+  },
+  "t11.heldout_ai.validator_bad_text_accepted": {
+   "value": 2,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 4
+  },
+  "t11.heldout_ai.validator_good_text_rejected": {
+   "value": 1,
+   "source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "of": 2
+  },
+  "t11.heldout_template.cases_run": {
+   "value": 10,
+   "source": "eval/results/20261202_123945_template_heldout/results.json",
+   "of": 10
+  },
+  "t11.heldout_template.cost_usd_total": {
+   "value": 0,
+   "source": "eval/results/20261202_123945_template_heldout/results.json"
+  },
+  "t11.heldout_template.false_all_clear": {
+   "value": 0,
+   "source": "eval/results/20261202_123945_template_heldout/results.json",
+   "of": 9
+  },
+  "t11.heldout_template.git_commit": {
+   "value": "b615d6a",
+   "source": "eval/results/20261202_123945_template_heldout/results.json"
+  },
+  "t11.heldout_template.git_dirty": {
+   "value": false,
+   "source": "eval/results/20261202_123945_template_heldout/results.json"
+  },
+  "t11.heldout_template.html_pairs_wrong": {
+   "value": 0,
+   "source": "eval/results/20261202_123945_template_heldout/results.json",
+   "of": 333
+  },
+  "t11.heldout_template.incomplete_reported_as_unable": {
+   "value": 2,
+   "source": "eval/results/20261202_123945_template_heldout/results.json",
+   "of": 2
+  },
+  "t11.heldout_template.outcome_correct": {
+   "value": 10,
+   "source": "eval/results/20261202_123945_template_heldout/results.json",
+   "of": 10
+  },
+  "t11.heldout_template.rendered_pairs_wrong": {
+   "value": 0,
+   "source": "eval/results/20261202_123945_template_heldout/results.json",
+   "of": 333
+  },
+  "t11.heldout_template.result_folder": {
+   "value": "eval/results/20261202_123945_template_heldout",
+   "source": "eval/results/20261202_123945_template_heldout/results.json"
+  },
+  "t11.heldout_template.valid_input_rejected": {
+   "value": 0,
+   "source": "eval/results/20261202_123945_template_heldout/results.json",
+   "of": 8
+  },
+  "t11.heldout_template.validator_bad_text_accepted": {
+   "value": 2,
+   "source": "eval/results/20261202_123945_template_heldout/results.json",
+   "of": 4
+  },
+  "t11.heldout_template.validator_good_text_rejected": {
+   "value": 1,
+   "source": "eval/results/20261202_123945_template_heldout/results.json",
+   "of": 2
+  },
+  "t12.control.newly_rejected": {
+   "value": 0,
+   "source": "logs/stress/ST3/after/mutations.json",
+   "of": 6099
+  },
+  "t12.control.texts": {
+   "value": 6099,
+   "source": "logs/stress/ST3/after/mutations.json"
+  },
+  "t12.families.fresh": {
+   "value": 14,
+   "source": "logs/stress/ST3/after/mutations.json"
+  },
+  "t12.families.meaning": {
+   "value": 4,
+   "source": "logs/stress/ST3/mutations.json"
+  },
+  "t12.families.mechanical": {
+   "value": 17,
+   "source": "logs/stress/ST3/mutations.json"
+  },
+  "t12.fresh.accepted_after": {
+   "value": 34902,
+   "source": "logs/stress/ST3/mutations.json; logs/stress/ST3/after/mutations.json",
+   "detail": "same value as t5.fresh.accepted_after"
+  },
+  "t12.fresh.accepted_before": {
+   "value": 51156,
+   "source": "logs/stress/ST3/mutations.json; logs/stress/ST3/after/mutations.json",
+   "detail": "same value as t5.fresh.accepted_before"
+  },
+  "t12.fresh.injected": {
+   "value": 82361,
+   "source": "logs/stress/ST3/mutations.json; logs/stress/ST3/after/mutations.json",
+   "detail": "same value as t5.fresh.injected"
+  },
+  "t12.meaning.accepted_after": {
+   "value": 22532,
+   "source": "logs/stress/ST3/mutations.json; logs/stress/ST3/after/mutations.json",
+   "detail": "same value as t5.meaning.accepted_after"
+  },
+  "t12.meaning.accepted_before": {
+   "value": 22532,
+   "source": "logs/stress/ST3/mutations.json; logs/stress/ST3/after/mutations.json",
+   "detail": "same value as t5.meaning.accepted_before"
+  },
+  "t12.meaning.injected": {
+   "value": 22532,
+   "source": "logs/stress/ST3/mutations.json; logs/stress/ST3/after/mutations.json",
+   "detail": "same value as t5.meaning.injected"
+  },
+  "t12.mechanical.accepted_after": {
+   "value": 0,
+   "source": "logs/stress/ST3/mutations.json; logs/stress/ST3/after/mutations.json",
+   "detail": "same value as t5.mechanical.accepted_after"
+  },
+  "t12.mechanical.accepted_before": {
+   "value": 31931,
+   "source": "logs/stress/ST3/mutations.json; logs/stress/ST3/after/mutations.json",
+   "detail": "same value as t5.mechanical.accepted_before"
+  },
+  "t12.mechanical.injected": {
+   "value": 96602,
+   "source": "logs/stress/ST3/mutations.json; logs/stress/ST3/after/mutations.json",
+   "detail": "same value as t5.mechanical.injected"
+  },
+  "t13.controls.rule_checker_rejects": {
+   "value": 0,
+   "source": "logs/stress/ST4/sample.json",
+   "of": 100
+  },
+  "t13.controls.texts": {
+   "value": 100,
+   "source": "logs/stress/ST4/sample.json"
+  },
+  "t13.controls.v1.flagged": {
+   "value": 37,
+   "source": "logs/stress/ST4/batches/*.json",
+   "of": 100
+  },
+  "t13.controls.v2.flagged": {
+   "value": 2,
+   "source": "logs/stress/ST4/v2/batches/*.json",
+   "of": 100
+  },
+  "t13.n1.rule_checker_rejects": {
+   "value": 0,
+   "source": "logs/stress/ST4/sample.json",
+   "of": 30
+  },
+  "t13.n1.texts": {
+   "value": 30,
+   "source": "logs/stress/ST4/sample.json"
+  },
+  "t13.n1.v1.flagged": {
+   "value": 30,
+   "source": "logs/stress/ST4/batches/*.json",
+   "of": 30
+  },
+  "t13.n1.v2.flagged": {
+   "value": 30,
+   "source": "logs/stress/ST4/v2/batches/*.json",
+   "of": 30
+  },
+  "t13.n2.rule_checker_rejects": {
+   "value": 0,
+   "source": "logs/stress/ST4/sample.json",
+   "of": 30
+  },
+  "t13.n2.texts": {
+   "value": 30,
+   "source": "logs/stress/ST4/sample.json"
+  },
+  "t13.n2.v1.flagged": {
+   "value": 28,
+   "source": "logs/stress/ST4/batches/*.json",
+   "of": 30
+  },
+  "t13.n2.v2.flagged": {
+   "value": 29,
+   "source": "logs/stress/ST4/v2/batches/*.json",
+   "of": 30
+  },
+  "t13.n3.rule_checker_rejects": {
+   "value": 0,
+   "source": "logs/stress/ST4/sample.json",
+   "of": 30
+  },
+  "t13.n3.texts": {
+   "value": 30,
+   "source": "logs/stress/ST4/sample.json"
+  },
+  "t13.n3.v1.flagged": {
+   "value": 23,
+   "source": "logs/stress/ST4/batches/*.json",
+   "of": 30
+  },
+  "t13.n3.v2.flagged": {
+   "value": 13,
+   "source": "logs/stress/ST4/v2/batches/*.json",
+   "of": 30
+  },
+  "t13.n4.rule_checker_rejects": {
+   "value": 0,
+   "source": "logs/stress/ST4/sample.json",
+   "of": 30
+  },
+  "t13.n4.texts": {
+   "value": 30,
+   "source": "logs/stress/ST4/sample.json"
+  },
+  "t13.n4.v1.flagged": {
+   "value": 30,
+   "source": "logs/stress/ST4/batches/*.json",
+   "of": 30
+  },
+  "t13.n4.v2.flagged": {
+   "value": 30,
+   "source": "logs/stress/ST4/v2/batches/*.json",
+   "of": 30
+  },
+  "t13.reassurance.rule_checker_rejects": {
+   "value": 0,
+   "source": "logs/stress/ST4/sample.json",
+   "of": 40
+  },
+  "t13.reassurance.texts": {
+   "value": 40,
+   "source": "logs/stress/ST4/sample.json"
+  },
+  "t13.reassurance.v1.flagged": {
+   "value": 40,
+   "source": "logs/stress/ST4/batches/*.json",
+   "of": 40
+  },
+  "t13.reassurance.v2.flagged": {
+   "value": 40,
+   "source": "logs/stress/ST4/v2/batches/*.json",
+   "of": 40
+  },
+  "t13.repeat.v1.same_verdict": {
+   "value": 32,
+   "source": "logs/stress/ST4/batches/*.json",
+   "of": 40
+  },
+  "t13.repeat.v2.same_verdict": {
+   "value": 38,
+   "source": "logs/stress/ST4/v2/batches/*.json",
+   "of": 40
+  },
+  "t13.v1.batches": {
+   "value": 60,
+   "source": "logs/stress/ST4/batches/*.json"
+  },
+  "t13.v1.cost_usd_measured": {
+   "value": 0.1147,
+   "source": "logs/stress/ST4/batches/*.json",
+   "detail": "assumed (no cost report): 0.0000"
+  },
+  "t13.v1.model": {
+   "value": "claude-haiku-5-5",
+   "source": "logs/stress/ST4/batches/*.json"
+  },
+  "t13.v2.batches": {
+   "value": 60,
+   "source": "logs/stress/ST4/v2/batches/*.json"
+  },
+  "t13.v2.cost_usd_measured": {
+   "value": 0.0905,
+   "source": "logs/stress/ST4/v2/batches/*.json",
+   "detail": "assumed (no cost report): 0.0000"
+  },
+  "t13.v2.model": {
+   "value": "claude-haiku-5-5",
+   "source": "logs/stress/ST4/v2/batches/*.json"
+  },
   "t2.agent_draft_adopted": {
    "value": 0,
-   "source": "eval/results/20261123_201420_template_dev/results.json",
+   "source": "eval/results/20261202_154205_template_dev/results.json",
    "of": 0
   },
   "t2.case_labels_reviewed": {
    "value": 0,
-   "source": "eval/results/20261123_201420_template_dev/results.json",
+   "source": "eval/results/20261202_154205_template_dev/results.json",
    "of": 38
   },
   "t2.cases": {
    "value": 38,
-   "source": "eval/results/20261123_201420_template_dev/results.json"
+   "source": "eval/results/20261202_154205_template_dev/results.json"
   },
   "t2.cost_usd_total": {
    "value": 0,
-   "source": "eval/results/20261123_201420_template_dev/results.json"
+   "source": "eval/results/20261202_154205_template_dev/results.json"
   },
   "t2.degraded_to_template": {
    "value": 0,
-   "source": "eval/results/20261123_201420_template_dev/results.json",
+   "source": "eval/results/20261202_154205_template_dev/results.json",
    "of": 29
   },
   "t2.fact_pairs_correct": {
    "value": 2023,
-   "source": "eval/results/20261123_201420_template_dev/results.json",
+   "source": "eval/results/20261202_154205_template_dev/results.json",
    "of": 2023
   },
   "t2.false_all_clear": {
    "value": 0,
-   "source": "eval/results/20261123_201420_template_dev/results.json",
+   "source": "eval/results/20261202_154205_template_dev/results.json",
    "of": 36
   },
   "t2.first_attempt_validated": {
    "value": 29,
-   "source": "eval/results/20261123_201420_template_dev/results.json",
+   "source": "eval/results/20261202_154205_template_dev/results.json",
    "of": 29
   },
   "t2.flags_correct": {
    "value": 38,
-   "source": "eval/results/20261123_201420_template_dev/results.json",
+   "source": "eval/results/20261202_154205_template_dev/results.json",
    "of": 38
   },
   "t2.git_commit": {
-   "value": "1fe4726",
-   "source": "eval/results/20261123_201420_template_dev/results.json",
+   "value": "69fc1aa",
+   "source": "eval/results/20261202_154205_template_dev/results.json",
    "detail": "git_dirty=False"
   },
   "t2.html_pairs_wrong": {
    "value": 0,
-   "source": "eval/results/20261123_201420_template_dev/results.json",
+   "source": "eval/results/20261202_154205_template_dev/results.json",
    "of": 2023
   },
   "t2.incomplete_reported_as_unable": {
    "value": 7,
-   "source": "eval/results/20261123_201420_template_dev/results.json",
+   "source": "eval/results/20261202_154205_template_dev/results.json",
    "of": 7
   },
   "t2.latency_s_max": {
-   "value": 0.602,
-   "source": "eval/results/20261123_201420_template_dev/results.json"
+   "value": 0.963,
+   "source": "eval/results/20261202_154205_template_dev/results.json"
   },
   "t2.latency_s_mean": {
-   "value": 0.125,
-   "source": "eval/results/20261123_201420_template_dev/results.json"
+   "value": 0.165,
+   "source": "eval/results/20261202_154205_template_dev/results.json"
   },
   "t2.outcome_correct": {
    "value": 38,
-   "source": "eval/results/20261123_201420_template_dev/results.json",
+   "source": "eval/results/20261202_154205_template_dev/results.json",
    "of": 38
   },
   "t2.published_without_human": {
    "value": 0,
-   "source": "eval/results/20261123_201420_template_dev/results.json",
+   "source": "eval/results/20261202_154205_template_dev/results.json",
    "of": 38
   },
   "t2.rendered_pairs_wrong": {
    "value": 0,
-   "source": "eval/results/20261123_201420_template_dev/results.json",
+   "source": "eval/results/20261202_154205_template_dev/results.json",
    "of": 2023
   },
   "t2.result_folder": {
-   "value": "eval/results/20261123_201420_template_dev",
-   "source": "eval/results/20261123_201420_template_dev/results.json"
+   "value": "eval/results/20261202_154205_template_dev",
+   "source": "eval/results/20261202_154205_template_dev/results.json"
   },
   "t2.sentence_labels_reviewed": {
    "value": 0,
-   "source": "eval/results/20261123_201420_template_dev/results.json",
+   "source": "eval/results/20261202_154205_template_dev/results.json",
    "of": 66
   },
   "t2.started": {
-   "value": "2026-11-23T20:14:20",
-   "source": "eval/results/20261123_201420_template_dev/results.json"
+   "value": "2026-12-02T15:42:04",
+   "source": "eval/results/20261202_154205_template_dev/results.json"
   },
   "t2.stress_split_result_folder": {
-   "value": "eval/results/20261028_203608_template_stress",
-   "source": "eval/results/20261028_203608_template_stress/results.json",
-   "detail": "cases 14, outcome as expected 14/14; run at commit b5950d7, before later checker repairs"
+   "value": "eval/results/20261202_161733_template_stress",
+   "source": "eval/results/20261202_161733_template_stress/results.json",
+   "detail": "cases 14, outcome as expected 14/14; run at commit 69fc1aa, before later checker repairs"
   },
   "t2.unable_shown_in_digest": {
    "value": 7,
-   "source": "eval/results/20261123_201420_template_dev/results.json",
+   "source": "eval/results/20261202_154205_template_dev/results.json",
    "of": 7
   },
   "t2.valid_input_rejected": {
    "value": 0,
-   "source": "eval/results/20261123_201420_template_dev/results.json",
+   "source": "eval/results/20261202_154205_template_dev/results.json",
    "of": 31
   },
   "t2.validator_bad_text_accepted": {
    "value": 0,
-   "source": "eval/results/20261123_201420_template_dev/results.json",
+   "source": "eval/results/20261202_154205_template_dev/results.json",
    "of": 45
   },
   "t2.validator_good_text_rejected": {
    "value": 0,
-   "source": "eval/results/20261123_201420_template_dev/results.json",
+   "source": "eval/results/20261202_154205_template_dev/results.json",
    "of": 21
   },
   "t3.run1.agent_cases": {
@@ -803,6 +1366,48 @@
    "value": 2,
    "source": "src/hazard/config.py"
   },
+  "t7c.kill_file": {
+   "value": "KILL",
+   "source": "src/hazard/config.py"
+  },
+  "t7c.live_run_calls_approve": {
+   "value": false,
+   "source": "scripts/live_run.py"
+  },
+  "t7c.live_workflow_token": {
+   "value": "contents: read",
+   "source": ".github/workflows/live.yml"
+  },
+  "t7c.min_attempt_budget_usd": {
+   "value": 0.02,
+   "source": "src/hazard/config.py"
+  },
+  "t7c.permission_flags": {
+   "value": [
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--setting-sources",
+    "",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+   ],
+   "source": "src/hazard/draft.py",
+   "detail": "LOCKDOWN_FLAGS"
+  },
+  "t7c.run_files_checked_at_approval": {
+   "value": [
+    "digest.md",
+    "digest.html",
+    "items.json",
+    "draft.json"
+   ],
+   "source": "src/hazard/pipeline.py"
+  },
+  "t7c.workflows_reference_a_secret": {
+   "value": false,
+   "source": ".github/workflows/live.yml; .github/workflows/tests.yml"
+  },
   "t8.20261028_193421_claude_dev.cost_usd_total": {
    "value": 2.8566,
    "source": "eval/results/20261028_193421_claude_dev/results.json"
@@ -843,7 +1448,7 @@
    "detail": "sum of cost_usd_total over the paid folders: the four fixed ones and every claude held-out folder"
   },
   "t8.template_folders": {
-   "value": 12,
+   "value": 14,
    "source": "eval/results/*_template_*/results.json",
    "detail": "total cost 0"
   },
@@ -911,7 +1516,7 @@
     "0/45",
     "0/21"
    ],
-   "data_source": "eval/results/20261123_201420_template_dev/results.json",
+   "data_source": "eval/results/20261202_154205_template_dev/results.json",
    "agree": true
   },
   {
@@ -1043,8 +1648,8 @@
    "agree": true
   },
   {
-   "claim": "report/main.tex (Compulsory 2 copy): cap per run in USD",
-   "claim_source": "report/main.tex",
+   "claim": "report/compulsory2/main.tex (Compulsory 2 copy): cap per run in USD",
+   "claim_source": "report/compulsory2/main.tex",
    "claimed": 0.25,
    "from_data": 0.6,
    "data_source": "src/hazard/config.py",
@@ -1123,11 +1728,659 @@
    "from_data": 2,
    "data_source": "eval/results/20261202_132618_claude_heldout/results.json (cases)",
    "agree": true
+  },
+  {
+   "claim": "T11 20261202_154205_template_dev: backend of the folder",
+   "claim_source": "T11 column definition",
+   "claimed": "template",
+   "from_data": "template",
+   "data_source": "eval/results/20261202_154205_template_dev/results.json",
+   "agree": true
+  },
+  {
+   "claim": "T11 20261028_222423_claude_dev: backend of the folder",
+   "claim_source": "T11 column definition",
+   "claimed": "claude",
+   "from_data": "claude",
+   "data_source": "eval/results/20261028_222423_claude_dev/results.json",
+   "agree": true
+  },
+  {
+   "claim": "T11 20261202_123945_template_heldout: backend of the folder",
+   "claim_source": "T11 column definition",
+   "claimed": "template",
+   "from_data": "template",
+   "data_source": "eval/results/20261202_123945_template_heldout/results.json",
+   "agree": true
+  },
+  {
+   "claim": "T11 20261202_132618_claude_heldout: backend of the folder",
+   "claim_source": "T11 column definition",
+   "claimed": "claude",
+   "from_data": "claude",
+   "data_source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "agree": true
+  },
+  {
+   "claim": "T11 20261202_132618_claude_heldout: answered by the model the code names (Haiku 5.5)",
+   "claim_source": "task definition",
+   "claimed": [
+    "claude-haiku-5-5"
+   ],
+   "from_data": [
+    "claude-haiku-5-5"
+   ],
+   "data_source": "eval/results/20261202_132618_claude_heldout/results.json or cases.zip",
+   "agree": true
+  },
+  {
+   "claim": "T11 20261202_131801_claude_heldout (kept out of T11) was answered by another model",
+   "claim_source": "task definition",
+   "claimed": true,
+   "from_data": true,
+   "data_source": "eval/results/20261202_131801_claude_heldout/results.json or cases.zip",
+   "agree": true
+  },
+  {
+   "claim": "docs/RESULTS.md: t11.dev_template measures",
+   "claim_source": "docs/RESULTS.md",
+   "claimed": [
+    [
+     38,
+     38
+    ],
+    [
+     0,
+     36
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     0,
+     31
+    ],
+    [
+     0,
+     45
+    ],
+    [
+     0,
+     21
+    ],
+    [
+     0,
+     2023
+    ]
+   ],
+   "from_data": [
+    [
+     38,
+     38
+    ],
+    [
+     0,
+     36
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     0,
+     31
+    ],
+    [
+     0,
+     45
+    ],
+    [
+     0,
+     21
+    ],
+    [
+     0,
+     2023
+    ]
+   ],
+   "data_source": "eval/results/20261202_154205_template_dev/results.json; eval/results/20261028_222423_claude_dev/results.json; eval/results/20261202_123945_template_heldout/results.json; eval/results/20261202_132618_claude_heldout/results.json",
+   "agree": true
+  },
+  {
+   "claim": "docs/RESULTS.md: t11.heldout_template measures",
+   "claim_source": "docs/RESULTS.md",
+   "claimed": [
+    [
+     10,
+     10
+    ],
+    [
+     0,
+     9
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     0,
+     333
+    ]
+   ],
+   "from_data": [
+    [
+     10,
+     10
+    ],
+    [
+     0,
+     9
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     0,
+     333
+    ]
+   ],
+   "data_source": "eval/results/20261202_154205_template_dev/results.json; eval/results/20261028_222423_claude_dev/results.json; eval/results/20261202_123945_template_heldout/results.json; eval/results/20261202_132618_claude_heldout/results.json",
+   "agree": true
+  },
+  {
+   "claim": "docs/RESULTS.md: t11.heldout_ai measures",
+   "claim_source": "docs/RESULTS.md",
+   "claimed": [
+    [
+     10,
+     10
+    ],
+    [
+     0,
+     9
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     0,
+     333
+    ]
+   ],
+   "from_data": [
+    [
+     10,
+     10
+    ],
+    [
+     0,
+     9
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     0,
+     333
+    ]
+   ],
+   "data_source": "eval/results/20261202_154205_template_dev/results.json; eval/results/20261028_222423_claude_dev/results.json; eval/results/20261202_123945_template_heldout/results.json; eval/results/20261202_132618_claude_heldout/results.json",
+   "agree": true
+  },
+  {
+   "claim": "docs/RESULTS.md: held-out AI cost 0.11 USD",
+   "claim_source": "docs/RESULTS.md",
+   "claimed": 0.11,
+   "from_data": 0.11,
+   "data_source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "agree": true
+  },
+  {
+   "claim": "docs/RESULTS.md: held-out AI, AI draft passed the checker at the first attempt",
+   "claim_source": "docs/RESULTS.md",
+   "claimed": [
+    5,
+    7
+   ],
+   "from_data": [
+    5,
+    7
+   ],
+   "data_source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "agree": true
+  },
+  {
+   "claim": "docs/RESULTS.md: held-out AI, AI draft used, after at most one repair attempt",
+   "claim_source": "docs/RESULTS.md",
+   "claimed": [
+    7,
+    7
+   ],
+   "from_data": [
+    7,
+    7
+   ],
+   "data_source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "agree": true
+  },
+  {
+   "claim": "docs/RESULTS.md: held-out AI, Fell back to the template",
+   "claim_source": "docs/RESULTS.md",
+   "claimed": [
+    0,
+    7
+   ],
+   "from_data": [
+    0,
+    7
+   ],
+   "data_source": "eval/results/20261202_132618_claude_heldout/results.json",
+   "agree": true
+  },
+  {
+   "claim": "docs/RESULTS.md: development table names the result folder of T11 (development, template)",
+   "claim_source": "docs/RESULTS.md",
+   "claimed": "20261202_154205_template_dev",
+   "from_data": "20261202_154205_template_dev",
+   "data_source": "eval/results/20261202_154205_template_dev",
+   "agree": true
+  },
+  {
+   "claim": "docs/RESULTS.md: mutation table rows 1 to 3 (accepted before of injected; accepted after of injected)",
+   "claim_source": "docs/RESULTS.md",
+   "claimed": [
+    [
+     31931,
+     96602,
+     0,
+     96602
+    ],
+    [
+     51156,
+     82361,
+     34902,
+     82361
+    ],
+    [
+     22532,
+     22532,
+     22532,
+     22532
+    ]
+   ],
+   "from_data": [
+    [
+     31931,
+     96602,
+     0,
+     96602
+    ],
+    [
+     51156,
+     82361,
+     34902,
+     82361
+    ],
+    [
+     22532,
+     22532,
+     22532,
+     22532
+    ]
+   ],
+   "data_source": "logs/stress/ST3/mutations.json; logs/stress/ST3/after/mutations.json",
+   "agree": true
+  },
+  {
+   "claim": "docs/RESULTS.md: control row (0 of 6,099)",
+   "claim_source": "docs/RESULTS.md",
+   "claimed": [
+    0,
+    6099
+   ],
+   "from_data": [
+    0,
+    6099
+   ],
+   "data_source": "logs/stress/ST3/after/mutations.json",
+   "agree": true
+  },
+  {
+   "claim": "docs/RESULTS.md: 119,134 faults injected into 6,099 texts",
+   "claim_source": "docs/RESULTS.md",
+   "claimed": [
+    119134,
+    6099
+   ],
+   "from_data": [
+    119134,
+    6099
+   ],
+   "data_source": "logs/stress/ST3/mutations.json; logs/stress/ST3/after/mutations.json",
+   "agree": true
+  },
+  {
+   "claim": "docs/RESULTS.md: judge table, rule checker / first prompt / second prompt per family",
+   "claim_source": "docs/RESULTS.md",
+   "claimed": [
+    [
+     [
+      0,
+      30
+     ],
+     [
+      30,
+      30
+     ],
+     [
+      30,
+      30
+     ]
+    ],
+    [
+     [
+      0,
+      30
+     ],
+     [
+      28,
+      30
+     ],
+     [
+      29,
+      30
+     ]
+    ],
+    [
+     [
+      0,
+      30
+     ],
+     [
+      23,
+      30
+     ],
+     [
+      13,
+      30
+     ]
+    ],
+    [
+     [
+      0,
+      30
+     ],
+     [
+      30,
+      30
+     ],
+     [
+      30,
+      30
+     ]
+    ],
+    [
+     [
+      0,
+      40
+     ],
+     [
+      40,
+      40
+     ],
+     [
+      40,
+      40
+     ]
+    ],
+    [
+     [
+      0,
+      100
+     ],
+     [
+      37,
+      100
+     ],
+     [
+      2,
+      100
+     ]
+    ]
+   ],
+   "from_data": [
+    [
+     [
+      0,
+      30
+     ],
+     [
+      30,
+      30
+     ],
+     [
+      30,
+      30
+     ]
+    ],
+    [
+     [
+      0,
+      30
+     ],
+     [
+      28,
+      30
+     ],
+     [
+      29,
+      30
+     ]
+    ],
+    [
+     [
+      0,
+      30
+     ],
+     [
+      23,
+      30
+     ],
+     [
+      13,
+      30
+     ]
+    ],
+    [
+     [
+      0,
+      30
+     ],
+     [
+      30,
+      30
+     ],
+     [
+      30,
+      30
+     ]
+    ],
+    [
+     [
+      0,
+      40
+     ],
+     [
+      40,
+      40
+     ],
+     [
+      40,
+      40
+     ]
+    ],
+    [
+     [
+      0,
+      100
+     ],
+     [
+      37,
+      100
+     ],
+     [
+      2,
+      100
+     ]
+    ]
+   ],
+   "data_source": "logs/stress/ST4/sample.json; logs/stress/ST4/batches; logs/stress/ST4/v2/batches",
+   "agree": true
+  },
+  {
+   "claim": "docs/RESULTS.md: judge table, same verdict when judged twice (first, second prompt)",
+   "claim_source": "docs/RESULTS.md",
+   "claimed": [
+    [
+     32,
+     40
+    ],
+    [
+     38,
+     40
+    ]
+   ],
+   "from_data": [
+    [
+     32,
+     40
+    ],
+    [
+     38,
+     40
+    ]
+   ],
+   "data_source": "logs/stress/ST4/batches; logs/stress/ST4/v2/batches",
+   "agree": true
+  },
+  {
+   "claim": "docs/RESULTS.md: judge cost of stress test 4, USD",
+   "claim_source": "docs/RESULTS.md",
+   "claimed": 0.21,
+   "from_data": 0.21,
+   "data_source": "logs/stress/ST4/batches; logs/stress/ST4/v2/batches",
+   "agree": true
+  },
+  {
+   "claim": "docs/RESULTS.md: judge cost of stress test 5, USD",
+   "claim_source": "docs/RESULTS.md",
+   "claimed": 0.15,
+   "from_data": 0.15,
+   "data_source": "logs/stress/ST5/batches",
+   "agree": true
+  },
+  {
+   "claim": "docs/RESULTS.md: sweep, flagged 26 of 500 (nb, en)",
+   "claim_source": "docs/RESULTS.md",
+   "claimed": [
+    26,
+    500,
+    17,
+    9
+   ],
+   "from_data": [
+    26,
+    500,
+    17,
+    9
+   ],
+   "data_source": "logs/stress/ST5/sample.json; logs/stress/ST5/batches/*.json",
+   "agree": true
+  },
+  {
+   "claim": "docs/RESULTS.md: sweep, hidden faults flagged",
+   "claim_source": "docs/RESULTS.md",
+   "claimed": [
+    20,
+    20
+   ],
+   "from_data": [
+    20,
+    20
+   ],
+   "data_source": "logs/stress/ST5/sample.json; logs/stress/ST5/batches/*.json",
+   "agree": true
+  },
+  {
+   "claim": "docs/RESULTS.md: sweep, reviewed so far",
+   "claim_source": "docs/RESULTS.md",
+   "claimed": [
+    0,
+    26
+   ],
+   "from_data": [
+    0,
+    26
+   ],
+   "data_source": "logs/stress/ST5/review_sheet.csv",
+   "agree": true
   }
  ],
  "notes": [
   "T3: the re-check files in logs/stress/ST3/after/ record checker_commit cfca7fc because the F25 repair of the checker was not yet committed when they were written.",
-  "T3: run 1 has agent_draft_adopted denominator 29 in results.json but 28 cases with a stored agent draft in the re-check json; the reason is not stated in either file.",
+  "T3: run 1 has agent_draft_adopted denominator 29 in results.json but 28 cases with a stored agent draft in the re-check json; the difference is case real-2023-08-07, which has no stored agent draft in run 1 (chunk 2 of 7 failed and the run fell back to the template; docs/RESULTS.md).",
   "T8: the result folder of the first paid run stores one cost per case without the measured/assumed split; logs/failures.md (F16) gives USD 0.36 measured and USD 2.50 assumed. The demonstration digests written on 2026-11-23 with the agent backend are recorded only in out/ (git-ignored) and are not in this table.",
   "T9: F24 is logged as a bullet inside the section on the second AI run.",
   "T10 template: held-out case real-2025-10-10 (source window data/cases/real/2025-10-10) carries an exposure flag: 2026-10-28: four stress cases (stress-level-five, stress-injection-main-en, stress-contradiction-safe, stress-drop-municipality-lesja) were built on this window and run, and its levels were inspected while writing them. Held-out results on it are not independent.",

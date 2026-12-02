@@ -12,6 +12,10 @@ v0 `60589be` first · v0b `44a6ec8` · v1 `13607c5` · v2 `983e5c1` Compulsory 2
 Cases: 5 development cases used while building the repairs and **8 new cases written afterwards** on other windows
 (`stress-*`, split `stress`), never used to change the code. Two more stay in the held-out set.
 
+Correction 2026-12-02: `eval/cases.json` holds one altered held-out case of this kind, not two: `heldout-missing-file` (the landslide response is missing entirely). The other two altered held-out cases belong to stress test 1. The held-out set has three altered cases in all.
+
+Note 2026-12-02: "v4 (now)" in this file is commit `27c5c35` (28 Oct 2026), the version of that day's replay. The 14 stress cases were run again on the submitted code on 2 Dec 2026 ([`eval/results/20261202_161733_template_stress`](../../eval/results/20261202_161733_template_stress/summary.md), commit `69fc1aa`): 14 of 14 outcomes as expected. The replay through six versions was not repeated.
+
 ## Results (replay)
 
 | Failure | Cases | v0 | v0b | v1 | v2 (Compulsory 2) | v3 | v4 (now) |

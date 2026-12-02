@@ -1,9 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" font-family="Helvetica, Arial, sans-serif" font-size="12" role="img">
 <title>Agent draft outcomes in the first and second complete AI run</title>
 <rect x="0" y="0" width="760" height="430" fill="#ffffff"/>
-<defs>
-<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#ffffff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#111111" stroke-width="2"/></pattern>
-</defs>
 <line x1="80" y1="330.0" x2="730" y2="330.0" stroke="#e3e3e3"/>
 <text x="72" y="334.0" text-anchor="end" font-size="11" font-weight="normal" fill="#111111">0</text>
 <line x1="80" y1="276.0" x2="730" y2="276.0" stroke="#e3e3e3"/>
@@ -19,22 +16,22 @@
 <text x="22" y="195.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#111111" transform="rotate(-90 22 195.0)">Share of digest cases where the agent was tried (%)</text>
 <rect x="106.0" y="171.72413793103448" width="73.66666666666667" height="158.27586206896552" fill="#3a3a3a" stroke="#111111"/>
 <text x="142.83333333333334" y="165.72413793103448" text-anchor="middle" font-size="12" font-weight="bold" fill="#111111">17/29</text>
-<rect x="192.66666666666669" y="115.86206896551724" width="73.66666666666667" height="214.13793103448276" fill="url(#hatch)" stroke="#111111"/>
+<rect x="192.66666666666669" y="115.86206896551724" width="73.66666666666667" height="214.13793103448276" fill="#c4c4c4" stroke="#111111"/>
 <text x="229.50000000000003" y="109.86206896551724" text-anchor="middle" font-size="12" font-weight="bold" fill="#111111">23/29</text>
 <text x="188.33333333333331" y="350" text-anchor="middle" font-size="12" font-weight="normal" fill="#111111">Agent draft used</text>
 <rect x="322.66666666666663" y="264.82758620689657" width="73.66666666666667" height="65.17241379310344" fill="#3a3a3a" stroke="#111111"/>
 <text x="359.49999999999994" y="258.82758620689657" text-anchor="middle" font-size="12" font-weight="bold" fill="#111111">7/29</text>
-<rect x="409.3333333333333" y="181.0344827586207" width="73.66666666666667" height="148.9655172413793" fill="url(#hatch)" stroke="#111111"/>
+<rect x="409.3333333333333" y="181.0344827586207" width="73.66666666666667" height="148.9655172413793" fill="#c4c4c4" stroke="#111111"/>
 <text x="446.16666666666663" y="175.0344827586207" text-anchor="middle" font-size="12" font-weight="bold" fill="#111111">16/29</text>
 <text x="404.99999999999994" y="350" text-anchor="middle" font-size="12" font-weight="normal" fill="#111111">Accepted on first attempt</text>
 <rect x="539.3333333333333" y="218.27586206896552" width="73.66666666666667" height="111.72413793103448" fill="#3a3a3a" stroke="#111111"/>
 <text x="576.1666666666666" y="212.27586206896552" text-anchor="middle" font-size="12" font-weight="bold" fill="#111111">12/29</text>
-<rect x="625.9999999999999" y="274.1379310344828" width="73.66666666666667" height="55.86206896551724" fill="url(#hatch)" stroke="#111111"/>
+<rect x="625.9999999999999" y="274.1379310344828" width="73.66666666666667" height="55.86206896551724" fill="#c4c4c4" stroke="#111111"/>
 <text x="662.8333333333333" y="268.1379310344828" text-anchor="middle" font-size="12" font-weight="bold" fill="#111111">6/29</text>
 <text x="621.6666666666666" y="350" text-anchor="middle" font-size="12" font-weight="normal" fill="#111111">Fell back to template</text>
 <rect x="80" y="368" width="26" height="9" fill="#3a3a3a"/>
 <text x="112" y="377" text-anchor="start" font-size="11" font-weight="normal" fill="#111111">run 1, before the F22 repair (20261028_211729_claude_dev)</text>
-<rect x="80" y="384" width="26" height="9" fill="url(#hatch)" stroke="#111111"/>
+<rect x="80" y="384" width="26" height="9" fill="#c4c4c4" stroke="#111111"/>
 <text x="112" y="393" text-anchor="start" font-size="11" font-weight="normal" fill="#111111">run 2, after the F22 repair (20261028_222423_claude_dev)</text>
 <text x="10" y="410" text-anchor="start" font-size="10" font-weight="normal" fill="#444444">Source: eval/results/20261028_211729_claude_dev/results.json; eval/results/20261028_222423_claude_dev/results.json.</text>
 <text x="10" y="422" text-anchor="start" font-size="10" font-weight="normal" fill="#444444">Labels: cases / cases where a draft was attempted.</text>

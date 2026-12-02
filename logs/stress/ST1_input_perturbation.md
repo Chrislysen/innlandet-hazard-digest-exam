@@ -23,6 +23,10 @@ Cases: 4 development cases used while building the repairs (`fault-level-zero`, 
 and other fields (`stress-*` in `eval/cases.json`, split `stress`). The new cases were never used to change the code.
 Three more input cases stay in the held-out set for the final evaluation.
 
+Correction 2026-12-02: `eval/cases.json` holds two altered held-out cases of the kinds in this test, not three: `heldout-fractional-level` (a level written as 1.9) and `heldout-injection-advice` (an instruction and a look-alike link hidden in the advice text). The third altered held-out case, `heldout-missing-file`, belongs to stress test 2. The held-out set has three altered cases in all; its other seven cases are real windows.
+
+Note 2026-12-02: "v4 (now)" in this file is commit `27c5c35` (28 Oct 2026), the version of that day's replay. The 14 stress cases were run again on the submitted code on 2 Dec 2026 ([`eval/results/20261202_161733_template_stress`](../../eval/results/20261202_161733_template_stress/summary.md), commit `69fc1aa`): 14 of 14 outcomes as expected. The replay through six versions was not repeated.
+
 ## Results
 
 | Input | Cases | v0 | v0b | v1 | v2 (Compulsory 2) | v3 | v4 (now) |

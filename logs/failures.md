@@ -2,6 +2,8 @@
 
 Format: what failed -> how we noticed -> why (propagation) -> repair -> evidence it holds.
 
+Numbering note, 2026-12-02: nothing was renumbered. No entry is headed F19 (see the note under F18). F24 is the second bullet of the section "Second complete AI run", not a heading of its own. F16 stands after F17 because it was written up after the stress tests.
+
 ## F1 — "tool-less" agent was not tool-less (permission scoping) — 2026-10-28
 - **What:** `claude -p --tools ""` still exposed MCP tools (Google Drive share/trash, Docs) to the drafting agent.
 - **Noticed:** debugging an unrelated CLI failure; init event listed the tools.
@@ -143,6 +145,12 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
   must still pass). After: development sentences bad accepted 1/19 (the known meaning-level "danger is over"), good
   rejected 0/9.
 - **Limit:** a lexical screen recognises the listed forms only; it does not prove a sentence states no time or level.
+- **Note 2026-12-02 on the number F19:** no entry is headed F19. The number was used for the cost-accounting faults of the
+  second external review. `tests/test_cost_accounting.py` introduces its tests as "F19 (second external review): a cost the
+  CLI does not report usably is never treated as free", and the faults are written up under F16, in the paragraph
+  "Follow-up (2026-10-28, second external review)". The evidence from before the repair is in `logs/stress/F18_F19_before/probe.json`:
+  its `D_` entries are the cost cases, its `E_` entries are the F18 sentences, its `C_` entry is the shown-facts parser (F20).
+  `git log -S"F19" -- logs/failures.md` finds one commit (`3a7ac9e`), which added the number only as part of that folder path.
 
 ## F20 — evaluation process faults: hidden held-out runs, truncated counts, lost artifacts — 2026-10-28 (second external review)
 - **Held-out sentences executed during development runs:** `run_validator_cases()` ran every summary_v2 sentence
@@ -377,6 +385,7 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
 - **Corrected later the same day:** the cause written above was wrong. See F32.
 - **Update 2026-12-02:** the schedule did start runs by itself: 8 runs between 24 Nov and 1 Dec, one on each day, all
   completed with the outcome all clear (`logs/live/README.md`). A real phone has still not been used.
+- **Correction 2026-12-02:** the second slot was not on the default branch until 2 Dec, so it could not show whether the schedule fires twice a day. See F38.
 
 ## F32 — the map did not know its own size when "Stand here" opened, so the pin could land 340 px off — 2026-11-24
 - **Found:** by `scripts/check_map.py` on GitHub, on a commit that changed only documents: "the pin is in the middle of
@@ -529,3 +538,69 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
   (`logs/stress/ST3/after/mutations.json`). Each is the hash of the committed file with CRLF line ends (27 of 27
   checked), so hashing the file in a clone gives another value. The nine result folders from before F20 have no
   manifest.
+
+## F38 — the scheduled live run started once a day, not twice, and 9 to 19 hours after its slot — 2026-12-02
+- **What:** the README, `logs/live/README.md` and F31 said that the live workflow runs twice a day (05:17 and 14:23 UTC).
+  GitHub's own list has 8 runs started by the schedule, one a day from 24 Nov to 1 Dec 2026, created at 15:57, 15:44,
+  15:25, 15:13, 14:17, 14:21, 17:03 and 23:58 UTC. All 8 are on commit `cc52778`, all completed successfully and all ended
+  as all clear (`logs/live/F38_schedule/scheduled_runs.json`, `logs/live/README.md`). No day has a second scheduled run.
+- **Found:** on 2 Dec 2026, when the statement "scheduled twice a day" was checked against GitHub's list of runs.
+- **Cause (established):** GitHub starts scheduled workflows only from the workflow file on the default branch. GitHub's push
+  record for `main` (`logs/live/F38_schedule/main_branch_pushes.json`) shows no push to `main` between 24 Nov 08:27 UTC
+  (`cc52778`) and 2 Dec 10:17 UTC. Work went on in the branch `stand-street` in between. The commit that added the second
+  slot (`e972e51`, 24 Nov) is not in `cc52778` and reached `main` only on 2 Dec. In `cc52778` the workflow file has one
+  `cron` line (05:17 UTC); that file was changed after 23 Nov only by `e972e51`. So one slot was in force for the whole period.
+- **What the 8 runs did and did not exercise:** they ran the code of 24 Nov (`cc52778`). `git diff --stat cc52778..69fc1aa -- src/hazard`
+  lists 11 files. Of the pipeline's own modules only `__main__.py`, `config.py` and `draft.py` differ: `config.py` and
+  `draft.py` name the model for the AI backend (F36), and `__main__.py` adds a line-end message to `eval-verify` (F37).
+  The scheduled runs use the template backend, so none of the three changes was on their path. The other eight files are app and
+  evaluation modules (`api`, `app`, `avalanche`, `live`, `river`, `snow`, `evaluate`, `judge`); `fetch`, `normalize`,
+  `validate` and `pipeline` are unchanged.
+- **Not established:** why the runs were created 9 h 00 min to 18 h 41 min after the 05:17 slot. GitHub's documentation (page
+  "Events that trigger workflows", section `schedule`, read 2 Dec 2026) says: "The `schedule` event can be delayed during
+  periods of high loads of GitHub Actions workflow runs" and "If the load is sufficiently high enough, some queued jobs may
+  be dropped", and "Scheduled workflows will only run on the default branch." It gives no upper bound for a delay. Whether
+  load explains these delays is not known. GitHub's list does not say which slot a run belongs to; the 05:17 slot is the only
+  one that was in force.
+- **What was wrong in our documents:** the README and `logs/live/README.md` said twice a day, or morning and afternoon. F31
+  said that the second slot "also shows sooner whether the schedule fires at all", although that slot was not on the
+  default branch.
+- **Repair:** the documents are corrected (README, `docs/ARCHITECTURE.md`, `EXAM_PLAN.md`, the header of `logs/live/README.md`
+  and of `scripts/collect_live_runs.py`), and F31 has a correcting line. Both slots are on `main` since 2 Dec 10:17 UTC. No
+  change to code.
+- **Open:** the harness has no check that notices a scheduled run that starts late or does not start. Whether two runs a day now
+  happen has not been observed yet.
+
+## F39 — the command that runs the evaluation exits 0 when an outcome is wrong, so the test workflow could not fail on it — 2026-12-02
+- **What:** `python -m hazard eval` ends with exit code 0 whenever the evaluation runs to the end, whatever the result. A case
+  with an outcome that is not as expected, a false all-clear, a wrong fact in a digest or a digest that was published all
+  leave the code at 0. The step "Development evaluation" in `.github/workflows/tests.yml` (in the workflow since its first
+  version, `e0b50de`, 23 Nov) ran the command, ran `eval-verify` on the folder and uploaded the summary. It could fail only
+  if the command crashed or `eval-verify` found a changed file. A regression in an outcome or in a shown fact would have
+  passed the workflow unnoticed. The unit tests were the only automatic guard for it.
+- **Found:** on 2 Dec 2026, when the stress cases were added to the test workflow and the code of the command was read to
+  see how it signals a failed measure.
+- **Evidence:** `src/hazard/__main__.py` lines 54 to 58 (the `eval` branch prints the summary and `WROTE <folder>` and sets
+  nothing else) and line 90 (`return 0` at the end of `main`); `evaluate.evaluate()` (`src/hazard/evaluate.py`, ends with
+  `return out` at line 501) returns the folder and does not look at its own metrics. The command exits non-zero in only
+  three ways: an exception while it runs (`FAILED: ...`, code 1, lines 87 to 89), a kill-switch halt (code 2, lines 84 to 86;
+  an evaluation uses its own temporary KILL file), and `eval-verify` finding a changed or missing file (code 1, line 67).
+  Shown on 2 Dec 2026 in a throw-away clone: with the expected outcome of the case `real-2025-06-10` changed to a wrong one,
+  `python -m hazard eval --case real-2025-06-10` printed "Outcome as expected 0/1" and "False all-clear 1/1" and exited 0.
+- **Repair:** no change to the code, which stays as it was evaluated. The workflow step now runs both the development and the
+  stress split and reads each `summary.md`. It fails if "Outcome as expected" is not n/n (or n is 0), and if any of these
+  counts is not 0: "False all-clear (should be 0)", "Wrong, missing, extra, duplicate or mislabelled facts in digest.md
+  (should be 0)", the same for `digest.html`, and "Approved or published after the run (observed; should be 0)". The line for
+  outcomes already covers a false all-clear (an all-clear where a digest or "unable to determine" was expected is an outcome
+  that is not as expected); the other lines cover shown facts and publishing, which the outcome line does not.
+- **After:** the shell lines of the step were run by hand in Git Bash on 2 Dec 2026 against the stored summaries of the
+  development run (`20261202_154205_template_dev`) and the stress run (`20261202_161733_template_stress`), also with CRLF line
+  ends: exit 0. With "Outcome as expected" changed to 37/38, with a false all-clear count of 1/14, with 2/2023 wrong facts in
+  digest.html and with 1/14 published: exit 1 with an error line in each case. This was a test of the shell lines against
+  edited summaries, not a run on GitHub.
+- **Not covered:** the check reads these lines of the summary only. "Valid input wrongly rejected", the checker's own
+  sentence counts and the AI backend's measures are not read; the AI backend is not run by the workflow at all. A change that
+  makes `summary.md` drop or rename one of these lines makes the step fail, because an empty value counts as a failure.
+- **Open:** the command itself still exits 0 after a wrong outcome, so anyone who runs it outside the workflow, in a script
+  for example, has to read the summary. This is stated in the README. Whether the new step passes on GitHub has not been
+  observed yet.

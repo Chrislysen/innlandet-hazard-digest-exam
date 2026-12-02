@@ -1,0 +1,6 @@
+Measure,Rule or value,Where enforced
+Permission scoping,"The drafting agent is started with --tools """" --strict-mcp-config --setting-sources """" --disable-slash-commands --no-session-persistence: no tools, no MCP servers, no skills, no saved session. The scheduled workflow's token has contents: read.","draft.py: run_cli, verify_lockdown; .github/workflows/live.yml"
+Secrets management,Keys are read from the environment or from .env (git-ignored: yes). Neither workflow file references a secret.,"draft.py: claude_env, model_name; config.py: env_value"
+Cost control,"USD 0.60 per run, shared by all attempts; at most 2 attempts; a further attempt starts only with at least USD 0.02 left; each agent call is granted what is left of the cap divided by the calls still to make, as --max-budget-usd.","pipeline.py: run; draft.py: draft_claude, run_cli, verify_lockdown"
+Human-in-the-loop gate,"Nothing is approved by a run. At approval digest.md, digest.html, items.json, draft.json must equal the validated version; flagged official text needs --allow-flagged. The scheduled workflow never calls approve.","pipeline.py: approve, verify_run"
+Kill switch,After 3 consecutive failed runs the run writes the file KILL; while it exists every run halts; a person deletes it.,"pipeline.py: check_kill_switch, run"
