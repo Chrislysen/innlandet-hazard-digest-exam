@@ -1,4 +1,4 @@
-# Failure log (honest reporting — PDF 3.3: >=3 real failures and >=2 successful repairs score higher)
+# Failure log
 
 Format: what failed -> how we noticed -> why (propagation) -> repair -> evidence it holds.
 
@@ -44,7 +44,7 @@ Format: what failed -> how we noticed -> why (propagation) -> repair -> evidence
 
 ## F8 — HTML output lacked the Markdown corrections; injected official text reached final output — 2026-10-28
 - **What:** HTML had no replay banner, official text or unofficial-English label; synthetic data was not labelled; the injection text was appended verbatim to the final output after draft validation.
-- **Repair:** one label per fixture shown in both formats; official text containing a foreign link or instruction-like text is withheld and flagged (publication needs `--allow-flagged`); a final-output gate re-checks both formats. The gate itself caught a bug in my link tokenizer (it swallowed `</p`). Tests: `FinalOutputTests`.
+- **Repair:** one label per fixture shown in both formats; official text containing a foreign link or instruction-like text is withheld and flagged (publication needs `--allow-flagged`); a final-output gate re-checks both formats. The gate itself caught a bug in our link tokenizer (it swallowed `</p`). Tests: `FinalOutputTests`.
 
 ## F9 — the USD 0.25 budget applied per attempt, not per run — 2026-10-28
 - **What:** two attempts each got a fresh allowance (mocked 0.24 + 0.24 completed normally).
@@ -79,7 +79,7 @@ Format: what failed -> how we noticed -> why (propagation) -> repair -> evidence
 - **Evidence before repair:** `logs/stress/F13_F14_before/` (validator challenge set: good text rejected 3/7).
 - **Repair:** day and month numbers are also allowed without their leading zero. Invented numbers are still rejected.
 - **Proof:** `test_single_digit_day_is_not_an_invented_number`; challenge set over-rejection 0/7 after the repair.
-- **Process note:** while cleaning up I deleted the raw result folder of that first run; the copy in `logs/stress/F13_F14_before/` had been made beforehand and is the record.
+- **Process note:** the raw result folder of that first run was deleted during clean-up; the copy in `logs/stress/F13_F14_before/` had been made beforehand and is the record.
 
 ## F15 — the colour–day pairing in free text was unreliable (repaired by a contract change) — 2026-10-28 (external review, reproduced)
 - **What:** the F12 check pairs each day with the nearest preceding colour word in the same sentence. With Hamar yellow on 29 Oct and orange on 30 Oct, it accepts "Hamar has an orange flood warning. It applies on 29 October." (colour and date in different sentences) and rejects correct text where the colour follows the date ("the flood warning on 29 October is yellow, and on 30 October it is orange"), and "henholdsvis" constructions.
@@ -105,7 +105,7 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
 - **Current guard:** the person at the approval step. **Candidate:** flag official text that contains reassurance
   words ("trygt", "ingen fare", "safe") when the level is yellow or above, for the person to look at. Team to decide.
 
-## F16 — the AI agent ran out of budget on most real windows (repair prepared, not yet run)
+## F16 — the AI agent ran out of budget on most real windows (repaired; cause confirmed by a paid test) — 2026-10-28
 - **Found by:** first paid evaluation, `eval/results/20261028_193421_claude_dev/` (backend `claude`, split `dev`, total cap $3).
 - **Observed:** 13 of 38 development cases ran before the total cap stopped new cases (25 skipped). The agent produced a
   draft that passed validation on the first attempt in 3/13 cases (3, 27 and 35 date–level pairs). In the other 10
@@ -148,8 +148,8 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
 - **Held-out sentences executed during development runs:** `run_validator_cases()` ran every summary_v2 sentence
   and only then dropped the held-out ones from the summary. Every development evaluation since contract v2 therefore
   executed the 6 held-out sentences internally. Nobody looked at those results, but a strict "never executed" claim
-  is not possible for that set; a newly frozen held-out sentence set would be needed for it. I also repeated the
-  mistake once while checking the new sentences on 2026-10-28 (only development results were printed). **Repair:**
+  is not possible for that set; a newly frozen held-out sentence set would be needed for it. The mistake was also
+  repeated once while checking the new sentences on 2026-10-28 (only development results were printed). **Repair:**
   cases are selected by split before anything runs (`select_validator_cases`); spy test `SplitIsolationTests`.
 - **Held-out source window used by stress cases:** four stress cases written on 2026-10-28 were built on the held-out
   window 2025-10-10 and run, and its levels were inspected. Recorded in `eval/cases.json` (`exposure`) and flagged
@@ -190,7 +190,7 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
   development comparison runs on Haiku within a $2 total cap (Sonnet for all 38 cases was estimated at $3.70).
 
 ## F22 — the checker rejected correct Norwegian landslide terms in real agent text — 2026-10-28 (paid run)
-- **Found by:** first complete AI run, `eval/results/20261028_211729_claude_dev//` (Haiku, 38 development cases, $0.51). Safety held: outcome as
+- **Found by:** first complete AI run, `eval/results/20261028_211729_claude_dev/` (Haiku, 38 development cases, $0.51). Safety held: outcome as
   expected 38/38, wrong date–level facts shown 0/2023 in both formats, nothing approved. The agent's draft was used in
   17/29 digest cases (7 on the first attempt, 10 after one repair); 12 fell back to the template.
 - **Rejections (all attempts, 1,602 drafted entries):** 278 "does not mention the hazard (landslide)", 271 "mentions
@@ -375,6 +375,8 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
   a real phone has still not been used (`docs/PHONE_CHECK.md`). The scheduled workflow has still not started a run by
   itself; a second daily slot was added (14:23 UTC), which also shows sooner whether the schedule fires at all.
 - **Corrected later the same day:** the cause written above was wrong. See F32.
+- **Update 2026-12-02:** the schedule did start runs by itself: 8 runs between 24 Nov and 1 Dec, one on each day, all
+  completed with the outcome all clear (`logs/live/README.md`). A real phone has still not been used.
 
 ## F32 — the map did not know its own size when "Stand here" opened, so the pin could land 340 px off — 2026-11-24
 - **Found:** by `scripts/check_map.py` on GitHub, on a commit that changed only documents: "the pin is in the middle of

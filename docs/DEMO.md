@@ -1,6 +1,6 @@
 # Live demonstration (5 minutes)
 
-Draft running order. Rehearse with a timer; cut step 5 first if time is short.
+Running order for a five-minute live demonstration. The exam presentation itself was recorded as a video on 26 Nov 2026.
 
 ## Before the session
 - `python scripts/check_map.py` (expect 34 of 34 and 39 of 39): the map side of "Stand here" in a headless browser.
@@ -26,7 +26,7 @@ Draft running order. Rehearse with a timer; cut step 5 first if time is short.
 | 1:30–2:30 | `out/demo.html` | The stages: fetch, normalise with a data-quality guard, AI draft, code checker, a person approves. The agent has no tools and a hard budget; two failures fall back to the template. |
 | 2:30–3:15 | Broken feed scenario (`#s=truncated`), then injection (`#s=injection`) | A cut-off download is "unable to determine", never "all clear". Official text that contains instructions is withheld. |
 | 3:15–4:30 | `eval/results/*/summary.md`, `logs/failures.md` | Results with denominators: outcome as expected, wrong facts shown, checker misses and over-rejection, agent draft used vs. fallback, cost. One failure end to end (F22): found in a paid run, cause, repair, re-check. |
-| 4:30–5:00 | — | Limits: the checker cannot judge meaning (one bad sentence accepted); the AI-vs-template comparison and reader test are small; not an official warning service. |
+| 4:30–5:00 | — | Limits: the checker cannot judge meaning (one bad sentence accepted); the AI-vs-template comparison and the reader test have not been done; not an official warning service. |
 
 ## If something breaks
 - Map tiles do not load: `#nomap=1`; the facts, summary and links still work.

@@ -1,6 +1,6 @@
 # What changed since Compulsory 2
 
-The exam asks where the system departs from the Compulsory 2 plan. This page lists it; the reasons and the evidence per change are in [`report/material/changes_since_compulsory2.md`](../report/material/changes_since_compulsory2.md).
+The exam asks where the system departs from the Compulsory 2 plan. This page lists it.
 
 ## Findings and additions
 Compulsory 2 is frozen in the public repo at tag
@@ -33,4 +33,4 @@ Compulsory 2 is frozen in the public repo at tag
 | F25 | The checker's word screens were easy to slip past: 31,931 of 96,602 injected mechanical faults accepted | repaired for the known forms; new forms and meaning-level faults still pass (measured) |
 | F26 | The advisory AI judge flagged 37 of 100 correct texts, mostly for naming their own municipality | prompt repaired (2 of 100); it now misses more deleted advice; stays advisory |
 
-- **Phone and map view:** see below.
+- **Phone and map view** (`app/`): described in [APP.md](APP.md). Its findings, F27 to F35, are in the failure log.

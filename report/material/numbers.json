@@ -449,7 +449,7 @@
   "t6.approved_runs": {
    "value": 0,
    "source": "logs/live/runs.json",
-   "of": 8
+   "of": 16
   },
   "t6.kill_engaged_after_run": {
    "value": [
@@ -474,25 +474,34 @@
     "halted",
     "all_clear",
     "all_clear",
+    "all_clear",
+    "all_clear",
+    "all_clear",
+    "all_clear",
+    "all_clear",
+    "all_clear",
+    "all_clear",
+    "all_clear",
     "all_clear"
    ],
    "source": "logs/live/runs.json"
   },
   "t6.runs": {
-   "value": 8,
+   "value": 16,
    "source": "logs/live/runs.json"
   },
   "t6.triggers": {
    "value": {
     "push": 7,
-    "workflow_dispatch": 1
+    "workflow_dispatch": 1,
+    "schedule": 8
    },
    "source": "logs/live/runs.json",
    "detail": "no run with trigger 'schedule' is recorded"
   },
   "t6.workflow_conclusions": {
    "value": {
-    "success": 8
+    "success": 16
    },
    "source": "logs/live/runs.json"
   },
@@ -768,6 +777,6 @@
   "T3: the re-check files in logs/stress/ST3/after/ record checker_commit cfca7fc because the F25 repair of the checker was not yet committed when they were written.",
   "T3: run 1 has agent_draft_adopted denominator 29 in results.json but 28 cases with a stored agent draft in the re-check json; the reason is not stated in either file.",
   "T8: the result folder of the first paid run stores one cost per case without the measured/assumed split; logs/failures.md (F16) gives USD 0.36 measured and USD 2.50 assumed. The demonstration digests written on 2026-11-23 with the agent backend are recorded only in out/ (git-ignored) and are not in this table.",
-  "T9: the heading of F16 in logs/failures.md still reads 'repair prepared, not yet run'; later paragraphs of the same section record the paid test and the repair. F24 is logged as a bullet inside the section on the second AI run."
+  "T9: F24 is logged as a bullet inside the section on the second AI run."
  ]
 }

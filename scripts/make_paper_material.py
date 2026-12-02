@@ -295,7 +295,7 @@ def build_t2(p: Pack):
 
 
 def build_status_numbers(p: Pack):
-    """Counts that show what has NOT been done (used by rubric_evidence_map.md)."""
+    """Counts that show what has NOT been done."""
     base = ROOT / "eval" / "results"
     folders = [q for q in base.iterdir() if (q / "results.json").exists()]
     by = Counter((result(q)["meta"]["backend"], result(q)["meta"]["split"]) for q in folders)
@@ -787,8 +787,7 @@ def build_t9(p: Pack):
             "logs/failures.md (titles); stage, status and paths entered by hand in scripts/make_paper_material.py (FINDINGS) and checked for existence",
             ["Id", "What (heading in failures.md)", "Stage where it showed", "Status", "Evidence"], rows,
             "lp{0.3\\linewidth}p{0.17\\linewidth}p{0.17\\linewidth}p{0.22\\linewidth}")
-    p.notes.append("T9: the heading of F16 in logs/failures.md still reads 'repair prepared, not yet run'; later paragraphs of the "
-                   "same section record the paid test and the repair. F24 is logged as a bullet inside the section on the second AI run.")
+    p.notes.append("T9: F24 is logged as a bullet inside the section on the second AI run.")
     p.num("t9.findings_with_entry",sum(1 for f in titles if 12 <= int(f[1:]) <= 25), src,
           detail="F12 to F25; F19 has no heading of its own")
     p.num("t9.open_findings", [f for f in sorted(FINDINGS, key=lambda x: int(x[1:])) if FINDINGS[f][1].startswith("open")], src)

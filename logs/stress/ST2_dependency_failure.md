@@ -9,7 +9,7 @@ versions, identical inputs; table in [`replay/matrix.md`](replay/matrix.md)), pl
 cannot be stored as an input file (`tests/test_stress.py`, `tests/test_draft_chunks.py`). Versions:
 v0 `60589be` first · v0b `44a6ec8` · v1 `13607c5` · v2 `983e5c1` Compulsory 2 · v3 `671dbcc` · v4 `27c5c35` now.
 
-Cases: 6 development cases used while building the repairs and **8 new cases written afterwards** on other windows
+Cases: 5 development cases used while building the repairs and **8 new cases written afterwards** on other windows
 (`stress-*`, split `stress`), never used to change the code. Two more stay in the held-out set.
 
 ## Results (replay)
@@ -34,7 +34,7 @@ Correct = "unable to determine", shown to the reader as its own notice.
 - **Repair:** archived inputs record the window they were requested for (`source.json`), and every day of that window
   must be present for every municipality and hazard; without a recorded window, days must be consecutive (F13, `8bca251`).
   Live mode requires today and the next two days.
-- **Re-run:** 6/6 "unable to determine" in v4, including the 5 new cases.
+- **Re-run:** 6/6 "unable to determine" in v4, including the 4 new cases.
 
 ## Failure 2: a broken feed produced no notice at all
 - **Input:** response cut in half, response missing, valid JSON of the wrong shape, empty county list (3 development,
@@ -59,10 +59,11 @@ Correct = "unable to determine", shown to the reader as its own notice.
 
 The AI failure is not hypothetical: in the first paid evaluation 10 of 13 agent calls failed without a cost report and
 every one fell back to the template with correct facts (F16, `eval/results/20261028_193421_claude_dev/`). The repair
-(chunked calls sharing one budget) is prepared and tested with a fake CLI, but not yet run against the real one.
+(chunked calls sharing one budget) was first tested with a fake CLI; the paid runs that followed are recorded under F16
+and F22 in `logs/failures.md`.
 
 ## Limits
-- 14 replay cases (6 development, 8 new) plus 6 unit tests; counts describe this set only.
+- 13 replay cases (5 development, 8 new) plus 6 unit tests; counts describe this set only.
 - Old versions were run in replay mode; the live-mode failures (timeout, HTTP error, stale feed) are tested on the
   current version only.
 - A feed that is complete and well-formed but wrong (a plausible wrong level) cannot be detected by any of these

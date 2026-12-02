@@ -3,8 +3,9 @@
 Working repository for the exam. Compulsory 2 is frozen in the public repository
 (`Chrislysen/innlandet-hazard-digest`, tag `compulsory-2`) and is not changed here.
 
-**Deadlines:** live demonstration weeks 46–47 (9–22 Nov 2026); white paper (7–8 pages) 3 Dec 2026, 11:59, Wiseflow;
-repository tagged `exam`; at least 8 meeting reports.
+**Deliverables:** group presentation, recorded as a video on 26 Nov 2026 (the lecturer allowed a recording in place of
+the live demonstration in weeks 46–47); white paper (7–8 pages) 3 Dec 2026, 11:59, Wiseflow; repository tagged `exam`;
+at least 8 meeting reports.
 
 ## Research question
 How effectively can a staged AI workflow produce understandable Norwegian–English hazard digests while preserving
@@ -19,6 +20,8 @@ source facts and detecting incomplete warning data?
 "Easier to understand" is a hypothesis until measured. A finding that the template is as good or better is a valid result.
 
 ## Phases
+The plan as written on 28 Oct 2026. What was built, and when, is in [`docs/CHANGES.md`](docs/CHANGES.md); what was not
+done is under "Status on 2 Dec 2026" below.
 
 | When | Outcome | Done when |
 |---|---|---|
@@ -39,7 +42,8 @@ source facts and detecting incomplete warning data?
 ## Verified data sources (28 Oct 2026)
 - Warnings: NVE Varsom API (no key).
 - Flood zones: `https://kart.nve.no/enterprise/rest/services/Flomsoner2/MapServer` (no key, GeoJSON). Hamar mapped May 2025
-  (NVE report 2025/03); also Stange, Ringsaker, Lillehammer, Gjøvik, Elverum, Kongsvinger; not Otta.
+  (NVE report 2025/03); also Stange, Ringsaker, Lillehammer, Gjøvik, Elverum, Kongsvinger. This list said "not Otta"
+  until 24 Nov: NVE has calculated flood areas there in other layers of the same service (20 to 22), see F27.
 - Water level: NVE HydAPI station 2.101.0 "Hamar (Mjøsa)", parameter 1000; key in `.env` (see `.env.example`).
   Stored in **NN1954**; at Hamar NN2000 = NN1954 + 0.21 m (NVE report 3/2025, sect. 2.2). 28 Oct 2026 16:00 UTC:
   122.94 m NN1954 = 123.15 m NN2000. Aug 2023 daily peak 125.14 m NN1954 (13 Aug) = 125.35 m NN2000.
@@ -80,44 +84,19 @@ source facts and detecting incomplete warning data?
   first attempt 16/29. Its checker rows are wrong (F24, see failures.md).
 - API spend so far about $1.13 of $5 (including a $0.12 Sonnet test).
 - Held-out set: not run. Run once, at the end.
-- Automation (branch `ci`): `tests.yml` runs the tests and the template development evaluation on Linux and Windows on every push; `live.yml` runs the live pipeline daily up to the human gate and keeps the kill-switch state between days (evidence in `logs/live/`).
 
-## Where to continue (updated 23 Nov 2026)
-**Deadlines:** recording of the group presentation **Thursday 26 Nov 2026** (the lecturer allowed a recording); white
-paper (7–8 pages) 3 Dec 2026, 11:59, Wiseflow; repository tagged `exam`; at least 8 meeting reports.
-
-**Done since 28 Oct (git log):** kiosk and storm Hans replay (4 Nov); demonstration site `/stage`, `/glass`, `/replay`,
-real approved feed and NVE landslide events (23 Nov); `tests.yml` and a daily `live.yml` with the kill switch shown in
-7 demonstration runs (`logs/live/`); "Stand here" 3D view with landslide layers; mutation benchmark of the checker
-(119,134 faults; `logs/stress/ST3_*.md`) and the F25 repair; template evaluation re-run at 1fe4726 (38/38, 236 tests);
-material for the white paper in `report/material/` (`python scripts/make_paper_material.py`). Advisory AI judge tested (ST4, two prompts, neither meets the bar set in advance; F26) and run over 500 real unchanged texts (ST5: 26 flagged, **0 of 26 reviewed by a person**: `logs/stress/ST5/review_sheet.csv`, each reviewer saves `review_sheet_<name>.csv`, then `python scripts/judge_sweep.py --score`). API spend so far about $1.56 of $5. Not done: the items under
-"People" below (items 6 and 7 have candidates or evidence maps only).
-
-**Hard requirements, in this order:**
-1. **Recording by Thursday 26 Nov.** Take list in `docs/DEMO.md`; approve or reject the demo digests written on 23 Nov
-   (agent-written, local, git-ignored; one says "moderat fare for flom", read it against NVE's text first).
-2. **At least 8 meeting reports.** 1 so far. Write them as meetings happen; never reconstruct.
-3. **White paper, due 3 Dec 11:59:** LaTeX, NeurIPS preprint, 7–8 pages, written by us (agent output is not
-   acceptable as report text). Appendices: prompt logs (choose from `report/material/prompt_log_candidates.md`), raw
-   output of one full evaluation run, meeting reports. Departures from Compulsory 2 must be stated and justified.
-4. **At the end:** run the held-out set once (cases and sentences; no held-out run exists); tag `exam`; make the
-   repository public (the course requires a publicly accessible repository).
-
-**People (only Christian and Sindre can do these), points rather than pass/fail:**
-1. Agree `eval/compare/PROTOCOL.md` (a proposal). Then generate the blind sheet:
-   `python scripts/make_comparison_sheet.py eval/results/20261028_222423_claude_dev`, rate separately, score with
-   `python scripts/score_comparison.py eval/compare/20261028_222423_claude_dev`. No ratings exist.
-2. Reader test (`eval/reader_test/PROTOCOL.md`): `responses.csv` has no rows; run it or say in the paper that it was not.
-3. Sindre: label review in `eval/REVIEW.md` (`scripts/record_review.py`): 0 of 38 cases and 0 of 66 sentences so far.
-4. Decide: F17 (reassuring official text); whether held-out window 2025-10-10 stays held out (it was exposed); whether
-   the API keys pasted in the chat are rotated.
-5. Fix stale text before the tag: `README.md` says USD 0.25 per run (code: 0.60) and old review counts; `docs/DEMO.md`
-   says 133 tests (236); frozen report and this repository spell an author name differently (`changes_since_compulsory2.md`).
-6. Collect prompt-log examples (`report/material/prompt_log_candidates.md`, candidates only; confirm the wording).
-7. Reflection section for the white paper (what we would specify differently; where human judgment was needed): none
-   written. Evidence map with what is missing: `report/material/rubric_evidence_map.md`.
-
-**Feedback from the presentation** (including any failure seen on the recording) must be addressed in the white paper.
+## Status on 2 Dec 2026
+- **Presentation:** recorded as a video on 26 Nov 2026.
+- **Built since 28 Oct:** listed in [`docs/CHANGES.md`](docs/CHANGES.md) and the README; the failure log runs to F35.
+- **Automation:** `tests.yml` runs the tests and the template development evaluation on Linux and Windows on every
+  push; `live.yml` runs the live pipeline on a schedule up to the human gate and keeps the kill-switch state between
+  days. `logs/live/` lists 16 runs, 8 of them started by the schedule (24 Nov to 1 Dec).
+- **Not done:** the held-out run (once, at the end); the AI-versus-template ratings (`eval/compare/PROTOCOL.md` is a
+  proposal, no ratings exist); the reader test (`eval/reader_test/`, no participants); the second-author label review
+  (`eval/REVIEW.md`, 0 of 52 cases and 0 of 66 sentences); a person's review of the 26 texts the advisory judge flagged
+  (ST5, `logs/stress/ST5/review_sheet.csv`); the check on a real phone (`docs/PHONE_CHECK.md`).
+- **Open decisions:** F17 (reassuring official text is shown unaltered; the person at approval is the guard); whether
+  held-out window 2025-10-10 still counts as held out (it was used by stress cases, which is recorded).
 
 ## Open questions
 1. ~~Height datum~~ resolved: NN1954 + 0.21 m.

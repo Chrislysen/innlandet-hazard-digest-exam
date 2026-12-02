@@ -125,7 +125,8 @@ node --test tests/js/*.test.mjs                 # 342 tests of the app's logic (
 Each run writes `out/run_*/` with `items.json`, `draft.json`, `digest.md`, `digest.html` and `log.json` (attempts,
 checker problems, measured and assumed cost, fallback). Optional settings in the git-ignored `.env` (see
 `.env.example`): `ANTHROPIC_API_KEY` bills the AI backend to an API account instead of the Claude login;
-`HAZARD_CLAUDE_MODEL` picks the model; `NVE_HYDAPI_KEY` is only needed by `scripts/fetch_map_data.py`.
+`HAZARD_CLAUDE_MODEL` picks the model; `NVE_HYDAPI_KEY` is only needed for NVE's water-level and river data
+(`scripts/fetch_map_data.py`, `scripts/fetch_river_stations.py` and the river lookup in `src/hazard/river.py`).
 
 ## Safe operation
 - **No tools for the agent:** `--tools "" --strict-mcp-config --setting-sources ""`; only the harness reads files and
@@ -146,13 +147,15 @@ checker problems, measured and assumed cost, fallback). Optional settings in the
 - **Secrets:** none in the repository; `.env` is git-ignored.
 
 ## Limits and what is next
-- Not yet measured: whether the AI text is more useful than the template. The blind rating protocol is fixed
-  ([`eval/compare/PROTOCOL.md`](eval/compare/PROTOCOL.md)); no ratings yet. The reader test has no participants yet.
+- Not yet measured: whether the AI text is more useful than the template. A blind rating protocol is proposed
+  ([`eval/compare/PROTOCOL.md`](eval/compare/PROTOCOL.md)) but not yet agreed; no ratings yet. The reader test has no
+  participants yet.
 - The held-out set (cases and sentences) has not been run; it is run once, at the end. One held-out window was used by
   stress cases, and the held-out sentences were seen during the F25 repair (both recorded), so it is a weaker unseen
   measure than planned.
-- Expected outcomes and sentence labels were written by the team and still need a second review: 0 of 38 cases and
-  0 of 66 sentences so far ([`eval/REVIEW.md`](eval/REVIEW.md), recorded with `scripts/record_review.py`).
+- Expected outcomes and sentence labels were written by the team and still need a second review: 0 of 52 cases
+  (38 development, 14 stress) and 0 of 66 sentences so far ([`eval/REVIEW.md`](eval/REVIEW.md), recorded with
+  `scripts/record_review.py`).
 - The checker is a lexical screen. It catches the injected faults it was repaired for, about 6 in 10 of new forms, and
   none of the meaning-level faults (F25); the human gate is the safeguard.
 - Not tested on a real phone ([`docs/PHONE_CHECK.md`](docs/PHONE_CHECK.md) is the list for doing it). The map has a

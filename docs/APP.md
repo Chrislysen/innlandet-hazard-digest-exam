@@ -205,7 +205,7 @@ How it was checked: municipality, inside or outside an area, and distance agree 
 calculation for 85 points and 595 checks, covering both sets of zones
 ([`logs/standpoint_check.md`](../logs/standpoint_check.md)); the building test agrees with the plain point-in-polygon test
 on NVE's stored zones (`tests/js/wet.test.mjs`); the panel itself is run without a browser against the bundled data, through
-every feed state (`tests/js/standui.test.mjs`). Three faults found while making it general are in the failure log:
+every feed state (`tests/js/standui.test.mjs`). Four faults found while making it general are in the failure log:
 missing NVE layers at Otta (F27), landslides missing in the west (F28), a 3D view that broke on high ground (F29) and a
 verdict that ignored the smaller floods' areas (F30). The panel's own work is timed with `scripts/time_panel.mjs`.
 How smoothly the street view follows the mouse is measured with `node scripts/measure_map_motion.mjs` on the computer's

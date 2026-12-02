@@ -1,4 +1,6 @@
-# Battle plan — Innlandet Hazard Digest (KIUA-2003)
+# Plan for Compulsory 2: Innlandet Hazard Digest (KIUA-2003)
+
+Written for Compulsory 2 (28 Oct 2026) and kept as a record of that stage. The exam plan is [`EXAM_PLAN.md`](EXAM_PLAN.md).
 
 **Problem:** Natural-hazard warnings (flood, landslide) for Innlandet are published as machine-readable
 data by NVE/Varsom, written for specialists. NVE also publishes English texts, but they can differ from the Norwegian ones. Nothing
@@ -18,7 +20,7 @@ against the source (it cannot judge sentence meaning) -> human reads and approve
 
 If stage 2 finds nothing to warn about, stage 3 is skipped (deterministic all-clear): saves cost, removes a failure mode.
 
-## Compulsory 2 checklist (PDF section 2) — tick only when really done
+## Compulsory 2 checklist (PDF section 2)
 ### Report (3-4 pages, English, NeurIPS preprint template, `\usepackage[preprint]{neurips_2025}`, no checklist section)
 - [x] Problem description (need, who, what the workflow produces)
 - [x] Definition of success (checkable)
@@ -47,17 +49,17 @@ If stage 2 finds nothing to warn about, stage 3 is skipped (deterministic all-cl
 ## Built in from day 1 for the exam (PDF section 3)
 - Safe operation: tool-less agent, budget cap, secrets only via env, kill switch (`KILL` file + failure streak), human gate.
 - Stress tests (pick 2): **input perturbation** (prompt injection in warning text) + **dependency failure** (API outage / bad data).
-- Honest failure log: `logs/failures.md` (F1-F10 so far, all repaired) and `logs/successes.md`; target for the exam is >=3 real failures and >=2 repairs, we already have more.
+- Failure log: `logs/failures.md` (F1-F10 on 28 Oct, all repaired) and `logs/successes.md`.
 - Meeting reports: `logs/meetings/` — need >=8 by the exam. Prompt logs: `logs/prompts.md`.
 
 ## Schedule (working backwards)
-- Compulsory 2 deadline: 30 Oct 2026 12:00 (a Friday; **confirm on Canvas**, not in the PDF)
+- Compulsory 2 deadline: 30 Oct 2026 12:00
 - Weeks 46-47 (9-22 Nov 2026): live demo — rehearse one week before
 - 3 Dec 2026 11:59: white paper via Wiseflow, repo tagged `exam`
 - After C2: eval harness + test set -> stress tests + repairs -> safe-operation evidence -> white paper
 
 ## Exam: map view (verified data sources, 2026-10-28)
-- NVE flood zones: `https://kart.nve.no/enterprise/rest/services/Flomsoner2/MapServer` (no key, GeoJSON). Hamar mapped May 2025 (20/200/1000-year, with and without climate allowance; NVE report 2025/03). Also Stange, Ringsaker, Lillehammer, Gjøvik, Elverum, Kongsvinger. Not Otta.
+- NVE flood zones: `https://kart.nve.no/enterprise/rest/services/Flomsoner2/MapServer` (no key, GeoJSON). Hamar mapped May 2025 (20/200/1000-year, with and without climate allowance; NVE report 2025/03). Also Stange, Ringsaker, Lillehammer, Gjøvik, Elverum, Kongsvinger. Not Otta (corrected on 24 Nov: NVE has calculated flood areas there in other layers, see F27 in `logs/failures.md`).
 - Mjøsa water level: NVE HydAPI station 2.101.0 "Hamar (Mjøsa)", parameter 1000 (key in `.env`). 28 Oct 2026 16:00 UTC: 122.94 m; Aug 2023 daily peak 125.14 m (13 Aug). Height datum of HydAPI vs flood zones (NN2000) still to confirm.
 - Terrain: Terrarium elevation tiles (no key). Base map: Kartverket topo WMTS cache (no key).
 - Open: NVE's official mapping from warning level to return period is NOT yet confirmed; do not link warning colours to flood zones until it is.
