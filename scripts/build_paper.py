@@ -5,6 +5,8 @@ Then prints
   - errors,
   - undefined references and citations,
   - overfull hboxes wider than 2 pt, with file and line numbers,
+  - commands in the sources that lost their backslash to a control character (a tab followed by "exttt" typesets the
+    word "exttt" and gives no LaTeX error),
   - the page on which the main text ends (the label end:maintext in main.tex) and how far down the text area of that
     page it ends, and whether that meets "no fewer than seven and no more than eight pages" of main text,
   - the total number of pages.
@@ -12,7 +14,8 @@ Then prints
 The position on the page is measured with \\pdfsavepos in main.tex (marktextend), which writes one line to main.aux.
 Text floats that sit at the bottom of the same page are not part of that position.
 
-Exit code 1 on any error or undefined reference. The length verdict is printed but does not change the exit code.
+Exit code 1 on any error, undefined reference or damaged command. The length verdict is printed but does not change the
+exit code.
 
   python scripts/build_paper.py [--keep-aux]
 
@@ -34,6 +37,13 @@ OVERFULL_MIN_PT = 2.0
 MAIN_TEXT_LAST_PAGE = 8   # the main text must end on this page: at least seven full pages, at most eight
 LATEX_ARGS = ["-interaction=nonstopmode", "-halt-on-error", "--max-print-line=1000"]
 TIMEOUT_S = 600
+# A control character that never belongs in a source; a tab or carriage return directly before the rest of a command
+# name; a line that starts with the rest of a command whose backslash-n became a line break.
+DAMAGED = re.compile(
+    rb"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]"
+    rb"|[\t\r](?=exttt|extbf|extit|extsc|extsuperscript|extwidth|abularnewline|oprule|imes\b|ef\{|ule\b|aggedright"
+    rb"|enewcommand)"
+    rb"|^(?:oindent|ewline|ewpage|ewcommand|ormalsize|ocite)\b", re.M)
 
 
 def run(cmd: list[str]) -> tuple[int, str]:
@@ -65,6 +75,31 @@ def sources_cite() -> bool:
         except OSError:
             pass
     return False
+
+
+def damaged_commands(files=None) -> list[str]:
+    """Places in the sources where a command lost its backslash to a control character."""
+    if files is None:
+        files = [REPORT / f"{MAIN}.tex", REPORT / "references.bib", *REPORT.glob("sections/*.tex"),
+                 *REPORT.glob("appendix/*.tex"), *REPORT.glob("appendix_written/*.tex"), *REPORT.glob("floats/*.tex"),
+                 *REPORT.glob("material/tables/*.tex")]
+    found = []
+    for f in sorted(files):
+        try:
+            data = f.read_bytes()
+        except OSError:
+            continue
+        for m in DAMAGED.finditer(data):
+            line = data.count(b"\n", 0, m.start()) + 1
+            text = data[m.start():m.start() + 24].decode("utf-8", errors="replace").split("\n")[0]
+            text = "".join({"\t": "<TAB>", "\r": "<CR>"}.get(c, c if c.isprintable() else f"<0x{ord(c):02x}>")
+                           for c in text)
+            try:
+                name = f.relative_to(ROOT).as_posix()
+            except ValueError:
+                name = str(f)
+            found.append(f"{name} line {line}: {text}")
+    return found
 
 
 def to_pt(s: str) -> float:
@@ -200,6 +235,10 @@ def main(argv=None) -> int:
     print(f"overfull hboxes above {OVERFULL_MIN_PT:g} pt: {len(info['overfull'])}")
     for f, where, pt, snippet in info["overfull"]:
         print(f"  {f} {where}: {pt:g} pt too wide   {snippet}")
+    damaged = damaged_commands()
+    print(f"commands that lost their backslash: {len(damaged)}")
+    for d in damaged:
+        print("  " + d)
 
     length_ok = False
     if end is None:
@@ -215,8 +254,8 @@ def main(argv=None) -> int:
         print("  (floats at the bottom of that page are not counted in the percentage)")
     print(f"total pages: {info['pages'] if info['pages'] is not None else 'unknown'}")
 
-    ok = not (failed or errors or info["undefined"])
-    if not (failed or errors or info["undefined"]):
+    ok = not (failed or errors or info["undefined"] or damaged)
+    if ok:
         if not args.keep_aux:
             clean()
     else:
