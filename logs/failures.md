@@ -699,3 +699,23 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
   from `municipality` (`app/js/main.js`), so the export of the older run would have coloured Gran and called it Hamar;
   such a run is no longer exported. Whether other fields of the feed that identify a place can disagree with each other
   has not been looked at.
+- **Second part (3 Dec 2026, after commit `1ba5b74`): an id the list does not have passed when it had no name.** The
+  repair above says that an id the list does not have is refused. In commit `1ba5b74` that held only for an entry with
+  a name. `pipeline.wrong_names` asked whether the list's name for the id differed from the name in the feed; for an
+  unknown id whose entry had no key "Name", or null, both were `None`, and the entry passed.
+  Shown with the real all-green window `data/cases/real/2025-06-10` (all 46 municipalities, both hazards, every level
+  green) and one more entry in the flood file under the id 3499, which no municipality has
+  (`scripts/unknown_id_case.py`, record `logs/stress/F41/unknown_id/before.json`). With a name ("Nyby") the run ended as
+  "unable to determine". With the name missing or null it reported an all-clear and waited for approval. With a
+  yellow day on that entry no digest was made in any of the three forms, but only two ended with the notice: a null
+  name ended as `failed` after one draft call.
+  Repair: `wrong_names` refuses an id the list does not have whatever its name is. `check_data_quality` and
+  `verify_run` both use it, so approval and export refuse an older run with such an item too.
+  After it (`after.json`): all six altered inputs end as "unable to determine" with no draft call, and the unaltered
+  window is still an all-clear that waits for approval. `UnknownIdTests` in `tests/test_name_id.py` has 9 tests; 6 of
+  them fail when the first version of the check is put back. The whole suite: 680 tests, 3 skipped; 342 JavaScript
+  tests. Development and stress evaluation run again in a fresh clone: 38 of 38 and 14 of 14, 0 false all-clears, 0
+  wrong of 2,023 and of 53 shown facts in each file.
+  Left as it is: a warning without the key "Name" stops the normaliser, so the reason on the notice is only the name
+  of the missing key. No stored input under `data/` has an id outside the list (a test checks this), and the live feed
+  read on 3 Dec had the 46 ids of the list.

@@ -76,6 +76,42 @@ stored evaluations of 2 Dec (`eval/results/20261202_154205_template_dev` and `20
 case file, sentence file and context, the same counts, and for every case the same outcome and the same facts shown in
 both files. The held-out split and the AI backend were not run.
 
+## Second part: an id the list does not have, with and without a name
+
+The first version of the input check (commit `1ba5b74`) refused an id that the reference list does not have only when
+the entry had a name. Without the key "Name", or with null, the entry passed. Records:
+[`unknown_id/before.json`](unknown_id/before.json), made on commit `1ba5b74` with no change to a tracked file, and
+[`unknown_id/after.json`](unknown_id/after.json), made on the repaired code before it was committed.
+
+The inputs are built in a temporary folder by `scripts/unknown_id_case.py` from the real all-green window
+`data/cases/real/2025-06-10`: all 46 municipalities, both hazards, three days, every level green. The altered inputs
+have one more municipality entry in `flood.json` under the id 3499, which no municipality has, with a copy of Hamar's
+three days. Template backend, no network, no model call, nothing written to `out/`.
+
+    python scripts/unknown_id_case.py logs/stress/F41/unknown_id/after.json
+
+| Input | Commit `1ba5b74` | Repaired code |
+|---|---|---|
+| The window as stored | all-clear, waiting for approval | the same |
+| Extra entry green, name "Nyby" | "unable to determine" | the same |
+| Extra entry green, no key "Name" | all-clear, waiting for approval | "unable to determine", reason "3499 named None, id not in the list" |
+| Extra entry green, name null | all-clear, waiting for approval | "unable to determine", the same reason |
+| Extra entry with a yellow day, name "Nyby" | "unable to determine" | the same |
+| Extra entry with a yellow day, no key "Name" | "unable to determine", reason `'Name'` (the normaliser stops at the missing key) | the same |
+| Extra entry with a yellow day, name null | `failed` after one draft call, no digest and no notice | "unable to determine", no draft call |
+
+On the repaired code no draft is asked for in any of the six altered inputs. `pipeline.verify_run` uses the same
+function, so approval and the app export refuse an older run that holds an item under an unknown id without a name.
+
+| What (3 Dec 2026, Windows 11, Python 3.14.2) | Result |
+|---|---|
+| `tests/test_name_id.py`, `UnknownIdTests` | 9 tests; 6 of them fail when the first version of the check is put back |
+| `python -m unittest discover -s tests` | 680 tests, OK, 3 skipped |
+| `node --test tests/js/*.test.mjs` | 342 passed, 0 failed |
+| Development and stress evaluation, template backend, in a fresh clone as the workflow runs them | 38/38 and 14/14; false all-clear 0/36 and 0/14; wrong facts 0/2023 and 0/53 in each file |
+
+These two evaluations were not stored; the folders in `evaluations/` are those of the first part.
+
 ## What this does not show
 
 - The input check and the evaluator read the same list, `data/reference/innlandet_municipalities.json`. A wrong list

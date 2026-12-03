@@ -194,6 +194,9 @@ under the heading "Hamar", and the evaluation counted 4 of 4 facts as correct in
 name that does not belong to its id, the evaluation matches a heading to an id with the reference list (on the older
 output it counts 1 of 4 correct and 7 errors per file), and approval and export refuse the older digest. The development
 and stress evaluations, run again, gave the same counts: [`logs/stress/F41/`](logs/stress/F41/README.md).
+A second test the same day, with all 46 municipalities green and one more entry under an id that the list does not
+have, showed that the first version of the check (commit `1ba5b74`) let that entry pass when it had no name or null,
+and reported an all-clear. An id outside the list is now refused with or without a name.
 
 ## The app in short
 The first screen asks "Where are you?" and answers for that spot: the warning for the municipality (also one that starts on
@@ -273,10 +276,10 @@ writes another result folder and, with `--backend claude`, costs money.
 
 The tests:
 ```
-python -m unittest discover -s tests -v         # 671 tests
+python -m unittest discover -s tests -v         # 680 tests
 node --test tests/js/*.test.mjs                 # 342 tests of the app's logic (geometry, saved places, weather, snow, river, avalanche, the install worker, panel, layers)
 ```
-What is skipped depends on what is installed. Counts on 3 Dec 2026 with shapely, Pillow, PyMuPDF and Node.js installed: unittest reported 671 tests, the skipped ones included. In a clean clone without `.env`, 3 were skipped: the browser check (`test_map_check.BrowserTests`, needs `HAZARD_MAP_CHECK=1` and Chrome), the live lockdown test (`test_pipeline.AgentLockdownTests`, needs `RUN_LIVE_TESTS=1` and the `claude` CLI, costs a few cents) and `test_river_data.RiverStationsFileTests.test_the_key_is_not_in_the_file` (needs a `.env` with `NVE_HYDAPI_KEY`). On a machine that has that key, 2 are skipped. Without shapely the map-data and places-data tests are skipped as well (`tests/test_map_data.py`, `tests/test_places_data.py`), without Pillow `test_install` skips the maskable-icon test, without PyMuPDF `test_paper_material` skips `test_svg_figures_convert_to_vector_pdf`, and without Node.js the `test_compare` test that calls it. In a shallow clone `test_mutation` skips two tests that need an older commit, so clone with the full history.
+What is skipped depends on what is installed. Counts on 3 Dec 2026 with shapely, Pillow, PyMuPDF and Node.js installed: unittest reported 680 tests, the skipped ones included. In a clean clone without `.env`, 3 were skipped: the browser check (`test_map_check.BrowserTests`, needs `HAZARD_MAP_CHECK=1` and Chrome), the live lockdown test (`test_pipeline.AgentLockdownTests`, needs `RUN_LIVE_TESTS=1` and the `claude` CLI, costs a few cents) and `test_river_data.RiverStationsFileTests.test_the_key_is_not_in_the_file` (needs a `.env` with `NVE_HYDAPI_KEY`). On a machine that has that key, 2 are skipped. Without shapely the map-data and places-data tests are skipped as well (`tests/test_map_data.py`, `tests/test_places_data.py`), without Pillow `test_install` skips the maskable-icon test, without PyMuPDF `test_paper_material` skips `test_svg_figures_convert_to_vector_pdf`, and without Node.js the `test_compare` test that calls it. In a shallow clone `test_mutation` skips two tests that need an older commit, so clone with the full history.
 
 Optional, each for one purpose only:
 - Node.js 18 or newer: the JavaScript tests (`node --test`) and the Python tests that call Node.

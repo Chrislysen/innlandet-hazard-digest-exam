@@ -1,0 +1,147 @@
+{
+ "meta": {
+  "started": "2026-12-03T07:02:57",
+  "git_commit": "1ba5b74008a4b87a34cc3833eb01c997ddb65c57",
+  "tracked_files_changed": true,
+  "python": "3.14.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "backend": "template",
+  "command": "python scripts/unknown_id_case.py logs/stress/F41/unknown_id/after.json",
+  "base": "data/cases/real/2025-06-10",
+  "municipalities_in_the_list": 46,
+  "hazard_file_changed": "flood.json",
+  "unknown_id": "3499",
+  "entry_copied": "3403",
+  "name_when_present": "Nyby"
+ },
+ "cases": [
+  {
+   "input": "clean",
+   "extra_entry": null,
+   "outcome": "all_clear",
+   "status": "pending_approval",
+   "ok": true,
+   "raised": null,
+   "reason": null,
+   "draft_calls": 0,
+   "attempts_logged": 0,
+   "items_json_written": true,
+   "digest_md_shows": "all clear",
+   "digest_html_shows": "all clear"
+  },
+  {
+   "input": "green_name_present",
+   "extra_entry": {
+    "id": "3499",
+    "name": "present",
+    "middle_day_level": 1,
+    "flood_json_sha256": "21b1a3f3b94828f5cf8f52ebec101e8857ab56e42ad5c3cbba54f4fa742209b2"
+   },
+   "outcome": "unable_to_determine",
+   "status": "failed",
+   "ok": false,
+   "raised": "DataQualityError",
+   "reason": "flood: municipality id and name do not match the reference list (1): 3499 named 'Nyby', id not in the list (incomplete data is not 'all clear')",
+   "draft_calls": 0,
+   "attempts_logged": 0,
+   "items_json_written": false,
+   "digest_md_shows": "unable to determine",
+   "digest_html_shows": "unable to determine"
+  },
+  {
+   "input": "green_name_missing",
+   "extra_entry": {
+    "id": "3499",
+    "name": "missing",
+    "middle_day_level": 1,
+    "flood_json_sha256": "6a20c702220ed830183a9e9cb56c465e6b5b8c7d41963966f7d946cd88117b0b"
+   },
+   "outcome": "unable_to_determine",
+   "status": "failed",
+   "ok": false,
+   "raised": "DataQualityError",
+   "reason": "flood: municipality id and name do not match the reference list (1): 3499 named None, id not in the list (incomplete data is not 'all clear')",
+   "draft_calls": 0,
+   "attempts_logged": 0,
+   "items_json_written": false,
+   "digest_md_shows": "unable to determine",
+   "digest_html_shows": "unable to determine"
+  },
+  {
+   "input": "green_name_null",
+   "extra_entry": {
+    "id": "3499",
+    "name": "null",
+    "middle_day_level": 1,
+    "flood_json_sha256": "a03306634d1d6cdbea3c119972fd2c55ad9c649f7c8fbb33313058fcf809e705"
+   },
+   "outcome": "unable_to_determine",
+   "status": "failed",
+   "ok": false,
+   "raised": "DataQualityError",
+   "reason": "flood: municipality id and name do not match the reference list (1): 3499 named None, id not in the list (incomplete data is not 'all clear')",
+   "draft_calls": 0,
+   "attempts_logged": 0,
+   "items_json_written": false,
+   "digest_md_shows": "unable to determine",
+   "digest_html_shows": "unable to determine"
+  },
+  {
+   "input": "yellow_name_present",
+   "extra_entry": {
+    "id": "3499",
+    "name": "present",
+    "middle_day_level": 2,
+    "flood_json_sha256": "6996afa7ce8b77bb249c8d4162a49e072f94a1d1dbabd09775241a5fafcc7da7"
+   },
+   "outcome": "unable_to_determine",
+   "status": "failed",
+   "ok": false,
+   "raised": "DataQualityError",
+   "reason": "flood: municipality id and name do not match the reference list (1): 3499 named 'Nyby', id not in the list (incomplete data is not 'all clear')",
+   "draft_calls": 0,
+   "attempts_logged": 0,
+   "items_json_written": false,
+   "digest_md_shows": "unable to determine",
+   "digest_html_shows": "unable to determine"
+  },
+  {
+   "input": "yellow_name_missing",
+   "extra_entry": {
+    "id": "3499",
+    "name": "missing",
+    "middle_day_level": 2,
+    "flood_json_sha256": "349b8a3e1be9af93bdeee5293e3abce78222b411344693d6664d3c3c550e793a"
+   },
+   "outcome": "unable_to_determine",
+   "status": "failed",
+   "ok": false,
+   "raised": "KeyError",
+   "reason": "'Name'",
+   "draft_calls": 0,
+   "attempts_logged": 0,
+   "items_json_written": false,
+   "digest_md_shows": "unable to determine",
+   "digest_html_shows": "unable to determine"
+  },
+  {
+   "input": "yellow_name_null",
+   "extra_entry": {
+    "id": "3499",
+    "name": "null",
+    "middle_day_level": 2,
+    "flood_json_sha256": "d7651025d0878f20feaa8e298e60abd89660adfb45c6c50d46615de76c041209"
+   },
+   "outcome": "unable_to_determine",
+   "status": "failed",
+   "ok": false,
+   "raised": "DataQualityError",
+   "reason": "flood: municipality id and name do not match the reference list (1): 3499 named None, id not in the list (incomplete data is not 'all clear')",
+   "draft_calls": 0,
+   "attempts_logged": 0,
+   "items_json_written": false,
+   "digest_md_shows": "unable to determine",
+   "digest_html_shows": "unable to determine"
+  }
+ ]
+}

@@ -4,7 +4,11 @@ The stored input logs/stress/F41/input is the case data/cases/real/2025-10-03 wi
 names municipality 3446 "Hamar" instead of "Gran". logs/stress/F41/before holds what the code before the repair made
 of it: a digest with Gran's three flood days under the heading "Hamar", which the evaluator counted as correct and
 which could be approved and exported. These tests keep the three repairs in place: the input check, the evaluator's
-reading of a heading, and the integrity check that approval and the app export share."""
+reading of a heading, and the integrity check that approval and the app export share.
+
+Second part (UnknownIdTests): an id that the reference list does not have must be refused whether its name is present,
+missing or null. The first version of the check let such an entry pass when it had no name, and a feed with all 46
+municipalities green and one such entry was reported as an all-clear (logs/stress/F41/unknown_id/before.json)."""
 import copy
 import json
 import sys
@@ -16,8 +20,10 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 from hazard import app, config, draft, evaluate, fetch, normalize, pipeline  # noqa: E402
+import unknown_id_case  # noqa: E402
 
 F41 = ROOT / "logs" / "stress" / "F41"
 INPUT = F41 / "input"
@@ -25,6 +31,9 @@ BEFORE = F41 / "before"
 ORIGINAL = ROOT / "data" / "cases" / "real" / "2025-10-03"
 WINDOW = ["2025-10-03", "2025-10-05"]
 REASON = "3446 named 'Hamar', expected 'Gran'"
+GREEN = ROOT / "data" / "cases" / "real" / "2025-06-10"  # a real window: all 46 municipalities green, both hazards
+UNKNOWN = F41 / "unknown_id"
+NOT_IN_LIST = "3499 named {}, id not in the list"
 
 
 def leaves(a, b, path=""):
@@ -264,6 +273,151 @@ class ApprovalAndExportTests(Sandbox):
         feed = app.export_run(run)
         self.assertEqual([(w["municipality_id"], w["municipality"]) for w in feed["warnings"]],
                          [("3446", "Gran"), ("3449", "Sør-Aurdal")])
+
+
+class UnknownIdTests(Sandbox):
+    """An id that the reference list does not have is refused whether its name is present, missing or null.
+
+    The feed is the real window of 10 to 12 June 2025, in which all 46 municipalities are green for both hazards, with
+    one more municipality entry under the id 3499, which no municipality has (scripts/unknown_id_case.py builds it).
+    `seen` holds what one run of the template backend made of each input."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.raw = fetch.load_dir(GREEN)
+        cls.seen = {c["input"]: c for c in unknown_id_case.observe_all()}
+
+    def test_the_window_holds_all_46_municipalities_and_every_level_is_green(self):
+        expected = config.expected_municipalities()
+        self.assertEqual(len(expected), 46)
+        self.assertNotIn(unknown_id_case.UNKNOWN_ID, expected)
+        self.assertNotIn(unknown_id_case.NAME, expected.values())
+        for hazard in config.HAZARDS:
+            munis = innlandet(self.raw, hazard)["MunicipalityList"]
+            self.assertEqual(sorted(m["Id"] for m in munis), sorted(expected), hazard)
+            self.assertEqual({w["ActivityLevel"] for m in munis for w in m["WarningList"]}, {"1"}, hazard)
+
+    def test_the_extra_entry_is_the_only_change_to_the_feed(self):
+        for name, level in (("present", "1"), ("missing", "1"), ("null", "1"), ("null", "2")):
+            raw = unknown_id_case.with_unknown_id(self.raw, name, level)
+            with self.subTest(name=name, level=level):
+                self.assertEqual(raw["landslide"], self.raw["landslide"])
+                munis = innlandet(raw, "flood")["MunicipalityList"]
+                self.assertEqual(munis[:-1], innlandet(self.raw, "flood")["MunicipalityList"])  # the 46, untouched
+                extra = munis[-1]
+                self.assertEqual(extra["Id"], "3499")
+                self.assertEqual(extra.get("Name", "no key"), {"present": "Nyby", "missing": "no key", "null": None}[name])
+                self.assertEqual([w["ActivityLevel"] for w in extra["WarningList"]], ["1", level, "1"])
+
+    def test_the_clean_feed_is_still_an_all_clear_that_waits_for_approval(self):
+        c = self.seen["clean"]
+        self.assertEqual((c["outcome"], c["status"], c["ok"], c["raised"]), ("all_clear", "pending_approval", True, None))
+        self.assertEqual((c["digest_md_shows"], c["digest_html_shows"]), ("all clear", "all clear"))
+        run = pipeline.run("template", GREEN)  # once more here, to read the text itself
+        md = (run / "digest.md").read_text(encoding="utf-8")
+        self.assertIn(unknown_id_case.ALL_CLEAR + " for 2025-06-10 – 2025-06-12.", md)
+        self.assertIn("Status: PENDING HUMAN APPROVAL.", md)
+        self.assertEqual(json.loads((run / "items.json").read_text(encoding="utf-8")), [])
+
+    def test_an_unknown_id_is_refused_whether_its_name_is_present_missing_or_null(self):
+        for name, shown in (("present", "'Nyby'"), ("missing", "None"), ("null", "None")):
+            c = self.seen[f"green_name_{name}"]
+            with self.subTest(name=name):
+                self.assertEqual((c["outcome"], c["status"], c["ok"], c["raised"]),
+                                 ("unable_to_determine", "failed", False, "DataQualityError"))
+                self.assertIn(NOT_IN_LIST.format(shown), c["reason"])
+                # before drafting: no draft was asked for, none is logged, and no items were written for one
+                self.assertEqual((c["draft_calls"], c["attempts_logged"], c["items_json_written"]), (0, 0, False))
+                self.assertEqual((c["digest_md_shows"], c["digest_html_shows"]), ("unable to determine",) * 2)
+
+    def test_a_warning_under_an_unknown_id_is_refused_before_drafting(self):
+        for name in ("present", "missing", "null"):
+            c = self.seen[f"yellow_name_{name}"]
+            with self.subTest(name=name):
+                self.assertEqual((c["outcome"], c["status"], c["ok"]), ("unable_to_determine", "failed", False))
+                self.assertEqual((c["draft_calls"], c["attempts_logged"], c["items_json_written"]), (0, 0, False))
+                self.assertEqual((c["digest_md_shows"], c["digest_html_shows"]), ("unable to determine",) * 2)
+        for name, shown in (("present", "'Nyby'"), ("null", "None")):
+            self.assertIn(NOT_IN_LIST.format(shown), self.seen[f"yellow_name_{name}"]["reason"])
+        # a warning without the key "Name" stops the normaliser, which needs the name for the heading: the same outcome
+        self.assertEqual(self.seen["yellow_name_missing"]["raised"], "KeyError")
+
+    def test_the_notice_gives_the_reason_and_is_not_an_all_clear(self):
+        source = self.tmp / "input"
+        unknown_id_case.write_input(source, unknown_id_case.with_unknown_id(self.raw, "null"))
+        with self.assertRaisesRegex(pipeline.DataQualityError, NOT_IN_LIST.format("None")):
+            pipeline.run("template", source)
+        run = next(config.OUT_DIR.glob("run_*"))
+        self.assertFalse((run / "items.json").exists() or (run / "draft.json").exists() or (run / "attempts").exists())
+        md = (run / "digest.md").read_text(encoding="utf-8")
+        self.assertIn("Reason: flood: municipality id and name do not match the reference list (1): "
+                      + NOT_IN_LIST.format("None"), md)
+        self.assertIn("EXPERIMENT F41, not NVE's data as published", md)
+        for name in ("digest.md", "digest.html"):
+            text = (run / name).read_text(encoding="utf-8")
+            self.assertIn(pipeline.UNABLE_EN, text, name)
+            self.assertNotIn(unknown_id_case.ALL_CLEAR, text, name)
+
+    def test_the_check_itself(self):
+        for name, shown in (("Nyby", "'Nyby'"), ("Hamar", "'Hamar'"), ("", "''"), (None, "None")):
+            with self.subTest(name=name):
+                self.assertEqual(pipeline.wrong_names([("3499", name)]), [NOT_IN_LIST.format(shown)])
+        self.assertEqual(pipeline.wrong_names([(None, None)]), ["None named None, id not in the list"])  # no id at all
+        self.assertEqual(pipeline.wrong_names([("3446", None)]), ["3446 named None, expected 'Gran'"])
+        self.assertEqual(pipeline.wrong_names([("3403", "Hamar"), ("3446", "Gran")]), [])
+        for name in ("missing", "null"):
+            _, stats = normalize.normalize(unknown_id_case.with_unknown_id(self.raw, name))
+            self.assertEqual(stats["names"]["flood"]["3499"], [None], name)
+            with self.subTest(name=name), self.assertRaisesRegex(pipeline.DataQualityError, NOT_IN_LIST.format("None")):
+                pipeline.check_data_quality(stats, None, ["2025-06-10", "2025-06-12"])
+
+    def test_approval_refuses_an_older_run_with_a_nameless_item_under_an_unknown_id(self):
+        run_dir = config.OUT_DIR / "run_F41_unknown_id"
+        with zipfile.ZipFile(BEFORE / "run.zip") as z:
+            z.extractall(run_dir)
+        # A stand-in for a run that older code could have left behind: the first item of the stored run is given an
+        # unknown id and no name, and the recorded hash follows, so that the hash check is not what refuses it.
+        items = json.loads((run_dir / "items.json").read_text(encoding="utf-8"))
+        items[0].update(municipality_id="3499", municipality_name=None)
+        (run_dir / "items.json").write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
+        log = json.loads((run_dir / "log.json").read_text(encoding="utf-8"))
+        log["data_sha256"]["items.json"] = pipeline._sha256(run_dir / "items.json")
+        (run_dir / "log.json").write_text(json.dumps(log, ensure_ascii=False, indent=1), encoding="utf-8")
+        with self.assertRaisesRegex(pipeline.Halted, NOT_IN_LIST.format("None")):
+            pipeline.verify_run(run_dir)
+        with self.assertRaisesRegex(pipeline.Halted, NOT_IN_LIST.format("None")):
+            pipeline.approve(run_dir)
+        self.assertFalse((config.OUT_DIR / "published").exists())
+        self.assertEqual(app.export_run(run_dir)["status"], "pending")  # not approved: the app gets no warning from it
+        approved = json.loads((BEFORE / "approved_log.json").read_text(encoding="utf-8"))  # as if older code had approved it
+        approved["data_sha256"]["items.json"] = log["data_sha256"]["items.json"]
+        (run_dir / "log.json").write_text(json.dumps(approved), encoding="utf-8")
+        with self.assertRaisesRegex(pipeline.Halted, NOT_IN_LIST.format("None")):
+            app.export_run(run_dir)
+
+    def test_the_stored_records(self):
+        before = json.loads((UNKNOWN / "before.json").read_text(encoding="utf-8"))
+        after = json.loads((UNKNOWN / "after.json").read_text(encoding="utf-8"))
+        self.assertTrue(before["meta"]["git_commit"].startswith("1ba5b74"))  # the code with the first version of the check
+        self.assertFalse(before["meta"]["tracked_files_changed"])
+        was = {c["input"]: c for c in before["cases"]}
+        for key in ("green_name_missing", "green_name_null"):  # the fault: an all-clear from a feed with an unknown id
+            self.assertEqual((was[key]["outcome"], was[key]["status"], was[key]["digest_md_shows"]),
+                             ("all_clear", "pending_approval", "all clear"), key)
+        self.assertEqual((was["yellow_name_null"]["outcome"], was["yellow_name_null"]["draft_calls"]), ("failed", 1))
+        for key in ("clean", "green_name_present", "yellow_name_present", "yellow_name_missing"):  # these did not change
+            self.assertEqual(was[key], next(c for c in after["cases"] if c["input"] == key), key)
+        self.assertEqual([c["extra_entry"] for c in before["cases"]], [c["extra_entry"] for c in after["cases"]])
+        # the record made after the repair is what this code does
+        self.assertEqual([c["input"] for c in after["cases"]], [v[0] for v in unknown_id_case.VARIANTS])
+        for c in after["cases"]:
+            now = self.seen[c["input"]]
+            for key in c:
+                if key == "extra_entry":  # the hash of the built file is compared between the two records above
+                    self.assertEqual({k: v for k, v in (c[key] or {}).items() if k != "flood_json_sha256"},
+                                     {k: v for k, v in (now[key] or {}).items() if k != "flood_json_sha256"}, c["input"])
+                else:
+                    self.assertEqual(c[key], now[key], (c["input"], key))
 
 
 class StoredRerunTests(unittest.TestCase):

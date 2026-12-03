@@ -37,7 +37,7 @@ Compulsory 2 is frozen in the public repo at tag
 | F38 | The scheduled live run was documented as twice a day; GitHub started it once a day (8 runs, 24 Nov to 1 Dec), 9 to 19 hours after its slot, because the second slot was not on the default branch until 2 Dec | documents corrected; both slots on `main` since 2 Dec; the late start is not explained; no check for a late or missing run yet |
 | F39 | `python -m hazard eval` exits 0 when an outcome is wrong, so the test workflow could not fail on one | repaired in the workflow (the step reads the summary, for the development and the stress split); the command itself is unchanged |
 | F40 | Two AI-written digests approved in the runs of 26 Nov left out part of NVE's advice; the checker and the approval let them through | abandonment criterion applied: AI-written summaries stopped, both digests withdrawn by hand; no code enforces the stop |
-| F41 | With a municipality's display name changed and its id kept, a warning was printed under the name of another municipality; the evaluation counted it as correct, and approval and export accepted it | repaired: the input check refuses a name that does not belong to its id, the evaluation matches headings to ids with the reference list, approval and export refuse an older digest of this kind; reported as a separate regression case |
+| F41 | With a municipality's display name changed and its id kept, a warning was printed under the name of another municipality; the evaluation counted it as correct, and approval and export accepted it | repaired: the input check refuses a name that does not belong to its id and an id that the reference list does not have (with or without a name), the evaluation matches headings to ids with the reference list, approval and export refuse an older digest of this kind; reported as a separate regression case |
 
 - **2 Dec 2026, evaluation on the submitted code** (commit `69fc1aa`): the development set (38 of 38 outcomes as expected,
   `eval/results/20261202_154205_template_dev`) and the 14 stress cases (14 of 14, `eval/results/20261202_161733_template_stress`)
@@ -95,5 +95,11 @@ Compulsory 2 is frozen in the public repo at tag
   its records (`logs/stress/F41/`, `scripts/name_id_case.py`) and 22 tests (`tests/test_name_id.py`). The case is reported on
   its own: `eval/cases.json` and the stored evaluations are unchanged, and the development and stress evaluations run
   again on the repaired code gave the same counts as the stored ones.
+- **3 Dec 2026, later: an id the list does not have, without a name (F41, second part):** the check of commit `1ba5b74`
+  let an entry under an unknown id pass when its key "Name" was missing or null. With all 46 municipalities green and
+  one such entry, the run reported an all-clear and waited for approval. Changed: `pipeline.wrong_names` refuses an id
+  outside the reference list whatever its name is; the input check and `verify_run` both use it. Added:
+  `scripts/unknown_id_case.py`, the records `logs/stress/F41/unknown_id/` (before and after) and 9 tests
+  (`UnknownIdTests`). The unaltered window is still an all-clear that waits for approval.
 
 - **Phone and map view** (`app/`): described in [APP.md](APP.md). Its findings, F27 to F35, are in the failure log.

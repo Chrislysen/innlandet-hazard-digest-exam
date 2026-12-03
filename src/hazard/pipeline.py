@@ -43,10 +43,14 @@ def wrong_names(pairs, expected: dict | None = None) -> list[str]:
 
     The name is what a reader sees as the heading of a warning; the id is what the levels are kept under. A name that
     belongs to another id, another spelling of the right name, and an id the list does not have are all refused: the
-    list is the only thing here that says which name belongs to which id."""
+    list is the only thing here that says which name belongs to which id.
+
+    An id the list does not have is refused whatever its name is, also when the feed gives it no name or null (name
+    None here). The first version asked whether the list's name for the id differed from the given name; for an
+    unknown id without a name both were None, so the entry passed."""
     expected = config.expected_municipalities() if expected is None else expected
     return [f"{mid} named {name!r}, " + (f"expected {expected[mid]!r}" if mid in expected else "id not in the list")
-            for mid, name in pairs if expected.get(mid) != name]
+            for mid, name in pairs if mid not in expected or expected[mid] != name]
 
 
 def check_data_quality(stats: dict, today: date | None = None, window: list[str] | None = None) -> list[str]:
@@ -56,8 +60,9 @@ def check_data_quality(stats: dict, today: date | None = None, window: list[str]
     expected day. Live mode: today and the next DAYS_AHEAD days. Replay mode (today=None): the baseline days of the
     snapshot. Returns the covered days so the digest can state exactly what it covers.
 
-    Also requires that every Innlandet municipality in the feed carries the name the reference list gives its id
-    (F41): a warning must never be printed under the name of another municipality.
+    Also requires that every Innlandet municipality in the feed has an id of the reference list and carries the name
+    the list gives that id (F41): a warning must never be printed under the name of another municipality, and an id
+    the list does not know is refused with or without a name.
     """
     expected = config.expected_municipalities()
     problems = []

@@ -213,3 +213,21 @@ development and the stress evaluation were run again on 3 Dec with the template 
 of 2,023 and of 53 shown facts in each file. Case by case, the outcomes and the shown facts equal those of the stored
 evaluations of 2 Dec (`tests/test_name_id.py`, `StoredRerunTests`). The input check and the evaluation read the same
 reference list, so a wrong list escapes both.
+
+Second part, the same day ([`logs/stress/F41/unknown_id/`](../logs/stress/F41/unknown_id/)): the real all-green window
+`data/cases/real/2025-06-10` (all 46 municipalities green) with one more entry under the id 3499, which no municipality
+has. Not part of any count above either.
+
+| Extra entry | Code of commit `1ba5b74` | Repaired code |
+|---|---|---|
+| none (the window as stored) | all-clear, waiting for approval | all-clear, waiting for approval |
+| green, with a name | "unable to determine" | "unable to determine" |
+| green, key "Name" missing | all-clear, waiting for approval | "unable to determine", nothing drafted |
+| green, name null | all-clear, waiting for approval | "unable to determine", nothing drafted |
+| one yellow day, with a name | "unable to determine" | "unable to determine" |
+| one yellow day, key "Name" missing | "unable to determine" | "unable to determine" |
+| one yellow day, name null | `failed` after one draft call, no digest, no notice | "unable to determine", nothing drafted |
+
+After this change the development and the stress evaluation were run again in a fresh clone, as the test workflow runs
+them: 38 of 38 and 14 of 14 outcomes as expected, and 0 wrong of 2,023 and of 53 shown facts in each file. These two
+runs were not stored.
