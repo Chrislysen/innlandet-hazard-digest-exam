@@ -2,6 +2,8 @@
 
 KIUA-2003 (University of Inland Norway, autumn 2026) · Christian Lysenstøen and Sindre Gotaas
 
+**Reading the white paper next to this repository:** nine of the commit ids it cites have another id here, and links to workflow runs do not open here. See [Commit ids and run links in this public repository](#commit-ids-and-run-links-in-this-public-repository).
+
 Official NVE flood and landslide warnings for the 46 municipalities of Innlandet, turned into a short
 Norwegian + English digest and shown in a map view for desktop and phone. An AI agent writes the plain-language explanation,
 code checks it against the source data, and a person approves it before anything reaches the phone.
@@ -19,6 +21,113 @@ Public data only, and the service stores no personal data (places a person saves
 </table>
 
 <sub>Screenshots from a local test build with archived and synthetic data.</sub>
+
+## Commit ids and run links in this public repository
+
+This is the public copy, made on 3 Dec 2026, of the authors' private working repository, which is kept as the original
+record. Only the branch `main` is published.
+
+**Files left out.** Five files of the working repository are in no commit here: three files of the authors' working
+notes, which lay in `report/material/` from 23 Nov to 2 Dec 2026, and the answer key and the respondents' answers of the
+preference test (`KEY.json` and `responses.csv` in `eval/preference/20261028_222423_claude_dev/`). Every commit has the
+same author, dates, message and other files as in the working repository. The commit that adds this section was made
+for the public copy.
+
+**Commit ids.** A commit's id is computed from its content and from the commits before it. The 80 commits made before
+the first of those files was added on 23 Nov 2026 therefore have the same id here, and the 50 commits from then on have
+another one. The white paper ([`report/main.pdf`](report/main.pdf)), the logs, the documents and the stored results name
+commits by their id in the working repository. An id that `git show` does not find here is in the tables below.
+
+The white paper cites 21 commits. Twelve have the same id here: `60589be`, `44a6ec8`, `13607c5`, `983e5c1`, `671dbcc`, `8bca251`, `c1d0458`, `4853fb5`, `27c5c35`, `ba19928`, `60926db`, `6fa1489`. The other nine:
+
+| Id in the paper, the logs and the stored results | Id in this repository | Date | First line of the commit message |
+|---|---|---|---|
+| `cc52778` | `7ab608e` | 24 Nov 2026 | Live log: first run of live.yml on main (started by hand, live NVE data, all clear … |
+| `07da806` | `c37b647` | 24 Nov 2026 | Stand here at street level: 3D buildings, NVE's calculated flood area for a chosen … |
+| `a1f0a0c` | `3a88561` | 24 Nov 2026 | Snow depth for a place: NVE's model for the square kilometre, today and the days ahead … |
+| `bb367cb` | `a8d7c14` | 25 Nov 2026 | Smoother street view: no ground read-back for event positions nothing reads, smoothed … |
+| `b615d6a` | `57c9938` | 2 Dec 2026 | Documents brought up to date before release: scheduled live runs, plan status, counts … |
+| `b0b402b` | `3c819a2` | 2 Dec 2026 | Held-out set run once (template backend); meeting reports 02 to 06; runs from the … |
+| `2e10a0b` | `a60e5a2` | 2 Dec 2026 | Held-out set with the AI backend; the model is named in the code (F36); meeting reports … |
+| `69fc1aa` | `e53d713` | 2 Dec 2026 | Stored evaluation folders verify in a fresh clone (F37) |
+| `8978238` | `b3c6af3` | 2 Dec 2026 | White paper for the exam, with its generators and appendices; documents corrected … |
+
+<details>
+<summary>All 50 commits that have another id here</summary>
+
+| Id in the paper, the logs and the stored results | Id in this repository | Date | First line of the commit message |
+|---|---|---|---|
+| `216b354` | `22cd79b` | 23 Nov 2026 | Material for the white paper: tables, figures and numbers generated from the result … |
+| `94e3692` | `f93cb4e` | 23 Nov 2026 | ST4: results of the advisory meaning judge, first version (151 of 160 injected faults … |
+| `4f8c42f` | `0dcd82c` | 23 Nov 2026 | ST4: protocol amendment and second judge prompt (the pair's municipality and hazard are … |
+| `bf54188` | `a0c7fdc` | 23 Nov 2026 | ST4: second judge prompt on the same sample (unchanged texts flagged 37 to 2 of 100 … |
+| `74cc396` | `d149286` | 23 Nov 2026 | Test: say what differed when the real out/ check fails |
+| `c3f6f89` | `e589b06` | 23 Nov 2026 | Research notes: related work for the checker benchmark and the judge, with what was … |
+| `8b7bb40` | `e718cae` | 23 Nov 2026 | ST5: protocol and sample for a judge sweep over 500 unchanged real AI texts with 20 … |
+| `e4f5678` | `4d7354b` | 23 Nov 2026 | ST5: judge sweep over 500 unchanged real AI texts (26 flagged, 20 of 20 spike-ins … |
+| `19984d1` | `64d5002` | 23 Nov 2026 | Architecture page: five design rules, where each is enforced, how each broke, the … |
+| `bdfbb4c` | `43305f8` | 23 Nov 2026 | Correct the spelling of the author's surname |
+| `526a878` | `a9da30d` | 24 Nov 2026 | Check text files out with LF on every platform, so regenerated reports compare byte for … |
+| `cc52778` | `7ab608e` | 24 Nov 2026 | Live log: first run of live.yml on main (started by hand, live NVE data, all clear … |
+| `e9e1639` | `88b0797` | 24 Nov 2026 | Map data: NVE flood zones with climate surcharge (layers 20 to 22) for all … |
+| `07da806` | `c37b647` | 24 Nov 2026 | Stand here at street level: 3D buildings, NVE's calculated flood area for a chosen … |
+| `7672755` | `e0c4965` | 24 Nov 2026 | Stand here is the first screen: "Where are you?", a short answer for the place (warning … |
+| `8457b2f` | `adb6e5b` | 24 Nov 2026 | Stand here: "What does this mean?" from NVE's own text for the day (level … |
+| `e5c3a71` | `7b15cc4` | 24 Nov 2026 | Stand here: less work per click and per map move; the first screen says what the app is … |
+| `d3bba22` | `95e60d3` | 24 Nov 2026 | Stand here: the flood verdict counts the smaller floods' areas too (F30); one water … |
+| `e10886b` | `b6379f6` | 24 Nov 2026 | Stand here: flood sizes as graded zones (20-, 200-, 1000-year bands, buildings in the … |
+| `c242cbf` | `2a2d011` | 24 Nov 2026 | Architecture page: the app in three layers (facts about a place, panel, map), what each … |
+| `302d11b` | `3c19eb9` | 24 Nov 2026 | Screenshots of Stand here as it is now (zones, the short answer, phone); test counts in … |
+| `e972e51` | `5f5ccd1` | 24 Nov 2026 | Close four gaps: a scripted browser check of the map (desktop and phone size, offline) … |
+| `2fe8bb0` | `591faef` | 24 Nov 2026 | Map check: a smaller desktop window and more time, for software rendering on GitHub's … |
+| `5e65bbe` | `a65c352` | 24 Nov 2026 | README as a front page (151 lines, was 360); results, the app and the changes since … |
+| `fc2094b` | `c058b69` | 24 Nov 2026 | F32: the stand map reads its frame's size before every move; the cause written under … |
+| `7b85afd` | `97242b2` | 24 Nov 2026 | My places: saved spots with NVE's level, what is new since last time, and the … |
+| `a1f0a0c` | `3a88561` | 24 Nov 2026 | Snow depth for a place: NVE's model for the square kilometre, today and the days ahead … |
+| `d525056` | `eedccd0` | 24 Nov 2026 | Today's warnings straight from NVE, the river now, an own snow limit, avalanche level … |
+| `3f339db` | `27f9a8f` | 24 Nov 2026 | F33: the controls on the map keep to the column between the panels; fixes found by … |
+| `d7800a4` | `e9a90ea` | 24 Nov 2026 | A clearer panel: one row per topic with a picture, a plain name, a short answer and a … |
+| `beeec4f` | `691d6db` | 24 Nov 2026 | Folded details, a key for the purple layer, place names that give way on the map, and … |
+| `6b0c9e6` | `2a7bbdd` | 24 Nov 2026 | New pictures for the documents; the general alert gets the same tag and layout as the … |
+| `725a6f6` | `45f19f7` | 24 Nov 2026 | F34: news about saved places is told once and not lost, and answers from lookups are … |
+| `dc8bd4b` | `b89de16` | 25 Nov 2026 | Top bar as three tabs, one situation button and settings; a place's answer in three … |
+| `bb367cb` | `a8d7c14` | 25 Nov 2026 | Smoother street view: no ground read-back for event positions nothing reads, smoothed … |
+| `b615d6a` | `57c9938` | 2 Dec 2026 | Documents brought up to date before release: scheduled live runs, plan status, counts … |
+| `b0b402b` | `3c819a2` | 2 Dec 2026 | Held-out set run once (template backend); meeting reports 02 to 06; runs from the … |
+| `2e10a0b` | `a60e5a2` | 2 Dec 2026 | Held-out set with the AI backend; the model is named in the code (F36); meeting reports … |
+| `9a7fb18` | `9727f54` | 2 Dec 2026 | Test for the held-out table: resolve the temp folder first, its path can be in short … |
+| `69fc1aa` | `e53d713` | 2 Dec 2026 | Stored evaluation folders verify in a fresh clone (F37) |
+| `8e9b3a2` | `929471b` | 2 Dec 2026 | Evaluation evidence of 2 December: development and stress runs on the submitted code … |
+| `3d22068` | `9c5e5ce` | 2 Dec 2026 | Licences of the data sources checked against the providers' pages; credits name the … |
+| `8978238` | `b3c6af3` | 2 Dec 2026 | White paper for the exam, with its generators and appendices; documents corrected … |
+| `77acdf2` | `4506e04` | 2 Dec 2026 | The new workflow step observed on GitHub (F39): record and evidence |
+| `c520ebc` | `a6220a5` | 2 Dec 2026 | Paper: a command in Section 2 had lost its backslash; the build now reports such damage |
+| `6a0f124` | `46ce1ef` | 2 Dec 2026 | Paper: Appendix H starts on its own page, so that the second table of Appendix G stands … |
+| `d4d623a` | `e6ca3bc` | 2 Dec 2026 | Paper shortened from 45 to 29 pages: the appendix keeps the required logs and what the … |
+| `367d331` | `4ea951e` | 2 Dec 2026 | White paper revised against the course brief; abandonment criterion applied (F40) |
+| `80f7685` | `24d8288` | 2 Dec 2026 | Appendix F: the demonstration site approves template text in a temporary sandbox |
+| `ecb7c8e` | `5d5cd88` | 3 Dec 2026 | Final paper: main text, figures and written appendices revised; prompt log rewritten … |
+
+</details>
+
+The six older commits that the code itself reads (`scripts/stress_replay.py` and `scripts/mutate_checker.py`) have the
+same id here, so the replay of the stress cases on older versions and the mutation test run as they are.
+
+**Workflow runs.** The run links in [`logs/live/README.md`](logs/live/README.md) and `logs/live/runs.json`
+(`.../actions/runs/<number>`) and the run numbers named in `logs/failures.md`, `docs/CHANGES.md` and
+`report/material/tables/` are runs of the private working repository. They do not open here. What those runs did is
+stored in this repository: `logs/live/runs.json` (the record each live run wrote), `logs/live/F38_schedule/` (the eight
+scheduled runs and the pushes to `main`) and `logs/ci/F39_run_46925869220.txt` (the test workflow on commit `8978238`).
+Runs made by this public repository have numbers of their own.
+
+**Preference test.** The authors keep the answer key and the answers.
+[`respondent_counts.csv`](eval/preference/20261028_222423_claude_dev/respondent_counts.csv) gives, for each of the ten
+respondents, how many times the AI's version, the template's version and "Like gode" were chosen. These counts are
+already scored with the key: they give the reported totals again, but they cannot be checked against the answers here.
+`python scripts/score_preference.py --counts eval/preference/20261028_222423_claude_dev/respondent_counts.csv` computes
+the totals, the leaning and the sign test from them and compares them with the stored `results.json`
+([more](eval/preference/20261028_222423_claude_dev/README.md)). The scoring code is tested with a made-up key and
+made-up answers (`tests/test_preference.py`).
 
 ## Design in five rules
 1. **Facts never pass through the model.** Days, levels, municipality and hazard are rendered by code.
@@ -157,10 +266,10 @@ writes another result folder and, with `--backend claude`, costs money.
 
 The tests:
 ```
-python -m unittest discover -s tests -v         # 639 tests
+python -m unittest discover -s tests -v         # 649 tests
 node --test tests/js/*.test.mjs                 # 342 tests of the app's logic (geometry, saved places, weather, snow, river, avalanche, the install worker, panel, layers)
 ```
-What is skipped depends on what is installed. Counts on 2 Dec 2026 with shapely, Pillow, PyMuPDF and Node.js installed: unittest reported 639 tests, the skipped ones included. In a clean clone without `.env`, 3 were skipped: the browser check (`test_map_check.BrowserTests`, needs `HAZARD_MAP_CHECK=1` and Chrome), the live lockdown test (`test_pipeline.AgentLockdownTests`, needs `RUN_LIVE_TESTS=1` and the `claude` CLI, costs a few cents) and `test_river_data.RiverStationsFileTests.test_the_key_is_not_in_the_file` (needs a `.env` with `NVE_HYDAPI_KEY`). On a machine that has that key, 2 are skipped. Without shapely the map-data and places-data tests are skipped as well (`tests/test_map_data.py`, `tests/test_places_data.py`), without Pillow `test_install` skips the maskable-icon test, without PyMuPDF `test_paper_material` skips `test_svg_figures_convert_to_vector_pdf`, and without Node.js the `test_compare` test that calls it. In a shallow clone `test_mutation` skips two tests that need an older commit, so clone with the full history.
+What is skipped depends on what is installed. Counts on 3 Dec 2026 with shapely, Pillow, PyMuPDF and Node.js installed: unittest reported 649 tests, the skipped ones included. In a clean clone without `.env`, 3 were skipped: the browser check (`test_map_check.BrowserTests`, needs `HAZARD_MAP_CHECK=1` and Chrome), the live lockdown test (`test_pipeline.AgentLockdownTests`, needs `RUN_LIVE_TESTS=1` and the `claude` CLI, costs a few cents) and `test_river_data.RiverStationsFileTests.test_the_key_is_not_in_the_file` (needs a `.env` with `NVE_HYDAPI_KEY`). On a machine that has that key, 2 are skipped. Without shapely the map-data and places-data tests are skipped as well (`tests/test_map_data.py`, `tests/test_places_data.py`), without Pillow `test_install` skips the maskable-icon test, without PyMuPDF `test_paper_material` skips `test_svg_figures_convert_to_vector_pdf`, and without Node.js the `test_compare` test that calls it. In a shallow clone `test_mutation` skips two tests that need an older commit, so clone with the full history.
 
 Optional, each for one purpose only:
 - Node.js 18 or newer: the JavaScript tests (`node --test`) and the Python tests that call Node.

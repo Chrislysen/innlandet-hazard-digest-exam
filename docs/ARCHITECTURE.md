@@ -99,7 +99,7 @@ fetched.
 | `context/` | what the model is given: the summary contract and the judge prompts |
 | `app/`, `kiosk/` | the phone and map view; the demonstration site (`python scripts/kiosk.py`) |
 | `data/` | reference data, fixtures and archived NVE windows used as cases |
-| `eval/` | cases, labelled sentences, results with manifests, protocols for rating, reader test and preference test (with the preference answers) |
+| `eval/` | cases, labelled sentences, results with manifests, protocols for rating, reader test and preference test (with the preference test's scored counts per respondent; its answer key and answers are kept by the authors) |
 | `logs/` | failure log, stress tests (ST1 to ST5), live runs, meeting reports, prompt log |
 | `scripts/` | builders for cases and data (`make_*`, `fetch_*`), benchmarks (`mutate_checker`, `judge_*`, `stress_replay`), evidence checks (`recheck_attempts`, `check_standpoint`), operations (`live_run`, `collect_live_runs`, `kiosk`) |
 | `tests/` | unit and integration tests; `tests/js/` for the app's geometry |

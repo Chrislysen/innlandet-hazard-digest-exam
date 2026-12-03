@@ -17,3 +17,6 @@ report/*.fls
 report/*.fdb_latexmk
 report/*.synctex.gz
 report/*.synctex
+# kept by the authors, not published (README, "Commit ids and run links in this public repository")
+eval/preference/20261028_222423_claude_dev/KEY.json
+eval/preference/20261028_222423_claude_dev/responses.csv

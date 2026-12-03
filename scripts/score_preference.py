@@ -1,12 +1,21 @@
 """Score the quick preference test (eval/preference/PROTOCOL.md) from the exported Google Forms answers.
 
   python scripts/score_preference.py eval/preference/<run> [responses.csv]     # default: responses.csv in that folder
+  python scripts/score_preference.py --counts eval/preference/<run>/respondent_counts.csv
 
-Opens KEY.json (which of A/B is the AI's), so run it only when the answers are in. Writes RESULTS.md and results.json in
-the folder. The CSV is Google Forms' export: a timestamp column ("Tidsmerke" or "Timestamp"), then one column per question
-with the question title as header; the example columns are found by "Varsel <number>" in the header. Answers are A, B,
-"Like gode" or empty (case and surrounding spaces ignored); anything else stops the run with the row and column, and
-nothing is written. The sign test is exact, counted with integers; the free-text answers are counted, never printed.
+Opens KEY.json (which of A/B is the AI's), so run it only when the answers are in. Writes RESULTS.md, results.json and
+respondent_counts.csv in the folder. The CSV is Google Forms' export: a timestamp column ("Tidsmerke" or "Timestamp"),
+then one column per question with the question title as header; the example columns are found by "Varsel <number>" in the
+header. Answers are A, B, "Like gode" or empty (case and surrounding spaces ignored); anything else stops the run with the
+row and column, and nothing is written. The sign test is exact, counted with integers; the free-text answers are counted,
+never printed.
+
+respondent_counts.csv has one line per respondent: in how many examples that respondent chose the AI's version, the
+template's version, "Like gode", or gave no answer. It holds no time, no free text and no single choice, and its lines are
+sorted by the counts, not in the order the answers arrived. With --counts the totals, the number of respondents who lean
+each way, the sign test and the verdict are computed again from such a file alone, without KEY.json and without the
+answers, and compared with results.json if that file is in the same folder (exit code 1 if they differ). Nothing is
+written. The counts in the file are already scored: they cannot be checked against the answers without the key.
 """
 import csv
 import hashlib
@@ -23,6 +32,10 @@ PROTOCOL = ROOT / "eval" / "preference" / "PROTOCOL.md"
 ALPHA = Fraction(1, 20)
 MIN_LEANING = 6   # below this the two-sided test cannot reach 0.05 (6 against 0 gives 1/32)
 TIE = "like gode"
+COUNT_FIELDS = ("ai", "template", "like_gode", "no_answer")
+COUNTS_NAME = "respondent_counts.csv"
+USAGE = ("usage: python scripts/score_preference.py eval/preference/<run> [responses.csv]\n"
+         "       python scripts/score_preference.py --counts eval/preference/<run>/respondent_counts.csv")
 LIMITS = [
     "Preference is not correctness. Respondents do not compare a summary with NVE's text; whether AI summaries change "
     "NVE's meaning is tested elsewhere (ST3, ST4, ST5).",
@@ -70,7 +83,9 @@ def example_columns(header: list[str], numbers: list[int]) -> dict[int, int]:
     return {n: found[n][0] for n in numbers}
 
 
-def score(folder: Path, responses: Path) -> dict | None:
+def read_answers(folder: Path, responses: Path):
+    """(key, example numbers, header, data rows, example columns, answers) from KEY.json and the exported answers.
+    An answer that is not A, B, Like gode or empty stops the run."""
     key = json.loads((folder / "KEY.json").read_text(encoding="utf-8"))
     numbers = sorted(int(k[1:]) for k in key)
     header, rows = read_rows(responses)
@@ -85,6 +100,27 @@ def score(folder: Path, responses: Path) -> dict | None:
                 sys.exit(f"error: row {r_no}, column '{header[c]}': '{raw}' is not A, B, Like gode or empty")
             one[n] = None if v == "" else "T" if v == TIE else v.upper()
         answers.append(one)
+    return key, numbers, header, rows, cols, answers
+
+
+def sign_and_verdict(lean: dict) -> tuple[dict, str]:
+    """(sign test, verdict) from the number of respondents who lean to the AI's version, to the template's, or neither,
+    by the reading rule fixed in the protocol."""
+    m = lean["ai"] + lean["template"]
+    p = sign_test_p(lean["ai"], lean["template"]) if m >= MIN_LEANING else None
+    if p is not None and p <= ALPHA and lean["ai"] > lean["template"]:
+        verdict = "AI version preferred"
+    elif p is not None and p <= ALPHA and lean["template"] > lean["ai"]:
+        verdict = "Template version preferred"
+    else:
+        verdict = "no clear preference"
+    return ({"leaning_respondents": m, "tested": p is not None,
+             "p_value": float(p) if p is not None else None,
+             "p_fraction": f"{p.numerator}/{p.denominator}" if p is not None else None}, verdict)
+
+
+def score(folder: Path, responses: Path) -> dict | None:
+    key, numbers, header, rows, cols, answers = read_answers(folder, responses)
     if not any(v is not None for one in answers for v in one.values()):
         return None
     other = [i for i in range(1, len(header)) if i not in cols.values()]   # after the timestamp: the free-text question
@@ -101,26 +137,107 @@ def score(folder: Path, responses: Path) -> dict | None:
         d = sum((v == key[f"V{n}"]["agent"]) - (v in ("A", "B") and v != key[f"V{n}"]["agent"])
                 for n, v in one.items())
         lean["ai" if d > 0 else "template" if d < 0 else "neither"] += 1
-    m = lean["ai"] + lean["template"]
-    p = sign_test_p(lean["ai"], lean["template"]) if m >= MIN_LEANING else None
-    if p is not None and p <= ALPHA and lean["ai"] > lean["template"]:
-        verdict = "AI version preferred"
-    elif p is not None and p <= ALPHA and lean["template"] > lean["ai"]:
-        verdict = "Template version preferred"
-    else:
-        verdict = "no clear preference"
+    sign, verdict = sign_and_verdict(lean)
     plan = folder / "plan.json"
     planned = json.loads(plan.read_text(encoding="utf-8")).get("protocol_sha256") if plan.exists() else None
     now = hashlib.sha256(PROTOCOL.read_bytes()).hexdigest() if PROTOCOL.exists() else None
     return {"folder": folder.name, "respondents": len(rows), "examples": per_example,
             "totals": {k: sum(e[k] for e in per_example) for k in ("ai", "template", "like_gode", "no_answer")},
             "lean": lean,
-            "sign_test": {"leaning_respondents": m, "tested": p is not None,
-                          "p_value": float(p) if p is not None else None,
-                          "p_fraction": f"{p.numerator}/{p.denominator}" if p is not None else None},
+            "sign_test": sign,
             "verdict": verdict, "protocol_sha256_in_plan": planned, "protocol_sha256_now": now,
             "protocol_unchanged": None if planned is None or now is None else planned == now,
             "free_text_answers": free}
+
+
+def respondent_counts(key: dict, answers: list[dict]) -> list[dict]:
+    """One entry per respondent: in how many examples they chose the AI's version, the template's version, "Like gode",
+    or gave no answer. Sorted by these counts (most for the AI's version first), so the order says nothing about the
+    order in which the answers arrived."""
+    out = []
+    for one in answers:
+        c = dict.fromkeys(COUNT_FIELDS, 0)
+        for n, v in one.items():
+            agent = key[f"V{n}"]["agent"]
+            c["no_answer" if v is None else "like_gode" if v == "T" else "ai" if v == agent else "template"] += 1
+        out.append(c)
+    return sorted(out, key=lambda c: (-c["ai"], c["template"], c["like_gode"], c["no_answer"]))
+
+
+def counts_csv(counts: list[dict]) -> str:
+    """The text of respondent_counts.csv. The labels R01, R02, ... only number the sorted lines."""
+    lines = ["respondent," + ",".join(COUNT_FIELDS)]
+    lines += [f"R{i:02d}," + ",".join(str(c[k]) for k in COUNT_FIELDS) for i, c in enumerate(counts, 1)]
+    return "\n".join(lines) + "\n"
+
+
+def read_counts(path: Path) -> list[dict]:
+    """The entries of a respondent_counts.csv. A wrong header, a label used twice, a count that is not a whole number
+    from 0 up, or respondents with different numbers of examples stop the run."""
+    rows = [r for r in csv.reader(io.StringIO(path.read_text(encoding="utf-8-sig"), newline="")) if any(c.strip() for c in r)]
+    want = ["respondent", *COUNT_FIELDS]
+    if not rows or [c.strip() for c in rows[0]] != want:
+        sys.exit(f"error: {path.name} must start with the header line {','.join(want)}")
+    out, seen = [], set()
+    for r_no, row in enumerate(rows[1:], start=2):
+        cells = [c.strip() for c in row]
+        if len(cells) != len(want) or not all(re.fullmatch(r"\d+", c) for c in cells[1:]):
+            sys.exit(f"error: {path.name}, line {r_no}: expected a label and {len(COUNT_FIELDS)} whole numbers from 0 up")
+        if cells[0] in seen:
+            sys.exit(f"error: {path.name}, line {r_no}: the label '{cells[0]}' is used twice")
+        seen.add(cells[0])
+        out.append({k: int(v) for k, v in zip(COUNT_FIELDS, cells[1:])})
+    sizes = {sum(c.values()) for c in out}
+    if len(sizes) > 1:
+        sys.exit(f"error: {path.name}: the respondents do not all have the same number of examples ({sorted(sizes)})")
+    return out
+
+
+def from_counts(counts: list[dict]) -> dict:
+    """What can be computed again from the counts per respondent alone: totals, how many respondents lean each way, the
+    sign test and the verdict. The names and the reading rule are those of score()."""
+    lean = {"ai": 0, "template": 0, "neither": 0}
+    for c in counts:
+        d = c["ai"] - c["template"]
+        lean["ai" if d > 0 else "template" if d < 0 else "neither"] += 1
+    sign, verdict = sign_and_verdict(lean)
+    return {"respondents": len(counts), "examples_per_respondent": sum(counts[0].values()) if counts else 0,
+            "totals": {k: sum(c[k] for c in counts) for k in COUNT_FIELDS}, "lean": lean, "sign_test": sign,
+            "verdict": verdict}
+
+
+def counts_report(r: dict) -> list[str]:
+    t, s = r["totals"], r["sign_test"]
+    L = [f"Respondents: {r['respondents']}, each with {r['examples_per_respondent']} examples.",
+         f"Choices: the AI's version {t['ai']}, the template's version {t['template']}, \"Like gode\" {t['like_gode']}, "
+         f"no answer {t['no_answer']} (of {sum(t.values())}).",
+         f"Respondents who lean to the AI's version: {r['lean']['ai']}; to the template's: {r['lean']['template']}; "
+         f"neither: {r['lean']['neither']}."]
+    if s["tested"]:
+        L.append(f"Exact two-sided sign test over the {s['leaning_respondents']} respondents who lean one way or the other: "
+                 f"p = {s['p_value']:.4f} ({s['p_fraction']}).")
+    else:
+        L.append(f"Not tested: {s['leaning_respondents']} respondents lean one way or the other, fewer than {MIN_LEANING}.")
+    return L + [f"Verdict: {r['verdict']}."]
+
+
+def main_counts(path: Path) -> int:
+    if not path.is_file():
+        sys.exit(f"error: {path} not found")
+    r = from_counts(read_counts(path))
+    L = [f"Computed again from {path.name}. Its counts are already scored with the answer key; KEY.json and the answers "
+         "are not read.", ""] + counts_report(r)
+    code, stored = 0, path.parent / "results.json"
+    if stored.is_file():
+        s = json.loads(stored.read_text(encoding="utf-8"))
+        differ = [k for k in ("respondents", "totals", "lean", "sign_test", "verdict") if s.get(k) != r[k]]
+        if differ:
+            L += ["", "DIFFERS from results.json in: " + ", ".join(differ) + "."]
+            code = 1
+        else:
+            L += ["", "These numbers equal those in results.json (respondents, totals, lean, sign test, verdict)."]
+    print("\n".join(L))
+    return code
 
 
 def results_md(r: dict) -> str:
@@ -157,8 +274,10 @@ def results_md(r: dict) -> str:
 
 def main(argv=None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
-    if not args or len(args) > 2:
-        sys.exit("usage: python scripts/score_preference.py eval/preference/<run> [responses.csv]")
+    if len(args) == 2 and args[0] == "--counts":
+        return main_counts(Path(args[1]))
+    if not args or len(args) > 2 or args[0].startswith("--"):
+        sys.exit(USAGE)
     folder = Path(args[0])
     responses = Path(args[1]) if len(args) > 1 else folder / "responses.csv"
     for need in (folder / "KEY.json", responses):
@@ -171,6 +290,8 @@ def main(argv=None) -> int:
     text = results_md(r)
     (folder / "RESULTS.md").write_text(text, encoding="utf-8", newline="\n")
     (folder / "results.json").write_text(json.dumps(r, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    key, _, _, _, _, answers = read_answers(folder, responses)
+    (folder / COUNTS_NAME).write_text(counts_csv(respondent_counts(key, answers)), encoding="utf-8", newline="\n")
     print(text)
     return 0
 

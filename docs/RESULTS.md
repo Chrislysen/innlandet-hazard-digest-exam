@@ -125,6 +125,11 @@ the reading rule fixed in the protocol the verdict is "AI version preferred".
 - Each picture shows both the Norwegian and the English text, so the test does not say which language was read.
 - The answers file (`responses.csv`) was copied from the ten individual responses shown in the form, because the form's own CSV
   download did not complete; its times are to the minute.
+- The answers file and the answer key (`KEY.json`) are kept by the authors and are not in the public repository. The result
+  folder has `respondent_counts.csv` instead: for each respondent, how many times the AI's version, the template's version and
+  "Like gode" were chosen, with no times and no comments. These counts are already scored with the key, so they cannot be
+  checked against the answers there. `python scripts/score_preference.py --counts <that file>` computes the totals, the
+  leaning and the sign test again from them and compares them with the stored `results.json`.
 
 **Not done yet:** the blind rating of the two texts by people with a rating sheet (`scripts/make_comparison_sheet.py`, protocol
 in [`eval/compare/PROTOCOL.md`](../eval/compare/PROTOCOL.md), proposed and not yet agreed; no ratings) and the small reader test

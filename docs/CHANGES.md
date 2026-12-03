@@ -75,5 +75,13 @@ Compulsory 2 is frozen in the public repo at tag
   flood zones and lake level, the base map and the terrain. Open points are listed there.
 - **2 Dec 2026, corrections after a check against the repository:** the white paper and the documents (README, ARCHITECTURE,
   `logs/demo/2026-11-26/README.md`) were corrected where a statement did not match the code or the stored results.
+- **3 Dec 2026, public repository:** the public repository is a copy of the authors' private working repository with five
+  files left out of every commit: three files of working notes that lay in `report/material/` from 23 Nov to 2 Dec, and the
+  answer key and the answers of the preference test. The 50 commits from 23 Nov on therefore have another id there than the
+  one named in the white paper, the logs and the stored results; the README lists both ids for each. Links to workflow runs
+  belong to the working repository and do not open in the public one; the stored run records are named in the README and
+  in `logs/live/README.md`. Added for the public copy: the counts per respondent of the preference test
+  (`respondent_counts.csv`, already scored with the key), `python scripts/score_preference.py --counts`, which computes the
+  reported numbers again from them, and tests of it with a made-up key and made-up answers. No stored result was changed.
 
 - **Phone and map view** (`app/`): described in [APP.md](APP.md). Its findings, F27 to F35, are in the failure log.

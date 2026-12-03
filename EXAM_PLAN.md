@@ -76,8 +76,8 @@ done is under "Status on 2 Dec 2026" below.
   a phone are still open ([`docs/APP.md`](docs/APP.md), [`docs/PHONE_CHECK.md`](docs/PHONE_CHECK.md)); whether the scenario
   runs were approved is not recorded in the repository.
 - Fresh clone checked 2026-10-28 (commit e94f607): 132 tests pass (1 skipped) and the template development evaluation
-  matches the committed one; the only differences are the six sentences added for F22. On 2 Dec 2026 the suite has
-  639 Python tests (2 skipped on the author's machine, 3 in a clean clone) and 342 JavaScript tests (README, "Run it").
+  matches the committed one; the only differences are the six sentences added for F22. On 3 Dec 2026 the suite has
+  649 Python tests (2 skipped on the author's machine, 3 in a clean clone) and 342 JavaScript tests (README, "Run it").
 
 ## Evaluation status (28 Oct 2026)
 - Template, development set: `eval/results/20261028_233502_template_dev` (commit `371f2cb`): checker bad accepted

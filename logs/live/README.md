@@ -1,5 +1,7 @@
 # Live runs
 
+> **Note for the public repository, 3 Dec 2026.** The runs listed here were made in the authors' private working repository, so the links in the last column do not open in the public one. The record that each run wrote is in `runs.json` in this folder; the eight scheduled runs and the pushes to `main` are in `F38_schedule/`. The commit ids in those records are those of the working repository (see the table in the README at the top of the repository). `scripts/collect_live_runs.py` lists the runs of the repository it is run in: run in the public repository it would replace this page and `runs.json` with that repository's own runs.
+
 Unattended runs of the pipeline against the live NVE API (template backend, up to the human gate). The workflow file names two daily slots, 05:17 and 14:23 UTC. Both have been on `main` only since 2 Dec 2026; until then one slot was in force, so the eight scheduled runs below (one a day, 24 Nov to 1 Dec) ran the code of 24 Nov and started 9 to 19 hours after that slot (F38 in `logs/failures.md`).
 Written by `scripts/collect_live_runs.py` from the GitHub Actions runs of `.github/workflows/live.yml` (all branches); the full records are in `runs.json`. Nothing in these runs was approved or published.
 

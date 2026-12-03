@@ -1,7 +1,9 @@
 """The quick preference test: sampling, pages, form text, key and plan files, and the scorer with its exact sign test.
 
-Everything runs on a small synthetic run built in a temp folder. No browser is started (the pictures are not made here)
-and nothing outside the temp folder is written; the real PROTOCOL.md is only read, for its hash.
+Everything runs on a small synthetic run built in a temp folder, with a made-up key and made-up answers. No browser is
+started (the pictures are not made here) and nothing outside the temp folder is written; the real PROTOCOL.md is only
+read, for its hash. One test reads the published counts per respondent of the real test and its stored results.json
+(PublishedCountsTests); the real key and the real answers are not in the repository and no test needs them.
 """
 import contextlib
 import csv
@@ -445,6 +447,129 @@ class ScoreTests(unittest.TestCase):
         self.assertEqual(code, 0)
         r = json.loads((out / "results.json").read_text(encoding="utf-8"))
         self.assertEqual((r["verdict"], r["protocol_unchanged"]), ("AI version preferred", True))
+
+
+class CountsTests(unittest.TestCase):
+    """respondent_counts.csv: written by the scorer, and enough to compute the totals, the leaning and the sign test again
+    without the key and without the answers. Key and answers here are made up, as everywhere in this file."""
+
+    AGENTS = ScoreTests.AGENTS          # the made-up key and the helpers of ScoreTests, without running its tests twice
+    setUp = ScoreTests.setUp
+    pick = ScoreTests.pick
+    score = ScoreTests.score
+    result = ScoreTests.result
+    SETS = (["aaaaaa"] * 7 + ["aaaaat", "aaattt", "tttaaa"],          # made up to give 53 and 7 of 60, 8 leaning, 2 ties
+            ["tttttt"] * 6 + ["aaattt"],                               # leaning to the template's version, one tie
+            ["aaaaaa", "tttttt", "aaattt", "aall..", "......", "lllll."],   # ties, "Like gode" and empty cells
+            ["aaaaaa"] * 5)                                            # too few to test
+
+    def counts_file(self):
+        return self.d / sp.COUNTS_NAME
+
+    def test_counts_file_is_written_sorted_and_holds_only_counts(self):
+        specs = ["tttttt", "aaattt", "aaaaaa", "aall..", "aaaaat"]
+        code, _ = self.score(specs, free={0: "fordi den var kortest", 2: "tydeligere"})
+        self.assertEqual(code, 0)
+        raw = self.counts_file().read_bytes()
+        self.assertNotIn(b"\r", raw)
+        lines = raw.decode("utf-8").splitlines()
+        self.assertEqual(lines[0], "respondent,ai,template,like_gode,no_answer")
+        self.assertEqual(lines[1:], ["R01,6,0,0,0", "R02,5,1,0,0", "R03,3,3,0,0", "R04,2,0,2,2", "R05,0,6,0,0"])
+        text = raw.decode("utf-8")
+        for absent in ("fordi", "tydeligere", "2026", "CET", "Varsel", "A", "B"):   # no time, no free text, no single choice
+            self.assertNotIn(absent, text.replace("R0", ""))
+
+    def test_counts_give_the_same_numbers_as_the_scorer(self):
+        for specs in self.SETS:
+            code, _ = self.score(specs)
+            self.assertEqual(code, 0)
+            scored = self.result()
+            again = sp.from_counts(sp.read_counts(self.counts_file()))
+            for k in ("respondents", "totals", "lean", "sign_test", "verdict"):
+                self.assertEqual(again[k], scored[k], (specs, k))
+            self.assertEqual(again["examples_per_respondent"], 6)
+            code, text = run_main(sp, ["--counts", str(self.counts_file())])
+            self.assertEqual(code, 0, text)
+            self.assertIn("These numbers equal those in results.json", text)
+            self.assertIn("already scored", text)
+            self.assertIn(f"Verdict: {scored['verdict']}.", text)
+
+    def test_counts_give_the_same_numbers_for_random_answers(self):
+        rng = random.Random(7)
+        for _ in range(40):
+            specs = ["".join(rng.choice("aatl.") for _ in range(6)) for _ in range(rng.randint(1, 14))]
+            if all(set(s) == {"."} for s in specs):
+                continue   # no answers at all: the scorer writes nothing
+            self.assertEqual(self.score(specs)[0], 0)
+            scored, again = self.result(), sp.from_counts(sp.read_counts(self.counts_file()))
+            self.assertEqual({k: again[k] for k in ("respondents", "totals", "lean", "sign_test", "verdict")},
+                             {k: scored[k] for k in ("respondents", "totals", "lean", "sign_test", "verdict")}, specs)
+
+    def test_counts_mode_needs_neither_key_nor_answers_and_writes_nothing(self):
+        self.score(self.SETS[0])
+        (self.d / "KEY.json").unlink()
+        (self.d / "responses.csv").unlink()
+        before = {p.name: p.read_bytes() for p in self.d.iterdir()}
+        code, text = run_main(sp, ["--counts", str(self.counts_file())])
+        self.assertEqual(code, 0, text)
+        self.assertIn("the AI's version 53, the template's version 7", text)
+        self.assertIn("lean to the AI's version: 8; to the template's: 0; neither: 2", text)
+        self.assertIn("p = 0.0078 (1/128)", text)
+        self.assertEqual({p.name: p.read_bytes() for p in self.d.iterdir()}, before)
+
+    def test_counts_that_differ_from_results_json_give_exit_code_1(self):
+        self.score(self.SETS[0])
+        text = self.counts_file().read_text(encoding="utf-8").replace("R08,5,1,0,0", "R08,6,0,0,0")
+        self.counts_file().write_text(text, encoding="utf-8", newline="\n")
+        code, out = run_main(sp, ["--counts", str(self.counts_file())])
+        self.assertEqual(code, 1)
+        self.assertIn("DIFFERS from results.json in: totals", out)
+
+    def test_counts_without_results_json_are_reported_and_not_compared(self):
+        self.score(self.SETS[1])
+        (self.d / "results.json").unlink()
+        code, out = run_main(sp, ["--counts", str(self.counts_file())])
+        self.assertEqual(code, 0)
+        self.assertIn("Verdict: Template version preferred.", out)
+        self.assertNotIn("results.json (", out)
+
+    def test_bad_counts_file_is_an_error(self):
+        good = "respondent,ai,template,like_gode,no_answer\nR01,6,0,0,0\nR02,3,3,0,0\n"
+        for bad, said in ((good.replace("respondent,ai", "who,ai"), "must start with the header line"),
+                          (good.replace("R02,3,3,0,0", "R02,3,-3,0,0"), "line 3"),
+                          (good.replace("R02,3,3,0,0", "R02,3,x,0,0"), "line 3"),
+                          (good.replace("R02,3,3,0,0", "R02,3,3,0"), "line 3"),
+                          (good.replace("R02", "R01"), "used twice"),
+                          (good.replace("R02,3,3,0,0", "R02,3,2,0,0"), "same number of examples"),
+                          ("", "must start with the header line")):
+            self.counts_file().write_text(bad, encoding="utf-8", newline="\n")
+            code, _ = run_main(sp, ["--counts", str(self.counts_file())])
+            self.assertIn(said, str(code), bad)
+        code, _ = run_main(sp, ["--counts", str(self.d / "missing.csv")])
+        self.assertIn("not found", str(code))
+        for args in (["--counts"], ["--counts", "a", "b"], ["--other", "x"]):
+            code, _ = run_main(sp, args)
+            self.assertIn("usage:", str(code))
+
+
+class PublishedCountsTests(unittest.TestCase):
+    """The counts per respondent published for the test of 2 December 2026. They were scored with the real key and the
+    real answers, which are not in the repository, so this only checks that they give the stored result again."""
+    FOLDER = ROOT / "eval" / "preference" / "20261028_222423_claude_dev"
+
+    def test_published_counts_give_the_stored_result(self):
+        counts_file = self.FOLDER / sp.COUNTS_NAME
+        if not counts_file.is_file():
+            self.skipTest(f"{sp.COUNTS_NAME} is not in this copy of the repository")
+        stored = json.loads((self.FOLDER / "results.json").read_text(encoding="utf-8"))
+        again = sp.from_counts(sp.read_counts(counts_file))
+        for k in ("respondents", "totals", "lean", "sign_test", "verdict"):
+            self.assertEqual(again[k], stored[k], k)
+        self.assertEqual(again["examples_per_respondent"], len(stored["examples"]))
+        self.assertEqual((again["totals"]["ai"], sum(again["totals"].values())), (53, 60))   # as reported in the paper
+        self.assertEqual((again["lean"], again["sign_test"]["p_fraction"]), ({"ai": 8, "template": 0, "neither": 2}, "1/128"))
+        code, text = run_main(sp, ["--counts", str(counts_file)])
+        self.assertEqual(code, 0, text)
 
 
 class SignTestTests(unittest.TestCase):
