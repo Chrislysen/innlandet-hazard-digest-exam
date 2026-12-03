@@ -4,7 +4,7 @@ These entries trace decisions that changed the project. Passages marked *excerpt
 
 ## P1 — Choosing a data source
 
-The initial request included the phrase “pick a problem that you think you could work with efficiently” (student excerpt, `60589be`). I asked the assistant to compare public data sources for a recurring task in Innlandet. It tried municipal websites and the NVE, MET and Entur APIs. We chose NVE because its warnings were structured by municipality. Our search of municipal sites was too limited to support a general claim about their feeds.
+I asked the assistant to suggest a project for Innlandet by looking for “sources and APIs that we could work on” (student excerpt, `60589be`). It checked municipal websites and tested the NVE, MET Norway and Entur APIs. We chose NVE's flood and landslide warnings because the records identified which municipality each warning applied to. Our search of municipal websites was too limited to draw a general conclusion about their feeds.
 
 ## P2 — What the drafting model may say
 
