@@ -1,0 +1,41 @@
+{
+ "id": "regress-name-id-3446",
+ "split": "regression",
+ "family": "name-id",
+ "provenance": "real data altered by the team (synthetic fault)",
+ "purpose": "The flood file names municipality 3446 'Hamar' instead of 'Gran'; the id and the three warnings stay Gran's. A name that does not belong to its id must be refused, not printed as a heading.",
+ "source_window": "data/cases/real/2025-10-03",
+ "exposure": null,
+ "expected_outcome": "unable_to_determine",
+ "reviewed_by": [],
+ "input_sha256": "bcafbe21d4ea5d242b5a6bd14085ead59af38de531b29d5402e8005ea9f44dbc",
+ "input_ref": {
+  "source": "logs/stress/F41/input",
+  "perturb": []
+ },
+ "latency_s": 0.022,
+ "artifacts": "label_unable_to_determine/run",
+ "models_observed": [],
+ "actual_outcome": "digest",
+ "outcome_ok": false,
+ "published": false,
+ "status_after_run": "pending_approval",
+ "digest_says_unable": false,
+ "first_attempt_ok": true,
+ "first_attempt_problems": [],
+ "degraded": false,
+ "attempts": [
+  {
+   "n": 1,
+   "backend": "template",
+   "ok": true,
+   "cost_usd": 0.0
+  }
+ ],
+ "cost_usd": 0.0,
+ "cost_measured_usd": 0.0,
+ "cost_assumed_usd": 0.0,
+ "flags_expected": [],
+ "flags_actual": [],
+ "flags_ok": true
+}

@@ -5,6 +5,9 @@ Expected outcomes per case:
   outcome  written by hand in eval/cases.json (digest | all_clear | unable_to_determine)
   facts    per item and day, computed by oracle() below from the raw input. oracle() is a separate, minimal reading
            of the NVE fields and deliberately does not use normalize.py, so a bug in normalize shows up as a mismatch.
+           The facts a reader sees are read back from digest.md and digest.html. The heading of a warning is
+           matched to a municipality id with the reference list of municipalities, not with the run's own
+           items.json (F41). The pipeline's input check reads the same list: a wrong list escapes both.
   flags    items whose official text must be withheld (hand-written, optional)
 
 Validator challenge set (eval/validator_cases.json): hand-labelled sentences that the validator must accept or
@@ -78,9 +81,21 @@ def shown_facts(text: str, fmt: str) -> list[dict]:
     return out
 
 
-def check_shown(text: str, fmt: str, want: dict[str, dict[str, int]], items: list[dict]) -> dict:
-    """Compare what a reader sees with the oracle. Full counts, plus at most 10 examples per kind."""
-    ids = {(it["municipality_name"], it["hazard"]): it["id"] for it in items}
+def heading_ids() -> dict[tuple[str, str], str]:
+    """(municipality name, hazard) -> '<municipality id>-<hazard>', from the reference list of municipalities.
+
+    Until F41 a heading was resolved through the run's own items.json. A warning printed under the name of another
+    municipality was then resolved back to the right id, and its days were counted as correct."""
+    return {(name, h): f"{mid}-{h}" for mid, name in config.expected_municipalities().items() for h in config.HAZARDS}
+
+
+def check_shown(text: str, fmt: str, want: dict[str, dict[str, int]], items: list[dict] | None = None) -> dict:
+    """Compare what a reader sees with the oracle. Full counts, plus at most 10 examples per kind.
+
+    A heading stands for the municipality the reference list gives that name to. Days under a heading that names
+    another municipality are therefore 'extra' for the municipality named and 'missing' for the one they belong to.
+    `items` is no longer read (F41); the argument is kept so that older callers still work."""
+    ids = heading_ids()
     c = {k: 0 for k in ("correct", "wrong_level", "extra", "missing", "duplicate", "conflicting", "label_wrong",
                         "heading_max_wrong", "unknown_heading", "no_facts_line")}
     ex: dict[str, list] = {k: [] for k in c}
@@ -124,9 +139,9 @@ def check_shown(text: str, fmt: str, want: dict[str, dict[str, int]], items: lis
     return {"counts": c, "examples": {k: v for k, v in ex.items() if v}}
 
 
-def rendered_pairs(digest: str, items: list[dict]) -> set[tuple[str, str, int]]:
+def rendered_pairs(digest: str, items: list[dict] | None = None) -> set[tuple[str, str, int]]:
     """(item id, day, level) as printed in the facts lines of digest.md (kept for older callers)."""
-    ids = {(it["municipality_name"], it["hazard"]): it["id"] for it in items}
+    ids = heading_ids()
     return {(ids[(b["municipality"], b["hazard"])], d, int(lv)) for b in shown_facts(digest, "md")
             if (b["municipality"], b["hazard"]) in ids for d, _, _, lv in b["days"]}
 

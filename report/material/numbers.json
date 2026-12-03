@@ -129,7 +129,9 @@
    "detail": "real, unchanged AI summaries"
   },
   "status.git_tags": {
-   "value": [],
+   "value": [
+    "exam"
+   ],
    "source": "git tag",
    "detail": "tag 'exam' is created at the end"
   },

@@ -1,0 +1,19 @@
+{
+ "started": "2026-12-03T05:43:46",
+ "git_commit": "115e32dcaf769ce88b2ad6233055122536e1423d",
+ "git_dirty": true,
+ "python": "3.14.2",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "backend": "template",
+ "command": "python scripts/name_id_case.py logs/stress/F41/after --older logs/stress/F41/before",
+ "oracle_facts": {
+  "3446-flood": {
+   "2025-10-03": 2,
+   "2025-10-04": 3,
+   "2025-10-05": 2
+  },
+  "3449-landslide": {
+   "2025-10-04": 2
+  }
+ }
+}

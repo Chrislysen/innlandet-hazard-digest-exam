@@ -1,0 +1,1 @@
+EXPERIMENT F41, not NVE's data as published: in flood.json the project team changed the display name of municipality 3446 from Gran to Hamar. Based on: REAL ARCHIVED NVE DATA for 2025-10-03 to 2025-10-05, retrieved 2026-10-28. Historical replay, not a current warning.

@@ -13,10 +13,10 @@ it. The last column is the evidence that the rule holds, or where it stops holdi
 | Rule | Enforced by | Broke as | Evidence now |
 |---|---|---|---|
 | 1. Facts never pass through the model. Days, levels, municipality and hazard are rendered by code from NVE's structured data. | `normalize.py`, `pipeline.facts_line`, the summary contract in `context/system_prompt.md` | F12, F15: one level stated for days with different levels; a free sentence could pair a colour with the wrong day | 0 of 2,023 date–level facts wrong, checked against a partly independent oracle (it does not use the pipeline's normalise code but shares the file loader and several rules) |
-| 2. Unknown is an outcome of its own. Incomplete or broken input gives "unable to determine", never an all-clear. | `pipeline.check_data_quality` (every municipality, hazard and day must be assessed) | F13: a missing middle day was silently dropped | 7 of 7 broken inputs reported as unable; 0 of 36 false all-clears; 23 of 23 injected faults handled, replayed through six code versions |
+| 2. Unknown is an outcome of its own. Incomplete or broken input gives "unable to determine", never an all-clear. | `pipeline.check_data_quality` (every municipality, hazard and day must be assessed; every municipality name must belong to its id) | F13: a missing middle day was silently dropped; F41: a warning could be printed under the name of another municipality | 7 of 7 broken inputs reported as unable; 0 of 36 false all-clears; 23 of 23 injected faults handled, replayed through six code versions |
 | 3. What the model writes is screened, and the screen is itself measured. | `validate.py` (structured fields, completeness, lexical screens, claims that need evidence in the source) | F14, F18, F22, F23, F25: correct text rejected; faults accepted | 119,134 injected faults: known forms 0 of 96,602 accepted, new forms 34,902 of 82,361, meaning-level 22,532 of 22,532 (so rule 5) |
 | 4. The agent can do nothing but write, within a budget, and the system can stop itself. | `draft.LOCKDOWN_FLAGS` (no tools, MCP or skills), `config.MAX_BUDGET_USD`, `MAX_DRAFT_ATTEMPTS`, timeouts, the `KILL` file after `MAX_CONSECUTIVE_FAILURES` | F16: the budget was too small for large windows; cost was not reported on failure | the flags are passed on every call (`draft.run_cli`); the check that the agent has no tools (`draft.verify_lockdown`) is an opt-in live test (`RUN_LIVE_TESTS=1`), not part of the test workflow, and nothing of its output is stored; measured and assumed cost per call, against the command-line tool's own estimate-based cap (one call reported USD 0.18 against 0.12 granted); the kill switch shown in seven runs of the live workflow on GitHub |
-| 5. A person decides. No summary reaches the app without `approve`, and what was approved is what is shown. | `pipeline.approve` and `verify_run` (SHA-256 of the run's files), `app.export` (approved runs only, one generation at a time) | F21: an export could mix two generations | 0 of 38 runs approved or published by the system; export refuses changed files |
+| 5. A person decides. No summary reaches the app without `approve`, and what was approved is what is shown. | `pipeline.approve` and `verify_run` (SHA-256 of the run's files; municipality names against their ids), `app.export` (approved runs only, one generation at a time) | F21: an export could mix two generations; F41: a digest with a wrong heading matched its own hashes | 0 of 38 runs approved or published by the system; export refuses changed files |
 
 A sixth piece is advisory only: `judge.py`, a second model call that flags sentences NVE's text does not support. It
 never gates anything and is off by default, because it did not meet the bar set for it in advance (ST4, F26).
@@ -34,11 +34,11 @@ NVE API ─► fetch ─► normalize ─► data-quality guard ─► draft ─
 |---|---|---|---|
 | Fetch | `fetch.py` | NVE Varsom API → raw JSON per hazard | one request round with retries and a stated user agent; the raw input is kept |
 | Normalise | `normalize.py` | raw JSON → `Item` (municipality, hazard, day, level, official texts) | Innlandet only; levels parsed strictly; nothing inferred |
-| Guard | `pipeline.check_data_quality` | items → covered days, or a data-quality error | every municipality and hazard assessed for every day, else "unable to determine" |
+| Guard | `pipeline.check_data_quality` | items → covered days, or a data-quality error | every municipality and hazard assessed for every day, and every municipality named as the reference list names its id (F41), else "unable to determine" |
 | Draft | `draft.py` | items → one short Norwegian and English text per warning | the agent sees each distinct official text once, 15 warnings per call, a shared budget, no tools; or the template |
 | Check | `validate.py` | items + draft → accepted, or a list of problems | see rule 3 |
 | Render | `pipeline.render`, `render_html` | items + accepted draft → digest | facts line by code; NVE's text unabridged, or withheld if it carries a link to a site other than varsom.no or nve.no, or instruction-like text |
-| Gate | `pipeline.approve`, `verify_run` | run folder → approved | hashes match what was checked; a person ran the command |
+| Gate | `pipeline.approve`, `verify_run` | run folder → approved | hashes match what was checked; the names in `items.json` belong to their ids (F41); a person ran the command |
 | Export, app | `app.py`, `app/` | approved runs → feed generation → phone and map view | summaries only from approved runs; pending and unable states shown as such. The app also shows today's warnings as code reads them from NVE (`live.py`), without a summary |
 
 Each run is a folder (`out/run_*/`: `items.json`, `draft.json`, `digest.md`, `digest.html`, `log.json`), so every stage
@@ -75,7 +75,7 @@ fetched.
 ## How it is tested
 | Question | Tool | Where |
 |---|---|---|
-| Does the pipeline give the expected outcome and the right facts? | `evaluate.py`: 62 cases (38 development, 14 stress, 10 held-out), a partly independent oracle, full runs kept with hashes | `eval/`, `python -m hazard eval` (`--split stress` for the stress cases) |
+| Does the pipeline give the expected outcome and the right facts? | `evaluate.py`: 62 cases (38 development, 14 stress, 10 held-out), a partly independent oracle (headings are matched to ids with the reference list of municipalities, F41), full runs kept with hashes | `eval/`, `python -m hazard eval` (`--split stress` for the stress cases) |
 | Does it survive bad input and failing dependencies? | stress cases, replay through older versions | `logs/stress/ST1`, `ST2`, `scripts/stress_replay.py` |
 | What does the checker miss, and what does it wrongly reject? | fault injection into real model text, with a control on unchanged text | `logs/stress/ST3_*`, `scripts/mutate_checker.py` |
 | Can a model help with meaning? | advisory judge against a bar fixed in advance; then on real unchanged text for people to review | `logs/stress/ST4_*`, `ST5_*` |

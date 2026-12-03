@@ -1,0 +1,17 @@
+{
+ "run_status_before": "pending_approval",
+ "run_ok_before": true,
+ "approval": {
+  "result": "halted",
+  "message": "run_F41_wrong_heading: municipality id and name do not match the reference list (3446 named 'Hamar', expected 'Gran'); a heading of this digest names the wrong municipality, re-run the pipeline",
+  "files_published": []
+ },
+ "export_uses": "log.json as the code before the repair left it after its approval (approved_log.json)",
+ "export": {
+  "run_status_at_export": "approved",
+  "status": "failed",
+  "reason": "integrity check failed: run_F41_wrong_heading: municipality id and name do not match the reference list (3446 named 'Hamar', expected 'Gran'); a heading of this digest names the wrong municipality, re-run the pipeline",
+  "warnings": []
+ },
+ "run_tried": "logs/stress/F41/before/run.zip"
+}

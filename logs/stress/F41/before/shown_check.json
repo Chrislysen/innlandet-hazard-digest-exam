@@ -1,0 +1,114 @@
+{
+ "this_run": {
+  "items_json": [
+   {
+    "id": "3446-flood",
+    "municipality_id": "3446",
+    "municipality_name": "Hamar",
+    "hazard": "flood",
+    "max_level": 3,
+    "days": [
+     {
+      "date": "2025-10-03",
+      "level": 2
+     },
+     {
+      "date": "2025-10-04",
+      "level": 3
+     },
+     {
+      "date": "2025-10-05",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "id": "3449-landslide",
+    "municipality_id": "3449",
+    "municipality_name": "Sør-Aurdal",
+    "hazard": "landslide",
+    "max_level": 2,
+    "days": [
+     {
+      "date": "2025-10-04",
+      "level": 2
+     }
+    ]
+   }
+  ],
+  "digest.md": {
+   "headings_shown": [
+    {
+     "municipality": "Hamar",
+     "hazard": "flood",
+     "highest_level": 3,
+     "days": [
+      "2025-10-03 gult/yellow (2)",
+      "2025-10-04 oransje/orange (3)",
+      "2025-10-05 gult/yellow (2)"
+     ]
+    },
+    {
+     "municipality": "Sør-Aurdal",
+     "hazard": "landslide",
+     "highest_level": 2,
+     "days": [
+      "2025-10-04 gult/yellow (2)"
+     ]
+    }
+   ],
+   "counts": {
+    "correct": 4,
+    "wrong_level": 0,
+    "extra": 0,
+    "missing": 0,
+    "duplicate": 0,
+    "conflicting": 0,
+    "label_wrong": 0,
+    "heading_max_wrong": 0,
+    "unknown_heading": 0,
+    "no_facts_line": 0
+   },
+   "examples": {},
+   "facts_expected": 4,
+   "errors_total": 0
+  },
+  "digest.html": {
+   "headings_shown": [
+    {
+     "municipality": "Hamar",
+     "hazard": "flood",
+     "highest_level": 3,
+     "days": [
+      "2025-10-03 gult/yellow (2)",
+      "2025-10-04 oransje/orange (3)",
+      "2025-10-05 gult/yellow (2)"
+     ]
+    },
+    {
+     "municipality": "Sør-Aurdal",
+     "hazard": "landslide",
+     "highest_level": 2,
+     "days": [
+      "2025-10-04 gult/yellow (2)"
+     ]
+    }
+   ],
+   "counts": {
+    "correct": 4,
+    "wrong_level": 0,
+    "extra": 0,
+    "missing": 0,
+    "duplicate": 0,
+    "conflicting": 0,
+    "label_wrong": 0,
+    "heading_max_wrong": 0,
+    "unknown_heading": 0,
+    "no_facts_line": 0
+   },
+   "examples": {},
+   "facts_expected": 4,
+   "errors_total": 0
+  }
+ }
+}

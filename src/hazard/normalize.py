@@ -57,7 +57,8 @@ def normalize(raw: dict[str, dict]) -> tuple[list[Item], dict]:
     items: dict[str, Item] = {}
     stats = {"municipalities_seen": 0, "warnings_seen": 0, "dropped_green": 0, "dropped_other_county": 0,
              "invalid_levels": 0, "valid_by_hazard": {h: 0 for h in raw},
-             "coverage": {h: {} for h in raw}}  # hazard -> municipality id -> dates with an assessed level (1-4)
+             "coverage": {h: {} for h in raw},  # hazard -> municipality id -> dates with an assessed level (1-4)
+             "names": {h: {} for h in raw}}     # hazard -> municipality id -> every name the feed gives that id (F41)
     valid_dates: set[str] = set()
     for hazard, payload in raw.items():
         for county in payload["CountyList"]:
@@ -68,6 +69,9 @@ def normalize(raw: dict[str, dict]) -> tuple[list[Item], dict]:
                 stats["municipalities_seen"] += 1
                 assessed = False
                 covered = stats["coverage"][hazard].setdefault(str(m["Id"]), set())
+                given = stats["names"][hazard].setdefault(str(m["Id"]), [])
+                if m.get("Name") not in given:  # the name is printed as a heading; the input check compares it with the id
+                    given.append(m.get("Name"))
                 for w in m.get("WarningList") or []:
                     stats["warnings_seen"] += 1
                     level = parse_level(w.get("ActivityLevel"))

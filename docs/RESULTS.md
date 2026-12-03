@@ -188,3 +188,28 @@ Both digests approved that day had summaries that left out parts of NVE's advice
 advice is complete). On 2 Dec 2026 this met the students' abandonment criterion (F40): AI-written summaries are stopped
 for the rest of the prototype and both digests were withdrawn by hand. The folders in `logs/demo/2026-11-26/` stay as the
 record. None of the results in this file is changed by this.
+
+## Regression case, reported on its own: a name that does not belong to its id (3 Dec 2026)
+
+This case is not part of any count above. The 62 evaluation cases, the 23 inputs of the replay and the stored evaluations
+are unchanged. Records: [`logs/stress/F41/`](../logs/stress/F41/README.md); failure log F41.
+
+The input is the case `data/cases/real/2025-10-03` with one value changed: the flood file names municipality 3446 "Hamar"
+instead of "Gran". The id and the three flood warnings under it stay Gran's. With Sør-Aurdal's landslide day the input
+holds four facts.
+
+| | Code of commit `115e32d` | Repaired code |
+|---|---|---|
+| Outcome of the template run | digest, waiting for approval | "unable to determine", nothing drafted |
+| What both rendered files show | Gran's three flood days under the heading "Hamar" | the notice and the reason: 3446 named 'Hamar', expected 'Gran' |
+| Evaluation of the output of the older code, `digest.md` and `digest.html` each | 4 of 4 facts correct, 0 errors | 1 of 4 correct; 3 extra, 3 missing, 1 wrong heading maximum |
+| Approval of the older run | approved (in a temporary folder, by the script) | halted, nothing published |
+| App export of the older run | status `approved`, id 3446 with the name "Hamar" | status `failed`, no warning exported |
+
+The counts of the stored evaluations compared days and levels per municipality id; they did not cover the name in the
+heading. With the repaired evaluation, which matches a heading to an id with the reference list of municipalities, the
+development and the stress evaluation were run again on 3 Dec with the template backend
+([`logs/stress/F41/evaluations/`](../logs/stress/F41/evaluations/)): 38 of 38 and 14 of 14 outcomes as expected, and 0 wrong
+of 2,023 and of 53 shown facts in each file. Case by case, the outcomes and the shown facts equal those of the stored
+evaluations of 2 Dec (`tests/test_name_id.py`, `StoredRerunTests`). The input check and the evaluation read the same
+reference list, so a wrong list escapes both.

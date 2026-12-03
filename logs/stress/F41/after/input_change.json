@@ -1,0 +1,36 @@
+{
+ "based_on": "data/cases/real/2025-10-03",
+ "input": "logs/stress/F41/input",
+ "file_changed": "flood.json",
+ "bytes_replaced": {
+  "at_byte": 120721,
+  "before": "{\"Id\": \"3446\", \"Name\": \"Gran\", \"WarningList\": [",
+  "after": "{\"Id\": \"3446\", \"Name\": \"Hamar\", \"WarningList\": ["
+ },
+ "values_that_differ": [
+  {
+   "path": "CountyList[0].MunicipalityList[33].Name",
+   "before": "Gran",
+   "after": "Hamar"
+  }
+ ],
+ "sha256": {
+  "original": {
+   "flood.json": "8fb5cbdc060d79c373ad24852bcf56154e396dad121ae2e5b2926a591495a7a5",
+   "label.txt": "4fd3734fbcc63766bf847cb6433bb3311d225cc55abb45dbced4e0d4fb720b89",
+   "landslide.json": "a88c78610c591c10fd4aea7021e8b5bfe9605e2bc2e8dfc32b25349d64536387",
+   "source.json": "8684b88094948911ddffb4b0fd45d15f2e8b95a3625343afec835931e7100e60"
+  },
+  "altered": {
+   "flood.json": "4b2e85784fd28264b87bd5241355263517fed4b0fb4703b82c5c8d28993beee2",
+   "label.txt": "01d47c87ad6cc4de186353404c8ce93c9df363e59c88ada8e7134d8e75a58e72",
+   "landslide.json": "a88c78610c591c10fd4aea7021e8b5bfe9605e2bc2e8dfc32b25349d64536387",
+   "source.json": "8684b88094948911ddffb4b0fd45d15f2e8b95a3625343afec835931e7100e60"
+  }
+ },
+ "files_identical_to_the_original": [
+  "landslide.json",
+  "source.json"
+ ],
+ "label_of_the_altered_input": "EXPERIMENT F41, not NVE's data as published: in flood.json the project team changed the display name of municipality 3446 from Gran to Hamar. Based on: REAL ARCHIVED NVE DATA for 2025-10-03 to 2025-10-05, retrieved 2026-10-28. Historical replay, not a current warning."
+}

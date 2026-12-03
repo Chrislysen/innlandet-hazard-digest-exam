@@ -38,12 +38,26 @@ def baseline_days(stats: dict, expected: dict) -> list[str]:
     return sorted(d for d, n in count.items() if n >= need)
 
 
+def wrong_names(pairs, expected: dict | None = None) -> list[str]:
+    """The (municipality id, name) pairs that are not a pair of the reference list, worded for a message (F41).
+
+    The name is what a reader sees as the heading of a warning; the id is what the levels are kept under. A name that
+    belongs to another id, another spelling of the right name, and an id the list does not have are all refused: the
+    list is the only thing here that says which name belongs to which id."""
+    expected = config.expected_municipalities() if expected is None else expected
+    return [f"{mid} named {name!r}, " + (f"expected {expected[mid]!r}" if mid in expected else "id not in the list")
+            for mid, name in pairs if expected.get(mid) != name]
+
+
 def check_data_quality(stats: dict, today: date | None = None, window: list[str] | None = None) -> list[str]:
     """Incomplete, unassessed or stale warning data must never be reported as 'all clear'.
 
     Requires, for EVERY hazard, every expected Innlandet municipality id and an assessed warning level (1-4) for each
     expected day. Live mode: today and the next DAYS_AHEAD days. Replay mode (today=None): the baseline days of the
     snapshot. Returns the covered days so the digest can state exactly what it covers.
+
+    Also requires that every Innlandet municipality in the feed carries the name the reference list gives its id
+    (F41): a warning must never be printed under the name of another municipality.
     """
     expected = config.expected_municipalities()
     problems = []
@@ -64,6 +78,10 @@ def check_data_quality(stats: dict, today: date | None = None, window: list[str]
         if missing:
             names = ", ".join(f"{expected[m]} ({m})" for m in missing[:5])
             problems.append(f"{hazard}: {len(missing)} expected municipalities missing from the feed: {names}")
+        wrong = wrong_names(((mid, n) for mid, given in sorted(stats["names"][hazard].items()) for n in given), expected)
+        if wrong:
+            problems.append(f"{hazard}: municipality id and name do not match the reference list ({len(wrong)}): "
+                            + "; ".join(wrong[:5]))
         gaps = {mid: [d for d in days if d not in cov[mid]] for mid in expected if mid in cov}
         gaps = {mid: g for mid, g in gaps.items() if g}
         if gaps:
@@ -363,13 +381,22 @@ RUN_FILES = ("digest.md", "digest.html", "items.json", "draft.json")
 def verify_run(run_dir: Path, log: dict | None = None):
     """One integrity check for approval and for the app export: every file a reader or the app uses must be exactly
     what passed validation. Detects later edits to these files; it is not protection against a process that can
-    rewrite log.json as well."""
+    rewrite log.json as well.
+
+    A run made before the input check compared names with ids can hold a warning under the name of another
+    municipality and still match its own hashes (F41). So the names in items.json, which are the headings of the
+    digest, are compared with the reference list here as well: such a run is neither approved nor exported."""
     log = log or json.loads((run_dir / "log.json").read_text("utf-8"))
     recorded = {**(log.get("digest_sha256") or {}), **(log.get("data_sha256") or {})}
     for name in RUN_FILES:
         if not (run_dir / name).exists() or recorded.get(name) != _sha256(run_dir / name):
             raise Halted(f"{run_dir.name}/{name} differs from the version that passed validation; "
                          "re-run the pipeline instead of editing")
+    items = json.loads((run_dir / "items.json").read_text("utf-8"))
+    wrong = wrong_names((it.get("municipality_id"), it.get("municipality_name")) for it in items)
+    if wrong:
+        raise Halted(f"{run_dir.name}: municipality id and name do not match the reference list ({'; '.join(wrong[:5])}); "
+                     "a heading of this digest names the wrong municipality, re-run the pipeline")
 
 
 def approve(run_dir: Path, allow_flagged: bool = False) -> Path:

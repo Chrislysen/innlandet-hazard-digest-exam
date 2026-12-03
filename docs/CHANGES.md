@@ -37,6 +37,7 @@ Compulsory 2 is frozen in the public repo at tag
 | F38 | The scheduled live run was documented as twice a day; GitHub started it once a day (8 runs, 24 Nov to 1 Dec), 9 to 19 hours after its slot, because the second slot was not on the default branch until 2 Dec | documents corrected; both slots on `main` since 2 Dec; the late start is not explained; no check for a late or missing run yet |
 | F39 | `python -m hazard eval` exits 0 when an outcome is wrong, so the test workflow could not fail on one | repaired in the workflow (the step reads the summary, for the development and the stress split); the command itself is unchanged |
 | F40 | Two AI-written digests approved in the runs of 26 Nov left out part of NVE's advice; the checker and the approval let them through | abandonment criterion applied: AI-written summaries stopped, both digests withdrawn by hand; no code enforces the stop |
+| F41 | With a municipality's display name changed and its id kept, a warning was printed under the name of another municipality; the evaluation counted it as correct, and approval and export accepted it | repaired: the input check refuses a name that does not belong to its id, the evaluation matches headings to ids with the reference list, approval and export refuse an older digest of this kind; reported as a separate regression case |
 
 - **2 Dec 2026, evaluation on the submitted code** (commit `69fc1aa`): the development set (38 of 38 outcomes as expected,
   `eval/results/20261202_154205_template_dev`) and the 14 stress cases (14 of 14, `eval/results/20261202_161733_template_stress`)
@@ -83,5 +84,16 @@ Compulsory 2 is frozen in the public repo at tag
   in `logs/live/README.md`. Added for the public copy: the counts per respondent of the preference test
   (`respondent_counts.csv`, already scored with the key), `python scripts/score_preference.py --counts`, which computes the
   reported numbers again from them, and tests of it with a made-up key and made-up answers. No stored result was changed.
+- **3 Dec 2026, municipality names against their ids (F41):** changing the display name of municipality 3446 from Gran to
+  Hamar while preserving the id, in a copy of the case `data/cases/real/2025-10-03`, exposed that neither the input check
+  nor the evaluation compared a name with its id. The code of commit `115e32d` printed Gran's three flood days under the
+  heading "Hamar"; the evaluation counted 4 of 4 facts as correct in `digest.md` and in `digest.html`; approval and the app
+  export accepted the run. Changed: `normalize` records the names, `pipeline.check_data_quality` refuses a name that is not
+  the reference list's name for that id (the run ends as "unable to determine" before drafting), `evaluate.check_shown`
+  matches a heading to an id with the reference list and not with the run's own items, and `pipeline.verify_run` refuses a
+  run whose items carry such a name, so `approve` and the app export stop an older digest. Added: the regression case and
+  its records (`logs/stress/F41/`, `scripts/name_id_case.py`) and 22 tests (`tests/test_name_id.py`). The case is reported on
+  its own: `eval/cases.json` and the stored evaluations are unchanged, and the development and stress evaluations run
+  again on the repaired code gave the same counts as the stored ones.
 
 - **Phone and map view** (`app/`): described in [APP.md](APP.md). Its findings, F27 to F35, are in the failure log.

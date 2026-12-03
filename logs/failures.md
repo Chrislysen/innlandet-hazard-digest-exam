@@ -637,3 +637,65 @@ inputs were replayed through six versions of the code (`scripts/stress_replay.py
 - **Open:** no code enforces the stop: `--backend claude` still works, so the stop is a rule we follow. There is no command
   that withdraws a digest; it was done by hand. How often a person who approves notices an omission of this kind is
   unmeasured.
+
+## F41 — a warning could be printed under the name of another municipality, and the evaluation counted it as correct — 2026-12-03
+- **What:** the pipeline took the display name of a municipality from the feed and never compared it with the municipality
+  id. The days and levels are kept under the id, and the name is the heading a reader sees. The evaluation had the same
+  gap: it turned each heading of `digest.md` and `digest.html` back into an id through the run's own `items.json`, so a
+  wrong name led back to the right id and its days were counted as correct.
+- **Shown by:** an experiment on 3 Dec 2026 with the code of commit `115e32d`. Changing the display name while preserving
+  the municipality id: in a copy of `data/cases/real/2025-10-03` the flood file names municipality 3446 "Hamar" instead of
+  "Gran". Nothing else in the two data files was changed (`logs/stress/F41/input`; the one value that differs and the
+  hashes are in `logs/stress/F41/before/input_change.json`). The input holds four facts: Gran's flood days of 3, 4 and 5
+  October (yellow, orange, yellow) and Sør-Aurdal's yellow landslide day of 4 October.
+- **Before the repair** (`logs/stress/F41/before/`, template backend): the run ended as a digest and waited for approval.
+  Both rendered files show Gran's three flood days under the heading "Hamar — flood (highest level 3)", the sentence
+  below starts "Hamar: NVE varsler fare for flom", and there is no heading for Gran. Sør-Aurdal's day is right. Judged
+  with the label of the unaltered case (`digest`), the evaluation reported the outcome as expected, 4 of 4 date–level
+  facts correct, and 4 correct and 0 wrong in `digest.md` and in `digest.html`. The approval step accepted the run and
+  wrote the published text with the heading "Hamar". The app export then gave status `approved` with `municipality_id`
+  3446 and `municipality` "Hamar". The approval was made by the script in a temporary folder to see what the step does;
+  no person approved this digest and nothing was published.
+- **Why every control passed it:** `normalize` copied the name. `check_data_quality` compared ids, days and levels. The
+  text checker compares a summary with the name of its own item, which was the wrong name too. `evaluate.check_shown`
+  resolved the heading through the run's items. `verify_run`, which approval and the export share, compares file hashes,
+  and the files were exactly what the run had written.
+- **Repair (3 Dec 2026), three places:**
+  1. Input check. `normalize` records every name the feed gives an id, and `pipeline.check_data_quality` refuses a feed
+     in which the id and the name of an Innlandet municipality are not a pair of the reference list
+     (`data/reference/innlandet_municipalities.json`): the name of another id, another spelling of the right name, or an
+     id the list does not have. The run ends as "unable to determine" before anything is drafted. The lookup for the
+     phone view (`live.py`) uses the same check.
+  2. Evaluation. `evaluate.check_shown` resolves a heading with the reference list and no longer reads the run's items.
+     Days under a heading that names another municipality count as `extra` for the municipality named and as `missing`
+     for the one they belong to.
+  3. Approval and export. `pipeline.verify_run` compares the names in `items.json` with the reference list after the
+     hash check. A digest made before this repair is refused by `approve`, by the app export and by the advisory judge,
+     although its files match their hashes.
+- **After the repair** (`logs/stress/F41/after/`): the same input ends as "unable to determine" with the reason "flood:
+  municipality id and name do not match the reference list (1): 3446 named 'Hamar', expected 'Gran'". No draft attempt
+  was made. The repaired evaluation, run on the stored output of the older code (`before/run.zip`), counts 1 of 4 facts
+  correct and 7 errors in each of the two files: 3 extra (days shown for Hamar, which has none), 3 missing (Gran's days)
+  and 1 wrong heading maximum. It reads only the rendered files, the raw input and the reference list, so this result
+  does not depend on the input check. Approval of that older run: halted, nothing published. Export of the same run,
+  with the log the older code wrote after its approval: status `failed` ("integrity check failed"), no warning exported.
+- **Tests and evaluations on the repaired code (3 Dec 2026):** `tests/test_name_id.py` has 22 tests (the stored input, the
+  input check, the evaluation on the stored older output, approval and export of the older run). The whole suite: 671
+  tests, 3 skipped; 342 JavaScript tests. The development and the stress evaluation were run again with the template
+  backend: 38 of 38 and 14 of 14 outcomes as expected, 0 false all-clears, 0 wrong of 2,023 and of 53 shown facts in each
+  file. Both folders are in `logs/stress/F41/evaluations/` and verify against their manifests. A test compares them with
+  the stored evaluations of 2 Dec: the same counts and, case by case, the same outcome and the same facts shown.
+  On 3 Dec the live NVE feed named all 46 municipalities as the reference list does (read once, nothing stored).
+- **Reported separately:** this is one regression case of its own (`regress-name-id-3446`, run by
+  `scripts/name_id_case.py`). It is not one of the 62 evaluation cases or of the 23 inputs of the replay. `eval/cases.json`
+  and the folders under `eval/results/` are unchanged, and the counts reported from them stand. What those counts did
+  not cover until now is the name in the heading: they compared days and levels per municipality id.
+- **Not covered:** the input check and the evaluation read the same reference list, so a wrong list escapes both. The
+  check is exact: if NVE changes the spelling of a name, every run ends as "unable to determine" until the list is
+  updated, and three such runs in a row engage the kill switch. Place names inside NVE's free text are not checked. The
+  held-out split and the AI backend were not run for this. The records of the reruns name commit `115e32d` "with
+  uncommitted changes", because they are part of the same commit as the repair.
+- **Open:** the phone view was not run on this input. Its code draws the map from `municipality_id` and writes the label
+  from `municipality` (`app/js/main.js`), so the export of the older run would have coloured Gran and called it Hamar;
+  such a run is no longer exported. Whether other fields of the feed that identify a place can disagree with each other
+  has not been looked at.

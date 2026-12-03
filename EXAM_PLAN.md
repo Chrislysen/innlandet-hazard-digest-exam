@@ -77,7 +77,7 @@ done is under "Status on 2 Dec 2026" below.
   runs were approved is not recorded in the repository.
 - Fresh clone checked 2026-10-28 (commit e94f607): 132 tests pass (1 skipped) and the template development evaluation
   matches the committed one; the only differences are the six sentences added for F22. On 3 Dec 2026 the suite has
-  649 Python tests (2 skipped on the author's machine, 3 in a clean clone) and 342 JavaScript tests (README, "Run it").
+  671 Python tests (2 skipped on the author's machine, 3 in a clean clone) and 342 JavaScript tests (README, "Run it").
 
 ## Evaluation status (28 Oct 2026)
 - Template, development set: `eval/results/20261028_233502_template_dev` (commit `371f2cb`): checker bad accepted
@@ -100,7 +100,7 @@ done is under "Status on 2 Dec 2026" below.
   both digests approved in the runs of 26 November, whose summaries left out parts of NVE's advice (F40). AI-written summaries are
   stopped for the rest of the prototype (`--backend claude` is no longer passed; no code enforces this), and both digests
   were withdrawn by hand at 18:26 local time. The recording still shows the approved digest.
-- **Built since 28 Oct:** listed in [`docs/CHANGES.md`](docs/CHANGES.md) and the README; the failure log runs to F40.
+- **Built since 28 Oct:** listed in [`docs/CHANGES.md`](docs/CHANGES.md) and the README; the failure log runs to F41.
 - **Evaluation on the submitted code (commit `69fc1aa`, 2 Dec 2026):** development set,
   `eval/results/20261202_154205_template_dev`, 38 of 38 outcomes as expected; stress cases,
   `eval/results/20261202_161733_template_stress`, 14 of 14 (`docs/RESULTS.md`).
