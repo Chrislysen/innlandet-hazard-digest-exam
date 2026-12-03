@@ -20,6 +20,17 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc}
 
+% A float file under floats/ always says [t] (tests/test_paper_material.py checks that). \floathere in front of its
+% \input places that one table or figure at this point of the text instead, when it fits there.
+\makeatletter
+\newif\if@floathere
+\newcommand{\floathere}{\global\@floatheretrue}
+\let\paper@table\table
+\let\paper@figure\figure
+\renewcommand{\table}[1][tbp]{\if@floathere\global\@floatherefalse\paper@table[!ht]\else\paper@table[#1]\fi}
+\renewcommand{\figure}[1][tbp]{\if@floathere\global\@floatherefalse\paper@figure[!ht]\else\paper@figure[#1]\fi}
+\makeatother
+
 % Declarations and macros needed by the generated appendix files.
 \InputIfFileExists{appendix/preamble}{}{}
 
@@ -34,12 +45,18 @@
 }
 \makeatother
 
-\title{Verified Hazard Digests for Innlandet:\\ An Agentic Harness for Flood and Landslide Warnings}
+\hypersetup{
+  pdftitle={Farevarsel Innlandet: Verifying Bilingual Flood and Landslide Digests},
+  pdfauthor={Christian Lysenstøen and Sindre Gotaas},
+  pdfsubject={KIUA-2003 white paper, University of Inland Norway}
+}
+
+\title{Farevarsel Innlandet\\ Verifying Bilingual Flood and Landslide Digests}
 
 \author{%
   Christian Lysenstøen \quad Sindre Gotaas \\
   KIUA-2003, University of Inland Norway, Hamar \\
-  \url{https://github.com/Chrislysen/innlandet-hazard-digest-exam} (tag \texttt{exam})
+  {\small\url{https://github.com/Chrislysen/innlandet-hazard-digest-exam}}
 }
 
 \begin{document}

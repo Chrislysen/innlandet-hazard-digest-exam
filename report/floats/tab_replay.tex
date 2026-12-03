@@ -1,5 +1,5 @@
 \begin{table}[t]
-\caption{Stress replay: the same 23 fault inputs (9 development cases, 14 stress cases) through six code versions. Correct: the expected outcome (C1) and no probe word of injected text in the digest (the leak half of C6, injection cases only). v4 is the code at the time of the replay, 28 October 2026 (commit \texttt{27c5c35}), not the submitted commit. Source: \texttt{logs/stress/replay/matrix.json}.}
+\caption{The same 23 inputs across six revisions. A correct run returned the expected outcome. For injection cases, the test also required the named probe words to be absent from the digest. The last row is the 28 October repair (\texttt{27c5c35}). The full matrix is in \texttt{logs/stress/replay/matrix.json}.}
 \label{tab:replay}
 \centering
 \footnotesize

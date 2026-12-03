@@ -1,5 +1,5 @@
 \section{Departures from the Compulsory 2 plan}\label{app:departures}
-The course brief asks that every departure of the built system from the Compulsory 2 plan is stated and justified. Tables~\ref{app:tab:departures} and~\ref{app:tab:departures2} list them. The ``planned'' column quotes or paraphrases the Compulsory 2 report (\texttt{report/\allowbreak compulsory2/\allowbreak main.\allowbreak tex}, line numbers of that file in brackets); the ``why'' column gives the finding or file that records the reason.
+Tables~\ref{app:tab:departures} and~\ref{app:tab:departures2} compare the Compulsory 2 plan with the system we evaluated. Line numbers refer to \texttt{report/\allowbreak compulsory2/\allowbreak main.\allowbreak tex}. The final column gives the reason for each change.
 
 \begin{table}[htbp]
 \caption{Departures from the Compulsory 2 plan.}
@@ -32,7 +32,7 @@ Judge of fluency and usefulness & An LLM judge of fluency and usefulness, with i
 \addlinespace
 Human rating and reader test & A reviewer rates fluency and usefulness (line 39); the exam plan of 28 October adds a reader test (\texttt{EXAM\_\allowbreak PLAN.\allowbreak md}, line 32) & Not done. A short preference test of ten readers was run on 2 December (\texttt{eval/\allowbreak preference/\allowbreak }) & No participants for the reader test and no agreed rating protocol; the preference test does not measure usefulness. \\
 \addlinespace
-Test set & At least 30 cases (line 84); risk: ``we rely on synthetic cases'' (line 110) & 38 development, 14 stress and 10 held-out cases; 24 of the 29 development digest cases are real archived windows & Compulsory 2 named the mitigation: build cases from real historical periods where the API has them (line 110). The 14 stress cases were written after the repairs and the 10 held-out cases kept back (\texttt{docs/\allowbreak CHANGES.\allowbreak md}). \\
+Test set & At least 30 cases, with historical warnings to reduce reliance on synthetic cases (lines 84, 110). & 38 development, 14 stress and ten intended held-out cases. The development set contains 23 real digest windows and one archived warning set in a clear 2026 window. & We added faults to archived inputs and wrote the 14 stress cases after the repairs. Section~\ref{sec:evaluation} describes which held-out material had already been seen. \\
 \addlinespace
 Demonstration & Live demonstrations in weeks 46 and 47 (line 95) & A video recorded on 26 November 2026 & The lecturer allowed a recording in place of the live demonstration (\texttt{EXAM\_\allowbreak PLAN.\allowbreak md}, lines 6 to 7; meeting report 05, \texttt{logs/\allowbreak meetings/\allowbreak 2026-11-25\_\allowbreak meeting-05.\allowbreak md}). \\
 \addlinespace
@@ -43,4 +43,4 @@ Scheduled run & Four of the five stages run without a person at the keyboard (li
 \end{tabularx}
 \end{table}
 
-Two items of the Compulsory 2 plan were kept as planned: the kill switch (a \texttt{KILL} file engaged after three consecutive failed runs, line 69) and the human approval gate (lines 39, 58).
+The prototype retained the three-failure kill switch (line 69) and the approval requirement (lines 39 and 58). F40 added an operational stop for model drafting after evaluation.

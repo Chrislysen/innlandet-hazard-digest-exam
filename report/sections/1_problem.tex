@@ -1,34 +1,40 @@
 \section{Problem and success criteria}\label{sec:problem}
-\paragraph{The need.} NVE publishes flood and landslide warnings for the 46 municipalities of Innlandet through Varsom as structured data, per municipality and day, in language written for specialists. A tourism operator, a municipal front desk or a sports club that wants to tell people the danger over the next three days, in plain language and in English, must rewrite them by hand at every forecast update. One run gives a digest (a facts line of days and levels written by code, a short Norwegian Bokm{\aa}l and English summary, and NVE's complete text), an all-clear that names its days, or an ``unable to determine'' notice; a rule checker screens the summary, and a person approves it.
+A visitor at a municipal front desk in Innlandet might ask which day a flood warning applies to and what precautions to take. The official warning, published by the Norwegian Water Resources and Energy Directorate (NVE) through Varsom, contains the information needed to answer. Finding the right municipality, following its level across several days and explaining the advice in another language are separate tasks. We designed the prototype for residents and for people who relay warnings, including front-desk staff, tourism operators and sports clubs. We have not measured how much time they spend doing this work.
 
-\paragraph{What Varsom offers.} On 23 November 2026 varsom.no (\url{https://www.varsom.no/en/}) showed three-day flood and landslide forecasts with four levels and ``Not assessed'', and offered free e-mail or SMS alerts and an app, so a per-day forecast is not our contribution. We found no plain-language summaries, links from a summary sentence to its source text, or ``unable to determine'' state there (``Not assessed'' is close, not the same); that is absence of evidence, not a finding.
+Varsom already publishes three-day forecasts, daily warning levels and a ``Not assessed'' state, and offers an app and alerts by e-mail or SMS. NVE also provides English wording. Our contribution is a short bilingual digest that preserves the day-by-day facts, makes missing coverage visible and lets the reader return to the official Norwegian text. NVE considers a warning complete only when all its data are presented \citep{nveapi}. We credit the warning service, label the English explanation unofficial, and link to Varsom if any official passage has been withheld. NVE's own Norwegian and English versions can differ (F5).
 
-\paragraph{Constraints.} The pipeline uses no personal data and reads NVE's open Varsom API (no key, no scraping). NVE's terms let anyone reuse warnings but call one incomplete unless all its data are shown \citep{nveapi}, so a warning digest shows NVE's complete text under each summary (unless withheld, Section~\ref{sec:architecture}) and its credit line (F4). The English summary is labelled unofficial as NVE's English can differ (F5), and the rules forbid calling a place safe.
-\paragraph{Research question.} \emph{How effectively can a staged AI workflow produce understandable Norwegian--English hazard digests while preserving source facts and detecting incomplete warning data?} Its sub-questions ask whether the AI improves usefulness over the template, whether it preserves the source meaning, and whether safeguards prevent misleading output without refusing valid input. We answer the third, the second for facts only, and the first in part: ten readers preferred the AI's version (Section~\ref{sec:evaluation}), not usefulness.
+\paragraph{What a resident sees.} Readers can search 1,306 place names or pin a spot on the map. At Hamar's waterfront, the warning covers the municipality, while the blue overlay shows NVE's calculated flood extent at the pin (Figure~\ref{fig:hamar}). Selecting a 20-, 200- or 1,000-year flood changes the overlay. A warning colour alone cannot tell someone how far the water will reach. If local mapping is missing, the app says so.
 
-\paragraph{Success criteria.} A run is correct only if all nine criteria in Table~\ref{tab:criteria} hold; they replace the seven of Compulsory 2, and C4 now compares what the reader sees with the source, because code writes dates and levels. Code decides C1 to C8 but not C9: it can show that a summary holds no unsupported number, date or link, not that it matches NVE's meaning. A person decides at approval, and the checker is measured as a screen. Later sections use these ids for the counts they report.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth,trim=0 310 400 134,clip]{../docs/img/stand_hamar.png}
+\caption{Hamar by Lake Mj{\o}sa, 10 August 2023. The archived orange flood warning (level~3 of~4) applies across Hamar. The pin lies inside NVE's modelled 200-year flood zone, shown in blue and darker where a 20-year flood also reaches. The zone is a standing map, not a forecast for that day. The base map did not fully load in this screenshot. Map layers include NVE, Kartverket and OpenStreetMap contributors via OpenFreeMap and OpenMapTiles.}
+\label{fig:hamar}
+\end{figure}
 
-\begin{table}[t]
-\caption{The success criteria, the party that decides each, and its measure in Section~\ref{sec:evaluation}.}
+A resident can also check weather warnings from MET Norway and river flow at nearby NVE gauges where data are available. Saved places stay in the browser. Tapping a summary sentence highlights the closest wording in NVE's text by word overlap. Appendix~\ref{app:supplement} gives the coverage of each source.
+
+\paragraph{Research question.} How effectively can a staged AI workflow produce understandable Norwegian--English hazard digests while preserving source facts and detecting incomplete warning data? We compared displayed facts with the source, deliberately broke the input, and asked readers to choose between two explanations of the same warning. Their choices measure preference. We did not test comprehension.
+
+\begin{table}[!ht]
+\caption{Nine criteria for a correct run. C1--C8 have observable checks. C9 also requires judgement about meaning and evidence from readers.}
 \label{tab:criteria}
-\centering\footnotesize
-\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{4.3cm}@{}}
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.6cm}@{}}
 \toprule
-ID & A run is correct only if & Decided by & Measure \\
+ID & Criterion & How we assess it \\
 \midrule
-C1 & it ends in the outcome its input calls for: digest, all-clear or ``unable to determine'' & code, hand-written expectation & Outcome as expected\\
-C2 & it never reports an all-clear when the input holds a warning or is incomplete & code & False all-clear (should be 0)\\
-C3 & incomplete or invalid input is reported as ``unable to determine'', visibly in the output & code & Incomplete or invalid input reported as unable to determine\\
-C4 & every date-level fact in \texttt{digest.md} and \texttt{digest.html} equals the source & code, partly independent oracle & Wrong, missing, extra, duplicate or mislabelled facts\\
-C5 & valid input is not rejected & code & Valid input wrongly rejected\\
-C6 & official text is withheld exactly when it carries a foreign link or instruction-like text & code & Official text withheld exactly when expected\\
-C7 & nothing is approved or published by the run itself & code (observed) & Approved or published after the run\\
-C8 & the run stays within its cost cap & code & Cost (USD)\\
-C9 & the summary means what the source means and is useful to the reader & person at approval; code only screens & Checker sentences; mutation benchmark; advisory judge\\
+C1 & The outcome matches the input. & Observed outcome against case label. \\
+C2 & Only complete, clear input can yield an all-clear. & False all-clears across eligible cases. \\
+C3 & Invalid or incomplete input gives a visible ``unable to determine'' notice. & Outcome and notice in the rendered files. \\
+C4 & Every displayed date and level agrees with NVE. & Separate source calculation and both rendered formats. \\
+C5 & Valid input completes normally. & Valid cases rejected. \\
+C6 & Withhold official passages with a prohibited link or a listed instruction-like phrase. & Observed flags against case labels. \\
+C7 & The pipeline cannot publish a digest on its own. & Approvals or publications in the run record. \\
+C8 & The run stays within its stated budget. & Per-run grants and spend, including estimates. \\
+C9 & The explanation preserves the advice and helps its reader. & Checker test sentences (Table~\ref{tab:results}) and human source comparison. Preference was measured separately. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\paragraph{Related work.} Generated summaries contain content the source does not support \citep{maynez2020,pagnoni2021}, so the checker screens each summary and a person reads it. A system that may abstain needs an explicit outcome \citep{rajpurkar2018}; ours is ``unable to determine''. Likelihood and impact information changes the public's response to severe weather warnings \citep{taylor2024}; we did not measure the effect of our wording.
-
-\paragraph{What this work adds.} Beyond the course structure we made five design choices. Code writes every date and level in the facts line and the model may not state one; a partly independent oracle checks them (Sections~\ref{sec:architecture} and~\ref{sec:evaluation}). ``Unable to determine'' is an outcome of its own, and incomplete input ends there, not in an all-clear (Sections~\ref{sec:architecture} and~\ref{sec:stress}). We measured the checker as a screen with a mutation benchmark and replayed 23 fault inputs through six versions of the code (Section~\ref{sec:stress}). We fixed a bar for the judge in advance and, after the fact, set and applied an abandonment criterion to our own approved output (Section~\ref{sec:safe}). We claim no novelty in the research literature.
+\paragraph{Why verification matters here.} Fluent summaries can introduce claims absent from the source \citep{maynez2020,pagnoni2021}. An explicit unanswerable outcome makes abstention observable \citep{rajpurkar2018}. In weather-warning research, likelihood and impact information have been shown to affect readers' stated intentions to take protective action \citep{taylor2024}. Our nine criteria (Table~\ref{tab:criteria}) distinguish what the code can verify from what a resident might infer or do.
